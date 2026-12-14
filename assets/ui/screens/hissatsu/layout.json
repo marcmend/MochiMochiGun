@@ -1,0 +1,21 @@
+{
+  "screen": 16,
+  "name": "Hissatsu",
+  "phase": 1,
+  "mockup": "mockups/16-hissatsu.png",
+  "canvas": [
+    1280,
+    720
+  ],
+  "pixelRatio": 2,
+  "safe": [
+    48,
+    24,
+    1184,
+    672
+  ],
+  "actions": {},
+  "slots": {},
+  "fighter": "maine-coon",
+  "angle": -9
+}

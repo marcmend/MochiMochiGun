@@ -1,0 +1,143 @@
+{
+  "screen": 6,
+  "name": "Salon en équipes de trois",
+  "phase": 4,
+  "mockup": "mockups/06-lobby-teams.png",
+  "canvas": [
+    1280,
+    720
+  ],
+  "pixelRatio": 2,
+  "safe": [
+    48,
+    24,
+    1184,
+    672
+  ],
+  "actions": {
+    "back": [
+      49,
+      27,
+      70,
+      70
+    ],
+    "share": [
+      1166,
+      35,
+      64,
+      64
+    ],
+    "change-cat": [
+      63,
+      205,
+      100,
+      104
+    ],
+    "mode": [
+      837,
+      173,
+      358,
+      60
+    ],
+    "change-team": [
+      136,
+      34,
+      278,
+      60
+    ],
+    "arena": [
+      834,
+      239,
+      369,
+      267
+    ],
+    "start": [
+      816,
+      563,
+      401,
+      87
+    ]
+  },
+  "slots": {
+    "guest-1": {
+      "rect": [
+        55,
+        187,
+        361,
+        154
+      ],
+      "name": "Milo",
+      "cat": "maine-coon",
+      "camera": true,
+      "ready": true,
+      "team": "sakura"
+    },
+    "guest-2": {
+      "rect": [
+        430,
+        187,
+        361,
+        154
+      ],
+      "name": "Yuzu",
+      "cat": "oriental",
+      "camera": false,
+      "ready": true,
+      "team": "koi"
+    },
+    "guest-3": {
+      "rect": [
+        55,
+        346,
+        361,
+        154
+      ],
+      "name": "Nami",
+      "cat": "siamese",
+      "camera": true,
+      "ready": true,
+      "team": "sakura"
+    },
+    "guest-4": {
+      "rect": [
+        430,
+        346,
+        361,
+        154
+      ],
+      "name": "Haru",
+      "cat": "bengal",
+      "camera": true,
+      "ready": true,
+      "team": "koi"
+    },
+    "guest-5": {
+      "rect": [
+        55,
+        505,
+        361,
+        154
+      ],
+      "name": "Luna",
+      "cat": "persian",
+      "camera": false,
+      "ready": true,
+      "team": "sakura"
+    },
+    "guest-6": {
+      "rect": [
+        430,
+        505,
+        361,
+        154
+      ],
+      "name": "Ren",
+      "cat": "sphynx",
+      "camera": true,
+      "ready": true,
+      "team": "koi"
+    }
+  },
+  "host": 1,
+  "mode": "3v3"
+}

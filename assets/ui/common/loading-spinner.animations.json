@@ -1,0 +1,34 @@
+{
+  "pages": [
+    {
+      "image": "loading-spinner.png",
+      "json": "loading-spinner.json",
+      "keys": [
+        "spin_01",
+        "spin_02",
+        "spin_03",
+        "spin_04",
+        "spin_05",
+        "spin_06",
+        "spin_07",
+        "spin_08"
+      ]
+    }
+  ],
+  "animations": {
+    "spin": {
+      "frames": [
+        "spin_01",
+        "spin_02",
+        "spin_03",
+        "spin_04",
+        "spin_05",
+        "spin_06",
+        "spin_07",
+        "spin_08"
+      ],
+      "fps": 12,
+      "loop": true
+    }
+  }
+}

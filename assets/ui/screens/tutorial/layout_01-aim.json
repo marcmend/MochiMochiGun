@@ -1,0 +1,60 @@
+{
+  "screen": 24,
+  "name": "Comment jouer · Le lance-pierre",
+  "phase": 4,
+  "mockup": "mockups/24-tutorial-01-aim.png",
+  "canvas": [
+    1280,
+    720
+  ],
+  "pixelRatio": 2,
+  "safe": [
+    48,
+    24,
+    1184,
+    672
+  ],
+  "actions": {
+    "back": [
+      49,
+      27,
+      70,
+      70
+    ],
+    "next": [
+      924,
+      610,
+      285,
+      75
+    ]
+  },
+  "slots": {
+    "figure": {
+      "rect": [
+        118,
+        195,
+        480,
+        345
+      ]
+    },
+    "pagination": {
+      "rect": [
+        512,
+        619,
+        256,
+        54
+      ]
+    }
+  },
+  "page": 1,
+  "pages": 5,
+  "title": "Le lance-pierre",
+  "lines": [
+    "Pose le doigt sur ton chat.",
+    "Glisse en arrière pour viser,",
+    "puis relâche pour tirer."
+  ],
+  "tip": "Plus tu tires loin, plus le tir est puissant.",
+  "icon": "move-left",
+  "figure": "figure_01.png"
+}

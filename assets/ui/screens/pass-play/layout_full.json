@@ -1,0 +1,101 @@
+{
+  "screen": 8,
+  "name": "Pass & Play à huit chats",
+  "phase": 4,
+  "mockup": "mockups/08-pass-play-full.png",
+  "canvas": [
+    1280,
+    720
+  ],
+  "pixelRatio": 2,
+  "safe": [
+    48,
+    24,
+    1184,
+    672
+  ],
+  "actions": {
+    "back": [
+      49,
+      27,
+      70,
+      70
+    ],
+    "cat-maine-coon": [
+      635,
+      130,
+      114,
+      114
+    ],
+    "cat-siamese": [
+      772,
+      130,
+      114,
+      114
+    ],
+    "cat-oriental": [
+      909,
+      130,
+      114,
+      114
+    ],
+    "cat-bengal": [
+      1046,
+      130,
+      114,
+      114
+    ],
+    "cat-british-shorthair": [
+      635,
+      250,
+      114,
+      114
+    ],
+    "cat-persian": [
+      772,
+      250,
+      114,
+      114
+    ],
+    "cat-ragdoll": [
+      909,
+      250,
+      114,
+      114
+    ],
+    "cat-sphynx": [
+      1046,
+      250,
+      114,
+      114
+    ],
+    "accept": [
+      686,
+      590,
+      437,
+      80
+    ]
+  },
+  "slots": {
+    "art": {
+      "rect": [
+        61,
+        109,
+        462,
+        462
+      ],
+      "cat": "oriental"
+    },
+    "japanese-name": {
+      "rect": [
+        147,
+        511,
+        300,
+        100
+      ]
+    }
+  },
+  "selected": "oriental",
+  "player": 2,
+  "duplicatesAllowed": true
+}

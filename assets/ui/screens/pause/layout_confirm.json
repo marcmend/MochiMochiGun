@@ -1,0 +1,32 @@
+{
+  "screen": 19,
+  "name": "Confirmer la sortie",
+  "phase": 1,
+  "mockup": "mockups/19-pause-confirm.png",
+  "canvas": [
+    1280,
+    720
+  ],
+  "pixelRatio": 2,
+  "safe": [
+    48,
+    24,
+    1184,
+    672
+  ],
+  "actions": {
+    "cancel": [
+      330,
+      474,
+      299,
+      77
+    ],
+    "leave": [
+      658,
+      474,
+      294,
+      77
+    ]
+  },
+  "slots": {}
+}

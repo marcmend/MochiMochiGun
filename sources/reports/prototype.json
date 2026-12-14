@@ -1,0 +1,119 @@
+{
+  "version": "1.0",
+  "files": 566,
+  "phases": {
+    "1": {
+      "files": 566,
+      "bytes": 10388434,
+      "pngCount": 417,
+      "pngBytes": 9092305,
+      "runtimePngBytes": 5430277,
+      "referencePngBytes": 3662028,
+      "references": 26
+    }
+  },
+  "atlases": 18,
+  "frames": 530,
+  "animationClips": 113,
+  "actors": [
+    {
+      "id": "maine-coon",
+      "frames": 80,
+      "gunAnchors": 38,
+      "headTransforms": 80
+    },
+    {
+      "id": "siamese",
+      "frames": 80,
+      "gunAnchors": 38,
+      "headTransforms": 80
+    },
+    {
+      "id": "oriental",
+      "frames": 80,
+      "gunAnchors": 38,
+      "headTransforms": 80
+    },
+    {
+      "id": "bengal",
+      "frames": 80,
+      "gunAnchors": 38,
+      "headTransforms": 80
+    }
+  ],
+  "models": [
+    {
+      "path": "arenas/shrine-torii/scene.glb",
+      "triangles": 14170,
+      "budget": 15000,
+      "joints": 0,
+      "movingTracks": {
+        "breeze": 10
+      }
+    },
+    {
+      "path": "moshi/3d/moshi.glb",
+      "triangles": 4124,
+      "budget": 5000,
+      "joints": 20,
+      "movingTracks": {
+        "idle": 7,
+        "watch": 3,
+        "laugh": 6,
+        "sleep": 8,
+        "punch": 6,
+        "angry": 8,
+        "eat": 6,
+        "ears_unfold": 8,
+        "paw_down": 3,
+        "announce": 6,
+        "stamp": 6
+      }
+    }
+  ],
+  "arenas": [
+    {
+      "id": "shrine-torii",
+      "solidPixels": 523847,
+      "maskDifferences": 0,
+      "minimumDepthPx": 91,
+      "maximumSlopeDegrees": 41.19,
+      "spawns": 6,
+      "bento": 3
+    }
+  ],
+  "screens": {
+    "ids": [
+      1,
+      2,
+      3,
+      4,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      16,
+      17,
+      19,
+      20,
+      22
+    ],
+    "mockups": 26,
+    "actions": 66
+  },
+  "checks": [
+    "Inventaire complet, empreintes SHA-256, décodage intégral des PNG RGBA 8 bits",
+    "Atlas JSON Hash, limites 2048 px, rectangles disjoints et frames non vides",
+    "GLB importés par Three.js, pistes animées, limites de triangles et MOSHI_SPOT",
+    "Ancrages des pattes et des têtes, ligne des pieds y = 224 hors poses aériennes",
+    "Guns, projectiles, compte et dimensions des effets",
+    "Masques de collision identiques au pixel près, épaisseur, pente, six apparitions et trois caisses",
+    "Polices, icônes SVG et PNG, maquettes aux formats requis, QR vierge de 400 px",
+    "Cibles déclarées disjointes, 44 px logiques minimum, marges de 48 et 24 px"
+  ],
+  "warnings": [],
+  "runtimeBudgetOK": true
+}

@@ -1,0 +1,20 @@
+{
+  "screen": 11,
+  "name": "Ouverture des portes",
+  "phase": 1,
+  "mockup": "mockups/11a-intro-shoji.png",
+  "canvas": [
+    1280,
+    720
+  ],
+  "pixelRatio": 2,
+  "safe": [
+    48,
+    24,
+    1184,
+    672
+  ],
+  "actions": {},
+  "slots": {},
+  "splitAt": 640
+}

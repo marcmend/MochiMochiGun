@@ -1,0 +1,66 @@
+{
+  "fur": {
+    "image": "fur.png",
+    "json": "fur.json"
+  },
+  "details": {
+    "image": "details.png",
+    "json": "details.json"
+  },
+  "patterns": {
+    "uni": {
+      "image": "fur.png",
+      "json": "fur.json"
+    },
+    "tigre": {
+      "image": "fur_tigre.png",
+      "json": "fur_tigre.json"
+    },
+    "tuxedo": {
+      "image": "fur_tuxedo.png",
+      "json": "fur_tuxedo.json"
+    },
+    "calico": {
+      "image": "fur_calico.png",
+      "json": "fur_calico.json"
+    },
+    "colorpoint": {
+      "image": "fur_colorpoint.png",
+      "json": "fur_colorpoint.json"
+    }
+  },
+  "source": "siamese.json",
+  "meta": "siamese.meta.json",
+  "frameSize": [
+    256,
+    256
+  ],
+  "origin": [
+    128,
+    224
+  ],
+  "order": [
+    "fur",
+    "details",
+    "accessory"
+  ],
+  "tint": "multiply",
+  "detailTint": false,
+  "head": "headTransform",
+  "swatches": [
+    "#FFEAC2",
+    "#FFAFC2",
+    "#E7BF8E",
+    "#7DCBEB",
+    "#BCB4FA",
+    "#FFAA69",
+    "#88D7B5"
+  ],
+  "calico": {
+    "106": "#5B4052",
+    "172": "#C8866A",
+    "184": "#E9873F",
+    "227": "#FFF2E5",
+    "253": "#FFFFFF"
+  }
+}

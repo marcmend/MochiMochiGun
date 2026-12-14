@@ -1,0 +1,26 @@
+{
+  "pages": [
+    {
+      "image": "props_flag.png",
+      "json": "props_flag.json",
+      "keys": [
+        "flag_01",
+        "flag_02",
+        "flag_03",
+        "flag_04"
+      ]
+    }
+  ],
+  "animations": {
+    "flag": {
+      "frames": [
+        "flag_01",
+        "flag_02",
+        "flag_03",
+        "flag_04"
+      ],
+      "fps": 6,
+      "loop": true
+    }
+  }
+}

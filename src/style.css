@@ -1,0 +1,99 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #1B1B2F;
+  touch-action: none;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  font-family: 'M PLUS Rounded 1c', sans-serif;
+}
+
+#bg3d, #game {
+  position: fixed;
+  inset: 0;
+}
+
+#bg3d canvas { display: block; width: 100%; height: 100%; }
+#game canvas { display: block; }
+
+/* ---------- Overlay portrait ---------- */
+#rotate-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: #F5EBDC;
+  color: #1B1B2F;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.rotate-cat { font-size: 96px; animation: roll 2s ease-in-out infinite; }
+#rotate-overlay {
+  background: #F5EBDC url('/assets/ui/screens/rotate/bg-portrait.png') center / cover no-repeat;
+  gap: 4px;
+  padding: 24px;
+}
+.rotate-phone { width: min(56vw, 260px); height: auto; animation: wobble 1.6s ease-in-out infinite; }
+@keyframes wobble { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+.rotate-title { width: min(78vw, 360px); height: auto; margin-top: 16px; }
+#rotate-overlay .rotate-fr { font-family: 'Dela Gothic One', sans-serif; font-size: 20px; opacity: 1; margin-top: 4px; }
+#rotate-fs {
+  margin-top: 28px;
+  display: flex; flex-direction: column; align-items: center;
+  min-width: 260px; padding: 14px 28px;
+  border: 4px solid #1B1B2F; border-radius: 18px;
+  background: #E63B2E; color: #FFF8EC;
+  box-shadow: 0 6px 0 #1B1B2F;
+  font-family: 'Dela Gothic One', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+#rotate-fs:active { transform: translateY(4px); box-shadow: 0 2px 0 #1B1B2F; }
+#rotate-fs[hidden], #rotate-ios[hidden] { display: none; }
+.fs-jp { font-size: 30px; line-height: 1.1; }
+.fs-fr { font-family: system-ui, sans-serif; font-weight: 700; font-size: 15px; opacity: .9; }
+#rotate-ios { margin-top: 24px; font-size: 15px; line-height: 1.5; background: #FFF8ECdd; border: 3px solid #1B1B2F; border-radius: 14px; padding: 10px 16px; }
+.rotate-jp { font-family: 'Dela Gothic One', sans-serif; font-size: 32px; margin-top: 24px; }
+.rotate-fr { font-size: 18px; margin-top: 8px; opacity: .7; }
+@keyframes roll {
+  0%, 20% { transform: rotate(0deg); }
+  60%, 100% { transform: rotate(90deg); }
+}
+@media (orientation: portrait) {
+  body.is-mobile #rotate-overlay { display: flex; }
+}
+
+/* ---------- Blocage ordinateur ---------- */
+#desktop-block {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 30%, #2E3A87, #1B1B2F 70%);
+}
+#desktop-block[hidden] { display: none; }
+.db-card {
+  background: #F5EBDC;
+  color: #1B1B2F;
+  border: 6px solid #1B1B2F;
+  border-radius: 24px;
+  padding: 40px 56px;
+  text-align: center;
+  box-shadow: 0 12px 0 #E63A2E;
+}
+.db-cat { font-size: 72px; }
+img.db-cat { width: 180px; height: 180px; object-fit: contain; }
+.db-card h1 { font-family: 'Dela Gothic One', sans-serif; margin: 8px 0; font-size: 40px; }
+.db-title { font-size: 22px; font-weight: 800; }
+.db-hint { opacity: .7; }
+.db-dev { display: inline-block; margin-top: 16px; font-size: 13px; color: #2E3A87; }
+#db-qr { border: 6px solid #1B1B2F; border-radius: 12px; margin-top: 8px; }

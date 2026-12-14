@@ -1,0 +1,92 @@
+{
+  "screen": 23,
+  "name": "Meilleures réactions",
+  "phase": 2,
+  "mockup": "mockups/23-best-of.png",
+  "canvas": [
+    1280,
+    720
+  ],
+  "pixelRatio": 2,
+  "safe": [
+    48,
+    24,
+    1184,
+    672
+  ],
+  "actions": {
+    "gold": [
+      56,
+      142,
+      380,
+      416
+    ],
+    "lost": [
+      449,
+      142,
+      380,
+      416
+    ],
+    "aim": [
+      842,
+      142,
+      380,
+      416
+    ],
+    "download": [
+      89,
+      597,
+      421,
+      79
+    ],
+    "replay": [
+      536,
+      597,
+      341,
+      79
+    ],
+    "home": [
+      905,
+      597,
+      288,
+      79
+    ]
+  },
+  "slots": {
+    "video-gold": {
+      "rect": [
+        134.792,
+        313.679,
+        177.002,
+        167.79
+      ],
+      "radius": 18.75,
+      "clip": "frame-tv",
+      "example": "Yuzu"
+    },
+    "video-lost": {
+      "rect": [
+        527.792,
+        313.679,
+        177.002,
+        167.79
+      ],
+      "radius": 18.75,
+      "clip": "frame-tv",
+      "example": "Tora"
+    },
+    "video-aim": {
+      "rect": [
+        920.792,
+        313.679,
+        177.002,
+        167.79
+      ],
+      "radius": 18.75,
+      "clip": "frame-tv",
+      "example": "Milo"
+    }
+  },
+  "selected": "gold",
+  "durationMs": 2000
+}

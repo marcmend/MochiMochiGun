@@ -1,0 +1,58 @@
+{
+  "screen": 3,
+  "name": "Écran titre",
+  "phase": 1,
+  "mockup": "mockups/03-title.png",
+  "canvas": [
+    1280,
+    720
+  ],
+  "pixelRatio": 2,
+  "safe": [
+    48,
+    24,
+    1184,
+    672
+  ],
+  "actions": {
+    "start": [
+      92,
+      481,
+      558,
+      134
+    ]
+  },
+  "slots": {
+    "mascot": {
+      "rect": [
+        637,
+        41,
+        633,
+        633
+      ]
+    },
+    "brand": {
+      "rect": [
+        32,
+        112,
+        698.36,
+        349.18
+      ]
+    }
+  },
+  "particles": {
+    "texture": "sakura-petals",
+    "area": [
+      -200,
+      0,
+      1680,
+      720
+    ],
+    "count": 26,
+    "speed": [
+      18,
+      54
+    ],
+    "direction": 122
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "screen": 6,
+  "name": "Salon",
+  "phase": 3,
+  "mockup": "mockups/06-lobby.png",
+  "canvas": [
+    1280,
+    720
+  ],
+  "pixelRatio": 2,
+  "safe": [
+    48,
+    24,
+    1184,
+    672
+  ],
+  "actions": {
+    "back": [
+      49,
+      27,
+      70,
+      70
+    ],
+    "share": [
+      1166,
+      35,
+      64,
+      64
+    ],
+    "change-cat": [
+      63,
+      177,
+      100,
+      104
+    ],
+    "invite": [
+      430,
+      477,
+      361,
+      154
+    ],
+    "arena": [
+      834,
+      239,
+      369,
+      267
+    ],
+    "start": [
+      816,
+      541,
+      401,
+      87
+    ]
+  },
+  "slots": {
+    "guest-1": {
+      "rect": [
+        55,
+        159,
+        361,
+        154
+      ],
+      "name": "Milo",
+      "cat": "maine-coon",
+      "camera": true,
+      "ready": true
+    },
+    "guest-2": {
+      "rect": [
+        430,
+        159,
+        361,
+        154
+      ],
+      "name": "Yuzu",
+      "cat": "oriental",
+      "camera": false,
+      "ready": true
+    },
+    "guest-3": {
+      "rect": [
+        55,
+        318,
+        361,
+        154
+      ],
+      "name": "Nami",
+      "cat": "siamese",
+      "camera": true,
+      "ready": true
+    },
+    "guest-4": {
+      "rect": [
+        430,
+        318,
+        361,
+        154
+      ],
+      "name": "Haru",
+      "cat": "bengal",
+      "camera": true,
+      "ready": true
+    },
+    "guest-5": {
+      "rect": [
+        55,
+        477,
+        361,
+        154
+      ],
+      "name": "Luna",
+      "cat": "persian",
+      "camera": false,
+      "ready": true
+    }
+  },
+  "host": 1,
+  "mode": "free"
+}

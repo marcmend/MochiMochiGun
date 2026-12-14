@@ -1,0 +1,102 @@
+{
+  "recipes": {
+    "kawaii": [
+      "cat-ears",
+      "blush-left_2",
+      "blush-right_2",
+      "cat-nose",
+      "whiskers-left",
+      "whiskers-right",
+      "sparkle-eyes-left",
+      "sparkle-eyes-right",
+      "paw-hands"
+    ],
+    "shriek": [
+      "cat-ears",
+      "blush-left_3",
+      "blush-right_3",
+      "whiskers-left",
+      "whiskers-right",
+      "sweat-drop"
+    ],
+    "cry": [
+      "cat-ears-fold",
+      "blush-left_2",
+      "blush-right_2",
+      "tears-left",
+      "tears-right",
+      "whiskers-left",
+      "whiskers-right",
+      "skull-soul"
+    ],
+    "laugh": [
+      "bunny-ears",
+      "blush-left_3",
+      "blush-right_3",
+      "whiskers-left",
+      "whiskers-right",
+      "paw-hands"
+    ],
+    "bloom": [
+      "flower-crown",
+      "blush-left_1",
+      "blush-right_1",
+      "hearts-float",
+      "cat-nose",
+      "sparkle-eyes-left",
+      "sparkle-eyes-right"
+    ],
+    "natural": []
+  },
+  "reference": {
+    "image": "ui/screens/permission/after.png",
+    "landmarks": {
+      "head_top": [
+        256,
+        77
+      ],
+      "forehead_top": [
+        256,
+        134
+      ],
+      "between_eyes": [
+        256,
+        248
+      ],
+      "left_eye": [
+        199,
+        249
+      ],
+      "right_eye": [
+        313,
+        249
+      ],
+      "nose_tip": [
+        256,
+        291
+      ],
+      "mouth_center": [
+        256,
+        335
+      ],
+      "left_cheek": [
+        171,
+        297
+      ],
+      "right_cheek": [
+        341,
+        297
+      ],
+      "chin": [
+        256,
+        405
+      ]
+    },
+    "faceWidth": 261,
+    "offset": [
+      86.016,
+      176
+    ],
+    "scale": 1.164
+  }
+}

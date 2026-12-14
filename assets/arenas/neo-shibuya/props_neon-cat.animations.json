@@ -1,0 +1,26 @@
+{
+  "pages": [
+    {
+      "image": "props_neon-cat.png",
+      "json": "props_neon-cat.json",
+      "keys": [
+        "neon-cat_01",
+        "neon-cat_02",
+        "neon-cat_03",
+        "neon-cat_04"
+      ]
+    }
+  ],
+  "animations": {
+    "neon-cat": {
+      "frames": [
+        "neon-cat_01",
+        "neon-cat_02",
+        "neon-cat_03",
+        "neon-cat_04"
+      ],
+      "fps": 6,
+      "loop": true
+    }
+  }
+}

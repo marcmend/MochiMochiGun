@@ -1,0 +1,105 @@
+import Phaser from 'phaser';
+import { GUN_META } from './placeholders';
+
+/**
+ * Métadonnées des livrables art (cats/<id>/<id>.meta.json, guns/guns.meta.json, spawns.json),
+ * lues une fois après le chargement. Sans livrable, ces tables restent vides et le jeu
+ * utilise ses placeholders.
+ */
+
+export interface CatAnim { frames: string[]; fps: number; loop: boolean }
+export interface CatArt {
+  frameSize: [number, number];
+  origin: [number, number];
+  /** Point de la patte qui tient le gun, par frame (coordonnées de la frame 256×256). */
+  gunAnchor: Record<string, [number, number]>;
+  /** Animations pendant lesquelles le gun est masqué (déjà dessiné, ou chat hors de contrôle). */
+  gunHiddenIn: string[];
+  animations: Record<string, CatAnim>;
+}
+
+export const CAT_ART: Record<string, CatArt> = {};
+export const ARENA_SPAWNS: Record<string, Array<[number, number]>> = {};
+
+interface GunMetaFile { [spriteName: string]: { grip: [number, number]; muzzle: [number, number]; frameSize: [number, number] } }
+interface GunCatalog { [spriteName: string]: { id: string } }
+
+export function applyArtMeta(scene: Phaser.Scene) {
+  const json = scene.cache.json;
+
+  // ---------- Guns : points d'attache (grip) et de sortie (muzzle) ----------
+  const gunMeta = json.get('guns-meta') as GunMetaFile | undefined;
+  const catalog = (json.get('guns-catalog') ?? {}) as GunCatalog;
+  if (gunMeta) {
+    for (const [name, m] of Object.entries(gunMeta)) {
+      const id = catalog[name]?.id ?? name;
+      if (!scene.textures.exists(`gun-${id}`)) continue;
+      GUN_META[id] = { grip: m.grip, muzzle: m.muzzle, frame: m.frameSize };
+    }
+  }
+
+  // ---------- Atlas avec fichier .animations.json (réactions, Moshi UI) ----------
+  // anims-<atlas> → une animation `<atlas>:<nom>` par entrée
+  for (const key of json.getKeys()) {
+    const m = key.match(/^anims-(.+)$/);
+    if (!m || !scene.textures.exists(m[1])) continue;
+    const file = json.get(key) as { animations?: Record<string, { frames: string[]; fps: number; loop?: boolean }> };
+    for (const [name, a] of Object.entries(file.animations ?? {})) {
+      const animKey = `${m[1]}:${name}`;
+      if (scene.anims.exists(animKey)) continue;
+      scene.anims.create({
+        key: animKey,
+        frames: a.frames.map((frame) => ({ key: m[1], frame })),
+        frameRate: a.fps,
+        repeat: a.loop ? -1 : 0,
+      });
+    }
+  }
+
+  // ---------- Chats : animations + image fixe ----------
+  for (const key of json.getKeys()) {
+    const m = key.match(/^cat-meta-(.+)$/);
+    if (!m) continue;
+    const id = m[1];
+    const atlas = `cat-atlas-${id}`;
+    if (!scene.textures.exists(atlas)) continue;
+    const meta = json.get(key) as CatArt;
+    CAT_ART[id] = meta;
+
+    for (const [name, a] of Object.entries(meta.animations)) {
+      const animKey = `${id}-${name}`;
+      if (scene.anims.exists(animKey)) continue;
+      scene.anims.create({
+        key: animKey,
+        frames: a.frames.map((frame) => ({ key: atlas, frame })),
+        frameRate: a.fps,
+        repeat: a.loop ? -1 : 0,
+      });
+    }
+
+    // `cat-<id>` = première frame d'attente, à la taille de la frame (256×256) :
+    // toutes les images fixes du jeu (sélection, HUD, résultats…) utilisent ainsi le vrai chat.
+    if (!scene.textures.exists(`cat-${id}`)) {
+      const first = meta.animations.idle?.frames[0] ?? 'idle_01';
+      const frame = scene.textures.getFrame(atlas, first);
+      const [fw, fh] = meta.frameSize;
+      const tex = scene.textures.createCanvas(`cat-${id}`, fw, fh);
+      if (frame && tex) {
+        // frame.x / frame.y = décalage du rognage (trim) dans la frame d'origine
+        tex.context.drawImage(
+          frame.source.image as CanvasImageSource,
+          frame.cutX, frame.cutY, frame.cutWidth, frame.cutHeight,
+          frame.x, frame.y, frame.cutWidth, frame.cutHeight,
+        );
+        tex.refresh();
+      }
+    }
+  }
+
+  // ---------- Arènes : points d'apparition ----------
+  for (const key of json.getKeys()) {
+    const m = key.match(/^spawns-(.+)$/);
+    if (m) ARENA_SPAWNS[m[1]] = (json.get(key) as { spawns: Array<[number, number]> }).spawns;
+  }
+
+}

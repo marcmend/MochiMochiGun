@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<font>
+<info face="furie-digits" size="84" bold="0" italic="0" charset="" unicode="1" stretchH="100" smooth="1" aa="1" padding="0,0,0,0" spacing="0,0"/>
+<common lineHeight="108" base="90" scaleW="672" scaleH="224" pages="1" packed="0"/>
+<pages><page id="0" file="furie-digits.png"/></pages>
+<chars count="12">
+<char id="48" x="15" y="14" width="82" height="82" xoffset="0" yoffset="14" xadvance="77" page="0" chnl="15"/>
+<char id="49" x="134" y="15" width="62" height="80" xoffset="0" yoffset="15" xadvance="57" page="0" chnl="15"/>
+<char id="50" x="237" y="15" width="84" height="80" xoffset="0" yoffset="15" xadvance="79" page="0" chnl="15"/>
+<char id="51" x="350" y="14" width="82" height="81" xoffset="0" yoffset="14" xadvance="77" page="0" chnl="15"/>
+<char id="52" x="461" y="15" width="83" height="80" xoffset="0" yoffset="15" xadvance="78" page="0" chnl="15"/>
+<char id="53" x="574" y="15" width="84" height="80" xoffset="0" yoffset="15" xadvance="79" page="0" chnl="15"/>
+<char id="54" x="15" y="126" width="84" height="81" xoffset="0" yoffset="14" xadvance="79" page="0" chnl="15"/>
+<char id="55" x="131" y="127" width="79" height="79" xoffset="0" yoffset="15" xadvance="74" page="0" chnl="15"/>
+<char id="56" x="238" y="126" width="83" height="82" xoffset="0" yoffset="14" xadvance="78" page="0" chnl="15"/>
+<char id="57" x="349" y="126" width="84" height="81" xoffset="0" yoffset="14" xadvance="79" page="0" chnl="15"/>
+<char id="37" x="460" y="127" width="88" height="79" xoffset="0" yoffset="15" xadvance="83" page="0" chnl="15"/>
+<char id="43" x="584" y="135" width="64" height="64" xoffset="0" yoffset="23" xadvance="59" page="0" chnl="15"/>
+</chars>
+</font>

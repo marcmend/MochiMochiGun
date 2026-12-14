@@ -1,0 +1,163 @@
+{
+  "bazooka-pelote": {
+    "id": "bazooka-pelote",
+    "cat": "maine-coon",
+    "icon": "ui/icons/gun_bazooka-pelote.png",
+    "phase": 1,
+    "sprite": "guns/signature/bazooka-pelote.png"
+  },
+  "bazooka-pelote_ultimate": {
+    "id": "gatling-avalanche",
+    "cat": "maine-coon",
+    "icon": "ui/icons/gun_bazooka-pelote_ultimate.png",
+    "phase": 1,
+    "sprite": "guns/signature/bazooka-pelote_ultimate.png"
+  },
+  "sniper-laser": {
+    "id": "sniper-laser",
+    "cat": "siamese",
+    "icon": "ui/icons/gun_sniper-laser.png",
+    "phase": 1,
+    "sprite": "guns/signature/sniper-laser.png"
+  },
+  "sniper-laser_ultimate": {
+    "id": "railgun-miaou",
+    "cat": "siamese",
+    "icon": "ui/icons/gun_sniper-laser_ultimate.png",
+    "phase": 1,
+    "sprite": "guns/signature/sniper-laser_ultimate.png"
+  },
+  "canon-sonique": {
+    "id": "canon-sonique",
+    "cat": "oriental",
+    "icon": "ui/icons/gun_canon-sonique.png",
+    "phase": 1,
+    "sprite": "guns/signature/canon-sonique.png"
+  },
+  "canon-sonique_ultimate": {
+    "id": "mega-nyaa-boom",
+    "cat": "oriental",
+    "icon": "ui/icons/gun_canon-sonique_ultimate.png",
+    "phase": 1,
+    "sprite": "guns/signature/canon-sonique_ultimate.png"
+  },
+  "smg-griffes": {
+    "id": "smg-griffes",
+    "cat": "bengal",
+    "icon": "ui/icons/gun_smg-griffes.png",
+    "phase": 1,
+    "sprite": "guns/signature/smg-griffes.png"
+  },
+  "smg-griffes_ultimate": {
+    "id": "akimbo-sauvage",
+    "cat": "bengal",
+    "icon": "ui/icons/gun_smg-griffes_ultimate.png",
+    "phase": 1,
+    "sprite": "guns/signature/smg-griffes_ultimate.png"
+  },
+  "lance-grenades-croquettes": {
+    "id": "lance-grenades-croquettes",
+    "cat": "british-shorthair",
+    "icon": "ui/icons/gun_lance-grenades-croquettes.png",
+    "phase": 4,
+    "sprite": "guns/signature/lance-grenades-croquettes.png"
+  },
+  "lance-grenades-croquettes_ultimate": {
+    "id": "canon-sumo",
+    "cat": "british-shorthair",
+    "icon": "ui/icons/gun_lance-grenades-croquettes_ultimate.png",
+    "phase": 4,
+    "sprite": "guns/signature/lance-grenades-croquettes_ultimate.png"
+  },
+  "pistolets-paillettes": {
+    "id": "pistolets-paillettes",
+    "cat": "persian",
+    "icon": "ui/icons/gun_pistolets-paillettes.png",
+    "phase": 4,
+    "sprite": "guns/signature/pistolets-paillettes.png"
+  },
+  "pistolets-paillettes_ultimate": {
+    "id": "revolver-imperial",
+    "cat": "persian",
+    "icon": "ui/icons/gun_pistolets-paillettes_ultimate.png",
+    "phase": 4,
+    "sprite": "guns/signature/pistolets-paillettes_ultimate.png"
+  },
+  "fusil-plumeau": {
+    "id": "fusil-plumeau",
+    "cat": "ragdoll",
+    "icon": "ui/icons/gun_fusil-plumeau.png",
+    "phase": 4,
+    "sprite": "guns/signature/fusil-plumeau.png"
+  },
+  "fusil-plumeau_ultimate": {
+    "id": "harpon-calin",
+    "cat": "ragdoll",
+    "icon": "ui/icons/gun_fusil-plumeau_ultimate.png",
+    "phase": 4,
+    "sprite": "guns/signature/fusil-plumeau_ultimate.png"
+  },
+  "blaster-ankh": {
+    "id": "blaster-ankh",
+    "cat": "sphynx",
+    "icon": "ui/icons/gun_blaster-ankh.png",
+    "phase": 4,
+    "sprite": "guns/signature/blaster-ankh.png"
+  },
+  "blaster-ankh_ultimate": {
+    "id": "canon-des-momies",
+    "cat": "sphynx",
+    "icon": "ui/icons/gun_blaster-ankh_ultimate.png",
+    "phase": 4,
+    "sprite": "guns/signature/blaster-ankh_ultimate.png"
+  },
+  "kunai-gun": {
+    "id": "kunai-gun",
+    "cat": null,
+    "icon": "ui/icons/gun_kunai-gun.png",
+    "phase": 1,
+    "sprite": "guns/basket/kunai-gun.png"
+  },
+  "lance-daruma": {
+    "id": "lance-daruma",
+    "cat": null,
+    "icon": "ui/icons/gun_lance-daruma.png",
+    "phase": 1,
+    "sprite": "guns/basket/lance-daruma.png"
+  },
+  "canon-tengu": {
+    "id": "canon-tengu",
+    "cat": null,
+    "icon": "ui/icons/gun_canon-tengu.png",
+    "phase": 1,
+    "sprite": "guns/basket/canon-tengu.png"
+  },
+  "mochi-blaster": {
+    "id": "mochi-blaster",
+    "cat": null,
+    "icon": "ui/icons/gun_mochi-blaster.png",
+    "phase": 1,
+    "sprite": "guns/basket/mochi-blaster.png"
+  },
+  "shotgun-shuriken": {
+    "id": "shotgun-shuriken",
+    "cat": null,
+    "icon": "ui/icons/gun_shotgun-shuriken.png",
+    "phase": 4,
+    "sprite": "guns/basket/shotgun-shuriken.png"
+  },
+  "tanuki-launcher": {
+    "id": "tanuki-launcher",
+    "cat": null,
+    "icon": "ui/icons/gun_tanuki-launcher.png",
+    "phase": 4,
+    "sprite": "guns/basket/tanuki-launcher.png"
+  },
+  "grappin-gun": {
+    "id": "grappin-gun",
+    "cat": null,
+    "icon": "ui/icons/gun_grappin-gun.png",
+    "phase": 4,
+    "sprite": "guns/basket/grappin-gun.png"
+  }
+}

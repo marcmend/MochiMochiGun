@@ -1,0 +1,95 @@
+{
+  "frames": {
+    "scratch_01": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 612
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 612
+      },
+      "sourceSize": {
+        "w": 400,
+        "h": 612
+      }
+    },
+    "scratch_02": {
+      "frame": {
+        "x": 400,
+        "y": 0,
+        "w": 400,
+        "h": 612
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 612
+      },
+      "sourceSize": {
+        "w": 400,
+        "h": 612
+      }
+    },
+    "scratch_03": {
+      "frame": {
+        "x": 800,
+        "y": 0,
+        "w": 400,
+        "h": 612
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 612
+      },
+      "sourceSize": {
+        "w": 400,
+        "h": 612
+      }
+    },
+    "scratch_04": {
+      "frame": {
+        "x": 1200,
+        "y": 0,
+        "w": 400,
+        "h": 612
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 612
+      },
+      "sourceSize": {
+        "w": 400,
+        "h": 612
+      }
+    }
+  },
+  "meta": {
+    "app": "Moshi Moshi Gun",
+    "version": "1.0",
+    "format": "RGBA8888",
+    "image": "props_scratch.png",
+    "size": {
+      "w": 1600,
+      "h": 612
+    },
+    "scale": "1"
+  }
+}

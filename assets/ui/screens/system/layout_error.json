@@ -1,0 +1,33 @@
+{
+  "screen": 25,
+  "name": "Une erreur est survenue",
+  "phase": 3,
+  "mockup": "mockups/25-system-error.png",
+  "canvas": [
+    1280,
+    720
+  ],
+  "pixelRatio": 2,
+  "safe": [
+    48,
+    24,
+    1184,
+    672
+  ],
+  "actions": {
+    "primary": [
+      346,
+      493,
+      332,
+      80
+    ],
+    "menu": [
+      690,
+      493,
+      223,
+      80
+    ]
+  },
+  "slots": {},
+  "state": "error"
+}

@@ -1,0 +1,4 @@
+# Environnement des exports optionnels. FFmpeg avec libopus et libmp3lame est également nécessaire pour le son.
+fonttools==4.69.1
+brotli==1.2.1
+numpy==2.3.5

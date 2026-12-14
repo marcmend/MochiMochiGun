@@ -1,0 +1,95 @@
+{
+  "frames": {
+    "neon-cat_01": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 226
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 226
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 226
+      }
+    },
+    "neon-cat_02": {
+      "frame": {
+        "x": 256,
+        "y": 0,
+        "w": 256,
+        "h": 226
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 226
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 226
+      }
+    },
+    "neon-cat_03": {
+      "frame": {
+        "x": 512,
+        "y": 0,
+        "w": 256,
+        "h": 226
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 226
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 226
+      }
+    },
+    "neon-cat_04": {
+      "frame": {
+        "x": 768,
+        "y": 0,
+        "w": 256,
+        "h": 226
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 226
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 226
+      }
+    }
+  },
+  "meta": {
+    "app": "Moshi Moshi Gun",
+    "version": "1.0",
+    "format": "RGBA8888",
+    "image": "props_neon-cat.png",
+    "size": {
+      "w": 1024,
+      "h": 228
+    },
+    "scale": "1"
+  }
+}

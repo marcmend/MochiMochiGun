@@ -1,0 +1,26 @@
+{
+  "pages": [
+    {
+      "image": "props_snow.png",
+      "json": "props_snow.json",
+      "keys": [
+        "snow_01",
+        "snow_02",
+        "snow_03",
+        "snow_04"
+      ]
+    }
+  ],
+  "animations": {
+    "snow": {
+      "frames": [
+        "snow_01",
+        "snow_02",
+        "snow_03",
+        "snow_04"
+      ],
+      "fps": 6,
+      "loop": true
+    }
+  }
+}

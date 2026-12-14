@@ -1,0 +1,26 @@
+{
+  "pages": [
+    {
+      "image": "tears-left_anim.png",
+      "json": "tears-left_anim.json",
+      "keys": [
+        "tears-left_01",
+        "tears-left_02",
+        "tears-left_03",
+        "tears-left_04"
+      ]
+    }
+  ],
+  "animations": {
+    "tears-left": {
+      "frames": [
+        "tears-left_01",
+        "tears-left_02",
+        "tears-left_03",
+        "tears-left_04"
+      ],
+      "fps": 10,
+      "loop": true
+    }
+  }
+}

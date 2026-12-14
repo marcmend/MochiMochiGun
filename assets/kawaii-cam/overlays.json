@@ -1,0 +1,270 @@
+{
+  "cat-ears": {
+    "file": "cat-ears.png",
+    "landmark": "forehead_top",
+    "anchor": [
+      256,
+      400
+    ],
+    "widthRatio": 1.3,
+    "tintable": true
+  },
+  "cat-ears-fold": {
+    "file": "cat-ears-fold.png",
+    "landmark": "forehead_top",
+    "anchor": [
+      256,
+      280
+    ],
+    "widthRatio": 1.32,
+    "tintable": false
+  },
+  "bunny-ears": {
+    "file": "bunny-ears.png",
+    "landmark": "head_top",
+    "anchor": [
+      256,
+      451
+    ],
+    "widthRatio": 0.95,
+    "tintable": true
+  },
+  "cat-nose": {
+    "file": "cat-nose.png",
+    "landmark": "nose_tip",
+    "anchor": [
+      256,
+      180
+    ],
+    "widthRatio": 0.42,
+    "tintable": false
+  },
+  "sweat-drop": {
+    "file": "sweat-drop.png",
+    "landmark": "forehead_top",
+    "anchor": [
+      53,
+      108
+    ],
+    "widthRatio": 0.67,
+    "tintable": false
+  },
+  "flower-crown": {
+    "file": "flower-crown.png",
+    "landmark": "head_top",
+    "anchor": [
+      256,
+      199
+    ],
+    "widthRatio": 1.39,
+    "tintable": false
+  },
+  "anger-vein": {
+    "file": "anger-vein.png",
+    "landmark": "forehead_top",
+    "anchor": [
+      74,
+      177
+    ],
+    "widthRatio": 0.67,
+    "tintable": false
+  },
+  "paw-hands": {
+    "file": "paw-hands.png",
+    "landmark": "chin",
+    "anchor": [
+      256,
+      263
+    ],
+    "widthRatio": 1.84,
+    "tintable": true
+  },
+  "hearts-float": {
+    "file": "hearts-float.png",
+    "landmark": "head_top",
+    "anchor": [
+      256,
+      420
+    ],
+    "widthRatio": 1.31,
+    "tintable": false,
+    "animation": {
+      "file": "hearts-float_anim.png",
+      "json": "hearts-float_anim.json",
+      "fps": 10,
+      "loop": true,
+      "frames": [
+        "hearts-float_01",
+        "hearts-float_02",
+        "hearts-float_03",
+        "hearts-float_04"
+      ]
+    }
+  },
+  "skull-soul": {
+    "file": "skull-soul.png",
+    "landmark": "mouth_center",
+    "anchor": [
+      67,
+      459
+    ],
+    "widthRatio": 0.735,
+    "tintable": false,
+    "animation": {
+      "file": "skull-soul_anim.png",
+      "json": "skull-soul_anim.json",
+      "fps": 10,
+      "loop": true,
+      "frames": [
+        "skull-soul_01",
+        "skull-soul_02",
+        "skull-soul_03",
+        "skull-soul_04"
+      ]
+    }
+  },
+  "whiskers-left": {
+    "file": "whiskers-left.png",
+    "landmark": "left_cheek",
+    "anchor": [
+      394,
+      237
+    ],
+    "widthRatio": 0.437,
+    "tintable": false
+  },
+  "blush-left_1": {
+    "file": "blush-left_1.png",
+    "landmark": "left_cheek",
+    "anchor": [
+      256,
+      256
+    ],
+    "widthRatio": 0.305,
+    "tintable": false
+  },
+  "blush-left_2": {
+    "file": "blush-left_2.png",
+    "landmark": "left_cheek",
+    "anchor": [
+      256,
+      256
+    ],
+    "widthRatio": 0.305,
+    "tintable": false
+  },
+  "blush-left_3": {
+    "file": "blush-left_3.png",
+    "landmark": "left_cheek",
+    "anchor": [
+      256,
+      256
+    ],
+    "widthRatio": 0.305,
+    "tintable": false
+  },
+  "sparkle-eyes-left": {
+    "file": "sparkle-eyes-left.png",
+    "landmark": "left_eye",
+    "anchor": [
+      256,
+      256
+    ],
+    "widthRatio": 0.308,
+    "tintable": false
+  },
+  "tears-left": {
+    "file": "tears-left.png",
+    "landmark": "left_eye",
+    "anchor": [
+      256,
+      47
+    ],
+    "widthRatio": 0.592,
+    "tintable": false,
+    "animation": {
+      "file": "tears-left_anim.png",
+      "json": "tears-left_anim.json",
+      "fps": 10,
+      "loop": true,
+      "frames": [
+        "tears-left_01",
+        "tears-left_02",
+        "tears-left_03",
+        "tears-left_04"
+      ]
+    }
+  },
+  "whiskers-right": {
+    "file": "whiskers-right.png",
+    "landmark": "right_cheek",
+    "anchor": [
+      118,
+      237
+    ],
+    "widthRatio": 0.437,
+    "tintable": false
+  },
+  "blush-right_1": {
+    "file": "blush-right_1.png",
+    "landmark": "right_cheek",
+    "anchor": [
+      256,
+      256
+    ],
+    "widthRatio": 0.305,
+    "tintable": false
+  },
+  "blush-right_2": {
+    "file": "blush-right_2.png",
+    "landmark": "right_cheek",
+    "anchor": [
+      256,
+      256
+    ],
+    "widthRatio": 0.305,
+    "tintable": false
+  },
+  "blush-right_3": {
+    "file": "blush-right_3.png",
+    "landmark": "right_cheek",
+    "anchor": [
+      256,
+      256
+    ],
+    "widthRatio": 0.305,
+    "tintable": false
+  },
+  "sparkle-eyes-right": {
+    "file": "sparkle-eyes-right.png",
+    "landmark": "right_eye",
+    "anchor": [
+      256,
+      256
+    ],
+    "widthRatio": 0.308,
+    "tintable": false
+  },
+  "tears-right": {
+    "file": "tears-right.png",
+    "landmark": "right_eye",
+    "anchor": [
+      256,
+      47
+    ],
+    "widthRatio": 0.592,
+    "tintable": false,
+    "animation": {
+      "file": "tears-right_anim.png",
+      "json": "tears-right_anim.json",
+      "fps": 10,
+      "loop": true,
+      "frames": [
+        "tears-right_01",
+        "tears-right_02",
+        "tears-right_03",
+        "tears-right_04"
+      ]
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "pages": [
+    {
+      "image": "reaction_scream.png",
+      "json": "reaction_scream.json",
+      "keys": [
+        "scream_01",
+        "scream_02",
+        "scream_03",
+        "scream_04"
+      ]
+    }
+  ],
+  "animations": {
+    "scream": {
+      "frames": [
+        "scream_01",
+        "scream_02",
+        "scream_03",
+        "scream_04"
+      ],
+      "fps": 14,
+      "loop": true
+    }
+  }
+}

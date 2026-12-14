@@ -1,0 +1,95 @@
+{
+  "frames": {
+    "steam_01": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 214,
+        "h": 228
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 214,
+        "h": 228
+      },
+      "sourceSize": {
+        "w": 214,
+        "h": 228
+      }
+    },
+    "steam_02": {
+      "frame": {
+        "x": 214,
+        "y": 0,
+        "w": 214,
+        "h": 228
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 214,
+        "h": 228
+      },
+      "sourceSize": {
+        "w": 214,
+        "h": 228
+      }
+    },
+    "steam_03": {
+      "frame": {
+        "x": 428,
+        "y": 0,
+        "w": 214,
+        "h": 228
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 214,
+        "h": 228
+      },
+      "sourceSize": {
+        "w": 214,
+        "h": 228
+      }
+    },
+    "steam_04": {
+      "frame": {
+        "x": 642,
+        "y": 0,
+        "w": 214,
+        "h": 228
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 214,
+        "h": 228
+      },
+      "sourceSize": {
+        "w": 214,
+        "h": 228
+      }
+    }
+  },
+  "meta": {
+    "app": "Moshi Moshi Gun",
+    "version": "1.0",
+    "format": "RGBA8888",
+    "image": "props_steam.png",
+    "size": {
+      "w": 856,
+      "h": 228
+    },
+    "scale": "1"
+  }
+}

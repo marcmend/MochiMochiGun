@@ -1,0 +1,32 @@
+{
+  "screen": 22,
+  "name": "Victoire",
+  "phase": 1,
+  "mockup": "mockups/22-victory.png",
+  "canvas": [
+    1280,
+    720
+  ],
+  "pixelRatio": 2,
+  "safe": [
+    48,
+    24,
+    1184,
+    672
+  ],
+  "actions": {
+    "replay": [
+      702,
+      554,
+      285,
+      81
+    ],
+    "home": [
+      1002,
+      554,
+      192,
+      81
+    ]
+  },
+  "slots": {}
+}

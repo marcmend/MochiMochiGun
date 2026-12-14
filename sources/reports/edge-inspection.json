@@ -1,0 +1,1065 @@
+{
+  "arenas/moshi-salon/props_lantern.png": [
+    {
+      "key": "lantern_01",
+      "frame": [
+        192,
+        224
+      ],
+      "left": 0,
+      "top": 5,
+      "right": 0,
+      "bottom": 0
+    },
+    {
+      "key": "lantern_02",
+      "frame": [
+        192,
+        224
+      ],
+      "left": 0,
+      "top": 5,
+      "right": 0,
+      "bottom": 0
+    },
+    {
+      "key": "lantern_03",
+      "frame": [
+        192,
+        224
+      ],
+      "left": 0,
+      "top": 5,
+      "right": 0,
+      "bottom": 0
+    },
+    {
+      "key": "lantern_04",
+      "frame": [
+        192,
+        224
+      ],
+      "left": 0,
+      "top": 5,
+      "right": 0,
+      "bottom": 0
+    }
+  ],
+  "arenas/neo-shibuya/props_lantern.png": [
+    {
+      "key": "lantern_01",
+      "frame": [
+        192,
+        224
+      ],
+      "left": 0,
+      "top": 5,
+      "right": 0,
+      "bottom": 0
+    },
+    {
+      "key": "lantern_02",
+      "frame": [
+        192,
+        224
+      ],
+      "left": 0,
+      "top": 5,
+      "right": 0,
+      "bottom": 0
+    },
+    {
+      "key": "lantern_03",
+      "frame": [
+        192,
+        224
+      ],
+      "left": 0,
+      "top": 5,
+      "right": 0,
+      "bottom": 0
+    },
+    {
+      "key": "lantern_04",
+      "frame": [
+        192,
+        224
+      ],
+      "left": 0,
+      "top": 5,
+      "right": 0,
+      "bottom": 0
+    }
+  ],
+  "arenas/onsen-volcan/props_lantern.png": [
+    {
+      "key": "lantern_01",
+      "frame": [
+        192,
+        224
+      ],
+      "left": 0,
+      "top": 5,
+      "right": 0,
+      "bottom": 0
+    },
+    {
+      "key": "lantern_02",
+      "frame": [
+        192,
+        224
+      ],
+      "left": 0,
+      "top": 5,
+      "right": 0,
+      "bottom": 0
+    },
+    {
+      "key": "lantern_03",
+      "frame": [
+        192,
+        224
+      ],
+      "left": 0,
+      "top": 5,
+      "right": 0,
+      "bottom": 0
+    },
+    {
+      "key": "lantern_04",
+      "frame": [
+        192,
+        224
+      ],
+      "left": 0,
+      "top": 5,
+      "right": 0,
+      "bottom": 0
+    }
+  ],
+  "arenas/shrine-torii/props_lantern.png": [
+    {
+      "key": "lantern_01",
+      "frame": [
+        192,
+        224
+      ],
+      "left": 0,
+      "top": 5,
+      "right": 0,
+      "bottom": 0
+    },
+    {
+      "key": "lantern_02",
+      "frame": [
+        192,
+        224
+      ],
+      "left": 0,
+      "top": 5,
+      "right": 0,
+      "bottom": 0
+    },
+    {
+      "key": "lantern_03",
+      "frame": [
+        192,
+        224
+      ],
+      "left": 0,
+      "top": 5,
+      "right": 0,
+      "bottom": 0
+    },
+    {
+      "key": "lantern_04",
+      "frame": [
+        192,
+        224
+      ],
+      "left": 0,
+      "top": 5,
+      "right": 0,
+      "bottom": 0
+    }
+  ],
+  "branding/apple-touch-icon.png": [
+    {
+      "key": null,
+      "frame": [
+        180,
+        180
+      ],
+      "left": 180,
+      "top": 180,
+      "right": 180,
+      "bottom": 180
+    }
+  ],
+  "branding/favicon-32.png": [
+    {
+      "key": null,
+      "frame": [
+        32,
+        32
+      ],
+      "left": 32,
+      "top": 32,
+      "right": 32,
+      "bottom": 32
+    }
+  ],
+  "branding/icon-192.png": [
+    {
+      "key": null,
+      "frame": [
+        192,
+        192
+      ],
+      "left": 192,
+      "top": 192,
+      "right": 192,
+      "bottom": 192
+    }
+  ],
+  "branding/icon-512.png": [
+    {
+      "key": null,
+      "frame": [
+        512,
+        512
+      ],
+      "left": 512,
+      "top": 512,
+      "right": 512,
+      "bottom": 512
+    }
+  ],
+  "branding/icon-maskable-512.png": [
+    {
+      "key": null,
+      "frame": [
+        512,
+        512
+      ],
+      "left": 512,
+      "top": 512,
+      "right": 512,
+      "bottom": 512
+    }
+  ],
+  "branding/og-image.png": [
+    {
+      "key": null,
+      "frame": [
+        1200,
+        630
+      ],
+      "left": 630,
+      "top": 1200,
+      "right": 630,
+      "bottom": 1200
+    }
+  ],
+  "branding/splash.png": [
+    {
+      "key": null,
+      "frame": [
+        2560,
+        1440
+      ],
+      "left": 1440,
+      "top": 2560,
+      "right": 1440,
+      "bottom": 2560
+    }
+  ],
+  "kawaii-cam/permission.png": [
+    {
+      "key": null,
+      "frame": [
+        1536,
+        768
+      ],
+      "left": 768,
+      "top": 1536,
+      "right": 768,
+      "bottom": 1536
+    }
+  ],
+  "moshi/2d/moshi_hajime.png": [
+    {
+      "key": null,
+      "frame": [
+        1600,
+        900
+      ],
+      "left": 900,
+      "top": 1600,
+      "right": 900,
+      "bottom": 1600
+    }
+  ],
+  "projectiles/projectiles.png": [
+    {
+      "key": "rope_01",
+      "frame": [
+        64,
+        64
+      ],
+      "left": 20,
+      "top": 0,
+      "right": 20,
+      "bottom": 0
+    }
+  ],
+  "ui/common/btn-primary_disabled.png": [
+    {
+      "key": null,
+      "frame": [
+        336,
+        128
+      ],
+      "left": 90,
+      "top": 300,
+      "right": 90,
+      "bottom": 296
+    }
+  ],
+  "ui/common/btn-primary_normal.png": [
+    {
+      "key": null,
+      "frame": [
+        336,
+        128
+      ],
+      "left": 90,
+      "top": 300,
+      "right": 90,
+      "bottom": 296
+    }
+  ],
+  "ui/common/btn-primary_pressed.png": [
+    {
+      "key": null,
+      "frame": [
+        336,
+        128
+      ],
+      "left": 80,
+      "top": 0,
+      "right": 80,
+      "bottom": 296
+    }
+  ],
+  "ui/common/btn-secondary_disabled.png": [
+    {
+      "key": null,
+      "frame": [
+        336,
+        128
+      ],
+      "left": 90,
+      "top": 300,
+      "right": 90,
+      "bottom": 296
+    }
+  ],
+  "ui/common/btn-secondary_normal.png": [
+    {
+      "key": null,
+      "frame": [
+        336,
+        128
+      ],
+      "left": 90,
+      "top": 300,
+      "right": 90,
+      "bottom": 296
+    }
+  ],
+  "ui/common/btn-secondary_pressed.png": [
+    {
+      "key": null,
+      "frame": [
+        336,
+        128
+      ],
+      "left": 80,
+      "top": 0,
+      "right": 80,
+      "bottom": 296
+    }
+  ],
+  "ui/common/dialog-bubble.png": [
+    {
+      "key": null,
+      "frame": [
+        360,
+        264
+      ],
+      "left": 150,
+      "top": 284,
+      "right": 150,
+      "bottom": 0
+    }
+  ],
+  "ui/common/input-field.png": [
+    {
+      "key": null,
+      "frame": [
+        312,
+        112
+      ],
+      "left": 68,
+      "top": 278,
+      "right": 68,
+      "bottom": 0
+    }
+  ],
+  "ui/common/scroll_body.png": [
+    {
+      "key": null,
+      "frame": [
+        684,
+        256
+      ],
+      "left": 256,
+      "top": 684,
+      "right": 256,
+      "bottom": 684
+    }
+  ],
+  "ui/common/scroll_bottom.png": [
+    {
+      "key": null,
+      "frame": [
+        768,
+        60
+      ],
+      "left": 34,
+      "top": 20,
+      "right": 0,
+      "bottom": 0
+    }
+  ],
+  "ui/common/scroll_top.png": [
+    {
+      "key": null,
+      "frame": [
+        768,
+        60
+      ],
+      "left": 34,
+      "top": 20,
+      "right": 0,
+      "bottom": 0
+    }
+  ],
+  "ui/common/tooltip.png": [
+    {
+      "key": null,
+      "frame": [
+        360,
+        264
+      ],
+      "left": 150,
+      "top": 284,
+      "right": 150,
+      "bottom": 0
+    }
+  ],
+  "ui/common/washi-fibers.png": [
+    {
+      "key": null,
+      "frame": [
+        512,
+        512
+      ],
+      "left": 3,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+    }
+  ],
+  "ui/hud/elastic.png": [
+    {
+      "key": null,
+      "frame": [
+        128,
+        20
+      ],
+      "left": 20,
+      "top": 128,
+      "right": 20,
+      "bottom": 128
+    }
+  ],
+  "ui/hud/ki-fill.png": [
+    {
+      "key": null,
+      "frame": [
+        544,
+        52
+      ],
+      "left": 26,
+      "top": 64,
+      "right": 0,
+      "bottom": 42
+    }
+  ],
+  "ui/hud/player-card_blue.png": [
+    {
+      "key": null,
+      "frame": [
+        440,
+        144
+      ],
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 386
+    }
+  ],
+  "ui/hud/player-card_blue_active.png": [
+    {
+      "key": null,
+      "frame": [
+        440,
+        144
+      ],
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 386
+    }
+  ],
+  "ui/hud/player-card_green.png": [
+    {
+      "key": null,
+      "frame": [
+        440,
+        144
+      ],
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 386
+    }
+  ],
+  "ui/hud/player-card_green_active.png": [
+    {
+      "key": null,
+      "frame": [
+        440,
+        144
+      ],
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 386
+    }
+  ],
+  "ui/hud/player-card_pink.png": [
+    {
+      "key": null,
+      "frame": [
+        440,
+        144
+      ],
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 386
+    }
+  ],
+  "ui/hud/player-card_pink_active.png": [
+    {
+      "key": null,
+      "frame": [
+        440,
+        144
+      ],
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 386
+    }
+  ],
+  "ui/hud/player-card_purple.png": [
+    {
+      "key": null,
+      "frame": [
+        440,
+        144
+      ],
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 386
+    }
+  ],
+  "ui/hud/player-card_purple_active.png": [
+    {
+      "key": null,
+      "frame": [
+        440,
+        144
+      ],
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 386
+    }
+  ],
+  "ui/hud/player-card_red.png": [
+    {
+      "key": null,
+      "frame": [
+        440,
+        144
+      ],
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 386
+    }
+  ],
+  "ui/hud/player-card_red_active.png": [
+    {
+      "key": null,
+      "frame": [
+        440,
+        144
+      ],
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 386
+    }
+  ],
+  "ui/hud/player-card_yellow.png": [
+    {
+      "key": null,
+      "frame": [
+        440,
+        144
+      ],
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 386
+    }
+  ],
+  "ui/hud/player-card_yellow_active.png": [
+    {
+      "key": null,
+      "frame": [
+        440,
+        144
+      ],
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 386
+    }
+  ],
+  "ui/screens/arena/label.png": [
+    {
+      "key": null,
+      "frame": [
+        490,
+        420
+      ],
+      "left": 420,
+      "top": 478,
+      "right": 0,
+      "bottom": 352
+    }
+  ],
+  "ui/screens/hissatsu/slashes.png": [
+    {
+      "key": null,
+      "frame": [
+        3360,
+        1440
+      ],
+      "left": 518,
+      "top": 3360,
+      "right": 462,
+      "bottom": 3360
+    }
+  ],
+  "ui/screens/intro/burst.png": [
+    {
+      "key": null,
+      "frame": [
+        3360,
+        1440
+      ],
+      "left": 1440,
+      "top": 3360,
+      "right": 1440,
+      "bottom": 3360
+    }
+  ],
+  "ui/screens/intro/court.png": [
+    {
+      "key": null,
+      "frame": [
+        3360,
+        1440
+      ],
+      "left": 1440,
+      "top": 3360,
+      "right": 1440,
+      "bottom": 3360
+    }
+  ],
+  "ui/screens/intro/shoji-left.png": [
+    {
+      "key": null,
+      "frame": [
+        1680,
+        1440
+      ],
+      "left": 1440,
+      "top": 1680,
+      "right": 1440,
+      "bottom": 1680
+    }
+  ],
+  "ui/screens/intro/shoji-right.png": [
+    {
+      "key": null,
+      "frame": [
+        1680,
+        1440
+      ],
+      "left": 1440,
+      "top": 1680,
+      "right": 1440,
+      "bottom": 1680
+    }
+  ],
+  "ui/screens/judgment/scroll-body.png": [
+    {
+      "key": null,
+      "frame": [
+        424,
+        648
+      ],
+      "left": 648,
+      "top": 424,
+      "right": 648,
+      "bottom": 424
+    }
+  ],
+  "ui/screens/judgment/scroll-left.png": [
+    {
+      "key": null,
+      "frame": [
+        64,
+        544
+      ],
+      "left": 0,
+      "top": 34,
+      "right": 0,
+      "bottom": 0
+    }
+  ],
+  "ui/screens/judgment/scroll-right.png": [
+    {
+      "key": null,
+      "frame": [
+        64,
+        544
+      ],
+      "left": 0,
+      "top": 34,
+      "right": 0,
+      "bottom": 0
+    }
+  ],
+  "ui/screens/pass-play/portrait-active.png": [
+    {
+      "key": null,
+      "frame": [
+        256,
+        256
+      ],
+      "left": 198,
+      "top": 200,
+      "right": 198,
+      "bottom": 196
+    }
+  ],
+  "ui/screens/pass-play/portrait-frame.png": [
+    {
+      "key": null,
+      "frame": [
+        256,
+        256
+      ],
+      "left": 198,
+      "top": 200,
+      "right": 198,
+      "bottom": 196
+    }
+  ],
+  "ui/screens/pass-play/sash.png": [
+    {
+      "key": null,
+      "frame": [
+        3360,
+        1440
+      ],
+      "left": 1440,
+      "top": 1660,
+      "right": 0,
+      "bottom": 1268
+    }
+  ],
+  "ui/screens/pause/scrim.png": [
+    {
+      "key": null,
+      "frame": [
+        64,
+        64
+      ],
+      "left": 64,
+      "top": 64,
+      "right": 64,
+      "bottom": 64
+    }
+  ],
+  "ui/screens/permission/after.png": [
+    {
+      "key": null,
+      "frame": [
+        768,
+        768
+      ],
+      "left": 768,
+      "top": 768,
+      "right": 768,
+      "bottom": 768
+    }
+  ],
+  "ui/screens/permission/before.png": [
+    {
+      "key": null,
+      "frame": [
+        768,
+        768
+      ],
+      "left": 768,
+      "top": 768,
+      "right": 768,
+      "bottom": 768
+    }
+  ],
+  "ui/screens/selection/portrait-active.png": [
+    {
+      "key": null,
+      "frame": [
+        256,
+        256
+      ],
+      "left": 198,
+      "top": 200,
+      "right": 198,
+      "bottom": 196
+    }
+  ],
+  "ui/screens/selection/portrait-frame.png": [
+    {
+      "key": null,
+      "frame": [
+        256,
+        256
+      ],
+      "left": 198,
+      "top": 200,
+      "right": 198,
+      "bottom": 196
+    }
+  ],
+  "ui/screens/vote/card_active.png": [
+    {
+      "key": null,
+      "frame": [
+        724,
+        836
+      ],
+      "left": 768,
+      "top": 660,
+      "right": 768,
+      "bottom": 0
+    }
+  ],
+  "ui/screens/vote/card_normal.png": [
+    {
+      "key": null,
+      "frame": [
+        724,
+        836
+      ],
+      "left": 768,
+      "top": 660,
+      "right": 768,
+      "bottom": 0
+    }
+  ],
+  "vfx/vfx-02.png": [
+    {
+      "key": "laser-beam_04",
+      "frame": [
+        64,
+        32
+      ],
+      "left": 24,
+      "top": 0,
+      "right": 24,
+      "bottom": 0
+    },
+    {
+      "key": "speed-lines_03",
+      "frame": [
+        1680,
+        720
+      ],
+      "left": 55,
+      "top": 173,
+      "right": 171,
+      "bottom": 178
+    },
+    {
+      "key": "vignette-slowmo_01",
+      "frame": [
+        1680,
+        720
+      ],
+      "left": 720,
+      "top": 1680,
+      "right": 720,
+      "bottom": 1680
+    }
+  ],
+  "vfx/vfx-03.png": [
+    {
+      "key": "wind-streak_01",
+      "frame": [
+        128,
+        16
+      ],
+      "left": 4,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
+    },
+    {
+      "key": "hissatsu-flash_01",
+      "frame": [
+        1680,
+        720
+      ],
+      "left": 720,
+      "top": 1680,
+      "right": 720,
+      "bottom": 1680
+    },
+    {
+      "key": "hissatsu-flash_02",
+      "frame": [
+        1680,
+        720
+      ],
+      "left": 720,
+      "top": 1680,
+      "right": 720,
+      "bottom": 1680
+    }
+  ],
+  "vfx/vfx-04.png": [
+    {
+      "key": "laser-beam_01",
+      "frame": [
+        64,
+        32
+      ],
+      "left": 18,
+      "top": 0,
+      "right": 18,
+      "bottom": 0
+    },
+    {
+      "key": "laser-beam_02",
+      "frame": [
+        64,
+        32
+      ],
+      "left": 20,
+      "top": 0,
+      "right": 20,
+      "bottom": 0
+    },
+    {
+      "key": "laser-beam_03",
+      "frame": [
+        64,
+        32
+      ],
+      "left": 22,
+      "top": 0,
+      "right": 22,
+      "bottom": 0
+    },
+    {
+      "key": "hissatsu-flash_03",
+      "frame": [
+        1680,
+        720
+      ],
+      "left": 720,
+      "top": 1680,
+      "right": 720,
+      "bottom": 1680
+    },
+    {
+      "key": "hissatsu-flash_04",
+      "frame": [
+        1680,
+        720
+      ],
+      "left": 369,
+      "top": 416,
+      "right": 393,
+      "bottom": 497
+    }
+  ],
+  "vfx/vfx.png": [
+    {
+      "key": "speed-lines_01",
+      "frame": [
+        1680,
+        720
+      ],
+      "left": 108,
+      "top": 208,
+      "right": 108,
+      "bottom": 145
+    },
+    {
+      "key": "speed-lines_02",
+      "frame": [
+        1680,
+        720
+      ],
+      "left": 145,
+      "top": 139,
+      "right": 76,
+      "bottom": 163
+    }
+  ]
+}

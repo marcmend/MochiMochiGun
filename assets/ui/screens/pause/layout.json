@@ -1,0 +1,38 @@
+{
+  "screen": 19,
+  "name": "Pause",
+  "phase": 1,
+  "mockup": "mockups/19-pause.png",
+  "canvas": [
+    1280,
+    720
+  ],
+  "pixelRatio": 2,
+  "safe": [
+    48,
+    24,
+    1184,
+    672
+  ],
+  "actions": {
+    "resume": [
+      428,
+      313,
+      424,
+      79
+    ],
+    "settings": [
+      428,
+      411,
+      424,
+      77
+    ],
+    "quit": [
+      428,
+      508,
+      424,
+      77
+    ]
+  },
+  "slots": {}
+}

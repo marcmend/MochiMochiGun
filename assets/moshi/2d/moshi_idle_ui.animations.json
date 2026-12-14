@@ -1,0 +1,30 @@
+{
+  "pages": [
+    {
+      "image": "moshi_idle_ui.png",
+      "json": "moshi_idle_ui.json",
+      "keys": [
+        "idle_01",
+        "idle_02",
+        "idle_03",
+        "idle_04",
+        "idle_05",
+        "idle_06"
+      ]
+    }
+  ],
+  "animations": {
+    "idle": {
+      "frames": [
+        "idle_01",
+        "idle_02",
+        "idle_03",
+        "idle_04",
+        "idle_05",
+        "idle_06"
+      ],
+      "fps": 6,
+      "loop": true
+    }
+  }
+}

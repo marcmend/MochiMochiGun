@@ -1,0 +1,66 @@
+{
+  "screen": 24,
+  "name": "Comment jouer · Les Omamori",
+  "phase": 4,
+  "mockup": "mockups/24-tutorial-03-omamori.png",
+  "canvas": [
+    1280,
+    720
+  ],
+  "pixelRatio": 2,
+  "safe": [
+    48,
+    24,
+    1184,
+    672
+  ],
+  "actions": {
+    "back": [
+      49,
+      27,
+      70,
+      70
+    ],
+    "next": [
+      924,
+      610,
+      285,
+      75
+    ],
+    "previous": [
+      71,
+      610,
+      275,
+      75
+    ]
+  },
+  "slots": {
+    "figure": {
+      "rect": [
+        118,
+        195,
+        480,
+        345
+      ]
+    },
+    "pagination": {
+      "rect": [
+        512,
+        619,
+        256,
+        54
+      ]
+    }
+  },
+  "page": 3,
+  "pages": 5,
+  "title": "Les Omamori",
+  "lines": [
+    "Tu as trois porte-bonheur.",
+    "Tu en perds un à chaque éjection.",
+    "Ta Furie retombe alors à 0 %."
+  ],
+  "tip": "Le dernier chat avec un Omamori gagne.",
+  "icon": "omamori",
+  "figure": "figure_03.png"
+}

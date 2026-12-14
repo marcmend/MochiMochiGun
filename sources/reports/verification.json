@@ -1,0 +1,350 @@
+{
+  "version": "1.0",
+  "files": 1334,
+  "phases": {
+    "1": {
+      "files": 569,
+      "bytes": 10746399,
+      "pngCount": 419,
+      "pngBytes": 9405973,
+      "runtimePngBytes": 5507428,
+      "referencePngBytes": 3898545,
+      "references": 27
+    },
+    "2": {
+      "files": 121,
+      "bytes": 2596829,
+      "pngCount": 71,
+      "pngBytes": 2546814,
+      "runtimePngBytes": 1828205,
+      "referencePngBytes": 718609,
+      "references": 4
+    },
+    "3": {
+      "files": 50,
+      "bytes": 905993,
+      "pngCount": 38,
+      "pngBytes": 900068,
+      "runtimePngBytes": 114368,
+      "referencePngBytes": 785700,
+      "references": 9
+    },
+    "4": {
+      "files": 594,
+      "bytes": 28338376,
+      "pngCount": 255,
+      "pngBytes": 11947264,
+      "runtimePngBytes": 10772315,
+      "referencePngBytes": 1174949,
+      "references": 10
+    }
+  },
+  "atlases": 127,
+  "frames": 4966,
+  "animationClips": 249,
+  "actors": [
+    {
+      "id": "maine-coon",
+      "frames": 80,
+      "gunAnchors": 38,
+      "headTransforms": 80
+    },
+    {
+      "id": "siamese",
+      "frames": 80,
+      "gunAnchors": 38,
+      "headTransforms": 80
+    },
+    {
+      "id": "oriental",
+      "frames": 80,
+      "gunAnchors": 38,
+      "headTransforms": 80
+    },
+    {
+      "id": "bengal",
+      "frames": 80,
+      "gunAnchors": 38,
+      "headTransforms": 80
+    },
+    {
+      "id": "british-shorthair",
+      "frames": 80,
+      "gunAnchors": 38,
+      "headTransforms": 80
+    },
+    {
+      "id": "persian",
+      "frames": 80,
+      "gunAnchors": 38,
+      "headTransforms": 80
+    },
+    {
+      "id": "ragdoll",
+      "frames": 80,
+      "gunAnchors": 38,
+      "headTransforms": 80
+    },
+    {
+      "id": "sphynx",
+      "frames": 80,
+      "gunAnchors": 38,
+      "headTransforms": 80
+    }
+  ],
+  "models": [
+    {
+      "path": "arenas/moshi-salon/scene.glb",
+      "triangles": 12228,
+      "budget": 15000,
+      "joints": 0,
+      "movingTracks": {
+        "kotatsu": 12
+      }
+    },
+    {
+      "path": "arenas/neo-shibuya/scene.glb",
+      "triangles": 9364,
+      "budget": 15000,
+      "joints": 0,
+      "movingTracks": {
+        "city-lights": 8
+      }
+    },
+    {
+      "path": "arenas/onsen-volcan/scene.glb",
+      "triangles": 14139,
+      "budget": 15000,
+      "joints": 0,
+      "movingTracks": {
+        "onsen": 23
+      }
+    },
+    {
+      "path": "arenas/shrine-torii/scene.glb",
+      "triangles": 14170,
+      "budget": 15000,
+      "joints": 0,
+      "movingTracks": {
+        "breeze": 10
+      }
+    },
+    {
+      "path": "moshi/3d/moshi.glb",
+      "triangles": 4124,
+      "budget": 5000,
+      "joints": 20,
+      "movingTracks": {
+        "idle": 7,
+        "watch": 3,
+        "laugh": 6,
+        "sleep": 8,
+        "punch": 6,
+        "angry": 8,
+        "eat": 6,
+        "ears_unfold": 8,
+        "paw_down": 3,
+        "announce": 6,
+        "stamp": 6
+      }
+    }
+  ],
+  "arenas": [
+    {
+      "id": "shrine-torii",
+      "solidPixels": 523847,
+      "maskDifferences": 0,
+      "minimumDepthPx": 91,
+      "maximumSlopeDegrees": 41.19,
+      "spawns": 6,
+      "bento": 3
+    },
+    {
+      "id": "neo-shibuya",
+      "solidPixels": 639407,
+      "maskDifferences": 0,
+      "minimumDepthPx": 118,
+      "maximumSlopeDegrees": 35.91,
+      "spawns": 6,
+      "bento": 3
+    },
+    {
+      "id": "onsen-volcan",
+      "solidPixels": 530315,
+      "maskDifferences": 0,
+      "minimumDepthPx": 86,
+      "maximumSlopeDegrees": 41.63,
+      "spawns": 6,
+      "bento": 3
+    },
+    {
+      "id": "moshi-salon",
+      "solidPixels": 475951,
+      "maskDifferences": 0,
+      "minimumDepthPx": 120,
+      "maximumSlopeDegrees": 0,
+      "spawns": 6,
+      "bento": 3
+    }
+  ],
+  "screens": {
+    "ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+    ],
+    "mockups": 50,
+    "actions": 183,
+    "hudMinimumTouchAt640x360": 44,
+    "physicalDeviceTest": false
+  },
+  "checks": [
+    "Catalogue et empreintes des OGG et MP3 rapprochés du rapport de décodage FFmpeg",
+    "Moshi, Jugements, onomatopées, habillage, panneaux, états de boutons et glyphes japonais",
+    "Inventaire complet, empreintes SHA-256, décodage intégral des PNG RGBA 8 bits",
+    "Atlas JSON Hash, limites 2048 px, rectangles disjoints et frames non vides",
+    "GLB importés par Three.js, pistes animées, limites de triangles et MOSHI_SPOT",
+    "Ancrages des pattes et des têtes, ligne des pieds y = 224 hors poses aériennes",
+    "Guns, projectiles, compte et dimensions des effets",
+    "Masques de collision identiques au pixel près, épaisseur, pente, six apparitions et trois caisses",
+    "Polices, icônes SVG et PNG, maquettes aux formats requis, QR vierge de 400 px",
+    "Cibles déclarées disjointes, 44 px logiques minimum, marges de 48 et 24 px",
+    "Ancres et tailles des accessoires, animations et transparence des fenêtres de réaction",
+    "Pelages gris et détails complémentaires sur chaque pixel des 40 calques, accessoires ancrés par race"
+  ],
+  "warnings": [],
+  "fonts": [
+    {
+      "file": "fonts/dela-gothic-one.woff2",
+      "glyphs": 400,
+      "japaneseVerified": 251,
+      "latinFallback": []
+    },
+    {
+      "file": "fonts/m-plus-rounded-1c-bold.woff2",
+      "glyphs": 399,
+      "japaneseVerified": 251,
+      "latinFallback": [
+        " "
+      ]
+    },
+    {
+      "file": "fonts/m-plus-rounded-1c-regular.woff2",
+      "glyphs": 399,
+      "japaneseVerified": 251,
+      "latinFallback": [
+        " "
+      ]
+    },
+    {
+      "file": "fonts/yuji-syuku.woff2",
+      "glyphs": 397,
+      "japaneseVerified": 251,
+      "latinFallback": [
+        "Ō",
+        "ō",
+        " "
+      ]
+    }
+  ],
+  "audio": {
+    "sampleRate": 48000,
+    "groups": {
+      "score": 9,
+      "toys": 23,
+      "foley": 19,
+      "cats": 32,
+      "moshi": 5
+    },
+    "sounds": 88,
+    "streams": 176,
+    "bytes": 13273296,
+    "loops": 8,
+    "totalSeconds": 411.411,
+    "maxPeak": 0.787679,
+    "maxLoopBoundaryStep": 0.009788,
+    "durationMismatches": 0
+  },
+  "camera": {
+    "accessories": 22,
+    "animated": 4,
+    "substitutes": 32
+  },
+  "coats": [
+    {
+      "cat": "maine-coon",
+      "patterns": 5,
+      "framesPerPattern": 80,
+      "verifiedOpaquePixels": 9055335
+    },
+    {
+      "cat": "siamese",
+      "patterns": 5,
+      "framesPerPattern": 80,
+      "verifiedOpaquePixels": 5906880
+    },
+    {
+      "cat": "oriental",
+      "patterns": 5,
+      "framesPerPattern": 80,
+      "verifiedOpaquePixels": 7483515
+    },
+    {
+      "cat": "bengal",
+      "patterns": 5,
+      "framesPerPattern": 80,
+      "verifiedOpaquePixels": 6317995
+    },
+    {
+      "cat": "british-shorthair",
+      "patterns": 5,
+      "framesPerPattern": 80,
+      "verifiedOpaquePixels": 8612065
+    },
+    {
+      "cat": "persian",
+      "patterns": 5,
+      "framesPerPattern": 80,
+      "verifiedOpaquePixels": 7728860
+    },
+    {
+      "cat": "ragdoll",
+      "patterns": 5,
+      "framesPerPattern": 80,
+      "verifiedOpaquePixels": 7169835
+    },
+    {
+      "cat": "sphynx",
+      "patterns": 5,
+      "framesPerPattern": 80,
+      "verifiedOpaquePixels": 5930855
+    }
+  ],
+  "accessories": {
+    "items": 8,
+    "registrations": 64
+  },
+  "runtimeBudgetOK": true
+}

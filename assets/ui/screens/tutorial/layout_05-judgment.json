@@ -1,0 +1,66 @@
+{
+  "screen": 24,
+  "name": "Comment jouer · Les Jugements",
+  "phase": 4,
+  "mockup": "mockups/24-tutorial-05-judgment.png",
+  "canvas": [
+    1280,
+    720
+  ],
+  "pixelRatio": 2,
+  "safe": [
+    48,
+    24,
+    1184,
+    672
+  ],
+  "actions": {
+    "back": [
+      49,
+      27,
+      70,
+      70
+    ],
+    "next": [
+      924,
+      610,
+      285,
+      75
+    ],
+    "previous": [
+      71,
+      610,
+      275,
+      75
+    ]
+  },
+  "slots": {
+    "figure": {
+      "rect": [
+        118,
+        195,
+        480,
+        345
+      ]
+    },
+    "pagination": {
+      "rect": [
+        512,
+        619,
+        256,
+        54
+      ]
+    }
+  },
+  "page": 5,
+  "pages": 5,
+  "title": "Les Jugements",
+  "lines": [
+    "Tous les trois tours de table,",
+    "Moshi change les règles.",
+    "Pendant sa sieste, le vent tombe."
+  ],
+  "tip": "Si tu es éliminé, vote pour le prochain.",
+  "icon": "crown",
+  "figure": "figure_05.png"
+}

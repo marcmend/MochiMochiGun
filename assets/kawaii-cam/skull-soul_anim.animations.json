@@ -1,0 +1,26 @@
+{
+  "pages": [
+    {
+      "image": "skull-soul_anim.png",
+      "json": "skull-soul_anim.json",
+      "keys": [
+        "skull-soul_01",
+        "skull-soul_02",
+        "skull-soul_03",
+        "skull-soul_04"
+      ]
+    }
+  ],
+  "animations": {
+    "skull-soul": {
+      "frames": [
+        "skull-soul_01",
+        "skull-soul_02",
+        "skull-soul_03",
+        "skull-soul_04"
+      ],
+      "fps": 10,
+      "loop": true
+    }
+  }
+}

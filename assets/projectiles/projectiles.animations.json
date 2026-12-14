@@ -1,0 +1,278 @@
+{
+  "pages": [
+    {
+      "image": "projectiles.png",
+      "json": "projectiles.json",
+      "keys": [
+        "wool_01",
+        "avalanche_01",
+        "avalanche_02",
+        "avalanche_03",
+        "avalanche_04",
+        "laser_01",
+        "laser_02",
+        "rail_01",
+        "rail_02",
+        "sonic_01",
+        "sonic_02",
+        "sonic_03",
+        "sonic_04",
+        "mega-sonic_01",
+        "mega-sonic_02",
+        "mega-sonic_03",
+        "mega-sonic_04",
+        "claw_01",
+        "kunai_01",
+        "daruma_01",
+        "gust_01",
+        "mochi-white_01",
+        "mochi-pink_01",
+        "mochi-matcha_01",
+        "kibble_01",
+        "sumo_01",
+        "glitter_01",
+        "glitter_02",
+        "glitter_03",
+        "glitter_04",
+        "royal_01",
+        "royal_02",
+        "royal_03",
+        "royal_04",
+        "feather_01",
+        "cuddle_01",
+        "curse_01",
+        "curse_02",
+        "curse_03",
+        "curse_04",
+        "mummy_01",
+        "mummy_02",
+        "mummy_03",
+        "mummy_04",
+        "shuriken_01",
+        "tanuki-idle_01",
+        "tanuki-idle_02",
+        "tanuki-idle_03",
+        "tanuki-idle_04",
+        "tanuki-boom_01",
+        "tanuki-boom_02",
+        "tanuki-boom_03",
+        "tanuki-boom_04",
+        "hook_01",
+        "rope_01"
+      ]
+    }
+  ],
+  "animations": {
+    "wool": {
+      "frames": [
+        "wool_01"
+      ],
+      "fps": 12,
+      "loop": false
+    },
+    "avalanche": {
+      "frames": [
+        "avalanche_01",
+        "avalanche_02",
+        "avalanche_03",
+        "avalanche_04"
+      ],
+      "fps": 12,
+      "loop": true
+    },
+    "laser": {
+      "frames": [
+        "laser_01",
+        "laser_02"
+      ],
+      "fps": 12,
+      "loop": true
+    },
+    "rail": {
+      "frames": [
+        "rail_01",
+        "rail_02"
+      ],
+      "fps": 12,
+      "loop": true
+    },
+    "sonic": {
+      "frames": [
+        "sonic_01",
+        "sonic_02",
+        "sonic_03",
+        "sonic_04"
+      ],
+      "fps": 12,
+      "loop": true
+    },
+    "mega-sonic": {
+      "frames": [
+        "mega-sonic_01",
+        "mega-sonic_02",
+        "mega-sonic_03",
+        "mega-sonic_04"
+      ],
+      "fps": 12,
+      "loop": true
+    },
+    "claw": {
+      "frames": [
+        "claw_01"
+      ],
+      "fps": 12,
+      "loop": false
+    },
+    "kunai": {
+      "frames": [
+        "kunai_01"
+      ],
+      "fps": 12,
+      "loop": false
+    },
+    "daruma": {
+      "frames": [
+        "daruma_01"
+      ],
+      "fps": 12,
+      "loop": false
+    },
+    "gust": {
+      "frames": [
+        "gust_01"
+      ],
+      "fps": 12,
+      "loop": false
+    },
+    "mochi-white": {
+      "frames": [
+        "mochi-white_01"
+      ],
+      "fps": 12,
+      "loop": false
+    },
+    "mochi-pink": {
+      "frames": [
+        "mochi-pink_01"
+      ],
+      "fps": 12,
+      "loop": false
+    },
+    "mochi-matcha": {
+      "frames": [
+        "mochi-matcha_01"
+      ],
+      "fps": 12,
+      "loop": false
+    },
+    "kibble": {
+      "frames": [
+        "kibble_01"
+      ],
+      "fps": 12,
+      "loop": false
+    },
+    "sumo": {
+      "frames": [
+        "sumo_01"
+      ],
+      "fps": 12,
+      "loop": false
+    },
+    "glitter": {
+      "frames": [
+        "glitter_01",
+        "glitter_02",
+        "glitter_03",
+        "glitter_04"
+      ],
+      "fps": 12,
+      "loop": true
+    },
+    "royal": {
+      "frames": [
+        "royal_01",
+        "royal_02",
+        "royal_03",
+        "royal_04"
+      ],
+      "fps": 12,
+      "loop": true
+    },
+    "feather": {
+      "frames": [
+        "feather_01"
+      ],
+      "fps": 12,
+      "loop": false
+    },
+    "cuddle": {
+      "frames": [
+        "cuddle_01"
+      ],
+      "fps": 12,
+      "loop": false
+    },
+    "curse": {
+      "frames": [
+        "curse_01",
+        "curse_02",
+        "curse_03",
+        "curse_04"
+      ],
+      "fps": 12,
+      "loop": true
+    },
+    "mummy": {
+      "frames": [
+        "mummy_01",
+        "mummy_02",
+        "mummy_03",
+        "mummy_04"
+      ],
+      "fps": 12,
+      "loop": true
+    },
+    "shuriken": {
+      "frames": [
+        "shuriken_01"
+      ],
+      "fps": 12,
+      "loop": false
+    },
+    "tanuki-idle": {
+      "frames": [
+        "tanuki-idle_01",
+        "tanuki-idle_02",
+        "tanuki-idle_03",
+        "tanuki-idle_04"
+      ],
+      "fps": 8,
+      "loop": true
+    },
+    "tanuki-boom": {
+      "frames": [
+        "tanuki-boom_01",
+        "tanuki-boom_02",
+        "tanuki-boom_03",
+        "tanuki-boom_04"
+      ],
+      "fps": 12,
+      "loop": false
+    },
+    "hook": {
+      "frames": [
+        "hook_01"
+      ],
+      "fps": 12,
+      "loop": false
+    },
+    "rope": {
+      "frames": [
+        "rope_01"
+      ],
+      "fps": 12,
+      "loop": false
+    }
+  }
+}

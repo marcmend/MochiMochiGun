@@ -1,0 +1,19 @@
+{
+  "screen": 2,
+  "name": "Tourne ton téléphone",
+  "phase": 1,
+  "mockup": "mockups/02-rotate.png",
+  "canvas": [
+    720,
+    1280
+  ],
+  "pixelRatio": 1,
+  "safe": [
+    48,
+    24,
+    624,
+    1232
+  ],
+  "actions": {},
+  "slots": {}
+}

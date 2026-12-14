@@ -1,0 +1,16 @@
+{
+  "archive": "moshi-moshi-gun-prototype.zip",
+  "sha256": "8cc599a3197df4a10a70cbaabd87d182f9cd7af9e5811b25803a841513c1745d",
+  "bytes": 5462123,
+  "phases": {
+    "1": {
+      "files": 540,
+      "bytes": 6726406,
+      "pngCount": 391,
+      "pngBytes": 5430277,
+      "runtimePngBytes": 5430277,
+      "referencePngBytes": 0,
+      "references": 0
+    }
+  }
+}

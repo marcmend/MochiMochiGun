@@ -1,0 +1,1004 @@
+{
+  "id": "maine-coon",
+  "name": "Taiga",
+  "frameSize": [
+    256,
+    256
+  ],
+  "origin": [
+    128,
+    224
+  ],
+  "hitbox": {
+    "x": 128,
+    "y": 166,
+    "r": 56
+  },
+  "head": {
+    "x": 134,
+    "y": 121
+  },
+  "gunAnchor": {
+    "idle_01": [
+      174,
+      168
+    ],
+    "idle_02": [
+      174,
+      168
+    ],
+    "idle_03": [
+      174,
+      166
+    ],
+    "idle_04": [
+      174,
+      166
+    ],
+    "idle_05": [
+      174,
+      166
+    ],
+    "idle_06": [
+      174,
+      168
+    ],
+    "walk_01": [
+      181,
+      166
+    ],
+    "walk_02": [
+      178,
+      169
+    ],
+    "walk_03": [
+      174,
+      170
+    ],
+    "walk_04": [
+      169,
+      169
+    ],
+    "walk_05": [
+      168,
+      166
+    ],
+    "walk_06": [
+      170,
+      163
+    ],
+    "walk_07": [
+      175,
+      161
+    ],
+    "walk_08": [
+      179,
+      163
+    ],
+    "jump-start_01": [
+      191,
+      178
+    ],
+    "jump-start_02": [
+      175,
+      162
+    ],
+    "jump-air_01": [
+      172,
+      161
+    ],
+    "jump-air_02": [
+      189,
+      165
+    ],
+    "jump-land_01": [
+      182,
+      179
+    ],
+    "jump-land_02": [
+      193,
+      183
+    ],
+    "jump-land_03": [
+      173,
+      167
+    ],
+    "aim_01": [
+      191,
+      161
+    ],
+    "aim_02": [
+      191,
+      162
+    ],
+    "shoot_01": [
+      169,
+      164
+    ],
+    "shoot_02": [
+      157,
+      163
+    ],
+    "shoot_03": [
+      170,
+      164
+    ],
+    "shoot_04": [
+      180,
+      166
+    ],
+    "hit_01": [
+      167,
+      178
+    ],
+    "hit_02": [
+      161,
+      185
+    ],
+    "hit_03": [
+      168,
+      185
+    ],
+    "taunt_01": [
+      176,
+      167
+    ],
+    "taunt_02": [
+      173,
+      170
+    ],
+    "taunt_03": [
+      172,
+      173
+    ],
+    "taunt_04": [
+      171,
+      174
+    ],
+    "taunt_05": [
+      171,
+      174
+    ],
+    "taunt_06": [
+      172,
+      173
+    ],
+    "taunt_07": [
+      173,
+      170
+    ],
+    "taunt_08": [
+      176,
+      167
+    ]
+  },
+  "gunHiddenIn": [
+    "knockback",
+    "fall",
+    "stuck",
+    "respawn",
+    "victory",
+    "defeat",
+    "sleepy"
+  ],
+  "headTransform": {
+    "idle_01": {
+      "position": [
+        134,
+        121
+      ],
+      "angle": 0,
+      "scale": 1.08
+    },
+    "idle_02": {
+      "position": [
+        134,
+        120
+      ],
+      "angle": 0,
+      "scale": 1.08
+    },
+    "idle_03": {
+      "position": [
+        134,
+        118
+      ],
+      "angle": 0,
+      "scale": 1.08
+    },
+    "idle_04": {
+      "position": [
+        134,
+        117
+      ],
+      "angle": 0,
+      "scale": 1.08
+    },
+    "idle_05": {
+      "position": [
+        134,
+        118
+      ],
+      "angle": 0,
+      "scale": 1.08
+    },
+    "idle_06": {
+      "position": [
+        134,
+        120
+      ],
+      "angle": 0,
+      "scale": 1.08
+    },
+    "walk_01": {
+      "position": [
+        144,
+        119
+      ],
+      "angle": 2.1,
+      "scale": 1.08
+    },
+    "walk_02": {
+      "position": [
+        144,
+        117
+      ],
+      "angle": 2.1,
+      "scale": 1.08
+    },
+    "walk_03": {
+      "position": [
+        144,
+        116
+      ],
+      "angle": 2.1,
+      "scale": 1.08
+    },
+    "walk_04": {
+      "position": [
+        144,
+        117
+      ],
+      "angle": 2.1,
+      "scale": 1.08
+    },
+    "walk_05": {
+      "position": [
+        144,
+        119
+      ],
+      "angle": 2.1,
+      "scale": 1.08
+    },
+    "walk_06": {
+      "position": [
+        144,
+        117
+      ],
+      "angle": 2.1,
+      "scale": 1.08
+    },
+    "walk_07": {
+      "position": [
+        144,
+        116
+      ],
+      "angle": 2.1,
+      "scale": 1.08
+    },
+    "walk_08": {
+      "position": [
+        144,
+        117
+      ],
+      "angle": 2.1,
+      "scale": 1.08
+    },
+    "jump-start_01": {
+      "position": [
+        156,
+        139
+      ],
+      "angle": 4.2,
+      "scale": 1.08
+    },
+    "jump-start_02": {
+      "position": [
+        141,
+        110
+      ],
+      "angle": 1.68,
+      "scale": 1.08
+    },
+    "jump-air_01": {
+      "position": [
+        123,
+        113
+      ],
+      "angle": -2.52,
+      "scale": 1.08
+    },
+    "jump-air_02": {
+      "position": [
+        157,
+        113
+      ],
+      "angle": 5.04,
+      "scale": 1.08
+    },
+    "jump-land_01": {
+      "position": [
+        145,
+        132
+      ],
+      "angle": 2.1,
+      "scale": 1.08
+    },
+    "jump-land_02": {
+      "position": [
+        159,
+        144
+      ],
+      "angle": 4.62,
+      "scale": 1.08
+    },
+    "jump-land_03": {
+      "position": [
+        134,
+        119
+      ],
+      "angle": 0,
+      "scale": 1.08
+    },
+    "aim_01": {
+      "position": [
+        142,
+        122
+      ],
+      "angle": 5.68,
+      "scale": 1.08
+    },
+    "aim_02": {
+      "position": [
+        142,
+        122
+      ],
+      "angle": 5.68,
+      "scale": 1.08
+    },
+    "shoot_01": {
+      "position": [
+        123,
+        122
+      ],
+      "angle": -4.52,
+      "scale": 1.08
+    },
+    "shoot_02": {
+      "position": [
+        111,
+        126
+      ],
+      "angle": -9.04,
+      "scale": 1.08
+    },
+    "shoot_03": {
+      "position": [
+        124,
+        122
+      ],
+      "angle": -4.339,
+      "scale": 1.08
+    },
+    "shoot_04": {
+      "position": [
+        134,
+        119
+      ],
+      "angle": 0,
+      "scale": 1.08
+    },
+    "hit_01": {
+      "position": [
+        125,
+        122
+      ],
+      "angle": -7.1,
+      "scale": 1.08
+    },
+    "hit_02": {
+      "position": [
+        110,
+        129
+      ],
+      "angle": 7.54,
+      "scale": 1.08
+    },
+    "hit_03": {
+      "position": [
+        127,
+        119
+      ],
+      "angle": 3.32,
+      "scale": 1.08
+    },
+    "knockback_01": {
+      "position": [
+        134,
+        109
+      ],
+      "angle": 0,
+      "scale": 0.983
+    },
+    "knockback_02": {
+      "position": [
+        141,
+        120
+      ],
+      "angle": 60,
+      "scale": 0.983
+    },
+    "knockback_03": {
+      "position": [
+        135,
+        131
+      ],
+      "angle": 120,
+      "scale": 0.983
+    },
+    "knockback_04": {
+      "position": [
+        122,
+        132
+      ],
+      "angle": 180,
+      "scale": 0.983
+    },
+    "knockback_05": {
+      "position": [
+        115,
+        121
+      ],
+      "angle": 240,
+      "scale": 0.983
+    },
+    "knockback_06": {
+      "position": [
+        121,
+        109
+      ],
+      "angle": 300,
+      "scale": 0.983
+    },
+    "fall_01": {
+      "position": [
+        134,
+        123
+      ],
+      "angle": 0,
+      "scale": 1.037
+    },
+    "fall_02": {
+      "position": [
+        141,
+        123
+      ],
+      "angle": 1.68,
+      "scale": 1.037
+    },
+    "fall_03": {
+      "position": [
+        134,
+        123
+      ],
+      "angle": 0,
+      "scale": 1.037
+    },
+    "fall_04": {
+      "position": [
+        127,
+        123
+      ],
+      "angle": -1.68,
+      "scale": 1.037
+    },
+    "stuck_01": {
+      "position": [
+        134,
+        125
+      ],
+      "angle": 4,
+      "scale": 1.08
+    },
+    "stuck_02": {
+      "position": [
+        146,
+        119
+      ],
+      "angle": 2.52,
+      "scale": 1.08
+    },
+    "stuck_03": {
+      "position": [
+        134,
+        114
+      ],
+      "angle": -4,
+      "scale": 1.08
+    },
+    "stuck_04": {
+      "position": [
+        124,
+        119
+      ],
+      "angle": -2.52,
+      "scale": 1.08
+    },
+    "respawn_01": {
+      "position": [
+        132,
+        150
+      ],
+      "angle": 0,
+      "scale": 0.68
+    },
+    "respawn_02": {
+      "position": [
+        132,
+        149
+      ],
+      "angle": 0,
+      "scale": 0.71
+    },
+    "respawn_03": {
+      "position": [
+        132,
+        147
+      ],
+      "angle": 0,
+      "scale": 0.74
+    },
+    "respawn_04": {
+      "position": [
+        133,
+        146
+      ],
+      "angle": 0,
+      "scale": 0.77
+    },
+    "respawn_05": {
+      "position": [
+        133,
+        145
+      ],
+      "angle": 0,
+      "scale": 0.8
+    },
+    "respawn_06": {
+      "position": [
+        133,
+        143
+      ],
+      "angle": 0,
+      "scale": 0.83
+    },
+    "taunt_01": {
+      "position": [
+        134,
+        119
+      ],
+      "angle": 0,
+      "scale": 1.08
+    },
+    "taunt_02": {
+      "position": [
+        131,
+        119
+      ],
+      "angle": -4.816,
+      "scale": 1.08
+    },
+    "taunt_03": {
+      "position": [
+        127,
+        119
+      ],
+      "angle": -8.678,
+      "scale": 1.08
+    },
+    "taunt_04": {
+      "position": [
+        126,
+        119
+      ],
+      "angle": -10.822,
+      "scale": 1.08
+    },
+    "taunt_05": {
+      "position": [
+        126,
+        119
+      ],
+      "angle": -10.822,
+      "scale": 1.08
+    },
+    "taunt_06": {
+      "position": [
+        127,
+        119
+      ],
+      "angle": -8.678,
+      "scale": 1.08
+    },
+    "taunt_07": {
+      "position": [
+        131,
+        119
+      ],
+      "angle": -4.816,
+      "scale": 1.08
+    },
+    "taunt_08": {
+      "position": [
+        134,
+        119
+      ],
+      "angle": 0,
+      "scale": 1.08
+    },
+    "victory_01": {
+      "position": [
+        134,
+        123
+      ],
+      "angle": 0,
+      "scale": 1.08
+    },
+    "victory_02": {
+      "position": [
+        140,
+        120
+      ],
+      "angle": 4.761,
+      "scale": 1.08
+    },
+    "victory_03": {
+      "position": [
+        144,
+        116
+      ],
+      "angle": 7.704,
+      "scale": 1.08
+    },
+    "victory_04": {
+      "position": [
+        144,
+        114
+      ],
+      "angle": 7.704,
+      "scale": 1.08
+    },
+    "victory_05": {
+      "position": [
+        140,
+        113
+      ],
+      "angle": 4.761,
+      "scale": 1.08
+    },
+    "victory_06": {
+      "position": [
+        134,
+        115
+      ],
+      "angle": 0,
+      "scale": 1.08
+    },
+    "victory_07": {
+      "position": [
+        129,
+        113
+      ],
+      "angle": -4.761,
+      "scale": 1.08
+    },
+    "victory_08": {
+      "position": [
+        125,
+        114
+      ],
+      "angle": -7.704,
+      "scale": 1.08
+    },
+    "victory_09": {
+      "position": [
+        125,
+        116
+      ],
+      "angle": -7.704,
+      "scale": 1.08
+    },
+    "victory_10": {
+      "position": [
+        129,
+        120
+      ],
+      "angle": -4.761,
+      "scale": 1.08
+    },
+    "defeat_01": {
+      "position": [
+        149,
+        148
+      ],
+      "angle": 3.36,
+      "scale": 1.08
+    },
+    "defeat_02": {
+      "position": [
+        149,
+        149
+      ],
+      "angle": 5.958,
+      "scale": 1.08
+    },
+    "defeat_03": {
+      "position": [
+        149,
+        152
+      ],
+      "angle": 5.958,
+      "scale": 1.08
+    },
+    "defeat_04": {
+      "position": [
+        149,
+        153
+      ],
+      "angle": 3.36,
+      "scale": 1.08
+    },
+    "defeat_05": {
+      "position": [
+        149,
+        152
+      ],
+      "angle": 0.762,
+      "scale": 1.08
+    },
+    "defeat_06": {
+      "position": [
+        149,
+        149
+      ],
+      "angle": 0.762,
+      "scale": 1.08
+    },
+    "sleepy_01": {
+      "position": [
+        142,
+        158
+      ],
+      "angle": 10.1,
+      "scale": 1.08
+    },
+    "sleepy_02": {
+      "position": [
+        142,
+        155
+      ],
+      "angle": 12.698,
+      "scale": 1.08
+    },
+    "sleepy_03": {
+      "position": [
+        142,
+        155
+      ],
+      "angle": 12.698,
+      "scale": 1.08
+    },
+    "sleepy_04": {
+      "position": [
+        142,
+        158
+      ],
+      "angle": 10.1,
+      "scale": 1.08
+    },
+    "sleepy_05": {
+      "position": [
+        142,
+        161
+      ],
+      "angle": 7.502,
+      "scale": 1.08
+    },
+    "sleepy_06": {
+      "position": [
+        142,
+        161
+      ],
+      "angle": 7.502,
+      "scale": 1.08
+    }
+  },
+  "animations": {
+    "idle": {
+      "frames": [
+        "idle_01",
+        "idle_02",
+        "idle_03",
+        "idle_04",
+        "idle_05",
+        "idle_06"
+      ],
+      "fps": 8,
+      "loop": true
+    },
+    "walk": {
+      "frames": [
+        "walk_01",
+        "walk_02",
+        "walk_03",
+        "walk_04",
+        "walk_05",
+        "walk_06",
+        "walk_07",
+        "walk_08"
+      ],
+      "fps": 12,
+      "loop": true
+    },
+    "jump-start": {
+      "frames": [
+        "jump-start_01",
+        "jump-start_02"
+      ],
+      "fps": 12,
+      "loop": false
+    },
+    "jump-air": {
+      "frames": [
+        "jump-air_01",
+        "jump-air_02"
+      ],
+      "fps": 8,
+      "loop": true
+    },
+    "jump-land": {
+      "frames": [
+        "jump-land_01",
+        "jump-land_02",
+        "jump-land_03"
+      ],
+      "fps": 12,
+      "loop": false
+    },
+    "aim": {
+      "frames": [
+        "aim_01",
+        "aim_02"
+      ],
+      "fps": 4,
+      "loop": true
+    },
+    "shoot": {
+      "frames": [
+        "shoot_01",
+        "shoot_02",
+        "shoot_03",
+        "shoot_04"
+      ],
+      "fps": 16,
+      "loop": false
+    },
+    "hit": {
+      "frames": [
+        "hit_01",
+        "hit_02",
+        "hit_03"
+      ],
+      "fps": 12,
+      "loop": false
+    },
+    "knockback": {
+      "frames": [
+        "knockback_01",
+        "knockback_02",
+        "knockback_03",
+        "knockback_04",
+        "knockback_05",
+        "knockback_06"
+      ],
+      "fps": 16,
+      "loop": true
+    },
+    "fall": {
+      "frames": [
+        "fall_01",
+        "fall_02",
+        "fall_03",
+        "fall_04"
+      ],
+      "fps": 10,
+      "loop": true
+    },
+    "stuck": {
+      "frames": [
+        "stuck_01",
+        "stuck_02",
+        "stuck_03",
+        "stuck_04"
+      ],
+      "fps": 8,
+      "loop": true
+    },
+    "respawn": {
+      "frames": [
+        "respawn_01",
+        "respawn_02",
+        "respawn_03",
+        "respawn_04",
+        "respawn_05",
+        "respawn_06"
+      ],
+      "fps": 12,
+      "loop": false
+    },
+    "taunt": {
+      "frames": [
+        "taunt_01",
+        "taunt_02",
+        "taunt_03",
+        "taunt_04",
+        "taunt_05",
+        "taunt_06",
+        "taunt_07",
+        "taunt_08"
+      ],
+      "fps": 12,
+      "loop": false
+    },
+    "victory": {
+      "frames": [
+        "victory_01",
+        "victory_02",
+        "victory_03",
+        "victory_04",
+        "victory_05",
+        "victory_06",
+        "victory_07",
+        "victory_08",
+        "victory_09",
+        "victory_10"
+      ],
+      "fps": 12,
+      "loop": true
+    },
+    "defeat": {
+      "frames": [
+        "defeat_01",
+        "defeat_02",
+        "defeat_03",
+        "defeat_04",
+        "defeat_05",
+        "defeat_06"
+      ],
+      "fps": 10,
+      "loop": true
+    },
+    "sleepy": {
+      "frames": [
+        "sleepy_01",
+        "sleepy_02",
+        "sleepy_03",
+        "sleepy_04",
+        "sleepy_05",
+        "sleepy_06"
+      ],
+      "fps": 6,
+      "loop": true
+    }
+  }
+}

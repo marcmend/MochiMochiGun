@@ -1,0 +1,1796 @@
+{
+  "sampleRate": 48000,
+  "groups": {
+    "score": 9,
+    "toys": 23,
+    "foley": 19,
+    "cats": 32,
+    "moshi": 5
+  },
+  "sounds": 88,
+  "streams": 176,
+  "bytes": 13273296,
+  "loops": 8,
+  "totalSeconds": 411.411,
+  "maxPeak": 0.787679,
+  "maxLoopBoundaryStep": 0.009788,
+  "durationMismatches": 0,
+  "tracks": [
+    {
+      "id": "battle-onsen",
+      "family": "score",
+      "samples": 2304000,
+      "loop": true,
+      "mp3": {
+        "peak": 0.583404,
+        "rmsDb": -18.81,
+        "seam": 0.009537,
+        "boundaryRms": 0.189291,
+        "sha256": "29785e1cc6755b5201f1cc8300784ea6ddee640de01373cfd48e459326d3dbe6",
+        "pcmSha256": "f8a141f1af6af77c515f7aebeeba697cdc9d9a7deeda6d00965e7050cf81cff3"
+      },
+      "ogg": {
+        "peak": 0.623135,
+        "rmsDb": -18.36,
+        "seam": 0.005715,
+        "boundaryRms": 0.195924,
+        "sha256": "c343d20ac31c33b1af59af5204c820693b7a0e4fb9d4c53a7a91622dd248c4f2",
+        "pcmSha256": "b7dd449cad3d543970fd2bdd07b198ceba1642092b62f824883cd618f9f9be08"
+      }
+    },
+    {
+      "id": "battle-salon",
+      "family": "score",
+      "samples": 2063284,
+      "loop": true,
+      "mp3": {
+        "peak": 0.599433,
+        "rmsDb": -18.45,
+        "seam": 0.001602,
+        "boundaryRms": 0.144945,
+        "sha256": "eb1da3e880372ce72bcfd49fcc8b98bec1d1cfd5070eafa3e7bf6c0161715a9f",
+        "pcmSha256": "ea7397a3df70db78a38ad06869ffd35a6995d778d6bd8d420449cc1b526bb053"
+      },
+      "ogg": {
+        "peak": 0.631788,
+        "rmsDb": -18.0,
+        "seam": 0.003464,
+        "boundaryRms": 0.150204,
+        "sha256": "ad0f0e1a66f404bf4ead121949b739b4169074ba971fa4ff639050511a8be492",
+        "pcmSha256": "2404926793628789f9b41b684ec2d290f892808b8c72086124a35e85af9a9fae"
+      }
+    },
+    {
+      "id": "battle-shibuya",
+      "family": "score",
+      "samples": 2383448,
+      "loop": true,
+      "mp3": {
+        "peak": 0.570854,
+        "rmsDb": -18.65,
+        "seam": 0.000203,
+        "boundaryRms": 0.106249,
+        "sha256": "a4c81094688d814dfb983e6f29accfdbd3d2c6cc0fb6da567d2e3eb24f2fe82c",
+        "pcmSha256": "9077da4a02dc4ca362a202e7d48fbea7df68ee23c8c81f52c3d6ecb5c8b917f3"
+      },
+      "ogg": {
+        "peak": 0.620878,
+        "rmsDb": -18.19,
+        "seam": 0.003669,
+        "boundaryRms": 0.111427,
+        "sha256": "847629dcba1c491ea888faec9600db82e8cb7d4d5fa3c1f9ce966c48949c5c73",
+        "pcmSha256": "8de83083854c20e6ec440c20a12e9b96a9ae27040d0257dba1ab356573f12be7"
+      }
+    },
+    {
+      "id": "battle-shrine",
+      "family": "score",
+      "samples": 2560000,
+      "loop": true,
+      "mp3": {
+        "peak": 0.616869,
+        "rmsDb": -18.16,
+        "seam": 0.000559,
+        "boundaryRms": 0.145912,
+        "sha256": "93dd8851dbcc2e950cae8a137ccb5e857bdd0bc198d37aa9c0ec7b6f3198d354",
+        "pcmSha256": "d14d4c714a7bd38f2090156939177d921bbb31212b40bf3f0a9f4ac050ad4320"
+      },
+      "ogg": {
+        "peak": 0.666932,
+        "rmsDb": -17.71,
+        "seam": 0.009788,
+        "boundaryRms": 0.154577,
+        "sha256": "ed8723993215b1f0bbc710ba2faa482ba35aa63a27ecf0fa85f6dc3ff9a8aaa7",
+        "pcmSha256": "a694a434f35f43152cbba2c362787ea62d2a5fc9d25757cd3d91e75dd4f38015"
+      }
+    },
+    {
+      "id": "judgment-sting",
+      "family": "score",
+      "samples": 192000,
+      "loop": false,
+      "mp3": {
+        "peak": 0.70023,
+        "rmsDb": -18.23,
+        "seam": 0.005617,
+        "sha256": "4af915b1753bef3047a0017f9bd34d942761414e7c6325727b2431367048b358",
+        "pcmSha256": "e0939ff0cd227c92c59df8a5a8a4d5ea619300be58814c362ae9df734bc0ee3b"
+      },
+      "ogg": {
+        "peak": 0.741576,
+        "rmsDb": -17.77,
+        "seam": 0.002264,
+        "sha256": "4575596210a3ea8adac3abe535630d18ee31841254ad956cd2828831648ab469",
+        "pcmSha256": "8103c9ea8661e65f683a8843e3cc3fbbbadfafe2561abed736669aaa4a989a4f"
+      }
+    },
+    {
+      "id": "menu",
+      "family": "score",
+      "samples": 1843200,
+      "loop": true,
+      "mp3": {
+        "peak": 0.526424,
+        "rmsDb": -19.77,
+        "seam": 0.003329,
+        "boundaryRms": 0.133918,
+        "sha256": "68d557f79c06cc456757fcaf28776d7986e45ff71f7fea43816a125c574c2a59",
+        "pcmSha256": "37a6d953592a13d7d5eb078645e6a24c3e0a9fddf6acb88e8ca0794c5beb1dee"
+      },
+      "ogg": {
+        "peak": 0.564139,
+        "rmsDb": -19.31,
+        "seam": 0.003736,
+        "boundaryRms": 0.140814,
+        "sha256": "e6f4d55e2253ed27170b793f7f0d79bc131f501a1053ce3d26c23db1ce0a443a",
+        "pcmSha256": "c2d0b02f606d735e82974c2132cdbc167b055fd9070e6d9857788c82f0b8dfb3"
+      }
+    },
+    {
+      "id": "sieste-lofi",
+      "family": "score",
+      "samples": 2490811,
+      "loop": true,
+      "mp3": {
+        "peak": 0.574073,
+        "rmsDb": -20.46,
+        "seam": 0.002007,
+        "boundaryRms": 0.105314,
+        "sha256": "3548857f4f6a69e79fd9f79431abdcc1b6df9455d1c1db66c77c94ca9b158105",
+        "pcmSha256": "9d1e7bdb9f9e92d774fbd7bc2b523354db7bfa0aca62d2e4dc158deb815d54e7"
+      },
+      "ogg": {
+        "peak": 0.618365,
+        "rmsDb": -20.01,
+        "seam": 0.002484,
+        "boundaryRms": 0.110453,
+        "sha256": "6a09ab7730c57eb606e5246f24fd1f5c6161d83e83089c9214fd036b8985b614",
+        "pcmSha256": "3b3e2dde165d8261ddaef2e19291fe6c9aa323837ae3aa7de07c473ebda68f3c"
+      }
+    },
+    {
+      "id": "title",
+      "family": "score",
+      "samples": 2160000,
+      "loop": true,
+      "mp3": {
+        "peak": 0.646182,
+        "rmsDb": -18.29,
+        "seam": 0.002535,
+        "boundaryRms": 0.186756,
+        "sha256": "9fe3cbaa6f2482fc00bcbce7c1d5285b1fa39db8b5676d3410cbb499dfa4b182",
+        "pcmSha256": "43132d042595fd4483d230ca06bb4c68a9faf866f5cc20e506bef3870f4adfe8"
+      },
+      "ogg": {
+        "peak": 0.675827,
+        "rmsDb": -17.84,
+        "seam": 0.004578,
+        "boundaryRms": 0.194128,
+        "sha256": "373baee61dc34464ac5844ae7d1fac7d8a04a8721269e4deb44cb77f31b4c6e5",
+        "pcmSha256": "7293ecbd9e484b8df269a14f6bb625dd8a5491388b36cebd65201342881e40e4"
+      }
+    },
+    {
+      "id": "victory",
+      "family": "score",
+      "samples": 349152,
+      "loop": false,
+      "mp3": {
+        "peak": 0.612003,
+        "rmsDb": -18.36,
+        "seam": 0.003075,
+        "sha256": "4fd262d9dcd840367e7ed2345d432fbc3bc83e587593b0c87523038c70fbb054",
+        "pcmSha256": "1a0e406b0f1f83c1885882b36031918e552fd3f8b15d6dca6edf587cfd2c51f6"
+      },
+      "ogg": {
+        "peak": 0.625708,
+        "rmsDb": -17.91,
+        "seam": 0.00063,
+        "sha256": "1e525f2e75aef9a920dba45ceb62eb4821c75d5320d2c77bf5bb01d5461ef913",
+        "pcmSha256": "2e75e1c2f4db0cbc7615739ba2f97186396c2dc39f7ca1f0b8946a25e3704030"
+      }
+    },
+    {
+      "id": "akimbo-sauvage",
+      "family": "toys",
+      "samples": 46752,
+      "loop": false,
+      "mp3": {
+        "peak": 0.617554,
+        "rmsDb": -18.21,
+        "seam": 0.000115,
+        "sha256": "1f7a13f2a19527c279836423f03ea9be66d66ce61fab77b1cb43670b703472d2",
+        "pcmSha256": "b19bc329b4f7dffc9ada71c845e5d4e90c00c89412fbb353074edba4d8f7ec64"
+      },
+      "ogg": {
+        "peak": 0.681743,
+        "rmsDb": -17.75,
+        "seam": 0.000427,
+        "sha256": "441015f5ebf35a572c732d7802534f82b393d33bbac10ff4f2cea9e6ce93ab44",
+        "pcmSha256": "13723637abc05e29d8cce4e270f18c4e170d6583c309c1097c5636448e9d019e"
+      }
+    },
+    {
+      "id": "bazooka-pelote",
+      "family": "toys",
+      "samples": 29376,
+      "loop": false,
+      "mp3": {
+        "peak": 0.64178,
+        "rmsDb": -18.63,
+        "seam": 5.6e-05,
+        "sha256": "7dd406dc73381b2984ed12ecfd31f9daac117d242421431c449273241bbfea20",
+        "pcmSha256": "e5414ae87e516d3da4b5034ec9d0897448517c1da71e6c2cdc554a9cb2e6605b"
+      },
+      "ogg": {
+        "peak": 0.715852,
+        "rmsDb": -18.19,
+        "seam": 0.000417,
+        "sha256": "8e00939d483d20716477b2d070cebe4662f99d87e0cb0937065c027f1e142a46",
+        "pcmSha256": "d0c21f0fdfa435c0f75d4cea8964fd3d837957f9bc07d40697e43a180c52f324"
+      }
+    },
+    {
+      "id": "blaster-ankh",
+      "family": "toys",
+      "samples": 40992,
+      "loop": false,
+      "mp3": {
+        "peak": 0.500709,
+        "rmsDb": -18.19,
+        "seam": 1.8e-05,
+        "sha256": "5923ecdb31cac7ba233ef3fc85e2f7ba1daebd4780cdaffb900c2602b17f3d85",
+        "pcmSha256": "61c072a0ed4baf6d8df6999e83871e9ec23a1e3195583b32d814a1901be4bd23"
+      },
+      "ogg": {
+        "peak": 0.530533,
+        "rmsDb": -17.74,
+        "seam": 0.002603,
+        "sha256": "57c621b3f69e8b67f5491bd04ce95495b9f773ed6d107d5dcf257ab0d732b39d",
+        "pcmSha256": "4765deece663871b88f0637c7e79135dd97ba96204412c8949d8f0bcfe9e1e24"
+      }
+    },
+    {
+      "id": "canon-des-momies",
+      "family": "toys",
+      "samples": 66240,
+      "loop": false,
+      "mp3": {
+        "peak": 0.538054,
+        "rmsDb": -18.18,
+        "seam": 2.9e-05,
+        "sha256": "1e94e9cf67f0386f160fcb35efdc76d8fe8f5b8aa02aa33c011b97594d297996",
+        "pcmSha256": "f2586a93f9e3bcabd205a93b66cfdb332e2c969aabab86edee14aa17942b7046"
+      },
+      "ogg": {
+        "peak": 0.578813,
+        "rmsDb": -17.71,
+        "seam": 0.001462,
+        "sha256": "ac6ab93d1ee5e529e87543ec6041e3aa3def1a8c6bc63abc3a0a8e611bbd875e",
+        "pcmSha256": "0ad89801398c97be6a3220c16012884a0b52ca7a47d56e11bde6e00b541b7d39"
+      }
+    },
+    {
+      "id": "canon-sonique",
+      "family": "toys",
+      "samples": 34272,
+      "loop": false,
+      "mp3": {
+        "peak": 0.569157,
+        "rmsDb": -18.26,
+        "seam": 8.8e-05,
+        "sha256": "28f11c1742e1f3f9e205bcc4ef093231cb230af3c4d84ca389c296ec08dd635d",
+        "pcmSha256": "0dd47197ef07fb8113b49420d44de3bde24cb571851be2902f964298413fa3f6"
+      },
+      "ogg": {
+        "peak": 0.613364,
+        "rmsDb": -17.82,
+        "seam": 0.000193,
+        "sha256": "e7554c8b344940b90d48de8fa2bbc5ff7be94c8bb0794cb6a7bc59ea4a0ab296",
+        "pcmSha256": "da2d255d5c1538bcb11cc95c13b2b70eef3ffe0bf7bc69813a2d439d679c69b9"
+      }
+    },
+    {
+      "id": "canon-sumo",
+      "family": "toys",
+      "samples": 53472,
+      "loop": false,
+      "mp3": {
+        "peak": 0.636446,
+        "rmsDb": -18.37,
+        "seam": 0.000119,
+        "sha256": "7180461f1b5b1aa425f7312023b9883505640e009028f55f50280b5e101aacb2",
+        "pcmSha256": "340befa415a884fe71feb112b0c9b6ea0570c76a6f40819ba59c83ecfcf2c6a3"
+      },
+      "ogg": {
+        "peak": 0.664277,
+        "rmsDb": -17.95,
+        "seam": 0.002457,
+        "sha256": "55d00f7870cd8e630640929d36111d425039cc66034fa05a23b4fbc5af0782e4",
+        "pcmSha256": "d4a60af1d955d7440cc4a23160ad0e3410e4ef19e8ac96e371ae9bc2c19a0d86"
+      }
+    },
+    {
+      "id": "canon-tengu",
+      "family": "toys",
+      "samples": 32832,
+      "loop": false,
+      "mp3": {
+        "peak": 0.531002,
+        "rmsDb": -18.19,
+        "seam": 1e-06,
+        "sha256": "a5ab72b19dcfa946a413adb65e6115bb6254553cb25a3dc6fbc2cb2e00230b42",
+        "pcmSha256": "b32027d3b51555622a4cbe674a52163a15a7489d1319356ca70f41857340413a"
+      },
+      "ogg": {
+        "peak": 0.551003,
+        "rmsDb": -17.73,
+        "seam": 0.000178,
+        "sha256": "b98f71de58ff64afdf0d1d9b25b326017648226227cbfc68a40e0b7d7c47bd88",
+        "pcmSha256": "08e80ffe53a93e87d00078e29c4894de6dac501a4b91157a46947a17d0d2bc65"
+      }
+    },
+    {
+      "id": "fusil-plumeau",
+      "family": "toys",
+      "samples": 31008,
+      "loop": false,
+      "mp3": {
+        "peak": 0.601111,
+        "rmsDb": -18.37,
+        "seam": 9.4e-05,
+        "sha256": "59fa2329d2c777d9b9da7844cc872416cd6119d24c18d6d1264c07bda33a3cd1",
+        "pcmSha256": "ba4c633a196f58fec12323b6ada40ec448194f37bc4b759081abf60b3dc21794"
+      },
+      "ogg": {
+        "peak": 0.639506,
+        "rmsDb": -17.93,
+        "seam": 0.000201,
+        "sha256": "e6019622f8949840aad03338902f1f4119103efc014d3e981dc631a94cdf27c6",
+        "pcmSha256": "e500f5f3f218837cb5489b9f6156d11160a8b3644707c521fa17e290dbc251b4"
+      }
+    },
+    {
+      "id": "gatling-avalanche",
+      "family": "toys",
+      "samples": 65856,
+      "loop": false,
+      "mp3": {
+        "peak": 0.646956,
+        "rmsDb": -18.26,
+        "seam": 4.1e-05,
+        "sha256": "b03d2aa8794a6da09fa1dc461379969feaa7035f06af036b3df4d99fb74ca3f9",
+        "pcmSha256": "4430b9f7b3b03be73d4990374265ddb38dcb69efe190bd6bd2a16ac9d5eb70e4"
+      },
+      "ogg": {
+        "peak": 0.684571,
+        "rmsDb": -17.85,
+        "seam": 0.000714,
+        "sha256": "dfd79856fde3857c497ad53ebabdd32f11a5a1b78da995949e88a2d69cd8cf36",
+        "pcmSha256": "0ebe60568ed854e5e9e399ea862d3d1f8ba5f51f606c0d8f2850cf7526418917"
+      }
+    },
+    {
+      "id": "grappin-gun",
+      "family": "toys",
+      "samples": 38304,
+      "loop": false,
+      "mp3": {
+        "peak": 0.787679,
+        "rmsDb": -18.35,
+        "seam": 0.001559,
+        "sha256": "20eed8dfc25769488b1003020c41378086b12fed14a7740f5760388a7c682131",
+        "pcmSha256": "7da7f3c316f372e630bb31f916b4fa324a7fdfa05a6711d675b7bb1ad3d995f3"
+      },
+      "ogg": {
+        "peak": 0.701245,
+        "rmsDb": -17.95,
+        "seam": 0.00013,
+        "sha256": "a7453482f68d0cc40afa9be0191d30d34ca0b191257e5145f0b9efd72a7fd247",
+        "pcmSha256": "a47f1523dd23e02a9f092608711b08b05ebad133cdf9b813186cc1c96582a80d"
+      }
+    },
+    {
+      "id": "harpon-calin",
+      "family": "toys",
+      "samples": 46752,
+      "loop": false,
+      "mp3": {
+        "peak": 0.588264,
+        "rmsDb": -18.21,
+        "seam": 5.7e-05,
+        "sha256": "8267124d35d6762dacef554b1b721cd1b233238d8d2778c59491737bf46e4c31",
+        "pcmSha256": "4631e1e990f31af5f70599deaf007ffeae335fe47a73824c8b4bead0d370e500"
+      },
+      "ogg": {
+        "peak": 0.634511,
+        "rmsDb": -17.75,
+        "seam": 5.9e-05,
+        "sha256": "f07fc46f03357ade08a75eec9e3b857d6ee09265330c7453d78588cd72622a84",
+        "pcmSha256": "ef1abd07b5f630be7143892ff176564c211bc88cb9736c805d54fcf8f54b3e57"
+      }
+    },
+    {
+      "id": "kunai-gun",
+      "family": "toys",
+      "samples": 22944,
+      "loop": false,
+      "mp3": {
+        "peak": 0.527895,
+        "rmsDb": -18.18,
+        "seam": 3.5e-05,
+        "sha256": "73579d09623be3e46d2710169da7c80a581157bd4ff300238a9252a8222dd25e",
+        "pcmSha256": "146db6b392223cff8c112b1917a96bb8b0b88f3600782ab095cac354c2292125"
+      },
+      "ogg": {
+        "peak": 0.589363,
+        "rmsDb": -17.78,
+        "seam": 5.6e-05,
+        "sha256": "cc82024da23c75ad3450a90062044e5461652fabbda0a3002b1ed299941365e5",
+        "pcmSha256": "60565aaeaa8f47ee4416160c3c972d74e320016e3bd3d91d5f7b2c88a4039af9"
+      }
+    },
+    {
+      "id": "lance-daruma",
+      "family": "toys",
+      "samples": 36768,
+      "loop": false,
+      "mp3": {
+        "peak": 0.661874,
+        "rmsDb": -18.68,
+        "seam": 3.6e-05,
+        "sha256": "3a20c7e1f74dd1c3c4dde985d95577e2570e6f1a89093db781d176a43acbce2c",
+        "pcmSha256": "d815255be8d0b3ce704eafaa2ff6da407ceb08bef8402a0a0d1d9d5e89f88020"
+      },
+      "ogg": {
+        "peak": 0.685079,
+        "rmsDb": -18.25,
+        "seam": 0.000485,
+        "sha256": "2c2aebbfa97ab4ecc4d7b4326a79e3330862a5d3744eba59682fee5f1546a55a",
+        "pcmSha256": "ef44dcaece3d9ffebda244377da105dd0079af9121b9f247820331e61b1757d9"
+      }
+    },
+    {
+      "id": "lance-grenades-croquettes",
+      "family": "toys",
+      "samples": 33504,
+      "loop": false,
+      "mp3": {
+        "peak": 0.672093,
+        "rmsDb": -18.66,
+        "seam": 1.5e-05,
+        "sha256": "f918f86236722bb6a3cef85ba45751ea73bf35474fea9194cfe3720ef7f319fb",
+        "pcmSha256": "73e57875ffc5b01307939b439044f4f00e3ecec51bd2c74d571b21600fe9aee0"
+      },
+      "ogg": {
+        "peak": 0.728754,
+        "rmsDb": -18.24,
+        "seam": 0.00093,
+        "sha256": "44ff35495634618d7c1957a50c5487aa3d3d148e0a3f0044604884de15e74001",
+        "pcmSha256": "4546d10503317f4f7a83799a121bda63f215263a51fd360f4048a40781d61d7d"
+      }
+    },
+    {
+      "id": "mega-nyaa-boom",
+      "family": "toys",
+      "samples": 60480,
+      "loop": false,
+      "mp3": {
+        "peak": 0.538812,
+        "rmsDb": -18.14,
+        "seam": 3.5e-05,
+        "sha256": "abfb145e4f3383e1a4602d08075a5e46ef7d34680cc57268f38941e860b6526b",
+        "pcmSha256": "b8b6814db818a22721f635cf0c39c0dc035d214a96ee7249d492531794e86e2a"
+      },
+      "ogg": {
+        "peak": 0.565959,
+        "rmsDb": -17.7,
+        "seam": 0.000504,
+        "sha256": "786a49d91bc236f82cce057cd9db9fe4358b3f91c04d45922f30efdfb61208f3",
+        "pcmSha256": "c4aed4decff73dc287883f3ac70abe72f005bdae1cddb12ff645cdf15bc707e5"
+      }
+    },
+    {
+      "id": "mochi-blaster",
+      "family": "toys",
+      "samples": 29088,
+      "loop": false,
+      "mp3": {
+        "peak": 0.480621,
+        "rmsDb": -18.21,
+        "seam": 0.000355,
+        "sha256": "f0c37c6b669866a3dbda08565e8a1eb740b0d3100972ec96d48e09fcba909492",
+        "pcmSha256": "cd5ed7f8a49d573622d7fcad4c4c3aa63aa892fe4f67597dbd8b37999e35a469"
+      },
+      "ogg": {
+        "peak": 0.517157,
+        "rmsDb": -17.73,
+        "seam": 0.000107,
+        "sha256": "0fa76e844e5049e15c1a977bd3d66a5339d6e4f152d26a66e01ff9ed95a32db6",
+        "pcmSha256": "b50d1a6ef3e716c7d0621effa8f116f2cc3d08f2e1cb34e39cbe4ae35e07d202"
+      }
+    },
+    {
+      "id": "pistolets-paillettes",
+      "family": "toys",
+      "samples": 33984,
+      "loop": false,
+      "mp3": {
+        "peak": 0.521051,
+        "rmsDb": -18.1,
+        "seam": 0.00015,
+        "sha256": "43131f2a4ce9c5cda2bfa37603ad5a4e550a240e68bed87690a723dc140cf913",
+        "pcmSha256": "957907dcb6bc174b877f3275e1dcf26f10213104223ed1ecbc74ed23262a136c"
+      },
+      "ogg": {
+        "peak": 0.545872,
+        "rmsDb": -17.68,
+        "seam": 7.8e-05,
+        "sha256": "87dc4170f49d91f4277ed8a9a54379003edeb0b6ca70fe7873aefd00cd3e1ebd",
+        "pcmSha256": "0df7db52a651823dfb7953ca3d9fb9e207ffbefb32524d48c8a8b80561baea07"
+      }
+    },
+    {
+      "id": "railgun-miaou",
+      "family": "toys",
+      "samples": 48096,
+      "loop": false,
+      "mp3": {
+        "peak": 0.69269,
+        "rmsDb": -18.47,
+        "seam": 0.0,
+        "sha256": "813de6e34185813694cf2366b8eeb8dfd1fc0675cfa777773eec2d7ac529a64f",
+        "pcmSha256": "eecc7714d71ca0f23ce7cc41b0545549ee1d74c26852acb71a29912ddd3b66f9"
+      },
+      "ogg": {
+        "peak": 0.714669,
+        "rmsDb": -18.1,
+        "seam": 0.000211,
+        "sha256": "82ec22788e7fda6c7838c16fd896245c8f24758723381a6a7c0387b818e86c8d",
+        "pcmSha256": "a865c3a8735c7f895f9706e48757ddf199f03203e0e616b4fa61d997f22dfb52"
+      }
+    },
+    {
+      "id": "revolver-imperial",
+      "family": "toys",
+      "samples": 57984,
+      "loop": false,
+      "mp3": {
+        "peak": 0.50479,
+        "rmsDb": -18.1,
+        "seam": 5.4e-05,
+        "sha256": "076dfe1c88c3e2b76bcfd7bbc32cbf851e84fdd51f502974d29d6e795077d202",
+        "pcmSha256": "e2dacc1a8454bb0abfabc62f162abf79ad21bee9556d09b22bd19272e1c56855"
+      },
+      "ogg": {
+        "peak": 0.527678,
+        "rmsDb": -17.69,
+        "seam": 1.7e-05,
+        "sha256": "6aecda3a0645d22fd894a5d7cf9a42d6673d717134cc26938c883788e51277d6",
+        "pcmSha256": "ea78bfd152d19c11a831ede9ef93e6b0c5668d41ac7a99d1fb05aed336af6fad"
+      }
+    },
+    {
+      "id": "shotgun-shuriken",
+      "family": "toys",
+      "samples": 30336,
+      "loop": false,
+      "mp3": {
+        "peak": 0.691883,
+        "rmsDb": -18.61,
+        "seam": 2.8e-05,
+        "sha256": "32b6dc95b76ad6fa0eaf0e270c244781721b2c6cd2e69eb70690e1260a344c0d",
+        "pcmSha256": "95c89f2c24da4d599e483d040bda3248a45a149a78bc57560d666e15b7a8973c"
+      },
+      "ogg": {
+        "peak": 0.762512,
+        "rmsDb": -18.15,
+        "seam": 0.000325,
+        "sha256": "57c021bce4ea251df42deb36528356c4ee6b074cc08738b0a5e228300ea17882",
+        "pcmSha256": "36171e281205bfe0dd7a245d6b8dd6a28e2074e54467f4ba1c5eb73280225d3f"
+      }
+    },
+    {
+      "id": "smg-griffes",
+      "family": "toys",
+      "samples": 20256,
+      "loop": false,
+      "mp3": {
+        "peak": 0.629153,
+        "rmsDb": -18.43,
+        "seam": 2.7e-05,
+        "sha256": "e6cb9974ec2ab2d8e2704c920a6771d89c3c78d0f0f3eb9e92298a04b8f90e5d",
+        "pcmSha256": "a8179500dc13a66fa07bf689ae62c0c2f9ff958776c16047cc3d40c49edb6b7e"
+      },
+      "ogg": {
+        "peak": 0.633395,
+        "rmsDb": -17.97,
+        "seam": 0.000132,
+        "sha256": "914da61d211bacce6417c0698c92c4138c60c6fea373cfae4ffdf7bb67640d5b",
+        "pcmSha256": "418f76d7ea7f2b6ddcc359372ee16b3d23170285d2d9c4bbc7d201a77b2de703"
+      }
+    },
+    {
+      "id": "sniper-laser",
+      "family": "toys",
+      "samples": 26016,
+      "loop": false,
+      "mp3": {
+        "peak": 0.609391,
+        "rmsDb": -18.36,
+        "seam": 5.3e-05,
+        "sha256": "367927e1f7b325edacd358cc4f43271c505da1699f878518a752b86b3d3d9ccc",
+        "pcmSha256": "c0426039fd64995ab9e4b1d3f9369f75a46f95c6e6642a74a8c5527978642acf"
+      },
+      "ogg": {
+        "peak": 0.644629,
+        "rmsDb": -17.91,
+        "seam": 5e-06,
+        "sha256": "3ff0b9e8b8bd866f637d2d0d0f8f37100c7db601f5cb4e4a97d4c611884598bb",
+        "pcmSha256": "7ea4fcf0911fe4784856aa8d51c436c809bd23ad31ceea847679834bf968bb6a"
+      }
+    },
+    {
+      "id": "tanuki-launcher",
+      "family": "toys",
+      "samples": 41568,
+      "loop": false,
+      "mp3": {
+        "peak": 0.669301,
+        "rmsDb": -18.38,
+        "seam": 0.000496,
+        "sha256": "b9f77f3667c7b1e7d16e3295fdc24222cc50c638b243d65a0f6dc2cc0558e0f9",
+        "pcmSha256": "dac58d4ea8f593c444f05e057dd972153b7f3a25b9a28c7b75800e69f9e7fa1d"
+      },
+      "ogg": {
+        "peak": 0.712827,
+        "rmsDb": -17.93,
+        "seam": 0.000266,
+        "sha256": "c66d9a6d59c9f5f83e3ffa3d28b8df7d80447a5611ad2b3383721933ea64a3fb",
+        "pcmSha256": "a7010cd9b48d8d76cc685e8945224b2b5b766bdb55375a73d71eb91b1b10166f"
+      }
+    },
+    {
+      "id": "crate-fall",
+      "family": "foley",
+      "samples": 49728,
+      "loop": false,
+      "mp3": {
+        "peak": 0.332574,
+        "rmsDb": -20.56,
+        "seam": 3e-06,
+        "sha256": "aa24315472758254520527002cff58cabe4ec0e063e345ce6036cc9c2fe39531",
+        "pcmSha256": "665a4c6873320e0991817d92e9b50546ef01f3d93bb4e864e5dbb5a8d756fe3b"
+      },
+      "ogg": {
+        "peak": 0.348319,
+        "rmsDb": -20.1,
+        "seam": 4e-06,
+        "sha256": "a616f34ce472035a85982ae4a88eb07c856adba7c2029674612f06f5025efca1",
+        "pcmSha256": "95540f4650ffa76f7f20ee51d109962e1fb9e2642a92edec3d8f03744cb23e69"
+      }
+    },
+    {
+      "id": "crate-land",
+      "family": "foley",
+      "samples": 23424,
+      "loop": false,
+      "mp3": {
+        "peak": 0.65608,
+        "rmsDb": -18.73,
+        "seam": 0.007125,
+        "sha256": "093ed39ba05956795d57e1d18b8b4c0b89da595dd2421dfd78f7425a30fd0c4a",
+        "pcmSha256": "9450a2d74f9527fe67b45a2c197d71596fefc55dd4c567a58b0edbd41900e0f7"
+      },
+      "ogg": {
+        "peak": 0.709797,
+        "rmsDb": -18.26,
+        "seam": 0.000562,
+        "sha256": "08a1d576bf2b9c90216742fa89bc149cb97cdb502caf4bb37f10568169e79e9a",
+        "pcmSha256": "c57d756f1440b8ea5d22ef4e7e0c6fcde6091c115b6aec4677164037cdad140d"
+      }
+    },
+    {
+      "id": "crate-open",
+      "family": "foley",
+      "samples": 39264,
+      "loop": false,
+      "mp3": {
+        "peak": 0.412572,
+        "rmsDb": -19.38,
+        "seam": 3.9e-05,
+        "sha256": "2ae956d458a3e1e8577397a016b6fca3686e6dc556883ec8320b9ccc0c7aa738",
+        "pcmSha256": "0ff0d136a666371fb65546a59cbdbf1f0bd6bf044cf816674805663b15f610fe"
+      },
+      "ogg": {
+        "peak": 0.434918,
+        "rmsDb": -18.95,
+        "seam": 1.5e-05,
+        "sha256": "52e8580ef0aa01e3222075ec279c75f0f962a60abcb6f409ea190c244fb8f6b4",
+        "pcmSha256": "d907be4aa24d3d3824349f6aed2e1b71eb56c8fb287b0b819933632136ec0f68"
+      }
+    },
+    {
+      "id": "explosion-l",
+      "family": "foley",
+      "samples": 69408,
+      "loop": false,
+      "mp3": {
+        "peak": 0.687592,
+        "rmsDb": -17.48,
+        "seam": 0.007793,
+        "sha256": "4fb669da532ffd73c6eb401a78d589ce394972cd6557eb354a692edc667d2e9d",
+        "pcmSha256": "d5a518cfecb28ebfab3511f150106fb63aa305e3374eb4bdafa4f2c4dc3f1f53"
+      },
+      "ogg": {
+        "peak": 0.719061,
+        "rmsDb": -17.02,
+        "seam": 0.000439,
+        "sha256": "387ddddde74d2f67ba185049ffea1d98306da242b3d427fd9128f11da897943c",
+        "pcmSha256": "d2930d06e31a24da912534a522bd7c4c9ede6d2207aba22f0948761425966714"
+      }
+    },
+    {
+      "id": "explosion-m",
+      "family": "foley",
+      "samples": 48864,
+      "loop": false,
+      "mp3": {
+        "peak": 0.694716,
+        "rmsDb": -18.16,
+        "seam": 0.030759,
+        "sha256": "a7d4c3b148295fa33799332c525cc249f55e89558c34a1d356e01c9630830ee4",
+        "pcmSha256": "331dd72ae3deb659218a8b5b40a8024a7661301a09967fb1af20a95968ae9e1a"
+      },
+      "ogg": {
+        "peak": 0.731355,
+        "rmsDb": -17.73,
+        "seam": 0.002375,
+        "sha256": "ce29bdbc0b065d65d26b115d2ed3846c879f920ccefd6a9f307e71b96db7d2f0",
+        "pcmSha256": "74f5cb5a625ff793f3f2a2ba2276e898092ce9f7b8d37bbe1e880a4d94cb1c08"
+      }
+    },
+    {
+      "id": "explosion-s",
+      "family": "foley",
+      "samples": 33696,
+      "loop": false,
+      "mp3": {
+        "peak": 0.664517,
+        "rmsDb": -18.94,
+        "seam": 0.006581,
+        "sha256": "1f6a5456eb1b041c41a36222f9f294e4eaecf4dc807e0dd980b7dacb28c585f3",
+        "pcmSha256": "7347e844ddf22dd39439b90c964d2fdf4e6a11306a5845b7b97de0e3028ad9e0"
+      },
+      "ogg": {
+        "peak": 0.649345,
+        "rmsDb": -18.53,
+        "seam": 0.000353,
+        "sha256": "009b30b1d87f0be3e5edca0d6261d6454b2f8fd2ba09e4437be2b344cd576a28",
+        "pcmSha256": "0d86445f7626707f2d46c699b93d46d0abf8b31f1044c83521d4348ca076b87a"
+      }
+    },
+    {
+      "id": "gong",
+      "family": "foley",
+      "samples": 170592,
+      "loop": false,
+      "mp3": {
+        "peak": 0.611741,
+        "rmsDb": -20.42,
+        "seam": 0.003599,
+        "sha256": "38733efe03f6ed1a0ee01864b2dc1f1cea0e217f16571467dc93c67087aeb608",
+        "pcmSha256": "43d65f0fac4aa06afbc807a123f246dedf4c6a17cc6ee0677c828de551c5c4fd"
+      },
+      "ogg": {
+        "peak": 0.637091,
+        "rmsDb": -19.99,
+        "seam": 0.002252,
+        "sha256": "6d1150b0abc280fca5252529c5e5d9d1e774f3ca5bddf879d6ba33bc8ec119fe",
+        "pcmSha256": "d3efeb4d4d1a84bf03d7600e78b0880ed7daab3e07e389eb051d43553a2bef12"
+      }
+    },
+    {
+      "id": "hanko",
+      "family": "foley",
+      "samples": 23904,
+      "loop": false,
+      "mp3": {
+        "peak": 0.70489,
+        "rmsDb": -18.77,
+        "seam": 0.00594,
+        "sha256": "8979f85de1c13c988656389591e137b43d47860bb2c84f5e77d0cfa1e50dad53",
+        "pcmSha256": "077a241a292c4bbc9f2ca118f4f76fbefecd160d18e90e0785b903ad01879975"
+      },
+      "ogg": {
+        "peak": 0.738353,
+        "rmsDb": -18.4,
+        "seam": 0.00049,
+        "sha256": "39cb42a3c61f84bdb086c93eefd8549113366d560c5dd3ab1a064a3ed211343c",
+        "pcmSha256": "d6571ecf88b35a5bdea2ef1f58b7bdf8bb734a5da9512c0faae0d5483447c471"
+      }
+    },
+    {
+      "id": "impact",
+      "family": "foley",
+      "samples": 14880,
+      "loop": false,
+      "mp3": {
+        "peak": 0.541058,
+        "rmsDb": -18.36,
+        "seam": 0.010575,
+        "sha256": "53712ea6fd80d86be6a4f7cd9b86f5b9a67221b0e62de11d857d448a1c678798",
+        "pcmSha256": "37dfa550a9795ad321475efafe6c7b9497d46b3958a3c6fdc7af163fdb0c7b48"
+      },
+      "ogg": {
+        "peak": 0.586355,
+        "rmsDb": -17.91,
+        "seam": 0.000113,
+        "sha256": "871cf467bf74273dc54c3161747119ce8041cebdb996db6a077d73cf0e32f333",
+        "pcmSha256": "72963f81b8c1f10df788f7fe675be9ffdc3393f2fe9c341722c786d59d1c17ce"
+      }
+    },
+    {
+      "id": "jump",
+      "family": "foley",
+      "samples": 17376,
+      "loop": false,
+      "mp3": {
+        "peak": 0.424799,
+        "rmsDb": -19.78,
+        "seam": 0.000744,
+        "sha256": "68bedfe2d948d953321f9f0042add35d3e1fa1fddd59b5df7acff5c14e0f1611",
+        "pcmSha256": "d330866ec9d83af9dff4fb7942298df34632aa90e2ce0468030667a8e7fa024c"
+      },
+      "ogg": {
+        "peak": 0.444471,
+        "rmsDb": -19.33,
+        "seam": 1.3e-05,
+        "sha256": "35945c6055c113eab457a3f1af108ef153fd8c7c328edd27dc05fe06b7b0fa1f",
+        "pcmSha256": "cc781612a5ae8cf8a40efc228842fa2b96aafe454fced076e7193ca32cda749e"
+      }
+    },
+    {
+      "id": "kiran",
+      "family": "foley",
+      "samples": 49152,
+      "loop": false,
+      "mp3": {
+        "peak": 0.433674,
+        "rmsDb": -19.71,
+        "seam": 5.3e-05,
+        "sha256": "bb4b9a4cc714f25ab1f89a550711855a7e0e2b9306aa76ef8270b94c79a20ea6",
+        "pcmSha256": "1a6dae0b47ffcd81a5dc0cc6d6cc53a7848892a1ef1e6191be83e33b32a97960"
+      },
+      "ogg": {
+        "peak": 0.462261,
+        "rmsDb": -19.23,
+        "seam": 8e-06,
+        "sha256": "48803f65a3b65937204c2df66e41be1ca40ae7c3e878c974808667dbf1732087",
+        "pcmSha256": "e9d0bace0bf8c5d65f8f559147819bb143dc3a4e040f521ed486c44619b1ea61"
+      }
+    },
+    {
+      "id": "land",
+      "family": "foley",
+      "samples": 16416,
+      "loop": false,
+      "mp3": {
+        "peak": 0.46887,
+        "rmsDb": -19.83,
+        "seam": 0.002901,
+        "sha256": "c23ee9281a84103b67f20a5320c8e9610411178c3f06119cc7ca0ed499de99d2",
+        "pcmSha256": "d5f8f5645cd76fb4e0ef2f5cc930b6069a562dcab9b5f26837499ddd2b34ab94"
+      },
+      "ogg": {
+        "peak": 0.488286,
+        "rmsDb": -19.37,
+        "seam": 0.000127,
+        "sha256": "08f6890b52db48d93a58eb0571d956a849c6dde6bacfa377ae3cb95927c016ab",
+        "pcmSha256": "d2f1dbcba44416649efc4e196e335589c2a8f8147d64a7761c0a351c7d30d5c4"
+      }
+    },
+    {
+      "id": "omamori-break",
+      "family": "foley",
+      "samples": 42816,
+      "loop": false,
+      "mp3": {
+        "peak": 0.572668,
+        "rmsDb": -19.44,
+        "seam": 0.005733,
+        "sha256": "5f5a319a0a5882982742c1b4d493b70147a10672a25700859729bd20e95fafac",
+        "pcmSha256": "cda24529a4c2150018c9b39d11ad1b5372e6324af291e994d994258005435667"
+      },
+      "ogg": {
+        "peak": 0.569083,
+        "rmsDb": -18.98,
+        "seam": 1.4e-05,
+        "sha256": "209a3542cd48f6334020509516bf2f1325941de15ff64719bf24a0e084f27720",
+        "pcmSha256": "92cb11ec1c1dec965c3b06032cfaab3362c1c8b39890a285ff369fd6b367d2c7"
+      }
+    },
+    {
+      "id": "scroll",
+      "family": "foley",
+      "samples": 28416,
+      "loop": false,
+      "mp3": {
+        "peak": 0.401544,
+        "rmsDb": -21.64,
+        "seam": 9.3e-05,
+        "sha256": "67667f7aa08412c8913011d584bec2a2a1289e8eb6568bcd614fdab2399a8190",
+        "pcmSha256": "3ecaff808e07baed0175a917b3fbd4bbb4a7aa28c6c633c6a3c3a725e7bc91df"
+      },
+      "ogg": {
+        "peak": 0.414372,
+        "rmsDb": -21.17,
+        "seam": 3.9e-05,
+        "sha256": "5531d785281a6371f5bc55c8388af7b6cb10190842a5bf2429b27efcf598bd07",
+        "pcmSha256": "b7465476cf5e4a020822d9699d5ed6c11df2a1ae057710fd465b44b1a051b12c"
+      }
+    },
+    {
+      "id": "splash",
+      "family": "foley",
+      "samples": 64128,
+      "loop": false,
+      "mp3": {
+        "peak": 0.667771,
+        "rmsDb": -18.51,
+        "seam": 0.00014,
+        "sha256": "5c2497ff676e8c1d67e2c1010df87c01099a208e70fdc1345a9713cdc2f3e1f1",
+        "pcmSha256": "9318e2f9797c568daaf4e182af709cc87bd5105e5bfcdcb2c5c1bf181672bf92"
+      },
+      "ogg": {
+        "peak": 0.747901,
+        "rmsDb": -18.09,
+        "seam": 0.000281,
+        "sha256": "3939602863ce47738cbea049ac5e2e715463e8d4d1e92920380620adfa897232",
+        "pcmSha256": "ef7ecdda3f0c001354aeeaffd7c154ba9690a596ebe747b0818a85f30a425afe"
+      }
+    },
+    {
+      "id": "step-01",
+      "family": "foley",
+      "samples": 7008,
+      "loop": false,
+      "mp3": {
+        "peak": 0.322125,
+        "rmsDb": -23.65,
+        "seam": 0.001926,
+        "sha256": "1009ae38c63507ad776b7e7b6378a96d42459278546833edcd9822f83239221d",
+        "pcmSha256": "4c88c4f967c00fd677fc80ce1f9b52c1cac72835116f5dc0e74933ac27333051"
+      },
+      "ogg": {
+        "peak": 0.341853,
+        "rmsDb": -23.21,
+        "seam": 0.00358,
+        "sha256": "8cacaae35552785bed3dedbcb65e1822f706803d4db65e9c82f055864dabbe43",
+        "pcmSha256": "be356bef35e58de8af17ee7c0729d58b0f504e4863e089bae5505139a7a7ec05"
+      }
+    },
+    {
+      "id": "step-02",
+      "family": "foley",
+      "samples": 7008,
+      "loop": false,
+      "mp3": {
+        "peak": 0.463034,
+        "rmsDb": -23.74,
+        "seam": 0.004986,
+        "sha256": "ddffe414249856d454082dc0a28e578f53195ec490c511c5fd6badae874736cc",
+        "pcmSha256": "fe067a4133f053880ffe8dd8f8c6f58710b39f2f3daa8aa27ae51cc39c7cd2dc"
+      },
+      "ogg": {
+        "peak": 0.487094,
+        "rmsDb": -23.31,
+        "seam": 0.00251,
+        "sha256": "816d142b9ea1b6d3013298ad0b60aa7de844be22cab40b4a555486c1c2e88174",
+        "pcmSha256": "6f71c53e303eed2017484a1d1ea55ec421be88e31680f5f6c933b5a1ad44a4fa"
+      }
+    },
+    {
+      "id": "taiko",
+      "family": "foley",
+      "samples": 39072,
+      "loop": false,
+      "mp3": {
+        "peak": 0.628003,
+        "rmsDb": -19.2,
+        "seam": 0.00014,
+        "sha256": "3143823e2e608cee4758eb16cc00c0f27be0e58a0b7389c6d8728297ad22ba55",
+        "pcmSha256": "34b7efde6b49502f593830045fd29ad02ed8133214ca5c8e6c72e09552cc6190"
+      },
+      "ogg": {
+        "peak": 0.662128,
+        "rmsDb": -18.81,
+        "seam": 0.008216,
+        "sha256": "57cdb727470a965d99c3c967197aacc12aa2931a9df4f9993745b024a8eb3525",
+        "pcmSha256": "d05cd185ec02f9834ee8c79c7b733d9b653d84e84c365186f9d78302560eba4b"
+      }
+    },
+    {
+      "id": "ui-click",
+      "family": "foley",
+      "samples": 9024,
+      "loop": false,
+      "mp3": {
+        "peak": 0.470342,
+        "rmsDb": -21.93,
+        "seam": 0.00864,
+        "sha256": "f916fcfa93cbd2f5dac2f186731cc133dc9db9b7b3e8f798bffe2705b711333f",
+        "pcmSha256": "702951d5a104c43999b68583991c349b873fb6cb7a84f9e82b3826d83f8bd5f8"
+      },
+      "ogg": {
+        "peak": 0.498121,
+        "rmsDb": -21.53,
+        "seam": 0.000679,
+        "sha256": "331b9a6ea264d5b48bd0269e94e00c8df4d2625e94dbca68bdbe47c0df9115c2",
+        "pcmSha256": "0f56582296b53c1801d05474dfdaf2f7e4c6456b6981998c8b37c54c5a59ef3d"
+      }
+    },
+    {
+      "id": "bengal_attack",
+      "family": "cats",
+      "samples": 25440,
+      "loop": false,
+      "mp3": {
+        "peak": 0.468329,
+        "rmsDb": -18.62,
+        "seam": 6.9e-05,
+        "sha256": "9c156c3e0fe3a93e1fe0d0612c5fd8dafae77544706dbb3af36dc2804f50adfa",
+        "pcmSha256": "16ca907c6ab60acc23cc472c99181c9353953d03d6daefe2f1b7576ee28b057a"
+      },
+      "ogg": {
+        "peak": 0.519672,
+        "rmsDb": -18.2,
+        "seam": 0.000155,
+        "sha256": "538777cdc566b7fda4fa05c2bbe03522cb87775f6e0a3150c9d23c604f121c2e",
+        "pcmSha256": "0a895f185817a30e589fee2714cac8dba2ecd0afe87bd72b9d5a94860d9f526f"
+      }
+    },
+    {
+      "id": "bengal_defeat",
+      "family": "cats",
+      "samples": 48384,
+      "loop": false,
+      "mp3": {
+        "peak": 0.512145,
+        "rmsDb": -18.65,
+        "seam": 4.8e-05,
+        "sha256": "780a8f8f1ffffda5c9c25309ca5ca20cbec735bd3db94f39b894392e00f32253",
+        "pcmSha256": "3d131e5ceee8b8b2f7970061070a15bea14871b27b40bf8a9ef8799400e56534"
+      },
+      "ogg": {
+        "peak": 0.542252,
+        "rmsDb": -18.2,
+        "seam": 8e-05,
+        "sha256": "680b8fbad798f8ae98e04cca65fab2757a053691268d4884ba2a2be34294262b",
+        "pcmSha256": "6387a747e4b2ce21996019b310f713c5b24543f4b0f3a9f0c87414cc03e494fa"
+      }
+    },
+    {
+      "id": "bengal_hurt",
+      "family": "cats",
+      "samples": 22848,
+      "loop": false,
+      "mp3": {
+        "peak": 0.499482,
+        "rmsDb": -18.65,
+        "seam": 2e-05,
+        "sha256": "5ce829da1e708b32fd133892793b7f4330b8b38ae54f03126087025294f7eefc",
+        "pcmSha256": "5330d7e818b8d1e6ca726111cd9523f24023d23c4063d81cccdd7e8e15c3b3d5"
+      },
+      "ogg": {
+        "peak": 0.543734,
+        "rmsDb": -18.18,
+        "seam": 9e-06,
+        "sha256": "4cf677b13ca335c32200e0e4406e7b7831e35ca0d18dd052ef1b990e28cd706f",
+        "pcmSha256": "ae413f670b170c8774d0b3d209cbb6d19cd08d1465083a454afc6959d1186fbc"
+      }
+    },
+    {
+      "id": "bengal_victory",
+      "family": "cats",
+      "samples": 41760,
+      "loop": false,
+      "mp3": {
+        "peak": 0.498815,
+        "rmsDb": -18.6,
+        "seam": 9.4e-05,
+        "sha256": "7036f33e6cba1892ed18ae747d3a37eefb62d87dcde53bf948917b3eca8e048e",
+        "pcmSha256": "6c0e30b260335d1727c57e5552e0e7fda7986e26930024f0a5d8fa23e0736f7e"
+      },
+      "ogg": {
+        "peak": 0.517381,
+        "rmsDb": -18.19,
+        "seam": 0.000134,
+        "sha256": "507e074cdbf52dad6d068e97e6d4d4a01b7aa33f05a153e2675003d557e53322",
+        "pcmSha256": "506976fb3f49c6c721b8d487138b2eb9cdb18d4181fd4764c37c7854d61625f2"
+      }
+    },
+    {
+      "id": "british-shorthair_attack",
+      "family": "cats",
+      "samples": 33696,
+      "loop": false,
+      "mp3": {
+        "peak": 0.467641,
+        "rmsDb": -18.6,
+        "seam": 9.4e-05,
+        "sha256": "b89191e71e6320ff3b083feccb8bcff2344cfc40f8d6633a11db95cfd7df5f43",
+        "pcmSha256": "1349efecfd311154e7cf012675aca83a9e73ba99d7eaad8a94ab691660680788"
+      },
+      "ogg": {
+        "peak": 0.512001,
+        "rmsDb": -18.16,
+        "seam": 4e-06,
+        "sha256": "eb911345791de622b7fc110b9e81c5994fddbf5eaeb9251ab30bd51b85a38ea9",
+        "pcmSha256": "23f4bf6b0cac239740d16fa1ecc8c8bcc1c77f9034f87014fdcaf20fb8f31a59"
+      }
+    },
+    {
+      "id": "british-shorthair_defeat",
+      "family": "cats",
+      "samples": 66432,
+      "loop": false,
+      "mp3": {
+        "peak": 0.51348,
+        "rmsDb": -18.64,
+        "seam": 2e-05,
+        "sha256": "81698f1c68e07edf836c2f96569755ee23b56e2d730eb424feff6a2a5095b406",
+        "pcmSha256": "48189e440d8073d1e62d2380621e4af0a5c9883374b2913982256d15b6ae5325"
+      },
+      "ogg": {
+        "peak": 0.526524,
+        "rmsDb": -18.2,
+        "seam": 0.000117,
+        "sha256": "afc8acabb34e2ff12caf2129dcf9195d40789707b93c5e04944c287541764c56",
+        "pcmSha256": "b066d96b891a415546a1278ded1005e1809d404845f0a6507465046202b46783"
+      }
+    },
+    {
+      "id": "british-shorthair_hurt",
+      "family": "cats",
+      "samples": 29952,
+      "loop": false,
+      "mp3": {
+        "peak": 0.491773,
+        "rmsDb": -18.63,
+        "seam": 0.00027,
+        "sha256": "eb093c8abe54bd1b1715bbdba3d4cbfc1925c12f5ff3eb9a70c8c5811047bd8a",
+        "pcmSha256": "285bfd0c5ca1acaaa7d52a4d039b2049e4c783edd8515b8d6d86f6c68d4b23fb"
+      },
+      "ogg": {
+        "peak": 0.521587,
+        "rmsDb": -18.17,
+        "seam": 6.2e-05,
+        "sha256": "bb2994452ea529fb10fd37b595790e183e785c052a7789766f8c45883f498dcd",
+        "pcmSha256": "1eb0a3c21d9da80700c565ffadc2b6af735e9531581cd43bb8d6d1ef32ec5c23"
+      }
+    },
+    {
+      "id": "british-shorthair_victory",
+      "family": "cats",
+      "samples": 57024,
+      "loop": false,
+      "mp3": {
+        "peak": 0.491322,
+        "rmsDb": -18.63,
+        "seam": 8.5e-05,
+        "sha256": "05c525406420592ddcf784241c9e94f6aa60b9e9665a30a9ae08e383fae990d9",
+        "pcmSha256": "ca01a17e80237e857789ac30eb0a8f6baaa7b2c711450d312c84f29407faeef9"
+      },
+      "ogg": {
+        "peak": 0.519675,
+        "rmsDb": -18.17,
+        "seam": 6e-06,
+        "sha256": "200fe9056dd1f1a4cab3df3aea25865dd1bd4e9b15dc062fa754faaf9098ef8e",
+        "pcmSha256": "c7ec4b1a9191078518434e72281eb445a1c36350df62398372ff0be7885b167b"
+      }
+    },
+    {
+      "id": "maine-coon_attack",
+      "family": "cats",
+      "samples": 31104,
+      "loop": false,
+      "mp3": {
+        "peak": 0.463031,
+        "rmsDb": -18.61,
+        "seam": 0.00011,
+        "sha256": "878dcb85196f2b07a3516720d64534bf11c565538c65049d72d3096baa1f5edf",
+        "pcmSha256": "9e41824008650081e529a6b6d341c6f63c00ab551c1ec8ae36cd8243852ff103"
+      },
+      "ogg": {
+        "peak": 0.498771,
+        "rmsDb": -18.18,
+        "seam": 0.000259,
+        "sha256": "3682b838503c7c10d47d4c8183ba0a56dddd4de67b4e0bfd981eb53bb5879d3a",
+        "pcmSha256": "d821b394fb4dd44a71e5addf5381e5d37dfb2d3bccd3a0a865d4da7f5766bc05"
+      }
+    },
+    {
+      "id": "maine-coon_defeat",
+      "family": "cats",
+      "samples": 60672,
+      "loop": false,
+      "mp3": {
+        "peak": 0.505332,
+        "rmsDb": -18.66,
+        "seam": 1.4e-05,
+        "sha256": "259ec2c96ef2dd89008234358036e1c7a896d60c5958b32e66568c1ae2d37206",
+        "pcmSha256": "cfba2b8581c0ebba7389eca5a4933b54f323f12aab1bed867ae243a61039d761"
+      },
+      "ogg": {
+        "peak": 0.535085,
+        "rmsDb": -18.25,
+        "seam": 6.7e-05,
+        "sha256": "957b61eb770bc4732e8c5fc6c50061be7c990425139105d62bb66dab1844a3b8",
+        "pcmSha256": "2e37a849b51ce9cc5e70af569d62c0af1c0674da9c61c6643f5de655adcf774b"
+      }
+    },
+    {
+      "id": "maine-coon_hurt",
+      "family": "cats",
+      "samples": 27744,
+      "loop": false,
+      "mp3": {
+        "peak": 0.511567,
+        "rmsDb": -18.67,
+        "seam": 1.2e-05,
+        "sha256": "658083dbdb513af40d9da5cda25a708400c0b5c4055e9dac4e45e2f79f4cba02",
+        "pcmSha256": "821873e861366c0323a5bdb5082494bcd5f658e6e4a518d2b1a4e0e81e9883b9"
+      },
+      "ogg": {
+        "peak": 0.535928,
+        "rmsDb": -18.2,
+        "seam": 4e-05,
+        "sha256": "ad9b4e86a885e339bf90a6b3264c6e4bab47d08065a48cf547db97c7d127fcf6",
+        "pcmSha256": "9d4f68eec917649081411e493ce5b9684b6d0c944c39ff16bcf3381348da44e5"
+      }
+    },
+    {
+      "id": "maine-coon_victory",
+      "family": "cats",
+      "samples": 52224,
+      "loop": false,
+      "mp3": {
+        "peak": 0.485146,
+        "rmsDb": -18.63,
+        "seam": 0.000133,
+        "sha256": "2a1a8bb0a836f037138ff1f0bd8ceff5b4d13a53875e293cb86a6d4b31880293",
+        "pcmSha256": "b00bacdd1b42eb9c5959747f2ddcc2f18d03033a9fd0092a5f70b117f0a391d6"
+      },
+      "ogg": {
+        "peak": 0.510266,
+        "rmsDb": -18.21,
+        "seam": 6.4e-05,
+        "sha256": "f163c452ef129c6ce7c7e1ea400dae38fcd4cdab0927afbb27b98c28dd629eb0",
+        "pcmSha256": "6c7f3f10a9c8beb61ac2f23f59c68f9180b1d1ebd0005c6fdc2c66bfc26c386f"
+      }
+    },
+    {
+      "id": "oriental_attack",
+      "family": "cats",
+      "samples": 25920,
+      "loop": false,
+      "mp3": {
+        "peak": 0.476172,
+        "rmsDb": -18.58,
+        "seam": 0.000255,
+        "sha256": "d0fb5c6fefb9eed48850a3dce5b6b81e657847c7a581b3b0c1af11774c727dd8",
+        "pcmSha256": "19382e75c4e66a747dd64f15fc90dbd4d1a0e749a4fda5e3c9c7265f0965e37c"
+      },
+      "ogg": {
+        "peak": 0.516178,
+        "rmsDb": -18.19,
+        "seam": 4e-06,
+        "sha256": "84a0034906ab29bafe243d16199ae4f48a06971d04b37ab03ad3f4f07d3f725d",
+        "pcmSha256": "7269db101b077733475f7081fc585bbf2d70fd28887e88458ac86c631742092e"
+      }
+    },
+    {
+      "id": "oriental_defeat",
+      "family": "cats",
+      "samples": 49344,
+      "loop": false,
+      "mp3": {
+        "peak": 0.5458,
+        "rmsDb": -18.6,
+        "seam": 6.3e-05,
+        "sha256": "071ab69df757e24925b584f285e04f9703f25bea16787b9716013de054189f59",
+        "pcmSha256": "2eb1e35a2f989baa8c60676be2b583e049f50023b3fe027ca30a6d4f88c86dc7"
+      },
+      "ogg": {
+        "peak": 0.554637,
+        "rmsDb": -18.16,
+        "seam": 9.2e-05,
+        "sha256": "c37034d9b6aa98c319d749e15a677e4bcadc3abc402c105c004e2a55951e910b",
+        "pcmSha256": "b12763b9728a8cce9de171f6b0f4f9d857872a3194ce2a45982ed4892131492c"
+      }
+    },
+    {
+      "id": "oriental_hurt",
+      "family": "cats",
+      "samples": 23232,
+      "loop": false,
+      "mp3": {
+        "peak": 0.490401,
+        "rmsDb": -18.56,
+        "seam": 3e-06,
+        "sha256": "1f887489e8c70c49e6627fcbe4e5257f8ca90b1a2d79e16f64653087dd5fa8b8",
+        "pcmSha256": "7d8ecfbb29d179ad264bf93756d1fbb3aef96ab7c4dccb9ac58ea7a928fd72f0"
+      },
+      "ogg": {
+        "peak": 0.512872,
+        "rmsDb": -18.17,
+        "seam": 9.5e-05,
+        "sha256": "2b83ec9bc39f0f4ea75381ac92441b29c2a43cafc2bebcbe54f656aa3f3656f5",
+        "pcmSha256": "1084a18aebd5c55870dc61b563eaf3e10f271c4d71958284f6f4c9a5e3a332f5"
+      }
+    },
+    {
+      "id": "oriental_victory",
+      "family": "cats",
+      "samples": 42624,
+      "loop": false,
+      "mp3": {
+        "peak": 0.473848,
+        "rmsDb": -18.57,
+        "seam": 5.2e-05,
+        "sha256": "7b9833058436f6586e5e942f713a9ed5b8f75d97eb9cb559c46a2aca3c7ac43e",
+        "pcmSha256": "fd4d301f294b074e452f4e72cf0b1d5486d3f8c4ef15ef09d1195f7e91480921"
+      },
+      "ogg": {
+        "peak": 0.499842,
+        "rmsDb": -18.14,
+        "seam": 2.7e-05,
+        "sha256": "1dd2856999978e1fbc26a967ce06f541dbb3eab7df7f36aa7ad555e693cd5402",
+        "pcmSha256": "66a1f6f819d870853c4fe84107f285e0c93e4f9d0a41bf00b8defb8c81574a8c"
+      }
+    },
+    {
+      "id": "persian_attack",
+      "family": "cats",
+      "samples": 29376,
+      "loop": false,
+      "mp3": {
+        "peak": 0.457638,
+        "rmsDb": -18.56,
+        "seam": 2e-05,
+        "sha256": "b086f5364a067c236dad23307cd5a83b5deee8c621c2c0421b21170797e45a80",
+        "pcmSha256": "d2224596c24c84c89d2197d7566b90ca37b1af56f50bf7de10bf1ca457e8e32d"
+      },
+      "ogg": {
+        "peak": 0.508749,
+        "rmsDb": -18.15,
+        "seam": 1.7e-05,
+        "sha256": "e371eafa9322b15ec99fd6d14ab298da360c4f2fae07850c1ca71c5f117beafa",
+        "pcmSha256": "6f506b6b47e378a50c075979a174722d2b9386697be201747cbe81dcd0c7ff72"
+      }
+    },
+    {
+      "id": "persian_defeat",
+      "family": "cats",
+      "samples": 57024,
+      "loop": false,
+      "mp3": {
+        "peak": 0.500452,
+        "rmsDb": -18.62,
+        "seam": 0.000103,
+        "sha256": "4165574f490501eebbdef3dbaaa0a32a6b3fbf633347ecbfa1acdec6c095e838",
+        "pcmSha256": "6e395d4f4b95b2e2be64f3b588b8a2167fb1515899b00c1ac4eba943cccd789d"
+      },
+      "ogg": {
+        "peak": 0.543615,
+        "rmsDb": -18.18,
+        "seam": 0.000114,
+        "sha256": "06ddeb84be0ba7fac061b947e57934564d507b904339ec9dc2ca91f5b63b3192",
+        "pcmSha256": "b06f9070edf0e7433f03fc952a5d75ddaf20e6a2278b81e35f02d7f997f581c9"
+      }
+    },
+    {
+      "id": "persian_hurt",
+      "family": "cats",
+      "samples": 26208,
+      "loop": false,
+      "mp3": {
+        "peak": 0.483634,
+        "rmsDb": -18.54,
+        "seam": 5.1e-05,
+        "sha256": "7ff9b3c7dd077c25c07bfd9e2a60ccce32c5fb5115eedc01476e0d264a611dd9",
+        "pcmSha256": "f8b727ee0106d337c0e3fce88d542f21648e787ec33cbb6719b0d1379a3ed59d"
+      },
+      "ogg": {
+        "peak": 0.507323,
+        "rmsDb": -18.12,
+        "seam": 5e-06,
+        "sha256": "2d4db46a109d4442a3d0fafeb0355f487db8d739aeb48d39bd600a3e215b3eff",
+        "pcmSha256": "e771550958b565b9b418a3bca44b7406e47a3b4bda9c90502bb63d1b759dd278"
+      }
+    },
+    {
+      "id": "persian_victory",
+      "family": "cats",
+      "samples": 49056,
+      "loop": false,
+      "mp3": {
+        "peak": 0.476448,
+        "rmsDb": -18.58,
+        "seam": 6.7e-05,
+        "sha256": "bc8002668a17f7296abaed0d46cdc555f498aca77fa01d408fdf6eaacc0867d7",
+        "pcmSha256": "623744686068c7c852da9b967cc7d3e97ffb71837e6257590bb4900ec76e983f"
+      },
+      "ogg": {
+        "peak": 0.498507,
+        "rmsDb": -18.12,
+        "seam": 2.7e-05,
+        "sha256": "39b555f848a570581b986939c5b43fc5e8dfe4738d6633a3f86aea21c1b105cf",
+        "pcmSha256": "e0ebba54dfb75f2839370c6c1b9ca3ff5580a6d8fd461e541141ab168c2ee2af"
+      }
+    },
+    {
+      "id": "ragdoll_attack",
+      "family": "cats",
+      "samples": 33312,
+      "loop": false,
+      "mp3": {
+        "peak": 0.469011,
+        "rmsDb": -18.58,
+        "seam": 3.6e-05,
+        "sha256": "41610f49262a8a9e9ea2a283079f17a3bb66d089ccd66fcabaebb17aeb64dfd0",
+        "pcmSha256": "e48a2260703d85de01dbf6acb95d0e6fc529411cd28a48ff038a4b0552fee78a"
+      },
+      "ogg": {
+        "peak": 0.503338,
+        "rmsDb": -18.14,
+        "seam": 0.000173,
+        "sha256": "74dfda2ec5b390c0635a1dca4b16f69edb791bc2fa060ea7664222f5afce0def",
+        "pcmSha256": "d41c03bf45588d819a26ce86910af3301145ef22d8b61625fbcdb0863fa93de5"
+      }
+    },
+    {
+      "id": "ragdoll_defeat",
+      "family": "cats",
+      "samples": 65568,
+      "loop": false,
+      "mp3": {
+        "peak": 0.519201,
+        "rmsDb": -18.61,
+        "seam": 3.1e-05,
+        "sha256": "59a88acad3e7beee08b2d97c0834a1b81e38fc1dc9e59f3f9584677575b2457d",
+        "pcmSha256": "9ef274f9b33ed2f22e8102e3715da64bc30fafee2883fdc2d471bf8a5470d208"
+      },
+      "ogg": {
+        "peak": 0.548371,
+        "rmsDb": -18.18,
+        "seam": 2e-06,
+        "sha256": "29a512d7eb335eab2d19e87fee0a9de2f173c0cf252cc4bca0537b32cf677fb1",
+        "pcmSha256": "e886cc237105b2f3d4ff6d0685ba6a729c844f50c960d90affd54855fb467bed"
+      }
+    },
+    {
+      "id": "ragdoll_hurt",
+      "family": "cats",
+      "samples": 29664,
+      "loop": false,
+      "mp3": {
+        "peak": 0.508378,
+        "rmsDb": -18.59,
+        "seam": 3.9e-05,
+        "sha256": "d7dd43a0591bb7d54eb22851193c260f93b25ddd2c7610072b2477d69890c8ba",
+        "pcmSha256": "746da6860b0089297e6e66b3052e3161a38d3a0e86a2d451f280d07aaf0a40e0"
+      },
+      "ogg": {
+        "peak": 0.521604,
+        "rmsDb": -18.14,
+        "seam": 2e-05,
+        "sha256": "9127b0bcbcd03414b4a2927f161dc8c09a6783cb6b624fa2a619287a566cb938",
+        "pcmSha256": "6d8e1d9da88f7ee9a0a06dec0b21b7d31606d44427f1084bf0e9dbb1c236af1f"
+      }
+    },
+    {
+      "id": "ragdoll_victory",
+      "family": "cats",
+      "samples": 56352,
+      "loop": false,
+      "mp3": {
+        "peak": 0.496738,
+        "rmsDb": -18.59,
+        "seam": 0.000125,
+        "sha256": "70d08acbe61c016b5351eb6cad7820ffc20fa9a1c3da2508cfad6050918f6b23",
+        "pcmSha256": "824f6a6729101e4a2b6fed6d77f1aa6bedda4b969c0575344646a7a609073777"
+      },
+      "ogg": {
+        "peak": 0.526596,
+        "rmsDb": -18.15,
+        "seam": 7e-05,
+        "sha256": "cd60dd2ac1511b7a17c2162dafdea8787092d52a2a913b3c4a759400ab1d5451",
+        "pcmSha256": "d10187f3c735a139fad15a2019e53b48f43247a5dc9b05fa4a9d0f2216c3efa8"
+      }
+    },
+    {
+      "id": "siamese_attack",
+      "family": "cats",
+      "samples": 26400,
+      "loop": false,
+      "mp3": {
+        "peak": 0.475756,
+        "rmsDb": -18.62,
+        "seam": 0.000206,
+        "sha256": "849f00f33d4535440caad954a981058d8c974cef1cd0a810455bb3aa1b62bac6",
+        "pcmSha256": "a35e3ceddcd88add85cb8e6ca226b0455fe807118cce41c27a739ace94f2b55e"
+      },
+      "ogg": {
+        "peak": 0.505963,
+        "rmsDb": -18.18,
+        "seam": 0.000144,
+        "sha256": "cc62c09902cedd2845bccbee31face7c3e347ee950a8c556aefb4e9680793980",
+        "pcmSha256": "97abab626669328a360a1ace84d2266c00a046f85eb9ee0835d13cf170817fba"
+      }
+    },
+    {
+      "id": "siamese_defeat",
+      "family": "cats",
+      "samples": 50400,
+      "loop": false,
+      "mp3": {
+        "peak": 0.515659,
+        "rmsDb": -18.63,
+        "seam": 5e-06,
+        "sha256": "5344d3fc9c8bef7411a4716d4a17a9ff375b8dc946f2a7b751eb3ae0f3f04b99",
+        "pcmSha256": "1bd95e677b9bc3a7d59cfab7ba042fabd5e43ab14857e5ad741806d66b4a6146"
+      },
+      "ogg": {
+        "peak": 0.534691,
+        "rmsDb": -18.22,
+        "seam": 5.4e-05,
+        "sha256": "06b36ecb03f14f093a4cdca76d15d0504bc31b74882e851bdf79a7d98858520e",
+        "pcmSha256": "92aa5c22ca703fb8a4a128ff91b6c8e36d42252dbb5b3f9dac388d221e0dcfa8"
+      }
+    },
+    {
+      "id": "siamese_hurt",
+      "family": "cats",
+      "samples": 23616,
+      "loop": false,
+      "mp3": {
+        "peak": 0.505105,
+        "rmsDb": -18.6,
+        "seam": 9e-06,
+        "sha256": "48ca412dc9a0c0b7d9cb4298ad92fb577f5dee22e854afb1b1a7c742d79fe687",
+        "pcmSha256": "26514de6e7b5e7b2e47346e9a0c83d1b9bef3ee0e74676684a72707af93f4200"
+      },
+      "ogg": {
+        "peak": 0.516605,
+        "rmsDb": -18.19,
+        "seam": 0.00024,
+        "sha256": "8f25058836bde89ce05a95001eb7909050314fa5444d04ba22355552b8eaf899",
+        "pcmSha256": "bf05f5a0eda84d5085e510c59858f78cdd4798a243b142f0f4731cf17fcbd12f"
+      }
+    },
+    {
+      "id": "siamese_victory",
+      "family": "cats",
+      "samples": 43488,
+      "loop": false,
+      "mp3": {
+        "peak": 0.493787,
+        "rmsDb": -18.62,
+        "seam": 2.8e-05,
+        "sha256": "6437882a50c4ca56ae46dde3bdb7b79eed448ec949129bee8513371e6f5a229b",
+        "pcmSha256": "91480d6871a02c47817db6b1b939a5abbe7df5fea7464835c19989e11c7a0ed2"
+      },
+      "ogg": {
+        "peak": 0.508958,
+        "rmsDb": -18.15,
+        "seam": 2.5e-05,
+        "sha256": "bbe9ee68b955d4b1c6e6395bb50ccedcdcb384a9bd2a3c669ef1b1cd6cec7fdb",
+        "pcmSha256": "d3c0f716fc9f13e779c08f8b69b63e0b5a7fdd4d530b9ef94ffdc4b4e6ab2686"
+      }
+    },
+    {
+      "id": "sphynx_attack",
+      "family": "cats",
+      "samples": 33120,
+      "loop": false,
+      "mp3": {
+        "peak": 0.48217,
+        "rmsDb": -18.57,
+        "seam": 7e-05,
+        "sha256": "789ad602d95924d312b5986ab716f145b37c8818a770d8875cde8573c444c856",
+        "pcmSha256": "4d11f34891f73f0bc04ac796bdabd79e2dce0b977073a31fd76a12f22e78c2ef"
+      },
+      "ogg": {
+        "peak": 0.508232,
+        "rmsDb": -18.12,
+        "seam": 0.000244,
+        "sha256": "597dd3d78b36ea2e2c4ef9350d25c74b42e6bfab00540995b924418c81f48e86",
+        "pcmSha256": "81527440a57cb690bdbfbe10a6b9cc8a46e13074eef57bea219ac2558e26d37a"
+      }
+    },
+    {
+      "id": "sphynx_defeat",
+      "family": "cats",
+      "samples": 65088,
+      "loop": false,
+      "mp3": {
+        "peak": 0.520297,
+        "rmsDb": -18.59,
+        "seam": 7.6e-05,
+        "sha256": "1901f5a32deb344f5c18d10842f4a68349a8b86b8eb543b56a704d1391432c7c",
+        "pcmSha256": "251b281e772a2a573e60dc74d5709f29b53709c08741d3ebda903def34b93413"
+      },
+      "ogg": {
+        "peak": 0.54863,
+        "rmsDb": -18.15,
+        "seam": 1.3e-05,
+        "sha256": "b1fe6c0fe07502d96a2930bc485250aaf674481462181ef450e8bc407dcfa554",
+        "pcmSha256": "633e54f31c124c66a629f80bf92e4382c04063011e070f72c5ff3f22b3c976bd"
+      }
+    },
+    {
+      "id": "sphynx_hurt",
+      "family": "cats",
+      "samples": 29472,
+      "loop": false,
+      "mp3": {
+        "peak": 0.467413,
+        "rmsDb": -18.55,
+        "seam": 7.2e-05,
+        "sha256": "b77796c2cd0367cb199de8d35ca2fe5c52c984927709627f347b19d51c69a4de",
+        "pcmSha256": "02ac09203de50307a9b4610de7cb07c9bcc8f5b84eea2b72e0681b8d839828e4"
+      },
+      "ogg": {
+        "peak": 0.499989,
+        "rmsDb": -18.14,
+        "seam": 0.000247,
+        "sha256": "57dc0172bbc13b1879b7659f7b946befae9fca2dd705d3468c30698870dbfbff",
+        "pcmSha256": "3ec30f320c8d55a9214424c52cae7342c3cab465c80cc9a61d5d145b33e9fc2a"
+      }
+    },
+    {
+      "id": "sphynx_victory",
+      "family": "cats",
+      "samples": 55968,
+      "loop": false,
+      "mp3": {
+        "peak": 0.487641,
+        "rmsDb": -18.57,
+        "seam": 1.5e-05,
+        "sha256": "bd2fd1fef35ecd072ab43531d41792bb875ec883a5f3bf1e153601d62f5ab35e",
+        "pcmSha256": "605fea3fa7400d31318d1b2c5000f2336583a55860e5d5b643d589f8fb3dd852"
+      },
+      "ogg": {
+        "peak": 0.518457,
+        "rmsDb": -18.14,
+        "seam": 0.000162,
+        "sha256": "b67c06d9af9cf1b493d1ce5cc2b431cf03e2318d51bf68bde572675f9e7fa1a6",
+        "pcmSha256": "032e635c80fd52b771121740d4cc2b7c123ad7c765fe75dea705da65d96c2b2b"
+      }
+    },
+    {
+      "id": "angry",
+      "family": "moshi",
+      "samples": 50880,
+      "loop": false,
+      "mp3": {
+        "peak": 0.547584,
+        "rmsDb": -18.42,
+        "seam": 1e-06,
+        "sha256": "1f749f4df09120add934f15fbb6f3b7d249e4b00017ffb640af9be257e75002b",
+        "pcmSha256": "7c12706cac80f867f886c7ffbd9b2f56c0ee4055952056bc0fd830e10d1f2693"
+      },
+      "ogg": {
+        "peak": 0.580379,
+        "rmsDb": -17.96,
+        "seam": 0.0,
+        "sha256": "cc4f1846ac6837f5f211cc96758ec61664759c7ede83bf969d72f22e85b1c45e",
+        "pcmSha256": "b710b8a075d51d4c01b9e1a424829d16f046da5e992001b1dc78e346942ae006"
+      }
+    },
+    {
+      "id": "hajime",
+      "family": "moshi",
+      "samples": 58176,
+      "loop": false,
+      "mp3": {
+        "peak": 0.586386,
+        "rmsDb": -17.58,
+        "seam": 1.3e-05,
+        "sha256": "22274aee4f3155979553b1a18794b120b338e4a6fd7edb8aadcf6e881cba3b12",
+        "pcmSha256": "df9e57264521c92a4796319c3657c5f6723e0305e0a8773d079e78b0b9269ea6"
+      },
+      "ogg": {
+        "peak": 0.615803,
+        "rmsDb": -17.13,
+        "seam": 0.00016,
+        "sha256": "fe671195f04486c7683e366a82ba0e90adedb91e89b8c9a5aba9d8c0417b8994",
+        "pcmSha256": "f3f1ee1fb10334bad7e2b9c1eee2da7b00d984d223ac17d845160c9b4614fa88"
+      }
+    },
+    {
+      "id": "meow",
+      "family": "moshi",
+      "samples": 57792,
+      "loop": false,
+      "mp3": {
+        "peak": 0.563396,
+        "rmsDb": -18.02,
+        "seam": 1e-06,
+        "sha256": "000a5de217dd92722c81246e27c98297c613a21102de20641ae4637a41ebbdf5",
+        "pcmSha256": "8f60d9f6fe6aa73995eb67bc1079f6833f77641e94fb259ddb094df4ba44b1de"
+      },
+      "ogg": {
+        "peak": 0.594131,
+        "rmsDb": -17.59,
+        "seam": 1.9e-05,
+        "sha256": "aec94350339e7f004a0ff51930bdcdb3391a6a2baa5d6a48ab5fe6402762d312",
+        "pcmSha256": "3e549828cae1d1bd66176a0a0ed5d8ac9606a0a2fe5940456e0518cce966ecd3"
+      }
+    },
+    {
+      "id": "purr",
+      "family": "moshi",
+      "samples": 153600,
+      "loop": true,
+      "mp3": {
+        "peak": 0.448607,
+        "rmsDb": -21.66,
+        "seam": 8e-06,
+        "boundaryRms": 0.122096,
+        "sha256": "b2ff7862c421c1b1f13104fb6012d699065fec4f421f28d6a62a630325996ca8",
+        "pcmSha256": "61c692c2252ae931c27bd182baf6504b6d78aaa17665aded4f1407a89a458e81"
+      },
+      "ogg": {
+        "peak": 0.479258,
+        "rmsDb": -21.21,
+        "seam": 0.001451,
+        "boundaryRms": 0.128574,
+        "sha256": "9c894ff0e57b7db8583091e9cfb7cda2ff372b4e3ebfeadda125c46ffb834944",
+        "pcmSha256": "23539fa6f373b085fafff17ffd79dcade4266ba30a028bb6fa8a671a4eac0100"
+      }
+    },
+    {
+      "id": "yawn",
+      "family": "moshi",
+      "samples": 87840,
+      "loop": false,
+      "mp3": {
+        "peak": 0.465604,
+        "rmsDb": -20.24,
+        "seam": 5e-06,
+        "sha256": "16290e516ed5de29c7e98bbd7b29b7973e695cb2d709277bce0942b2d5c69b5c",
+        "pcmSha256": "e14c5e19446e045c62a7aae4cc285ec4ae4d9ef485289f40e637cf873ece6b01"
+      },
+      "ogg": {
+        "peak": 0.492903,
+        "rmsDb": -19.8,
+        "seam": 1.2e-05,
+        "sha256": "69c221c231f42adb90a7af307985a93c8853c8387ab14b428befc167d194356c",
+        "pcmSha256": "6e1f4d6f8f2bd4958fea6db75ca24963a585ac285210308f522464ea0c520750"
+      }
+    }
+  ]
+}

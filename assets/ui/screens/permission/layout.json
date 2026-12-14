@@ -1,0 +1,49 @@
+{
+  "screen": 21,
+  "name": "Autorisation caméra",
+  "phase": 2,
+  "mockup": "mockups/21-permission.png",
+  "canvas": [
+    1280,
+    720
+  ],
+  "pixelRatio": 2,
+  "safe": [
+    48,
+    24,
+    1184,
+    672
+  ],
+  "actions": {
+    "later": [
+      710,
+      562,
+      213,
+      72
+    ],
+    "enable": [
+      934,
+      562,
+      257,
+      72
+    ]
+  },
+  "slots": {
+    "before": {
+      "rect": [
+        63,
+        240,
+        279,
+        278
+      ]
+    },
+    "after": {
+      "rect": [
+        381,
+        240,
+        279,
+        278
+      ]
+    }
+  }
+}

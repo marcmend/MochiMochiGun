@@ -1,0 +1,58 @@
+{
+  "screen": 9,
+  "name": "Les quatre arènes",
+  "phase": 4,
+  "mockup": "mockups/09-arena-full.png",
+  "canvas": [
+    1280,
+    720
+  ],
+  "pixelRatio": 2,
+  "safe": [
+    48,
+    24,
+    1184,
+    672
+  ],
+  "actions": {
+    "back": [
+      49,
+      27,
+      70,
+      70
+    ],
+    "shrine-torii": [
+      97,
+      138,
+      528,
+      210
+    ],
+    "neo-shibuya": [
+      651,
+      138,
+      528,
+      210
+    ],
+    "onsen-volcan": [
+      97,
+      359,
+      528,
+      210
+    ],
+    "moshi-salon": [
+      651,
+      359,
+      528,
+      210
+    ],
+    "select": [
+      451,
+      593,
+      378,
+      78
+    ]
+  },
+  "slots": {},
+  "locked": [],
+  "selected": "neo-shibuya"
+}

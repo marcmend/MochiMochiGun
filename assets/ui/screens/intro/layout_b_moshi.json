@@ -1,0 +1,19 @@
+{
+  "screen": 11,
+  "name": "Moshi présente le combat",
+  "phase": 1,
+  "mockup": "mockups/11b-intro-moshi.png",
+  "canvas": [
+    1280,
+    720
+  ],
+  "pixelRatio": 2,
+  "safe": [
+    48,
+    24,
+    1184,
+    672
+  ],
+  "actions": {},
+  "slots": {}
+}

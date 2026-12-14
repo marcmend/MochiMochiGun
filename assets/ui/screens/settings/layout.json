@@ -1,0 +1,65 @@
+{
+  "screen": 20,
+  "name": "Réglages",
+  "phase": 1,
+  "mockup": "mockups/20-settings.png",
+  "canvas": [
+    1280,
+    720
+  ],
+  "pixelRatio": 2,
+  "safe": [
+    48,
+    24,
+    1184,
+    672
+  ],
+  "actions": {
+    "back": [
+      49,
+      27,
+      70,
+      70
+    ],
+    "music": [
+      655,
+      180,
+      250,
+      54
+    ],
+    "effects": [
+      655,
+      244,
+      250,
+      54
+    ],
+    "vibration": [
+      887,
+      307,
+      102,
+      56
+    ],
+    "camera": [
+      887,
+      371,
+      102,
+      56
+    ],
+    "voice": [
+      887,
+      435,
+      102,
+      56
+    ],
+    "sensitivity": [
+      655,
+      500,
+      250,
+      54
+    ]
+  },
+  "slots": {},
+  "locked": [
+    "language"
+  ]
+}

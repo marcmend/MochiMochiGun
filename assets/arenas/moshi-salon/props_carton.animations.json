@@ -1,0 +1,26 @@
+{
+  "pages": [
+    {
+      "image": "props_carton.png",
+      "json": "props_carton.json",
+      "keys": [
+        "carton_01",
+        "carton_02",
+        "carton_03",
+        "carton_04"
+      ]
+    }
+  ],
+  "animations": {
+    "carton": {
+      "frames": [
+        "carton_01",
+        "carton_02",
+        "carton_03",
+        "carton_04"
+      ],
+      "fps": 6,
+      "loop": true
+    }
+  }
+}

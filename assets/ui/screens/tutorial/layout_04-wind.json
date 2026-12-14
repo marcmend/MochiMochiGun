@@ -1,0 +1,66 @@
+{
+  "screen": 24,
+  "name": "Comment jouer · Le vent",
+  "phase": 4,
+  "mockup": "mockups/24-tutorial-04-wind.png",
+  "canvas": [
+    1280,
+    720
+  ],
+  "pixelRatio": 2,
+  "safe": [
+    48,
+    24,
+    1184,
+    672
+  ],
+  "actions": {
+    "back": [
+      49,
+      27,
+      70,
+      70
+    ],
+    "next": [
+      924,
+      610,
+      285,
+      75
+    ],
+    "previous": [
+      71,
+      610,
+      275,
+      75
+    ]
+  },
+  "slots": {
+    "figure": {
+      "rect": [
+        118,
+        195,
+        480,
+        345
+      ]
+    },
+    "pagination": {
+      "rect": [
+        512,
+        619,
+        256,
+        54
+      ]
+    }
+  },
+  "page": 4,
+  "pages": 5,
+  "title": "Le vent",
+  "lines": [
+    "La carpe indique le sens du vent.",
+    "Plus elle se tend, plus le vent",
+    "dévie les tirs."
+  ],
+  "tip": "Le vent change à chaque tour.",
+  "icon": "wind",
+  "figure": "figure_04.png"
+}

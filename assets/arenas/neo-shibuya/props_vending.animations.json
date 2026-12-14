@@ -1,0 +1,26 @@
+{
+  "pages": [
+    {
+      "image": "props_vending.png",
+      "json": "props_vending.json",
+      "keys": [
+        "vending_01",
+        "vending_02",
+        "vending_03",
+        "vending_04"
+      ]
+    }
+  ],
+  "animations": {
+    "vending": {
+      "frames": [
+        "vending_01",
+        "vending_02",
+        "vending_03",
+        "vending_04"
+      ],
+      "fps": 6,
+      "loop": true
+    }
+  }
+}

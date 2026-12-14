@@ -1,0 +1,26 @@
+{
+  "pages": [
+    {
+      "image": "props_monkey.png",
+      "json": "props_monkey.json",
+      "keys": [
+        "monkey_01",
+        "monkey_02",
+        "monkey_03",
+        "monkey_04"
+      ]
+    }
+  ],
+  "animations": {
+    "monkey": {
+      "frames": [
+        "monkey_01",
+        "monkey_02",
+        "monkey_03",
+        "monkey_04"
+      ],
+      "fps": 6,
+      "loop": true
+    }
+  }
+}

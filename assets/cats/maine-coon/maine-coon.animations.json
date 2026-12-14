@@ -1,0 +1,268 @@
+{
+  "pages": [
+    {
+      "image": "maine-coon.png",
+      "json": "maine-coon.json",
+      "keys": [
+        "idle_01",
+        "idle_02",
+        "idle_03",
+        "idle_04",
+        "idle_05",
+        "idle_06",
+        "walk_01",
+        "walk_02",
+        "walk_03",
+        "walk_04",
+        "walk_05",
+        "walk_06",
+        "walk_07",
+        "walk_08",
+        "jump-start_01",
+        "jump-start_02",
+        "jump-air_01",
+        "jump-air_02",
+        "jump-land_01",
+        "jump-land_02",
+        "jump-land_03",
+        "aim_01",
+        "aim_02",
+        "shoot_01",
+        "shoot_02",
+        "shoot_03",
+        "shoot_04",
+        "hit_01",
+        "hit_02",
+        "hit_03",
+        "knockback_01",
+        "knockback_02",
+        "knockback_03",
+        "knockback_04",
+        "knockback_05",
+        "knockback_06",
+        "fall_01",
+        "fall_02",
+        "fall_03",
+        "fall_04",
+        "stuck_01",
+        "stuck_02",
+        "stuck_03",
+        "stuck_04",
+        "respawn_01",
+        "respawn_02",
+        "respawn_03",
+        "respawn_04",
+        "respawn_05",
+        "respawn_06",
+        "taunt_01",
+        "taunt_02",
+        "taunt_03",
+        "taunt_04",
+        "taunt_05",
+        "taunt_06",
+        "taunt_07",
+        "taunt_08",
+        "victory_01",
+        "victory_02",
+        "victory_03",
+        "victory_04",
+        "victory_05",
+        "victory_06",
+        "victory_07",
+        "victory_08",
+        "victory_09",
+        "victory_10",
+        "defeat_01",
+        "defeat_02",
+        "defeat_03",
+        "defeat_04",
+        "defeat_05",
+        "defeat_06",
+        "sleepy_01",
+        "sleepy_02",
+        "sleepy_03",
+        "sleepy_04",
+        "sleepy_05",
+        "sleepy_06"
+      ]
+    }
+  ],
+  "animations": {
+    "idle": {
+      "frames": [
+        "idle_01",
+        "idle_02",
+        "idle_03",
+        "idle_04",
+        "idle_05",
+        "idle_06"
+      ],
+      "fps": 8,
+      "loop": true
+    },
+    "walk": {
+      "frames": [
+        "walk_01",
+        "walk_02",
+        "walk_03",
+        "walk_04",
+        "walk_05",
+        "walk_06",
+        "walk_07",
+        "walk_08"
+      ],
+      "fps": 12,
+      "loop": true
+    },
+    "jump-start": {
+      "frames": [
+        "jump-start_01",
+        "jump-start_02"
+      ],
+      "fps": 12,
+      "loop": false
+    },
+    "jump-air": {
+      "frames": [
+        "jump-air_01",
+        "jump-air_02"
+      ],
+      "fps": 8,
+      "loop": true
+    },
+    "jump-land": {
+      "frames": [
+        "jump-land_01",
+        "jump-land_02",
+        "jump-land_03"
+      ],
+      "fps": 12,
+      "loop": false
+    },
+    "aim": {
+      "frames": [
+        "aim_01",
+        "aim_02"
+      ],
+      "fps": 4,
+      "loop": true
+    },
+    "shoot": {
+      "frames": [
+        "shoot_01",
+        "shoot_02",
+        "shoot_03",
+        "shoot_04"
+      ],
+      "fps": 16,
+      "loop": false
+    },
+    "hit": {
+      "frames": [
+        "hit_01",
+        "hit_02",
+        "hit_03"
+      ],
+      "fps": 12,
+      "loop": false
+    },
+    "knockback": {
+      "frames": [
+        "knockback_01",
+        "knockback_02",
+        "knockback_03",
+        "knockback_04",
+        "knockback_05",
+        "knockback_06"
+      ],
+      "fps": 16,
+      "loop": true
+    },
+    "fall": {
+      "frames": [
+        "fall_01",
+        "fall_02",
+        "fall_03",
+        "fall_04"
+      ],
+      "fps": 10,
+      "loop": true
+    },
+    "stuck": {
+      "frames": [
+        "stuck_01",
+        "stuck_02",
+        "stuck_03",
+        "stuck_04"
+      ],
+      "fps": 8,
+      "loop": true
+    },
+    "respawn": {
+      "frames": [
+        "respawn_01",
+        "respawn_02",
+        "respawn_03",
+        "respawn_04",
+        "respawn_05",
+        "respawn_06"
+      ],
+      "fps": 12,
+      "loop": false
+    },
+    "taunt": {
+      "frames": [
+        "taunt_01",
+        "taunt_02",
+        "taunt_03",
+        "taunt_04",
+        "taunt_05",
+        "taunt_06",
+        "taunt_07",
+        "taunt_08"
+      ],
+      "fps": 12,
+      "loop": false
+    },
+    "victory": {
+      "frames": [
+        "victory_01",
+        "victory_02",
+        "victory_03",
+        "victory_04",
+        "victory_05",
+        "victory_06",
+        "victory_07",
+        "victory_08",
+        "victory_09",
+        "victory_10"
+      ],
+      "fps": 12,
+      "loop": true
+    },
+    "defeat": {
+      "frames": [
+        "defeat_01",
+        "defeat_02",
+        "defeat_03",
+        "defeat_04",
+        "defeat_05",
+        "defeat_06"
+      ],
+      "fps": 10,
+      "loop": true
+    },
+    "sleepy": {
+      "frames": [
+        "sleepy_01",
+        "sleepy_02",
+        "sleepy_03",
+        "sleepy_04",
+        "sleepy_05",
+        "sleepy_06"
+      ],
+      "fps": 6,
+      "loop": true
+    }
+  }
+}

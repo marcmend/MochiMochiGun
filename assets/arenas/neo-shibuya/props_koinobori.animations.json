@@ -1,0 +1,26 @@
+{
+  "pages": [
+    {
+      "image": "props_koinobori.png",
+      "json": "props_koinobori.json",
+      "keys": [
+        "koinobori_01",
+        "koinobori_02",
+        "koinobori_03",
+        "koinobori_04"
+      ]
+    }
+  ],
+  "animations": {
+    "koinobori": {
+      "frames": [
+        "koinobori_01",
+        "koinobori_02",
+        "koinobori_03",
+        "koinobori_04"
+      ],
+      "fps": 6,
+      "loop": true
+    }
+  }
+}

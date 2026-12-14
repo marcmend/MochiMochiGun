@@ -1,0 +1,95 @@
+{
+  "frames": {
+    "rain_01": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 80,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 80,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 80,
+        "h": 144
+      }
+    },
+    "rain_02": {
+      "frame": {
+        "x": 80,
+        "y": 0,
+        "w": 80,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 80,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 80,
+        "h": 144
+      }
+    },
+    "rain_03": {
+      "frame": {
+        "x": 160,
+        "y": 0,
+        "w": 80,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 80,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 80,
+        "h": 144
+      }
+    },
+    "rain_04": {
+      "frame": {
+        "x": 240,
+        "y": 0,
+        "w": 80,
+        "h": 144
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 80,
+        "h": 144
+      },
+      "sourceSize": {
+        "w": 80,
+        "h": 144
+      }
+    }
+  },
+  "meta": {
+    "app": "Moshi Moshi Gun",
+    "version": "1.0",
+    "format": "RGBA8888",
+    "image": "props_rain.png",
+    "size": {
+      "w": 320,
+      "h": 144
+    },
+    "scale": "1"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "screen": 9,
+  "name": "Choix de l’arène",
+  "phase": 1,
+  "mockup": "mockups/09-arena.png",
+  "canvas": [
+    1280,
+    720
+  ],
+  "pixelRatio": 2,
+  "safe": [
+    48,
+    24,
+    1184,
+    672
+  ],
+  "actions": {
+    "back": [
+      49,
+      27,
+      70,
+      70
+    ],
+    "shrine-torii": [
+      97,
+      138,
+      528,
+      210
+    ],
+    "select": [
+      451,
+      593,
+      378,
+      78
+    ]
+  },
+  "slots": {},
+  "locked": [
+    "neo-shibuya",
+    "onsen-volcan",
+    "moshi-salon"
+  ],
+  "selected": "shrine-torii"
+}

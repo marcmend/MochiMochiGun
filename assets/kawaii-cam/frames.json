@@ -1,0 +1,58 @@
+{
+  "burst": {
+    "file": "bubble-burst.png",
+    "frameSize": [
+      768,
+      768
+    ],
+    "center": [
+      384,
+      384
+    ],
+    "maskRadius": 249
+  },
+  "round": {
+    "file": "bubble-round.png",
+    "frameSize": [
+      768,
+      768
+    ],
+    "center": [
+      384,
+      384
+    ],
+    "maskRadius": 249
+  },
+  "jagged": {
+    "file": "bubble-jagged.png",
+    "frameSize": [
+      768,
+      768
+    ],
+    "center": [
+      384,
+      384
+    ],
+    "maskRadius": 249
+  },
+  "tv": {
+    "file": "frame-tv.png",
+    "frameSize": [
+      768,
+      768
+    ],
+    "window": [
+      48,
+      151,
+      538,
+      510
+    ],
+    "radius": 57
+  },
+  "backgrounds": {
+    "rose": "bg-burst-rose.png",
+    "or": "bg-burst-or.png",
+    "rouge": "bg-burst-rouge.png",
+    "bleu": "bg-burst-bleu.png"
+  }
+}

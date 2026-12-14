@@ -1,0 +1,26 @@
+{
+  "pages": [
+    {
+      "image": "props_lantern.png",
+      "json": "props_lantern.json",
+      "keys": [
+        "lantern_01",
+        "lantern_02",
+        "lantern_03",
+        "lantern_04"
+      ]
+    }
+  ],
+  "animations": {
+    "lantern": {
+      "frames": [
+        "lantern_01",
+        "lantern_02",
+        "lantern_03",
+        "lantern_04"
+      ],
+      "fps": 6,
+      "loop": true
+    }
+  }
+}

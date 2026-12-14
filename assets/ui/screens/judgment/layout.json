@@ -1,0 +1,25 @@
+{
+  "screen": 14,
+  "name": "Jugement de Moshi",
+  "phase": 1,
+  "mockup": "mockups/14-judgment.png",
+  "canvas": [
+    1280,
+    720
+  ],
+  "pixelRatio": 2,
+  "safe": [
+    48,
+    24,
+    1184,
+    672
+  ],
+  "actions": {},
+  "slots": {},
+  "judgment": "neko-punch",
+  "anchor": [
+    640,
+    415
+  ],
+  "unroll": "horizontal"
+}

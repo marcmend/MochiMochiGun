@@ -1,0 +1,26 @@
+{
+  "pages": [
+    {
+      "image": "reaction_shock.png",
+      "json": "reaction_shock.json",
+      "keys": [
+        "shock_01",
+        "shock_02",
+        "shock_03",
+        "shock_04"
+      ]
+    }
+  ],
+  "animations": {
+    "shock": {
+      "frames": [
+        "shock_01",
+        "shock_02",
+        "shock_03",
+        "shock_04"
+      ],
+      "fps": 10,
+      "loop": true
+    }
+  }
+}

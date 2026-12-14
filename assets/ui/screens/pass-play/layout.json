@@ -1,0 +1,77 @@
+{
+  "screen": 8,
+  "name": "Pass & Play",
+  "phase": 1,
+  "mockup": "mockups/08-pass-play.png",
+  "canvas": [
+    1280,
+    720
+  ],
+  "pixelRatio": 2,
+  "safe": [
+    48,
+    24,
+    1184,
+    672
+  ],
+  "actions": {
+    "back": [
+      49,
+      27,
+      70,
+      70
+    ],
+    "cat-maine-coon": [
+      597,
+      154,
+      136,
+      136
+    ],
+    "cat-siamese": [
+      750,
+      154,
+      136,
+      136
+    ],
+    "cat-oriental": [
+      903,
+      154,
+      136,
+      136
+    ],
+    "cat-bengal": [
+      1056,
+      154,
+      136,
+      136
+    ],
+    "accept": [
+      686,
+      590,
+      437,
+      80
+    ]
+  },
+  "slots": {
+    "art": {
+      "rect": [
+        61,
+        109,
+        462,
+        462
+      ],
+      "cat": "maine-coon"
+    },
+    "japanese-name": {
+      "rect": [
+        147,
+        511,
+        300,
+        100
+      ]
+    }
+  },
+  "selected": "maine-coon",
+  "player": 1,
+  "duplicatesAllowed": true
+}

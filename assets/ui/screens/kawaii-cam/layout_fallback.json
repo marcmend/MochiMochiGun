@@ -1,0 +1,39 @@
+{
+  "screen": 18,
+  "name": "Réaction sans caméra",
+  "phase": 2,
+  "mockup": "mockups/18-kawaii-cam-fallback.png",
+  "canvas": [
+    1280,
+    720
+  ],
+  "pixelRatio": 2,
+  "safe": [
+    48,
+    24,
+    1184,
+    672
+  ],
+  "actions": {
+    "camera": [
+      1169,
+      94,
+      60,
+      60
+    ]
+  },
+  "slots": {
+    "reaction": {
+      "rect": [
+        350,
+        118,
+        462,
+        462
+      ],
+      "maskRadius": 149,
+      "angle": 8
+    }
+  },
+  "mode": "cat",
+  "durationMs": 2000
+}

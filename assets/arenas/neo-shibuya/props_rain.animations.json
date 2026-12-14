@@ -1,0 +1,26 @@
+{
+  "pages": [
+    {
+      "image": "props_rain.png",
+      "json": "props_rain.json",
+      "keys": [
+        "rain_01",
+        "rain_02",
+        "rain_03",
+        "rain_04"
+      ]
+    }
+  ],
+  "animations": {
+    "rain": {
+      "frames": [
+        "rain_01",
+        "rain_02",
+        "rain_03",
+        "rain_04"
+      ],
+      "fps": 6,
+      "loop": true
+    }
+  }
+}

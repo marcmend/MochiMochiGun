@@ -1,0 +1,30 @@
+{
+  "pages": [
+    {
+      "image": "moshi_roll.png",
+      "json": "moshi_roll.json",
+      "keys": [
+        "roll_01",
+        "roll_02",
+        "roll_03",
+        "roll_04",
+        "roll_05",
+        "roll_06"
+      ]
+    }
+  ],
+  "animations": {
+    "roll": {
+      "frames": [
+        "roll_01",
+        "roll_02",
+        "roll_03",
+        "roll_04",
+        "roll_05",
+        "roll_06"
+      ],
+      "fps": 12,
+      "loop": true
+    }
+  }
+}

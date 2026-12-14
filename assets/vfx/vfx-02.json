@@ -1,0 +1,615 @@
+{
+  "frames": {
+    "explosion-m_03": {
+      "frame": {
+        "x": 1686,
+        "y": 352,
+        "w": 342,
+        "h": 327
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 13,
+        "y": 33,
+        "w": 342,
+        "h": 327
+      },
+      "sourceSize": {
+        "w": 384,
+        "h": 384
+      }
+    },
+    "explosion-m_04": {
+      "frame": {
+        "x": 1686,
+        "y": 683,
+        "w": 342,
+        "h": 327
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 13,
+        "y": 33,
+        "w": 342,
+        "h": 327
+      },
+      "sourceSize": {
+        "w": 384,
+        "h": 384
+      }
+    },
+    "explosion-m_06": {
+      "frame": {
+        "x": 1686,
+        "y": 1014,
+        "w": 341,
+        "h": 332
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 19,
+        "y": 26,
+        "w": 341,
+        "h": 332
+      },
+      "sourceSize": {
+        "w": 384,
+        "h": 384
+      }
+    },
+    "explosion-m_07": {
+      "frame": {
+        "x": 1686,
+        "y": 2,
+        "w": 346,
+        "h": 346
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 17,
+        "y": 13,
+        "w": 346,
+        "h": 346
+      },
+      "sourceSize": {
+        "w": 384,
+        "h": 384
+      }
+    },
+    "explosion-l_06": {
+      "frame": {
+        "x": 1366,
+        "y": 1450,
+        "w": 446,
+        "h": 443
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 29,
+        "y": 35,
+        "w": 446,
+        "h": 443
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "explosion-l_07": {
+      "frame": {
+        "x": 2,
+        "y": 1450,
+        "w": 453,
+        "h": 443
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 26,
+        "y": 35,
+        "w": 453,
+        "h": 443
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "explosion-l_09": {
+      "frame": {
+        "x": 459,
+        "y": 1450,
+        "w": 450,
+        "h": 399
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 30,
+        "y": 60,
+        "w": 450,
+        "h": 399
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "explosion-l_10": {
+      "frame": {
+        "x": 913,
+        "y": 1450,
+        "w": 449,
+        "h": 392
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 31,
+        "y": 58,
+        "w": 449,
+        "h": 392
+      },
+      "sourceSize": {
+        "w": 512,
+        "h": 512
+      }
+    },
+    "muzzle-normal_01": {
+      "frame": {
+        "x": 1827,
+        "y": 1942,
+        "w": 102,
+        "h": 91
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 18,
+        "y": 20,
+        "w": 102,
+        "h": 91
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      }
+    },
+    "muzzle-normal_03": {
+      "frame": {
+        "x": 1933,
+        "y": 1942,
+        "w": 101,
+        "h": 99
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 19,
+        "y": 17,
+        "w": 101,
+        "h": 99
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      }
+    },
+    "muzzle-laser_01": {
+      "frame": {
+        "x": 1718,
+        "y": 1942,
+        "w": 105,
+        "h": 91
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 17,
+        "y": 20,
+        "w": 105,
+        "h": 91
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      }
+    },
+    "muzzle-laser_02": {
+      "frame": {
+        "x": 1609,
+        "y": 1942,
+        "w": 105,
+        "h": 96
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 17,
+        "y": 18,
+        "w": 105,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      }
+    },
+    "muzzle-wool_01": {
+      "frame": {
+        "x": 148,
+        "y": 1897,
+        "w": 87,
+        "h": 91
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 18,
+        "y": 20,
+        "w": 87,
+        "h": 91
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      }
+    },
+    "muzzle-sonic_01": {
+      "frame": {
+        "x": 239,
+        "y": 1897,
+        "w": 82,
+        "h": 91
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 23,
+        "y": 20,
+        "w": 82,
+        "h": 91
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      }
+    },
+    "dust-puff_05": {
+      "frame": {
+        "x": 1251,
+        "y": 1974,
+        "w": 110,
+        "h": 65
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 9,
+        "y": 41,
+        "w": 110,
+        "h": 65
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      }
+    },
+    "dust-puff_06": {
+      "frame": {
+        "x": 1686,
+        "y": 1350,
+        "w": 116,
+        "h": 45
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 6,
+        "y": 49,
+        "w": 116,
+        "h": 45
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      }
+    },
+    "laser-beam_04": {
+      "frame": {
+        "x": 1365,
+        "y": 1897,
+        "w": 64,
+        "h": 32
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 32
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 32
+      }
+    },
+    "water-splash_01": {
+      "frame": {
+        "x": 1816,
+        "y": 1837,
+        "w": 230,
+        "h": 101
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 77,
+        "y": 252,
+        "w": 230,
+        "h": 101
+      },
+      "sourceSize": {
+        "w": 384,
+        "h": 384
+      }
+    },
+    "water-splash_07": {
+      "frame": {
+        "x": 913,
+        "y": 1846,
+        "w": 334,
+        "h": 198
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 25,
+        "y": 153,
+        "w": 334,
+        "h": 198
+      },
+      "sourceSize": {
+        "w": 384,
+        "h": 384
+      }
+    },
+    "ring-out-star_03": {
+      "frame": {
+        "x": 325,
+        "y": 1897,
+        "w": 79,
+        "h": 90
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 25,
+        "y": 19,
+        "w": 79,
+        "h": 90
+      },
+      "sourceSize": {
+        "w": 128,
+        "h": 128
+      }
+    },
+    "furie-aura-3_01": {
+      "frame": {
+        "x": 1816,
+        "y": 1350,
+        "w": 218,
+        "h": 241
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 18,
+        "y": 2,
+        "w": 218,
+        "h": 241
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "furie-aura-3_06": {
+      "frame": {
+        "x": 1816,
+        "y": 1595,
+        "w": 213,
+        "h": 238
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 16,
+        "y": 5,
+        "w": 213,
+        "h": 238
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "speed-lines_03": {
+      "frame": {
+        "x": 2,
+        "y": 2,
+        "w": 1680,
+        "h": 720
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1680,
+        "h": 720
+      },
+      "sourceSize": {
+        "w": 1680,
+        "h": 720
+      }
+    },
+    "vignette-slowmo_01": {
+      "frame": {
+        "x": 2,
+        "y": 726,
+        "w": 1680,
+        "h": 720
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1680,
+        "h": 720
+      },
+      "sourceSize": {
+        "w": 1680,
+        "h": 720
+      }
+    },
+    "crate-bento-idle_01": {
+      "frame": {
+        "x": 1365,
+        "y": 1942,
+        "w": 118,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 21,
+        "y": 45,
+        "w": 118,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 160
+      }
+    },
+    "crate-bento-idle_02": {
+      "frame": {
+        "x": 1487,
+        "y": 1942,
+        "w": 118,
+        "h": 99
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 21,
+        "y": 40,
+        "w": 118,
+        "h": 99
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 160
+      }
+    },
+    "crate-bento-open_03": {
+      "frame": {
+        "x": 1251,
+        "y": 1846,
+        "w": 110,
+        "h": 124
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 22,
+        "y": 19,
+        "w": 110,
+        "h": 124
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 160
+      }
+    },
+    "crate-bento-parachute_01": {
+      "frame": {
+        "x": 2,
+        "y": 1897,
+        "w": 142,
+        "h": 143
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 9,
+        "y": 9,
+        "w": 142,
+        "h": 143
+      },
+      "sourceSize": {
+        "w": 160,
+        "h": 160
+      }
+    },
+    "respawn-halo_04": {
+      "frame": {
+        "x": 459,
+        "y": 1853,
+        "w": 215,
+        "h": 192
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 19,
+        "y": 8,
+        "w": 215,
+        "h": 192
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "respawn-halo_05": {
+      "frame": {
+        "x": 678,
+        "y": 1853,
+        "w": 212,
+        "h": 192
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 22,
+        "y": 23,
+        "w": 212,
+        "h": 192
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    }
+  },
+  "meta": {
+    "app": "Moshi Moshi Gun",
+    "version": "1.0",
+    "format": "RGBA8888",
+    "image": "vfx-02.png",
+    "size": {
+      "w": 2048,
+      "h": 2048
+    },
+    "scale": "1"
+  }
+}

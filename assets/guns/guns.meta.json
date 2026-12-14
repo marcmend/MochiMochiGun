@@ -1,0 +1,562 @@
+{
+  "bazooka-pelote": {
+    "grip": [
+      60,
+      70
+    ],
+    "muzzle": [
+      239,
+      54
+    ],
+    "origin": [
+      60,
+      70
+    ],
+    "frameSize": [
+      256,
+      128
+    ],
+    "hitbox": {
+      "x": 128,
+      "y": 55,
+      "r": 42
+    },
+    "displayScale": 0.182
+  },
+  "bazooka-pelote_ultimate": {
+    "grip": [
+      120,
+      140
+    ],
+    "muzzle": [
+      482,
+      114
+    ],
+    "origin": [
+      120,
+      140
+    ],
+    "frameSize": [
+      512,
+      256
+    ],
+    "hitbox": {
+      "x": 256,
+      "y": 110,
+      "r": 84
+    },
+    "displayScale": 0.206
+  },
+  "sniper-laser": {
+    "grip": [
+      60,
+      70
+    ],
+    "muzzle": [
+      242,
+      52
+    ],
+    "origin": [
+      60,
+      70
+    ],
+    "frameSize": [
+      256,
+      128
+    ],
+    "hitbox": {
+      "x": 128,
+      "y": 55,
+      "r": 42
+    },
+    "displayScale": 0.182
+  },
+  "sniper-laser_ultimate": {
+    "grip": [
+      120,
+      140
+    ],
+    "muzzle": [
+      484,
+      104
+    ],
+    "origin": [
+      120,
+      140
+    ],
+    "frameSize": [
+      512,
+      256
+    ],
+    "hitbox": {
+      "x": 256,
+      "y": 110,
+      "r": 84
+    },
+    "displayScale": 0.206
+  },
+  "canon-sonique": {
+    "grip": [
+      60,
+      70
+    ],
+    "muzzle": [
+      238,
+      58
+    ],
+    "origin": [
+      60,
+      70
+    ],
+    "frameSize": [
+      256,
+      128
+    ],
+    "hitbox": {
+      "x": 128,
+      "y": 55,
+      "r": 42
+    },
+    "displayScale": 0.182
+  },
+  "canon-sonique_ultimate": {
+    "grip": [
+      120,
+      140
+    ],
+    "muzzle": [
+      476,
+      116
+    ],
+    "origin": [
+      120,
+      140
+    ],
+    "frameSize": [
+      512,
+      256
+    ],
+    "hitbox": {
+      "x": 256,
+      "y": 110,
+      "r": 84
+    },
+    "displayScale": 0.206
+  },
+  "smg-griffes": {
+    "grip": [
+      60,
+      70
+    ],
+    "muzzle": [
+      242,
+      52
+    ],
+    "origin": [
+      60,
+      70
+    ],
+    "frameSize": [
+      256,
+      128
+    ],
+    "hitbox": {
+      "x": 128,
+      "y": 55,
+      "r": 42
+    },
+    "displayScale": 0.182
+  },
+  "smg-griffes_ultimate": {
+    "grip": [
+      108,
+      168
+    ],
+    "muzzle": [
+      468,
+      74
+    ],
+    "origin": [
+      108,
+      168
+    ],
+    "frameSize": [
+      512,
+      256
+    ],
+    "hitbox": {
+      "x": 256,
+      "y": 110,
+      "r": 84
+    },
+    "displayScale": 0.206,
+    "secondaryMuzzle": [
+      410,
+      138
+    ]
+  },
+  "lance-grenades-croquettes": {
+    "grip": [
+      60,
+      70
+    ],
+    "muzzle": [
+      240,
+      53
+    ],
+    "origin": [
+      60,
+      70
+    ],
+    "frameSize": [
+      256,
+      128
+    ],
+    "hitbox": {
+      "x": 128,
+      "y": 55,
+      "r": 42
+    },
+    "displayScale": 0.182
+  },
+  "lance-grenades-croquettes_ultimate": {
+    "grip": [
+      120,
+      140
+    ],
+    "muzzle": [
+      490,
+      110
+    ],
+    "origin": [
+      120,
+      140
+    ],
+    "frameSize": [
+      512,
+      256
+    ],
+    "hitbox": {
+      "x": 256,
+      "y": 110,
+      "r": 84
+    },
+    "displayScale": 0.206
+  },
+  "pistolets-paillettes": {
+    "grip": [
+      55,
+      81
+    ],
+    "muzzle": [
+      245,
+      38
+    ],
+    "origin": [
+      55,
+      81
+    ],
+    "frameSize": [
+      256,
+      128
+    ],
+    "hitbox": {
+      "x": 128,
+      "y": 55,
+      "r": 42
+    },
+    "displayScale": 0.182,
+    "secondaryMuzzle": [
+      197,
+      65
+    ]
+  },
+  "pistolets-paillettes_ultimate": {
+    "grip": [
+      120,
+      140
+    ],
+    "muzzle": [
+      482,
+      102
+    ],
+    "origin": [
+      120,
+      140
+    ],
+    "frameSize": [
+      512,
+      256
+    ],
+    "hitbox": {
+      "x": 256,
+      "y": 110,
+      "r": 84
+    },
+    "displayScale": 0.206
+  },
+  "fusil-plumeau": {
+    "grip": [
+      60,
+      70
+    ],
+    "muzzle": [
+      248,
+      55
+    ],
+    "origin": [
+      60,
+      70
+    ],
+    "frameSize": [
+      256,
+      128
+    ],
+    "hitbox": {
+      "x": 128,
+      "y": 55,
+      "r": 42
+    },
+    "displayScale": 0.182
+  },
+  "fusil-plumeau_ultimate": {
+    "grip": [
+      120,
+      140
+    ],
+    "muzzle": [
+      498,
+      118
+    ],
+    "origin": [
+      120,
+      140
+    ],
+    "frameSize": [
+      512,
+      256
+    ],
+    "hitbox": {
+      "x": 256,
+      "y": 110,
+      "r": 84
+    },
+    "displayScale": 0.206
+  },
+  "blaster-ankh": {
+    "grip": [
+      60,
+      70
+    ],
+    "muzzle": [
+      241,
+      54
+    ],
+    "origin": [
+      60,
+      70
+    ],
+    "frameSize": [
+      256,
+      128
+    ],
+    "hitbox": {
+      "x": 128,
+      "y": 55,
+      "r": 42
+    },
+    "displayScale": 0.182
+  },
+  "blaster-ankh_ultimate": {
+    "grip": [
+      120,
+      140
+    ],
+    "muzzle": [
+      482,
+      108
+    ],
+    "origin": [
+      120,
+      140
+    ],
+    "frameSize": [
+      512,
+      256
+    ],
+    "hitbox": {
+      "x": 256,
+      "y": 110,
+      "r": 84
+    },
+    "displayScale": 0.206
+  },
+  "kunai-gun": {
+    "grip": [
+      60,
+      70
+    ],
+    "muzzle": [
+      246,
+      52
+    ],
+    "origin": [
+      60,
+      70
+    ],
+    "frameSize": [
+      256,
+      128
+    ],
+    "hitbox": {
+      "x": 128,
+      "y": 55,
+      "r": 42
+    },
+    "displayScale": 0.182
+  },
+  "lance-daruma": {
+    "grip": [
+      60,
+      70
+    ],
+    "muzzle": [
+      237,
+      53
+    ],
+    "origin": [
+      60,
+      70
+    ],
+    "frameSize": [
+      256,
+      128
+    ],
+    "hitbox": {
+      "x": 128,
+      "y": 55,
+      "r": 42
+    },
+    "displayScale": 0.182
+  },
+  "canon-tengu": {
+    "grip": [
+      60,
+      70
+    ],
+    "muzzle": [
+      243,
+      59
+    ],
+    "origin": [
+      60,
+      70
+    ],
+    "frameSize": [
+      256,
+      128
+    ],
+    "hitbox": {
+      "x": 128,
+      "y": 55,
+      "r": 42
+    },
+    "displayScale": 0.182
+  },
+  "mochi-blaster": {
+    "grip": [
+      60,
+      70
+    ],
+    "muzzle": [
+      242,
+      57
+    ],
+    "origin": [
+      60,
+      70
+    ],
+    "frameSize": [
+      256,
+      128
+    ],
+    "hitbox": {
+      "x": 128,
+      "y": 55,
+      "r": 42
+    },
+    "displayScale": 0.182
+  },
+  "shotgun-shuriken": {
+    "grip": [
+      60,
+      70
+    ],
+    "muzzle": [
+      239,
+      55
+    ],
+    "origin": [
+      60,
+      70
+    ],
+    "frameSize": [
+      256,
+      128
+    ],
+    "hitbox": {
+      "x": 128,
+      "y": 55,
+      "r": 42
+    },
+    "displayScale": 0.182
+  },
+  "tanuki-launcher": {
+    "grip": [
+      60,
+      70
+    ],
+    "muzzle": [
+      237,
+      54
+    ],
+    "origin": [
+      60,
+      70
+    ],
+    "frameSize": [
+      256,
+      128
+    ],
+    "hitbox": {
+      "x": 128,
+      "y": 55,
+      "r": 42
+    },
+    "displayScale": 0.182
+  },
+  "grappin-gun": {
+    "grip": [
+      60,
+      70
+    ],
+    "muzzle": [
+      246,
+      55
+    ],
+    "origin": [
+      60,
+      70
+    ],
+    "frameSize": [
+      256,
+      128
+    ],
+    "hitbox": {
+      "x": 128,
+      "y": 55,
+      "r": 42
+    },
+    "displayScale": 0.182
+  }
+}

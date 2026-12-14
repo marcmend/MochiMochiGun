@@ -1,0 +1,81 @@
+{
+  "camera": {
+    "type": "orthographic",
+    "position": [
+      0,
+      0,
+      20
+    ],
+    "target": [
+      0,
+      0,
+      0
+    ],
+    "height": 7.2,
+    "width": [
+      12.8,
+      16.8
+    ]
+  },
+  "parallax": {
+    "sky": 0,
+    "bg_far": 0.09,
+    "bg_mid": 0.23
+  },
+  "moshi": {
+    "node": "MOSHI_SPOT",
+    "scale": 0.82
+  },
+  "layers3d": [
+    "sky",
+    "bg_far",
+    "scene.glb"
+  ],
+  "layers2d": [
+    "sky",
+    "bg_far",
+    "bg_mid"
+  ],
+  "props": {
+    "lantern": {
+      "anchor": [
+        96,
+        0
+      ]
+    },
+    "flag": {
+      "anchor": [
+        30,
+        286
+      ]
+    },
+    "koinobori": {
+      "anchor": [
+        36,
+        245
+      ]
+    },
+    "neon-cat": {
+      "anchor": [
+        128,
+        218
+      ]
+    },
+    "vending": {
+      "anchor": [
+        89,
+        277
+      ]
+    },
+    "rain": {
+      "anchor": [
+        40,
+        136
+      ]
+    }
+  },
+  "water": {
+    "repeatX": 512,
+    "worldY": 1040
+  }
+}

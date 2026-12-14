@@ -1,0 +1,26 @@
+{
+  "pages": [
+    {
+      "image": "water.png",
+      "json": "water.json",
+      "keys": [
+        "water_01",
+        "water_02",
+        "water_03",
+        "water_04"
+      ]
+    }
+  ],
+  "animations": {
+    "water": {
+      "frames": [
+        "water_01",
+        "water_02",
+        "water_03",
+        "water_04"
+      ],
+      "fps": 8,
+      "loop": true
+    }
+  }
+}

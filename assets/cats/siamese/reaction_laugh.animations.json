@@ -1,0 +1,26 @@
+{
+  "pages": [
+    {
+      "image": "reaction_laugh.png",
+      "json": "reaction_laugh.json",
+      "keys": [
+        "laugh_01",
+        "laugh_02",
+        "laugh_03",
+        "laugh_04"
+      ]
+    }
+  ],
+  "animations": {
+    "laugh": {
+      "frames": [
+        "laugh_01",
+        "laugh_02",
+        "laugh_03",
+        "laugh_04"
+      ],
+      "fps": 10,
+      "loop": true
+    }
+  }
+}

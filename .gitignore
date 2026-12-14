@@ -1,0 +1,33 @@
+node_modules
+dist
+.DS_Store
+.cache
+# Copies générées par `npm run sync-art` depuis assets/ (la source versionnée)
+public/assets/manifest.json
+public/assets/arenas/
+public/assets/cats/
+public/assets/fonts/
+public/assets/guns/
+public/assets/kawaii-cam/
+public/assets/moshi/
+public/assets/projectiles/
+public/assets/ui/
+public/assets/vfx/
+# Copie générée par scripts/mediapipe-assets.mjs depuis node_modules
+public/mediapipe/wasm/
+
+# Journaux, secrets et certificats locaux
+*.log
+npm-debug.log*
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+.vite-ssl/
+.claude/settings.local.json
+Thumbs.db
+# Livrable autonome trop lourd pour GitHub (> 50 Mo)
+sources/livraisons/atelier-moshi.html

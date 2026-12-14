@@ -1,0 +1,602 @@
+{
+  "hachimaki": {
+    "file": "hachimaki.png",
+    "name": "Hachimaki",
+    "attach": "head",
+    "anchor": [
+      64,
+      64
+    ],
+    "cats": {
+      "maine-coon": {
+        "offset": [
+          0,
+          -25
+        ],
+        "scale": 0.917,
+        "angle": 0
+      },
+      "siamese": {
+        "offset": [
+          0,
+          -25
+        ],
+        "scale": 0.917,
+        "angle": 0
+      },
+      "oriental": {
+        "offset": [
+          0,
+          -25
+        ],
+        "scale": 0.917,
+        "angle": 0
+      },
+      "bengal": {
+        "offset": [
+          0,
+          -25
+        ],
+        "scale": 0.917,
+        "angle": 0
+      },
+      "british-shorthair": {
+        "offset": [
+          0,
+          -25
+        ],
+        "scale": 0.917,
+        "angle": 0
+      },
+      "persian": {
+        "offset": [
+          0,
+          -25
+        ],
+        "scale": 0.917,
+        "angle": 0
+      },
+      "ragdoll": {
+        "offset": [
+          0,
+          -25
+        ],
+        "scale": 0.917,
+        "angle": 0
+      },
+      "sphynx": {
+        "offset": [
+          0,
+          -25
+        ],
+        "scale": 0.917,
+        "angle": 0
+      }
+    }
+  },
+  "kitsune-mask": {
+    "file": "kitsune-mask.png",
+    "name": "Masque kitsune",
+    "attach": "head",
+    "anchor": [
+      64,
+      64
+    ],
+    "cats": {
+      "maine-coon": {
+        "offset": [
+          -34,
+          -31
+        ],
+        "scale": 0.526,
+        "angle": -18
+      },
+      "siamese": {
+        "offset": [
+          -34,
+          -31
+        ],
+        "scale": 0.526,
+        "angle": -18
+      },
+      "oriental": {
+        "offset": [
+          -34,
+          -31
+        ],
+        "scale": 0.526,
+        "angle": -18
+      },
+      "bengal": {
+        "offset": [
+          -34,
+          -31
+        ],
+        "scale": 0.526,
+        "angle": -18
+      },
+      "british-shorthair": {
+        "offset": [
+          -34,
+          -31
+        ],
+        "scale": 0.526,
+        "angle": -18
+      },
+      "persian": {
+        "offset": [
+          -34,
+          -31
+        ],
+        "scale": 0.526,
+        "angle": -18
+      },
+      "ragdoll": {
+        "offset": [
+          -34,
+          -31
+        ],
+        "scale": 0.526,
+        "angle": -18
+      },
+      "sphynx": {
+        "offset": [
+          -34,
+          -31
+        ],
+        "scale": 0.526,
+        "angle": -18
+      }
+    }
+  },
+  "bell": {
+    "file": "bell.png",
+    "name": "Clochette",
+    "attach": "head",
+    "anchor": [
+      64,
+      64
+    ],
+    "cats": {
+      "maine-coon": {
+        "offset": [
+          6,
+          45
+        ],
+        "scale": 0.36,
+        "angle": 0
+      },
+      "siamese": {
+        "offset": [
+          6,
+          45
+        ],
+        "scale": 0.36,
+        "angle": 0
+      },
+      "oriental": {
+        "offset": [
+          6,
+          45
+        ],
+        "scale": 0.36,
+        "angle": 0
+      },
+      "bengal": {
+        "offset": [
+          6,
+          45
+        ],
+        "scale": 0.36,
+        "angle": 0
+      },
+      "british-shorthair": {
+        "offset": [
+          6,
+          50
+        ],
+        "scale": 0.36,
+        "angle": 0
+      },
+      "persian": {
+        "offset": [
+          6,
+          45
+        ],
+        "scale": 0.36,
+        "angle": 0
+      },
+      "ragdoll": {
+        "offset": [
+          6,
+          45
+        ],
+        "scale": 0.36,
+        "angle": 0
+      },
+      "sphynx": {
+        "offset": [
+          6,
+          45
+        ],
+        "scale": 0.36,
+        "angle": 0
+      }
+    }
+  },
+  "sakura-flower": {
+    "file": "sakura-flower.png",
+    "name": "Fleur de cerisier",
+    "attach": "head",
+    "anchor": [
+      64,
+      64
+    ],
+    "cats": {
+      "maine-coon": {
+        "offset": [
+          -37,
+          -26
+        ],
+        "scale": 0.428,
+        "angle": -16
+      },
+      "siamese": {
+        "offset": [
+          -37,
+          -26
+        ],
+        "scale": 0.428,
+        "angle": -16
+      },
+      "oriental": {
+        "offset": [
+          -37,
+          -26
+        ],
+        "scale": 0.428,
+        "angle": -16
+      },
+      "bengal": {
+        "offset": [
+          -37,
+          -26
+        ],
+        "scale": 0.428,
+        "angle": -16
+      },
+      "british-shorthair": {
+        "offset": [
+          -37,
+          -26
+        ],
+        "scale": 0.428,
+        "angle": -16
+      },
+      "persian": {
+        "offset": [
+          -37,
+          -26
+        ],
+        "scale": 0.428,
+        "angle": -16
+      },
+      "ragdoll": {
+        "offset": [
+          -37,
+          -26
+        ],
+        "scale": 0.428,
+        "angle": -16
+      },
+      "sphynx": {
+        "offset": [
+          -37,
+          -26
+        ],
+        "scale": 0.428,
+        "angle": -16
+      }
+    }
+  },
+  "festival-band": {
+    "file": "festival-band.png",
+    "name": "Bandeau de festival",
+    "attach": "head",
+    "anchor": [
+      64,
+      64
+    ],
+    "cats": {
+      "maine-coon": {
+        "offset": [
+          0,
+          -27
+        ],
+        "scale": 0.948,
+        "angle": -4
+      },
+      "siamese": {
+        "offset": [
+          0,
+          -25
+        ],
+        "scale": 0.948,
+        "angle": -4
+      },
+      "oriental": {
+        "offset": [
+          0,
+          -25
+        ],
+        "scale": 0.948,
+        "angle": -4
+      },
+      "bengal": {
+        "offset": [
+          0,
+          -25
+        ],
+        "scale": 0.948,
+        "angle": -4
+      },
+      "british-shorthair": {
+        "offset": [
+          0,
+          -25
+        ],
+        "scale": 0.948,
+        "angle": -4
+      },
+      "persian": {
+        "offset": [
+          0,
+          -25
+        ],
+        "scale": 0.948,
+        "angle": -4
+      },
+      "ragdoll": {
+        "offset": [
+          0,
+          -25
+        ],
+        "scale": 0.948,
+        "angle": -4
+      },
+      "sphynx": {
+        "offset": [
+          0,
+          -25
+        ],
+        "scale": 0.948,
+        "angle": -4
+      }
+    }
+  },
+  "sunglasses": {
+    "file": "sunglasses.png",
+    "name": "Lunettes de soleil",
+    "attach": "head",
+    "anchor": [
+      64,
+      64
+    ],
+    "cats": {
+      "maine-coon": {
+        "offset": [
+          7,
+          0
+        ],
+        "scale": 0.797,
+        "angle": 1
+      },
+      "siamese": {
+        "offset": [
+          7,
+          0
+        ],
+        "scale": 0.797,
+        "angle": 1
+      },
+      "oriental": {
+        "offset": [
+          7,
+          0
+        ],
+        "scale": 0.815,
+        "angle": 1
+      },
+      "bengal": {
+        "offset": [
+          7,
+          0
+        ],
+        "scale": 0.797,
+        "angle": 1
+      },
+      "british-shorthair": {
+        "offset": [
+          7,
+          0
+        ],
+        "scale": 0.893,
+        "angle": 1
+      },
+      "persian": {
+        "offset": [
+          7,
+          0
+        ],
+        "scale": 0.797,
+        "angle": 1
+      },
+      "ragdoll": {
+        "offset": [
+          7,
+          0
+        ],
+        "scale": 0.797,
+        "angle": 1
+      },
+      "sphynx": {
+        "offset": [
+          7,
+          0
+        ],
+        "scale": 0.797,
+        "angle": 1
+      }
+    }
+  },
+  "straw-hat": {
+    "file": "straw-hat.png",
+    "name": "Chapeau de paille",
+    "attach": "head",
+    "anchor": [
+      64,
+      64
+    ],
+    "cats": {
+      "maine-coon": {
+        "offset": [
+          0,
+          -49
+        ],
+        "scale": 1.22,
+        "angle": -7
+      },
+      "siamese": {
+        "offset": [
+          0,
+          -49
+        ],
+        "scale": 1.22,
+        "angle": -7
+      },
+      "oriental": {
+        "offset": [
+          0,
+          -49
+        ],
+        "scale": 1.22,
+        "angle": -7
+      },
+      "bengal": {
+        "offset": [
+          0,
+          -49
+        ],
+        "scale": 1.22,
+        "angle": -7
+      },
+      "british-shorthair": {
+        "offset": [
+          0,
+          -49
+        ],
+        "scale": 1.22,
+        "angle": -7
+      },
+      "persian": {
+        "offset": [
+          0,
+          -61
+        ],
+        "scale": 1.22,
+        "angle": -7
+      },
+      "ragdoll": {
+        "offset": [
+          0,
+          -49
+        ],
+        "scale": 1.22,
+        "angle": -7
+      },
+      "sphynx": {
+        "offset": [
+          0,
+          -49
+        ],
+        "scale": 1.22,
+        "angle": -7
+      }
+    }
+  },
+  "crown": {
+    "file": "crown.png",
+    "name": "Couronne",
+    "attach": "head",
+    "anchor": [
+      64,
+      64
+    ],
+    "cats": {
+      "maine-coon": {
+        "offset": [
+          3,
+          -50
+        ],
+        "scale": 0.633,
+        "angle": 8
+      },
+      "siamese": {
+        "offset": [
+          3,
+          -50
+        ],
+        "scale": 0.633,
+        "angle": 8
+      },
+      "oriental": {
+        "offset": [
+          3,
+          -50
+        ],
+        "scale": 0.633,
+        "angle": 8
+      },
+      "bengal": {
+        "offset": [
+          3,
+          -50
+        ],
+        "scale": 0.633,
+        "angle": 8
+      },
+      "british-shorthair": {
+        "offset": [
+          3,
+          -50
+        ],
+        "scale": 0.633,
+        "angle": 8
+      },
+      "persian": {
+        "offset": [
+          3,
+          -53
+        ],
+        "scale": 0.714,
+        "angle": 8
+      },
+      "ragdoll": {
+        "offset": [
+          3,
+          -50
+        ],
+        "scale": 0.633,
+        "angle": 8
+      },
+      "sphynx": {
+        "offset": [
+          3,
+          -50
+        ],
+        "scale": 0.633,
+        "angle": 8
+      }
+    }
+  }
+}

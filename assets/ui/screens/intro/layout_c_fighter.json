@@ -1,0 +1,54 @@
+{
+  "screen": 11,
+  "name": "Présentation de Taiga",
+  "phase": 1,
+  "mockup": "mockups/11c-intro-fighter.png",
+  "canvas": [
+    1280,
+    720
+  ],
+  "pixelRatio": 2,
+  "safe": [
+    48,
+    24,
+    1184,
+    672
+  ],
+  "actions": {},
+  "slots": {
+    "player-color": {
+      "rect": [
+        0,
+        0,
+        669,
+        720
+      ],
+      "color": "#E63A2E"
+    },
+    "fighter": {
+      "rect": [
+        11,
+        57,
+        594,
+        594
+      ]
+    },
+    "name_jp": {
+      "rect": [
+        654,
+        181,
+        523,
+        174
+      ]
+    },
+    "nickname": {
+      "rect": [
+        690,
+        544,
+        383,
+        82
+      ]
+    }
+  },
+  "fighter": "maine-coon"
+}

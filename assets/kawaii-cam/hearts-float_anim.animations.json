@@ -1,0 +1,26 @@
+{
+  "pages": [
+    {
+      "image": "hearts-float_anim.png",
+      "json": "hearts-float_anim.json",
+      "keys": [
+        "hearts-float_01",
+        "hearts-float_02",
+        "hearts-float_03",
+        "hearts-float_04"
+      ]
+    }
+  ],
+  "animations": {
+    "hearts-float": {
+      "frames": [
+        "hearts-float_01",
+        "hearts-float_02",
+        "hearts-float_03",
+        "hearts-float_04"
+      ],
+      "fps": 10,
+      "loop": true
+    }
+  }
+}

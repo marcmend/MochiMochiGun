@@ -1,0 +1,107 @@
+/* Kawaii Cam + chat vocal : overlays DOM au-dessus du canvas (z-index < 50 = sous l'overlay portrait). */
+
+.kc-bubble {
+  position: fixed;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.3) rotate(-10deg);
+  transition: opacity 0.18s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), left 0.3s cubic-bezier(0.34, 1.4, 0.64, 1),
+    top 0.3s cubic-bezier(0.34, 1.4, 0.64, 1), width 0.3s cubic-bezier(0.34, 1.4, 0.64, 1), height 0.3s cubic-bezier(0.34, 1.4, 0.64, 1);
+  filter: drop-shadow(0 6px 0 rgba(27, 27, 47, 0.55));
+}
+.kc-bubble canvas { width: 100%; height: 100%; display: block; }
+.kc-bubble.kc-on { opacity: 1; transform: scale(1) rotate(-3deg); }
+.kc-bubble.kc-on.kc-shake { animation: kc-shake 0.16s linear infinite; }
+@keyframes kc-shake {
+  0% { transform: scale(1) rotate(-5deg) translate(0, 0); }
+  25% { transform: scale(1.02) rotate(-1deg) translate(3px, -2px); }
+  50% { transform: scale(1) rotate(-6deg) translate(-3px, 2px); }
+  75% { transform: scale(1.02) rotate(-2deg) translate(2px, 3px); }
+  100% { transform: scale(1) rotate(-5deg) translate(0, 0); }
+}
+
+/* Boutons caméra / micro */
+.kc-ctl {
+  position: fixed;
+  z-index: 31;
+  padding: 0;
+  border: 0;
+  background: transparent center / contain no-repeat;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  display: none;
+}
+.kc-ctl.kc-show { display: block; }
+.kc-ctl img { width: 100%; height: 100%; display: block; pointer-events: none; }
+.kc-ctl .kc-ico { position: absolute; left: 22%; top: 20%; width: 56%; height: 56%; }
+.kc-ctl:active { transform: translateY(2px) scale(0.96); }
+.kc-ctl.kc-busy { opacity: 0.6; }
+.kc-ctl .kc-lbl {
+  position: absolute; left: 50%; top: 100%; transform: translateX(-50%);
+  white-space: nowrap; font: 700 11px 'M PLUS Rounded 1c', sans-serif; color: #1B1B2F;
+  background: #F5EBDCee; border: 2px solid #1B1B2F; border-radius: 8px; padding: 0 5px; margin-top: 1px;
+  pointer-events: none;
+}
+.kc-ctl.kc-speaking::after {
+  content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 4px solid #F2C14E;
+  animation: kc-pulse 0.5s ease-in-out infinite alternate; pointer-events: none;
+}
+@keyframes kc-pulse { from { opacity: 0.4; transform: scale(0.95); } to { opacity: 1; transform: scale(1.06); } }
+
+/* Qui parle ? (en combat) */
+.kc-talk {
+  position: fixed; z-index: 30; pointer-events: none; display: flex; flex-direction: column; align-items: flex-end; gap: 4px;
+}
+.kc-chip {
+  font: 700 13px 'M PLUS Rounded 1c', sans-serif; color: #FFF8EC; background: #1B1B2Fdd;
+  border: 3px solid var(--c, #F2C14E); border-radius: 14px; padding: 1px 9px 1px 6px; white-space: nowrap;
+  animation: kc-pulse 0.5s ease-in-out infinite alternate;
+}
+
+/* Écran 21 : autorisation caméra et micro */
+.kc-perm {
+  position: fixed; inset: 0; z-index: 45; display: flex; align-items: center; justify-content: center; gap: 2.2vw;
+  padding: max(10px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left));
+  box-sizing: border-box;
+  background: radial-gradient(circle at 30% 35%, #3B3A7A, #262552 55%, #1B1B2F);
+  color: #1B1B2F; font-family: 'M PLUS Rounded 1c', sans-serif; touch-action: manipulation;
+}
+.kc-perm-left { display: flex; flex-direction: column; align-items: center; width: min(52vw, 640px); }
+.kc-perm-title { height: min(17vh, 110px); width: auto; }
+.kc-perm-art { position: relative; width: 100%; }
+.kc-perm-art img { width: 100%; height: auto; display: block; border: 5px solid #1B1B2F; border-radius: 16px; box-sizing: border-box; box-shadow: 0 6px 0 #11112a; }
+.kc-perm-tag {
+  position: absolute; bottom: -12px; font: 400 clamp(13px, 2.4vh, 20px) 'Dela Gothic One', sans-serif; padding: 2px 14px;
+  border: 3px solid #1B1B2F; border-radius: 10px;
+}
+.kc-before { left: 18%; background: #F5EBDC; }
+.kc-after { right: 18%; background: #F2C14E; }
+.kc-perm-foot { color: #F5EBDC; font-weight: 700; font-size: clamp(12px, 2.6vh, 18px); margin: 22px 0 0; }
+.kc-perm-card {
+  width: min(38vw, 470px); max-height: 94vh; overflow: auto; box-sizing: border-box;
+  background: #F5EBDC; border: 5px solid #1B1B2F; border-radius: 18px; box-shadow: 0 8px 0 #11112a, inset 0 0 0 4px #D9A066;
+  padding: clamp(8px, 2.4vh, 20px) clamp(12px, 2vw, 24px); text-align: center;
+}
+.kc-perm-card h2 { font: 400 clamp(17px, 4vh, 28px) 'Dela Gothic One', sans-serif; margin: 0 0 4px; line-height: 1.1; }
+.kc-perm-card h2 span { font-size: 0.7em; }
+.kc-perm-card h3 { font: 400 clamp(13px, 2.8vh, 19px) 'Dela Gothic One', sans-serif; color: #A4161A; margin: 4px 0 0; }
+.kc-perm-card p { margin: 2px 0 4px; font-weight: 700; font-size: clamp(11px, 2.3vh, 15px); line-height: 1.3; }
+.kc-perm-card hr { border: 0; border-top: 3px solid #D9A066; margin: 6px 10%; }
+.kc-perm-btns { display: flex; gap: 10px; justify-content: center; margin-top: clamp(6px, 2vh, 14px); }
+.kc-btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-width: 40%; padding: 6px 12px; border: 4px solid #1B1B2F; border-radius: 14px; box-shadow: 0 5px 0 #1B1B2F;
+  font: 400 clamp(15px, 3.4vh, 22px) 'Dela Gothic One', sans-serif; cursor: pointer;
+}
+.kc-btn small { font: 700 clamp(10px, 2vh, 13px) 'M PLUS Rounded 1c', sans-serif; }
+.kc-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #1B1B2F; }
+.kc-later { background: #F7D79A; color: #1B1B2F; }
+.kc-enable { background: #E63A2E; color: #FFF8EC; }
+
+/* Message bref (caméra refusée, etc.) */
+.kc-toast {
+  position: fixed; z-index: 46; left: 50%; top: 14%; transform: translateX(-50%); pointer-events: none;
+  background: #1B1B2Fe6; color: #FFF8EC; border: 3px solid #F2C14E; border-radius: 14px; padding: 8px 16px;
+  font: 700 15px 'M PLUS Rounded 1c', sans-serif; text-align: center; max-width: 80vw;
+}

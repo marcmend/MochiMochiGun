@@ -1,0 +1,26 @@
+{
+  "pages": [
+    {
+      "image": "tears-right_anim.png",
+      "json": "tears-right_anim.json",
+      "keys": [
+        "tears-right_01",
+        "tears-right_02",
+        "tears-right_03",
+        "tears-right_04"
+      ]
+    }
+  ],
+  "animations": {
+    "tears-right": {
+      "frames": [
+        "tears-right_01",
+        "tears-right_02",
+        "tears-right_03",
+        "tears-right_04"
+      ],
+      "fps": 10,
+      "loop": true
+    }
+  }
+}

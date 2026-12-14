@@ -1,0 +1,66 @@
+{
+  "screen": 24,
+  "name": "Comment jouer · La Furie",
+  "phase": 4,
+  "mockup": "mockups/24-tutorial-02-furie.png",
+  "canvas": [
+    1280,
+    720
+  ],
+  "pixelRatio": 2,
+  "safe": [
+    48,
+    24,
+    1184,
+    672
+  ],
+  "actions": {
+    "back": [
+      49,
+      27,
+      70,
+      70
+    ],
+    "next": [
+      924,
+      610,
+      285,
+      75
+    ],
+    "previous": [
+      71,
+      610,
+      275,
+      75
+    ]
+  },
+  "slots": {
+    "figure": {
+      "rect": [
+        118,
+        195,
+        480,
+        345
+      ]
+    },
+    "pagination": {
+      "rect": [
+        512,
+        619,
+        256,
+        54
+      ]
+    }
+  },
+  "page": 2,
+  "pages": 5,
+  "title": "La Furie",
+  "lines": [
+    "Chaque coup reçu fait monter",
+    "ta Furie, jusqu’à 300 %.",
+    "Plus elle monte, plus tu voles loin."
+  ],
+  "tip": "Vise le chat qui a le plus de Furie.",
+  "icon": "furie",
+  "figure": "figure_02.png"
+}

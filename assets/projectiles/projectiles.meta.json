@@ -1,0 +1,42 @@
+{
+  "sources": {
+    "bazooka-pelote": "wool",
+    "gatling-avalanche": "avalanche",
+    "sniper-laser": "laser",
+    "railgun-miaou": "rail",
+    "canon-sonique": "sonic",
+    "mega-nyaa-boom": "mega-sonic",
+    "smg-griffes": "claw",
+    "akimbo-sauvage": "claw",
+    "kunai-gun": "kunai",
+    "lance-daruma": "daruma",
+    "canon-tengu": "gust",
+    "mochi-blaster": "mochi-white",
+    "lance-grenades-croquettes": "kibble",
+    "canon-sumo": "sumo",
+    "pistolets-paillettes": "glitter",
+    "revolver-imperial": "royal",
+    "fusil-plumeau": "feather",
+    "harpon-calin": "cuddle",
+    "blaster-ankh": "curse",
+    "canon-des-momies": "mummy",
+    "shotgun-shuriken": "shuriken",
+    "tanuki-launcher": "tanuki-idle",
+    "grappin-gun": "hook"
+  },
+  "variants": {
+    "mochi-blaster": [
+      "mochi-white",
+      "mochi-pink",
+      "mochi-matcha"
+    ]
+  },
+  "rope": {
+    "repeatX": 64,
+    "centerY": 32
+  },
+  "tanuki-launcher": {
+    "idle": "tanuki-idle",
+    "boom": "tanuki-boom"
+  }
+}

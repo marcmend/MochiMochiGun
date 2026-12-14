@@ -1,0 +1,51 @@
+{
+  "screen": 13,
+  "name": "Hissatsu disponible",
+  "phase": 1,
+  "mockup": "mockups/13-weapons-ready.png",
+  "canvas": [
+    1280,
+    720
+  ],
+  "pixelRatio": 2,
+  "safe": [
+    48,
+    24,
+    1184,
+    672
+  ],
+  "actions": {
+    "close": [
+      1157,
+      31,
+      70,
+      70
+    ],
+    "bazooka-pelote": [
+      640,
+      203,
+      546,
+      96
+    ],
+    "lance-daruma": [
+      640,
+      312,
+      546,
+      96
+    ],
+    "mochi-blaster": [
+      640,
+      421,
+      546,
+      96
+    ],
+    "hissatsu": [
+      640,
+      530,
+      546,
+      96
+    ]
+  },
+  "slots": {},
+  "sakura": 1
+}

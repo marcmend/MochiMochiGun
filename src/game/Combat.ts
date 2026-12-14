@@ -1,0 +1,413 @@
+import Phaser from 'phaser';
+import { WEAPONS, type WeaponDef } from '../config/weapons';
+import { ASSET_SCALE, GRAVITY, OUT_MARGIN, WIND_ACCEL, WORLD_H, WORLD_W } from '../config/constants';
+import type { Cat } from './Cat';
+import type { Terrain } from './Terrain';
+import type { Fx } from './Fx';
+import { evalTrickShot, TRICKSHOT, type TrickResult } from '../config/trickshots';
+import { attachFlyLoop, playFireSfx, playImpactSfx, playSfx, setRollLoop, stopFlyLoop } from '../audio/sfx';
+
+/** Recul de base (px/s) avant multiplicateurs. */
+const BASE_KNOCK = 270;
+
+export interface CombatEvents {
+  /** `damage` = PV réellement retirés (0 pour une bourrasque sans dégât). */
+  onHit(attacker: Cat, victim: Cat, damage: number): void;
+}
+
+/** Dégâts en attente d'affichage (cumul des plombs d'une même frame sur un chat). */
+interface PendingDamage {
+  cat: Cat;
+  amount: number;
+  mul: number;
+  labels: string[];
+}
+
+class Projectile {
+  private static seq = 0;
+  /** Identifiant stable (mode en ligne : suivi du projectile chez les autres joueurs). */
+  readonly id = ++Projectile.seq;
+  alive = true;
+  age = 0;
+  bounces: number;
+  rolling = false;
+  rollTime = 0;
+  trailT = 0;
+  sprite: Phaser.GameObjects.Image;
+
+  // ---- Suivi de trajectoire (bonus de difficulté) ----
+  readonly x0: number;
+  readonly y0: number;
+  /** Point le plus haut atteint (y monde minimal). */
+  minY: number;
+  /** Rebonds effectués sur le décor. */
+  bounced = 0;
+  /** Vitesse horizontale ajoutée par le vent, et déviation cumulée qui en résulte (px). */
+  windV = 0;
+  drift = 0;
+  /** Vitesse au moment de toucher le sol (armes qui roulent) ; null tant qu'en vol. */
+  landV: { vx: number; vy: number; t: number } | null = null;
+
+  constructor(
+    scene: Phaser.Scene,
+    public x: number,
+    public y: number,
+    public vx: number,
+    public vy: number,
+    readonly def: WeaponDef,
+    readonly owner: Cat,
+  ) {
+    this.bounces = def.bounces ?? 0;
+    this.x0 = x;
+    this.y0 = y;
+    this.minY = y;
+    this.sprite = scene.add.image(x, y, `proj-${def.id}`).setScale(ASSET_SCALE).setDepth(35);
+    attachFlyLoop(scene, this, def.id);
+  }
+
+  destroy() {
+    stopFlyLoop(this);
+    this.alive = false;
+    this.sprite.destroy();
+  }
+}
+
+/** Tirs, projectiles, explosions et reculs. Logique pure côté jeu (portable vers le serveur en ligne). */
+export class Combat {
+  private projectiles: Projectile[] = [];
+  private pending = 0;
+  private lockUntil = 0;
+  private time = 0;
+  private hurtQueue = new Map<Cat, PendingDamage>();
+
+  constructor(
+    private scene: Phaser.Scene,
+    private terrain: Terrain,
+    private cats: () => Cat[],
+    private fx: Fx,
+    private events: CombatEvents,
+  ) {}
+
+  /** Un tir est en cours (projectiles en vol, rafale en attente, effet instantané). */
+  get busy() {
+    return this.projectiles.length > 0 || this.pending > 0 || this.time < this.lockUntil;
+  }
+
+  /** Projectile à suivre avec la caméra. */
+  /** Mode en ligne (hôte) : projectiles en vol à afficher chez les autres joueurs [id, arme, x, y, rotation]. */
+  netProjectiles(): Array<[number, string, number, number, number]> {
+    return this.projectiles.filter((p) => p.alive).map((p) => [p.id, p.def.id, p.x, p.y, p.sprite.rotation]);
+  }
+
+  get focus(): { x: number; y: number } | null {
+    const p = this.projectiles[this.projectiles.length - 1];
+    return p ? { x: p.x, y: p.y } : null;
+  }
+
+  fire(cat: Cat, weaponId: string, power: number) {
+    const def = WEAPONS[weaponId];
+    if (!def) return;
+    cat.setGun(weaponId);
+
+    if (def.behavior === 'ray') return this.fireRay(cat, def);
+    if (def.behavior === 'cone') return this.fireCone(cat, def);
+
+    const shots = def.shots ?? 1;
+    const delay = (def.shotDelay ?? 0) * 1000;
+    for (let i = 0; i < shots; i++) {
+      this.pending++;
+      this.scene.time.delayedCall(i * delay, () => {
+        this.pending--;
+        if (!cat.alive) return;
+        const spread = (def.spread ?? 0) * (shots > 1 ? (Math.random() - 0.5) * 2 : 0);
+        const a = cat.aimAngle + spread;
+        const m = cat.muzzleWorld();
+        cat.playShoot();
+        playFireSfx(this.scene, def.id, i, m.x);
+        const v = def.speed * Phaser.Math.Clamp(power, 0.08, 1);
+        this.projectiles.push(new Projectile(this.scene, m.x, m.y, Math.cos(a) * v, Math.sin(a) * v, def, cat));
+        this.fx.muzzle(m.x, m.y, a, def.color);
+      });
+    }
+  }
+
+  update(dt: number, wind: number) {
+    this.time += dt;
+    for (const p of this.projectiles) {
+      if (!p.alive) continue;
+      p.age += dt;
+      if (p.rolling) this.updateRolling(p, dt);
+      else this.updateFlying(p, dt, wind);
+      if (p.alive) {
+        p.sprite.setPosition(p.x, p.y);
+        if (!p.rolling) p.sprite.setRotation(Math.atan2(p.vy, p.vx));
+        else p.sprite.rotation += Math.sign(p.vx) * dt * 10;
+        p.trailT += dt;
+        if (p.trailT > 0.03 && !p.rolling) {
+          p.trailT = 0;
+          this.fx.trail(p.x, p.y, p.def.color);
+        }
+      }
+    }
+    this.projectiles = this.projectiles.filter((p) => p.alive);
+    this.flushDamage();
+  }
+
+  private updateFlying(p: Projectile, dt: number, wind: number) {
+    const speed = Math.hypot(p.vx, p.vy);
+    const steps = Math.max(1, Math.ceil((speed * dt) / 5));
+    const sdt = dt / steps;
+    const r = p.def.size * 0.6;
+    for (let i = 0; i < steps && p.alive; i++) {
+      p.vy += GRAVITY * p.def.gravityScale * sdt;
+      const wa = wind * WIND_ACCEL * p.def.windScale * sdt;
+      p.vx += wa;
+      p.windV += wa;
+      p.drift += p.windV * sdt;
+      const nx = p.x + p.vx * sdt;
+      const ny = p.y + p.vy * sdt;
+
+      // Hors du monde : perdu
+      if (nx < -OUT_MARGIN * 3 || nx > WORLD_W + OUT_MARGIN * 3 || ny > WORLD_H + 200) {
+        p.destroy();
+        return;
+      }
+
+      // Contact chat
+      const hitCat = this.cats().find(
+        (c) => c.alive && !(c === p.owner && p.age < 0.3) && Math.hypot(c.cx - nx, c.cy - ny) < c.hitRadius + r,
+      );
+      if (hitCat) {
+        p.x = nx;
+        p.y = ny;
+        this.impact(p);
+        return;
+      }
+
+      // Contact terrain
+      if (this.terrain.hitsCircle(nx, ny, r)) {
+        if (p.def.behavior === 'bounce' && p.bounces > 0) {
+          const n = this.terrain.normalAt(nx, ny, r + 4);
+          const dot = p.vx * n.x + p.vy * n.y;
+          p.vx = (p.vx - 2 * dot * n.x) * 0.72;
+          p.vy = (p.vy - 2 * dot * n.y) * 0.72;
+          p.bounces--;
+          p.bounced++;
+          this.fx.onomatopoeia(p.x, p.y - 20, 'カン!', 26, '#FFFFFF');
+          playSfx(this.scene, 'bounce', { x: p.x });
+          continue; // reste à la position actuelle (hors du sol)
+        }
+        if (p.def.behavior === 'roll') {
+          p.landV = { vx: p.vx, vy: p.vy, t: p.age };
+          p.rolling = true;
+          setRollLoop(this.scene, p);
+          p.vx = Math.sign(p.vx || 1) * Math.max(Math.abs(p.vx) * 0.5, 170);
+          p.vy = 0;
+          // posé sur la surface
+          let up = 0;
+          while (up < 40 && this.terrain.isSolid(p.x, p.y - up)) up++;
+          p.y -= up;
+          return;
+        }
+        p.x = nx;
+        p.y = ny;
+        this.impact(p);
+        return;
+      }
+      p.x = nx;
+      p.y = ny;
+      if (p.y < p.minY) p.minY = p.y;
+    }
+  }
+
+  /** La Daruma roule le long du sol puis explose. */
+  private updateRolling(p: Projectile, dt: number) {
+    p.rollTime += dt;
+    const r = p.def.size * 0.6;
+    const nx = p.x + p.vx * dt;
+    let ny = p.y;
+    // mur
+    if (this.terrain.isSolid(nx + Math.sign(p.vx) * r, ny - r * 1.2) || p.rollTime > 1.8) {
+      this.impact(p);
+      return;
+    }
+    // suivre le sol
+    let up = 0;
+    while (up <= 12 && this.terrain.isSolid(nx, ny + r - up)) up++;
+    ny -= up;
+    if (!this.terrain.isSolid(nx, ny + r + 1)) {
+      // tombe un peu
+      p.vy += GRAVITY * dt;
+      ny += p.vy * dt;
+    } else {
+      p.vy = 0;
+    }
+    p.x = nx;
+    p.y = ny;
+    const hitCat = this.cats().find((c) => c.alive && Math.hypot(c.cx - p.x, c.cy - p.y) < c.hitRadius + r);
+    if (hitCat || p.y > WORLD_H) this.impact(p);
+  }
+
+  /** Mesure la trajectoire du projectile à l'impact et en déduit le bonus de difficulté. */
+  private trickShot(p: Projectile): TrickResult {
+    const v = p.landV ?? { vx: p.vx, vy: p.vy, t: p.age };
+    const r = evalTrickShot({
+      rise: Math.max(0, p.y0 - p.minY),
+      maxRise: (p.def.speed * p.def.speed) / (2 * GRAVITY * Math.max(0.05, p.def.gravityScale)),
+      dist: Math.abs(p.x - p.x0),
+      time: v.t,
+      bounces: p.bounced,
+      drift: p.drift,
+      vx: v.vx,
+      vy: v.vy,
+    });
+    return r;
+  }
+
+  private impact(p: Projectile) {
+    const d = p.def;
+    const trick = this.trickShot(p);
+    playImpactSfx(this.scene, d.id, p.x);
+    switch (d.behavior) {
+      case 'gust':
+        this.gust(p.x, p.y, d, p.owner, Math.sign(p.vx) || 1);
+        break;
+      case 'sticky':
+        this.terrain.carve(p.x, p.y, 26);
+        this.fx.stickySplat(p.x, p.y, d.radius);
+        this.blast(p.x, p.y, d, p.owner, { stick: true, trick });
+        break;
+      case 'sonic':
+        this.terrain.carve(p.x, p.y, d.radius * 0.6);
+        this.fx.explosion(p.x, p.y, d.radius, 0x9ef0c8);
+        this.blast(p.x, p.y, d, p.owner, { trick });
+        break;
+      default:
+        this.terrain.carve(p.x, p.y, d.radius);
+        this.fx.explosion(p.x, p.y, d.radius);
+        this.blast(p.x, p.y, d, p.owner, { trick });
+    }
+    p.destroy();
+  }
+
+  /** Dégâts (PV) + recul autour d'un point. `trick` : bonus de trajectoire du projectile. */
+  private blast(x: number, y: number, d: WeaponDef, owner: Cat, opts: { stick?: boolean; trick?: TrickResult } = {}) {
+    const reach = Math.max(70, d.radius * 1.7);
+    for (const c of this.cats()) {
+      if (!c.alive) continue;
+      const dist = Math.max(0, Math.hypot(c.cx - x, c.cy - y) - c.hitRadius);
+      if (dist > reach) continue;
+      const fall = Phaser.Math.Clamp(1 - dist / reach, 0, 1);
+      const trick = opts.trick && c !== owner && fall >= TRICKSHOT.MIN_FALL && opts.trick.mul > 1 ? opts.trick : null;
+      const dmg = d.damage * fall * (trick?.mul ?? 1);
+      // Recul calculé avec les PV d'avant le coup (sinon un coup fatal éjecterait à ×3).
+      const km = c.knockMul();
+      const removed = this.hurt(c, dmg, trick);
+      let dx = c.cx - x;
+      let dy = c.cy - y;
+      const len = Math.hypot(dx, dy) || 1;
+      dx /= len;
+      dy = dy / len - 0.65;
+      const n = Math.hypot(dx, dy) || 1;
+      const mag = (BASE_KNOCK * d.knock * (0.35 + 0.65 * fall) * km) / c.def.weight;
+      c.knock((dx / n) * mag, (dy / n) * mag);
+      if (opts.stick && dist < d.radius) c.setStuck(1);
+      if (removed > 0) this.events.onHit(owner, c, removed);
+    }
+  }
+
+  private gust(x: number, y: number, d: WeaponDef, owner: Cat, shotDir: number) {
+    const wind = (this.scene.registry.get('wind') as number) ?? 0;
+    const dir = Math.abs(wind) >= 2 ? Math.sign(wind) : shotDir;
+    this.fx.gust(x, y, dir, d.radius);
+    for (const c of this.cats()) {
+      if (!c.alive) continue;
+      const dist = Math.hypot(c.cx - x, c.cy - y);
+      if (dist > d.radius) continue;
+      const fall = 0.45 + 0.55 * (1 - dist / d.radius);
+      const mag = (BASE_KNOCK * d.knock * fall * c.knockMul()) / c.def.weight;
+      c.knock(dir * mag, -mag * 0.35);
+      if (c !== owner) this.events.onHit(owner, c, 0);
+    }
+  }
+
+  private fireRay(cat: Cat, d: WeaponDef) {
+    const m = cat.muzzleWorld();
+    const a = cat.aimAngle;
+    const ex = m.x + Math.cos(a) * 3200;
+    const ey = m.y + Math.sin(a) * 3200;
+    this.lockUntil = this.time + 0.9;
+    playFireSfx(this.scene, d.id, 0, m.x);
+    this.fx.beam(m.x, m.y, ex, ey);
+    this.terrain.carveLine(m.x, m.y, ex, ey, 20);
+    playImpactSfx(this.scene, d.id, m.x);
+    for (const c of this.cats()) {
+      if (!c.alive || c === cat) continue;
+      // distance du chat au segment
+      const t = Phaser.Math.Clamp(((c.cx - m.x) * Math.cos(a) + (c.cy - m.y) * Math.sin(a)), 0, 3200);
+      const px = m.x + Math.cos(a) * t;
+      const py = m.y + Math.sin(a) * t;
+      if (Math.hypot(c.cx - px, c.cy - py) > c.hitRadius + d.radius) continue;
+      const mag = (BASE_KNOCK * d.knock * c.knockMul()) / c.def.weight;
+      const removed = this.hurt(c, d.damage, null);
+      c.knock(Math.cos(a) * mag, Math.sin(a) * mag - mag * 0.4);
+      if (removed > 0) this.events.onHit(cat, c, removed);
+    }
+    this.flushDamage();
+  }
+
+  private fireCone(cat: Cat, d: WeaponDef) {
+    const a = cat.aimAngle;
+    this.lockUntil = this.time + 0.9;
+    playFireSfx(this.scene, d.id, 0, cat.cx);
+    this.fx.cone(cat.cx, cat.cy, a, d.radius);
+    for (const c of this.cats()) {
+      if (!c.alive || c === cat) continue;
+      const dx = c.cx - cat.cx;
+      const dy = c.cy - cat.cy;
+      const dist = Math.hypot(dx, dy);
+      if (dist > d.radius) continue;
+      const diff = Math.abs(Phaser.Math.Angle.Wrap(Math.atan2(dy, dx) - a));
+      if (diff > 0.65) continue;
+      const fall = 0.4 + 0.6 * (1 - dist / d.radius);
+      const mag = (BASE_KNOCK * d.knock * fall * c.knockMul()) / c.def.weight;
+      const removed = this.hurt(c, d.damage * fall, null);
+      c.knock(Math.cos(a) * mag, Math.sin(a) * mag - mag * 0.35);
+      if (removed > 0) this.events.onHit(cat, c, removed);
+    }
+    this.flushDamage();
+  }
+
+  /** Retire des PV au chat et met le chiffre en file d'affichage. Renvoie les PV réellement retirés. */
+  private hurt(c: Cat, amount: number, trick: TrickResult | null): number {
+    const removed = c.takeDamage(Math.round(amount));
+    if (removed <= 0) return 0;
+    const q = this.hurtQueue.get(c) ?? { cat: c, amount: 0, mul: 1, labels: [] };
+    q.amount += removed;
+    if (trick) {
+      q.mul = Math.max(q.mul, trick.mul);
+      for (const l of trick.labels) if (!q.labels.includes(l)) q.labels.push(l);
+    }
+    this.hurtQueue.set(c, q);
+    return removed;
+  }
+
+  /** Affiche un seul chiffre par chat pour tous les dégâts de la frame (rejoué tel quel en ligne via Fx). */
+  private flushDamage() {
+    if (this.hurtQueue.size === 0) return;
+    for (const q of this.hurtQueue.values()) {
+      const c = q.cat;
+      this.fx.damage(c.cx, c.cy - c.height * 0.75, q.amount, `cat-${c.player.index}`, q.labels, q.mul);
+      if (q.labels.length && import.meta.env.DEV) {
+        console.info(`[trick] ${c.def.id} -${q.amount} PV ×${q.mul.toFixed(2)} ${q.labels.join(' | ')}`);
+      }
+    }
+    this.hurtQueue.clear();
+  }
+
+  clear() {
+    for (const p of this.projectiles) p.destroy();
+    this.projectiles = [];
+    this.hurtQueue.clear();
+  }
+}

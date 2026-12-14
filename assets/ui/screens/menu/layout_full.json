@@ -1,0 +1,66 @@
+{
+  "screen": 4,
+  "name": "Menu avec personnalisation",
+  "phase": 4,
+  "mockup": "mockups/04-menu-full.png",
+  "canvas": [
+    1280,
+    720
+  ],
+  "pixelRatio": 2,
+  "safe": [
+    48,
+    24,
+    1184,
+    672
+  ],
+  "actions": {
+    "play-local": [
+      682,
+      182,
+      422,
+      67
+    ],
+    "create": [
+      682,
+      258,
+      422,
+      67
+    ],
+    "join": [
+      682,
+      334,
+      422,
+      67
+    ],
+    "skins": [
+      682,
+      410,
+      422,
+      67
+    ],
+    "settings": [
+      682,
+      486,
+      422,
+      67
+    ],
+    "help": [
+      682,
+      562,
+      422,
+      67
+    ]
+  },
+  "slots": {
+    "moshi-idle": {
+      "rect": [
+        82,
+        210,
+        476,
+        476
+      ]
+    }
+  },
+  "locked": []
+}

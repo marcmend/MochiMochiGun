@@ -1,0 +1,27 @@
+{
+  "screen": 25,
+  "name": "Connexion perdue",
+  "phase": 3,
+  "mockup": "mockups/25-system-reconnecting.png",
+  "canvas": [
+    1280,
+    720
+  ],
+  "pixelRatio": 2,
+  "safe": [
+    48,
+    24,
+    1184,
+    672
+  ],
+  "actions": {
+    "primary": [
+      433,
+      493,
+      414,
+      80
+    ]
+  },
+  "slots": {},
+  "state": "reconnecting"
+}

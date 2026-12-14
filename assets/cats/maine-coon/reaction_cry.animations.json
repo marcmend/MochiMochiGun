@@ -1,0 +1,26 @@
+{
+  "pages": [
+    {
+      "image": "reaction_cry.png",
+      "json": "reaction_cry.json",
+      "keys": [
+        "cry_01",
+        "cry_02",
+        "cry_03",
+        "cry_04"
+      ]
+    }
+  ],
+  "animations": {
+    "cry": {
+      "frames": [
+        "cry_01",
+        "cry_02",
+        "cry_03",
+        "cry_04"
+      ],
+      "fps": 10,
+      "loop": true
+    }
+  }
+}

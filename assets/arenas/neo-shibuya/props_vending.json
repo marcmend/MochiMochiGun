@@ -1,0 +1,95 @@
+{
+  "frames": {
+    "vending_01": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 178,
+        "h": 285
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 178,
+        "h": 285
+      },
+      "sourceSize": {
+        "w": 178,
+        "h": 285
+      }
+    },
+    "vending_02": {
+      "frame": {
+        "x": 178,
+        "y": 0,
+        "w": 178,
+        "h": 285
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 178,
+        "h": 285
+      },
+      "sourceSize": {
+        "w": 178,
+        "h": 285
+      }
+    },
+    "vending_03": {
+      "frame": {
+        "x": 356,
+        "y": 0,
+        "w": 178,
+        "h": 285
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 178,
+        "h": 285
+      },
+      "sourceSize": {
+        "w": 178,
+        "h": 285
+      }
+    },
+    "vending_04": {
+      "frame": {
+        "x": 534,
+        "y": 0,
+        "w": 178,
+        "h": 285
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 178,
+        "h": 285
+      },
+      "sourceSize": {
+        "w": 178,
+        "h": 285
+      }
+    }
+  },
+  "meta": {
+    "app": "Moshi Moshi Gun",
+    "version": "1.0",
+    "format": "RGBA8888",
+    "image": "props_vending.png",
+    "size": {
+      "w": 712,
+      "h": 288
+    },
+    "scale": "1"
+  }
+}

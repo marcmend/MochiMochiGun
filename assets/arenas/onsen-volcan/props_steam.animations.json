@@ -1,0 +1,26 @@
+{
+  "pages": [
+    {
+      "image": "props_steam.png",
+      "json": "props_steam.json",
+      "keys": [
+        "steam_01",
+        "steam_02",
+        "steam_03",
+        "steam_04"
+      ]
+    }
+  ],
+  "animations": {
+    "steam": {
+      "frames": [
+        "steam_01",
+        "steam_02",
+        "steam_03",
+        "steam_04"
+      ],
+      "fps": 6,
+      "loop": true
+    }
+  }
+}

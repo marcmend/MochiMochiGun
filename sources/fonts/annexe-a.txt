@@ -1,0 +1,28 @@
+— Textes japonais de l'UI (à intégrer dans le sous-ensemble des polices)
+
+| Japonais | Français | Où |
+|---|---|---|
+| モシモシ・ガン | Moshi Moshi Gun | Logo |
+| タッチしてスタート | Touche pour commencer | Écran titre |
+| 横向きにしてね | Tourne ton téléphone | Overlay portrait |
+| 戦闘開始 | Le combat commence ! | Intro |
+| 始め! | Hajime ! FIGHT ! | Intro |
+| 場外! | Ring out ! | Éjection |
+| 勝 | Victoire | Sceau de victoire |
+| 負け | Défaite | Fin de partie |
+| 必殺技 | Hissatsu (coup spécial) | Cut-in |
+| モシの裁き | Jugement de Moshi | Jugements |
+| お昼寝 / 猫パンチ / 腹ペコ / 不機嫌 / 耳が開いた！ / 肉球 | Noms des Jugements | Jugements |
+| お守り | Omamori | HUD |
+| 風 | Vent | HUD |
+| 怒り | Furie | HUD |
+| 気 | Ki | HUD |
+| 桜 | Sakura | HUD |
+| あなたの番 | À toi de jouer | Début de tour |
+| 準備OK! | Prêt ! | Lobby |
+| 一時停止 | Pause | Pause |
+| 設定 | Réglages | Réglages |
+| 金の叫び / 負け顔 / 神エイム | Le Cri d'Or / La Tête du Perdant / Le Tir Divin | Best-of |
+| 鳥居 / 渋谷 / 温泉 | Torii / Shibuya / Onsen | Arènes |
+| 大河 / 熊 / 姫 / ふわ / 黒耳 / 虎 / コウモリ / ファラオ | Noms des chats | Présentation |
+| ドーン / バーン / ギャー / キラーン / ズドン / ビューン / ニャー / ポン / ベチャ | Onomatopées | VFX |

@@ -1,0 +1,26 @@
+{
+  "pages": [
+    {
+      "image": "props_yarn.png",
+      "json": "props_yarn.json",
+      "keys": [
+        "yarn_01",
+        "yarn_02",
+        "yarn_03",
+        "yarn_04"
+      ]
+    }
+  ],
+  "animations": {
+    "yarn": {
+      "frames": [
+        "yarn_01",
+        "yarn_02",
+        "yarn_03",
+        "yarn_04"
+      ],
+      "fps": 6,
+      "loop": true
+    }
+  }
+}

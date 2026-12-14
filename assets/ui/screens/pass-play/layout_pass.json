@@ -1,0 +1,26 @@
+{
+  "screen": 8,
+  "name": "Passage du téléphone",
+  "phase": 1,
+  "mockup": "mockups/08-pass-play-pass.png",
+  "canvas": [
+    1280,
+    720
+  ],
+  "pixelRatio": 2,
+  "safe": [
+    48,
+    24,
+    1184,
+    672
+  ],
+  "actions": {
+    "continue": [
+      432,
+      558,
+      416,
+      79
+    ]
+  },
+  "slots": {}
+}

@@ -1,0 +1,26 @@
+{
+  "pages": [
+    {
+      "image": "props_scratch.png",
+      "json": "props_scratch.json",
+      "keys": [
+        "scratch_01",
+        "scratch_02",
+        "scratch_03",
+        "scratch_04"
+      ]
+    }
+  ],
+  "animations": {
+    "scratch": {
+      "frames": [
+        "scratch_01",
+        "scratch_02",
+        "scratch_03",
+        "scratch_04"
+      ],
+      "fps": 6,
+      "loop": true
+    }
+  }
+}

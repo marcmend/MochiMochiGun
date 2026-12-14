@@ -1,0 +1,40 @@
+{
+  "screen": 15,
+  "name": "Vote de Moshi",
+  "phase": 3,
+  "mockup": "mockups/15-vote.png",
+  "canvas": [
+    1280,
+    720
+  ],
+  "pixelRatio": 2,
+  "safe": [
+    48,
+    24,
+    1184,
+    672
+  ],
+  "actions": {
+    "sieste": [
+      70,
+      207,
+      362,
+      414
+    ],
+    "neko-punch": [
+      459,
+      207,
+      362,
+      414
+    ],
+    "vexe": [
+      848,
+      207,
+      362,
+      414
+    ]
+  },
+  "slots": {},
+  "choice": "neko-punch",
+  "remaining": 8
+}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1B1B2F" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta property="og:title" content="Moshi Moshi Gun — Rejoins ma partie !" />
+  <meta property="og:description" content="Le tournoi de Moshi t'attend. Des chats, des guns, du chaos." />
+  <meta property="og:image" content="./assets/branding/og-image.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./assets/branding/favicon-32.png" />
+  <link rel="apple-touch-icon" href="./assets/branding/apple-touch-icon.png" />
+  <!-- Polices livrées par l'agent artistique (licences OFL dans assets/fonts/LICENSES) -->
+  <link href="./assets/fonts/fonts.css" rel="stylesheet" />
+  <title>Moshi Moshi Gun</title>
+</head>
+<body>
+  <div id="bg3d"></div>
+  <div id="game"></div>
+  <div id="rotate-overlay">
+    <img class="rotate-phone" src="./assets/ui/screens/rotate/turn-phone.png" alt="" onerror="this.outerHTML='<div class=&quot;rotate-cat&quot;>🐱</div>'" />
+    <img class="rotate-title" src="./assets/ui/screens/rotate/title_jp.png" alt="横向きにしてね" onerror="this.outerHTML='<div class=&quot;rotate-jp&quot;>横向きにしてね</div>'" />
+    <div class="rotate-fr">Tourne ton téléphone</div>
+    <button id="rotate-fs" type="button" hidden>
+      <span class="fs-jp">全画面</span>
+      <span class="fs-fr">Plein écran et paysage</span>
+    </button>
+    <p id="rotate-ios" hidden>Sur iPhone : <b>Partager ⎋ → Sur l'écran d'accueil</b><br />pour jouer en plein écran.</p>
+  </div>
+  <div id="desktop-block" hidden>
+    <div class="db-card">
+      <img class="db-cat" src="./assets/ui/screens/desktop/moshi_closed.png" alt="Moshi, guichet fermé" onerror="this.outerHTML='<div class=&quot;db-cat&quot;>😾</div>'" />
+      <h1>モシモシ・ガン</h1>
+      <p class="db-title">Ce jeu se joue sur téléphone, nyaa~</p>
+      <canvas id="db-qr"></canvas>
+      <p class="db-hint">Scanne ce QR code avec ton téléphone.</p>
+      <a class="db-dev" href="?desktop=1">Mode développeur (jouer quand même)</a>
+    </div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

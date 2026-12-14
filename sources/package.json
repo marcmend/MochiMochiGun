@@ -1,0 +1,15 @@
+{
+  "name": "moshi-studio",
+  "private": true,
+  "type": "module",
+  "description": "Atelier de dessin, animation et export des ressources de Moshi Moshi Gun",
+  "dependencies": {
+    "fontkit": "2.0.4",
+    "rolldown": "1.4.0",
+    "sharp": "0.34.5",
+    "three": "0.178.0"
+  },
+  "overrides": {
+    "@swc/helpers": "0.5.18"
+  }
+}

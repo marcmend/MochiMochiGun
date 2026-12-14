@@ -1,0 +1,30 @@
+{
+  "screen": 1,
+  "name": "Accès sur mobile",
+  "phase": 1,
+  "mockup": "mockups/01-desktop.png",
+  "canvas": [
+    1920,
+    1080
+  ],
+  "pixelRatio": 1,
+  "safe": [
+    48,
+    24,
+    1824,
+    1032
+  ],
+  "actions": {},
+  "slots": {
+    "qr": {
+      "rect": [
+        760,
+        340,
+        400,
+        400
+      ],
+      "fit": "contain",
+      "fill": "#FFFFFF"
+    }
+  }
+}
