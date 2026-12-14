@@ -1,42 +1,42 @@
 {
   "version": "1.0",
-  "files": 1334,
+  "files": 1341,
   "phases": {
     "1": {
-      "files": 569,
-      "bytes": 10746399,
-      "pngCount": 419,
-      "pngBytes": 9405973,
-      "runtimePngBytes": 5507428,
-      "referencePngBytes": 3898545,
+      "files": 574,
+      "bytes": 10948255,
+      "pngCount": 424,
+      "pngBytes": 9604978,
+      "runtimePngBytes": 5707505,
+      "referencePngBytes": 3897473,
       "references": 27
     },
     "2": {
       "files": 121,
-      "bytes": 2596829,
+      "bytes": 2598842,
       "pngCount": 71,
-      "pngBytes": 2546814,
+      "pngBytes": 2548294,
       "runtimePngBytes": 1828205,
-      "referencePngBytes": 718609,
+      "referencePngBytes": 720089,
       "references": 4
     },
     "3": {
       "files": 50,
-      "bytes": 905993,
+      "bytes": 907405,
       "pngCount": 38,
-      "pngBytes": 900068,
+      "pngBytes": 900178,
       "runtimePngBytes": 114368,
-      "referencePngBytes": 785700,
+      "referencePngBytes": 785810,
       "references": 9
     },
     "4": {
-      "files": 594,
-      "bytes": 28338376,
-      "pngCount": 255,
-      "pngBytes": 11947264,
-      "runtimePngBytes": 10772315,
-      "referencePngBytes": 1174949,
-      "references": 10
+      "files": 596,
+      "bytes": 28613517,
+      "pngCount": 256,
+      "pngBytes": 12216568,
+      "runtimePngBytes": 10772429,
+      "referencePngBytes": 1444139,
+      "references": 11
     }
   },
   "atlases": 127,
@@ -215,9 +215,17 @@
       24,
       25
     ],
-    "mockups": 50,
-    "actions": 183,
+    "mockups": 51,
+    "actions": 190,
+    "enlargedTargets": 106,
+    "minimumTouchAt640x360": 44,
     "hudMinimumTouchAt640x360": 44,
+    "hajimeLayers": {
+      "layers": 5,
+      "pixels": 4838400,
+      "mismatches": 0
+    },
+    "extended21x9": 49,
     "physicalDeviceTest": false
   },
   "checks": [
@@ -229,8 +237,9 @@
     "Ancrages des pattes et des têtes, ligne des pieds y = 224 hors poses aériennes",
     "Guns, projectiles, compte et dimensions des effets",
     "Masques de collision identiques au pixel près, épaisseur, pente, six apparitions et trois caisses",
+    "Débords 21:9 opaques, 400 pixels source de chaque côté, cadrage central inchangé au pixel près",
     "Polices, icônes SVG et PNG, maquettes aux formats requis, QR vierge de 400 px",
-    "Cibles déclarées disjointes, 44 px logiques minimum, marges de 48 et 24 px",
+    "Cibles disjointes contenant leur dessin, 44 px CSS minimum à 640 × 360, marges logiques de 48 et 24 px",
     "Ancres et tailles des accessoires, animations et transparence des fenêtres de réaction",
     "Pelages gris et détails complémentaires sur chaque pixel des 40 calques, accessoires ancrés par race"
   ],

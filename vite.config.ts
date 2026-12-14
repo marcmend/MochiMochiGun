@@ -19,6 +19,8 @@ export default defineConfig({
   base: './',
   plugins: http ? [] : [basicSsl({ name: 'moshi-moshi-gun' })],
   server: { proxy },
+  // Pré-optimisé dès le démarrage (sinon Vite recharge la page au premier import dynamique de la Kawaii Cam)
+  optimizeDeps: { include: ['@mediapipe/tasks-vision'] },
   preview: { proxy },
   build: {
     target: 'es2022',

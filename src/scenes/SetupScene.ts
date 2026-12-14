@@ -165,6 +165,15 @@ export class SetupScene extends Phaser.Scene {
     if (takenBy >= 0) {
       const g = this.add.graphics();
       g.fillStyle(PALETTE.ink, 0.62).fillRoundedRect(-58, -58, 116, 116, 12);
+      const pc = PLAYER_COLORS[takenBy % PLAYER_COLORS.length];
+      if (this.textures.exists('ui-hanko-stamp_round')) {
+        // Cachet hanko (ui/common/hanko-stamp_round) à la couleur du joueur qui l'a pris
+        const stamp = this.add.image(0, 0, 'ui-hanko-stamp_round').setScale(0.22).setAngle(-12);
+        hueShift(stamp, 0xe63a2e, pc);
+        const t = this.add.text(0, 0, `J${takenBy + 1}`, { fontFamily: FONT.title, fontSize: '40px', color: Phaser.Display.Color.IntegerToColor(pc).rgba, stroke: CSS.washi, strokeThickness: 6 }).setOrigin(0.5).setAngle(-12);
+        card.add([g, stamp, t]);
+        return card;
+      }
       const t = this.add.text(0, 0, `J${takenBy + 1}`, { fontFamily: FONT.title, fontSize: '46px', color: CSS.washi, stroke: CSS.ink, strokeThickness: 8 }).setOrigin(0.5);
       card.add([g, t]);
       return card;

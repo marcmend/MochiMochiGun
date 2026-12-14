@@ -8,6 +8,8 @@ import type { BattleScene } from './BattleScene';
 import { Button, bilingualTitle, firstTexture, fitArt, hasKanji, washiPanel } from '../ui/widgets';
 import { buildPauseMenu } from '../ui/PauseMenu';
 import { buildWeaponPanel, hasWeaponKit } from '../ui/WeaponPanel';
+import { buildJudgment, hasJudgmentKit } from '../ui/JudgmentScroll';
+import { OffscreenIndicators } from '../ui/OffscreenIndicators';
 import { playSfx } from '../audio/sfx';
 
 interface Card {
@@ -99,6 +101,7 @@ export class HudScene extends Phaser.Scene {
     }
     this.buildPause();
     this.setControlsVisible(false);
+    new OffscreenIndicators(this, this.battle); // pastilles au bord de l'écran pour les chats hors champ
   }
 
   // ---------------------------------------------------------------------------
@@ -715,8 +718,10 @@ export class HudScene extends Phaser.Scene {
     this.setControlsVisible(false);
     const W = this.scale.width;
     const H = this.scale.height;
-    const o = this.add.container(0, 0).setDepth(95);
-    const shade = this.add.rectangle(W / 2, H / 2, W, H, PALETTE.ink, 0.55).setInteractive();
+    // Kit livré (maquette 14-judgment.png) : rouleau horizontal, gongs, pose de Moshi
+    const kit = hasJudgmentKit(this) ? buildJudgment(this, j) : null;
+    const o = kit?.container ?? this.add.container(0, 0).setDepth(95);
+    const shade = kit?.tapZone ?? this.add.rectangle(W / 2, H / 2, W, H, PALETTE.ink, 0.55).setInteractive();
     const gong = this.add
       .text(W / 2, 150, 'ゴォーン…', { fontFamily: FONT.title, fontSize: '40px', color: CSS.gold, stroke: CSS.ink, strokeThickness: 8 })
       .setOrigin(0.5);
@@ -740,10 +745,15 @@ export class HudScene extends Phaser.Scene {
       .setOrigin(0.5);
     scroll.add([paper, rodL, rodR, moshi, kicker, kickerFr, title, name, desc]);
     scroll.setScale(0.05, 1);
-    o.add([shade, gong, scroll]);
+    if (kit) {
+      gong.destroy();
+      scroll.destroy();
+    } else {
+      o.add([shade, gong, scroll]);
+      this.tweens.add({ targets: scroll, scaleX: 1, duration: 500, ease: 'Cubic.easeOut' });
+    }
     this.overlay = o;
     this.cameras.main.shake(400, 0.01);
-    this.tweens.add({ targets: scroll, scaleX: 1, duration: 500, ease: 'Cubic.easeOut' });
     let closed = false;
     const close = () => {
       if (closed) return;

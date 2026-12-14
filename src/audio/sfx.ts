@@ -114,6 +114,7 @@ export function setSfxVolume(v: number) {
 
 /** Télécharge + décode les effets en arrière-plan (tirs et impacts d'abord). */
 export function preloadSfx(g: Phaser.Game) {
+  if (game === g) return; // déjà lancé
   game = g;
   const sound = g.sound as Phaser.Sound.WebAudioSoundManager;
   if (!('decodeAudio' in sound)) return; // pas de Web Audio : pas d'effets
@@ -159,9 +160,23 @@ function panFor(scene: Phaser.Scene | null, x: number | undefined) {
   return Phaser.Math.Clamp((x - cam.midPoint.x) / half, -1, 1) * 0.6;
 }
 
+// ---------------------------------------------------------------------------
+// Mode en ligne : l'hôte fait tourner le combat ; ses sons de combat (ponctuels) sont relayés
+// aux autres téléphones par NetBattle, qui les rejoue avec playSfx.
+// ---------------------------------------------------------------------------
+type SfxRelay = (id: SfxId, opts: SfxOpts) => void;
+let relay: SfxRelay | null = null;
+const RELAYED = /^(fire-|impact-)|^(bounce|hit-cat|big-damage|death|ringout|splash)$/;
+
+/** Branché par l'hôte d'une partie en ligne ; null pour débrancher. */
+export function setSfxRelay(fn: SfxRelay | null) {
+  relay = fn;
+}
+
 /** Joue un effet. Renvoie le son (ou null s'il n'est pas chargé / limité / onglet caché). */
 export function playSfx(scene: Phaser.Scene | null, id: SfxId, opts: SfxOpts = {}): Phaser.Sound.WebAudioSound | null {
   if (log) log.requested[id] = (log.requested[id] ?? 0) + 1;
+  if (relay && !opts.loop && RELAYED.test(id)) relay(id, { x: opts.x, volume: opts.volume, detune: opts.detune, throttleMs: opts.throttleMs });
   if (!game || hidden) return null;
   const now = performance.now();
   if (opts.throttleMs && now - (lastPlayed.get(id) ?? -1e9) < opts.throttleMs) return null;

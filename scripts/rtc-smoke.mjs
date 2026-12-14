@@ -181,7 +181,7 @@ try {
   check(vb.video > 2000, 'octets vidéo reçus par B pendant le tour de A', `${vb.video} o`);
 
   // ---------------------------------------------------------------- temps forts (simulés chez l'hôte)
-  await A.eval(() => { const b = window.__mmg.scene.getScene('Battle'); b.cats[1].furie += 40; });
+  await A.eval(() => { const c = window.__mmg.scene.getScene('Battle').cats[1]; if (typeof c.hp === 'number') c.hp -= 40; else c.furie += 40; });
   const fb = await A.until(() => window.__mmgKawaii.debug().bubble === 'fallback', null, 3000).then(() => true).catch(() => false);
   check(fb, 'gros dégâts sur B (sans caméra) : réaction de remplacement du chat dans la bulle');
   await A.wait(250);
@@ -197,11 +197,36 @@ try {
   await A.shot('ring-A-burst');
   const fin = await B.k();
   console.log('état B', JSON.stringify(fin));
+
+  // ---------------------------------------------------------------- Pass & Play : la caméra du téléphone montre le joueur actif
+  const C = await phone('C');
+  await C.page.goto(`${base}${sep}desktop=1`);
+  await C.until(() => window.__mmg?.scene.isActive('Title'));
+  await C.eval(() => {
+    const g = window.__mmg;
+    for (const sc of g.scene.getScenes(true)) sc.scene.stop();
+    g.scene.start('Battle', { players: [{ name: 'Yuzu', catId: 'bengal' }, { name: 'Milo', catId: 'maine-coon' }], arenaId: 'shrine-torii' });
+  });
+  await C.until(() => ['banner', 'play'].includes(window.__mmg.scene.getScene('Battle')?.state), null, 15000);
+  const WC = await C.width();
+  for (let i = 0; i < 6 && (await C.eval(() => window.__mmg.scene.getScene('Battle').state)) !== 'play'; i++) {
+    await C.tap(WC / 2, 360); // « C'est à moi ! »
+    await C.wait(600);
+  }
+  await C.page.click('.kc-cam');
+  await C.page.waitForSelector('#kc-enable', { state: 'visible' });
+  await C.page.click('#kc-enable');
+  const local = await C.until(() => window.__mmgKawaii.debug().bubble === 'local', null, 15000).then(() => true).catch(() => false);
+  const kc = await C.k();
+  check(local && !kc.peers.length, 'Pass & Play : bulle Kawaii Cam du joueur actif (caméra du téléphone, aucune connexion réseau)', `état ${await C.eval(() => window.__mmg.scene.getScene('Battle').state)}`);
+  await C.wait(500);
+  await C.shot('pass-play-kawaii');
 } catch (e) {
   check(false, 'exception', e.message.split('\n')[0]);
 }
 
-const relevant = errors.filter((e) => !/favicon|manifest|404/i.test(e));
+// MediaPipe journalise ses informations (délégué XNNPACK…) en console.error : sans gravité
+const relevant = errors.filter((e) => !/favicon|manifest|404|TensorFlow Lite|XNNPACK|gl_context|OpenGL/i.test(e));
 console.log('--- erreurs console ---\n' + (relevant.join('\n') || '(aucune)'));
 console.log(`captures : ${out}`);
 await browser.close();

@@ -35,6 +35,6 @@ export async function applyPlatformGuards(): Promise<boolean> {
   block.hidden = false;
   const canvas = document.getElementById('db-qr') as HTMLCanvasElement;
   const url = location.href.split('?')[0];
-  await QRCode.toCanvas(canvas, url, { width: 260, margin: 1, color: { dark: '#1B1B2F', light: '#F5EBDC' } });
+  await QRCode.toCanvas(canvas, url, { width: 400, margin: 1, color: { dark: '#1B1B2F', light: '#FFFFFF' } }); // cadre qr-frame.png : fond blanc
   return false;
 }

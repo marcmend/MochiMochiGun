@@ -36,7 +36,8 @@ export function askMediaPermission(kind: 'cam' | 'mic'): Promise<boolean> {
     root.id = 'kc-permission';
     root.innerHTML = `
       <div class="kc-perm-left">
-        <img class="kc-perm-title" src="${asset('ui/screens/permission/title_jp.png')}" alt="反応 Kawaii Cam" />
+        <img class="kc-perm-title" src="${asset('ui/screens/permission/title_jp.png')}" alt="反応" />
+        <div class="kc-perm-ribbon">Kawaii Cam</div>
         <div class="kc-perm-art">
           <img src="${asset('kawaii-cam/permission.png')}" alt="Avant / après : visage détouré avec oreilles de chat" />
           <span class="kc-perm-tag kc-before">Avant</span>

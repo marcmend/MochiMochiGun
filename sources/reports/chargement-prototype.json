@@ -49,7 +49,7 @@
       ]
     },
     "duel2d": {
-      "bytes": 3973249,
+      "bytes": 4099030,
       "groups": [
         "title",
         "shared-backdrop",
@@ -64,7 +64,7 @@
       ]
     },
     "duel3d": {
-      "bytes": 4492128,
+      "bytes": 4617909,
       "groups": [
         "title",
         "shared-backdrop",
@@ -653,15 +653,18 @@
       ]
     },
     "intro": {
-      "bytes": 381009,
+      "bytes": 506790,
       "files": [
         "moshi/2d/moshi_announce.png",
-        "moshi/2d/moshi_hajime.png",
         "ui/screens/intro/battle_jp.png",
         "ui/screens/intro/burst.png",
         "ui/screens/intro/court.png",
         "ui/screens/intro/fighter-sash.png",
-        "ui/screens/intro/hajime_jp.png",
+        "ui/screens/intro/hajime-fight.png",
+        "ui/screens/intro/hajime-lettering.png",
+        "ui/screens/intro/hajime-moshi.png",
+        "ui/screens/intro/hajime-rays.png",
+        "ui/screens/intro/hajime-shout.png",
         "ui/screens/intro/layout_a_shoji.json",
         "ui/screens/intro/layout_b_moshi.json",
         "ui/screens/intro/layout_c_fighter.json",
@@ -670,6 +673,13 @@
         "ui/screens/intro/lock.png",
         "ui/screens/intro/shoji-left.png",
         "ui/screens/intro/shoji-right.png"
+      ]
+    },
+    "flat-hajime": {
+      "bytes": 75124,
+      "files": [
+        "moshi/2d/moshi_hajime.png",
+        "ui/screens/intro/hajime_jp.png"
       ]
     },
     "judgments": {

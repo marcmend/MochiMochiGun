@@ -195,6 +195,9 @@ try {
   const seen = await B.eval(() => window.__dmgSeen ?? []);
   if (lost > 0) check(seen.reduce((n, x) => n + x, 0) === lost, 'B voit les chiffres de dégâts du tir de A', `PV perdus ${lost}, popups chez B ${JSON.stringify(seen)}`);
   else console.log('     (tir de A sans dégâts : chiffres non vérifiés)');
+  // Sons de combat relayés : B (non-hôte) doit avoir joué le tir et l'impact de A
+  const bSfx = await B.eval(() => Object.keys(window.__mmgSfxLog?.requested ?? {}));
+  check(bSfx.some((k) => k.startsWith('fire-')) && bSfx.some((k) => k.startsWith('impact-')), 'B entend le tir et l\'impact de A (sons relayés)', bSfx.join(', '));
   check(a.cur === 1 && b.cur === 1, 'changement de tour vu par les deux (chat 1 = B)');
   const posOk = a.cats.every((c, i) => Math.hypot(c.x - b.cats[i].x, c.y - b.cats[i].y) < 4);
   check(posOk, 'positions des chats synchronisées', JSON.stringify({ A: a.cats, B: b.cats }));

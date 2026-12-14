@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { preloadSfx } from './sfx';
 
 /**
  * Musiques (public/assets/audio/music/<id>.mp3), chargées EN ARRIÈRE-PLAN après l'écran titre
@@ -22,6 +23,7 @@ const key = (id: MusicId) => `music-${id}`;
 
 /** Lance le téléchargement + décodage des musiques, dans l'ordre de priorité, sans bloquer le jeu. */
 export function preloadMusic(g: Phaser.Game) {
+  preloadSfx(g); // effets sonores : même chargement en arrière-plan (voir sfx.ts)
   game = g;
   const sound = g.sound as Phaser.Sound.WebAudioSoundManager;
   if (!('decodeAudio' in sound)) return; // pas de Web Audio : pas de musique

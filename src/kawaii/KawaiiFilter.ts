@@ -16,9 +16,9 @@ const BG_FOR: Record<PresetId, string> = {
 };
 
 /** Part de la largeur de l'image occupée par la largeur du visage. */
-const FACE_SCALE = 0.36;
+const FACE_SCALE = 0.42;
 /** Position verticale (0..1) du milieu front-menton dans l'image. */
-const FACE_Y = 0.6;
+const FACE_Y = 0.62;
 
 export class KawaiiFilter {
   readonly canvas: HTMLCanvasElement;
@@ -170,7 +170,15 @@ export class KawaiiFilter {
       src = o.tintable ? this.tinted(o.file, img) : img;
       rect = [0, 0, img.naturalWidth, img.naturalHeight];
     }
-    const p = T(face.pts[o.landmark]);
+    let q = face.pts[o.landmark];
+    // Visage détouré sans les cheveux : ce qui s'accroche en haut de la tête descend se poser sur l'ovale
+    const drop = o.landmark === 'forehead_top' ? 0.15 : o.landmark === 'head_top' ? 0.3 : 0;
+    if (drop) {
+      const c = face.pts.chin;
+      const f = face.pts.forehead_top;
+      q = [q[0] + (c[0] - f[0]) * drop, q[1] + (c[1] - f[1]) * drop];
+    }
+    const p = T(q);
     const w = o.widthRatio * faceW;
     const s = w / rect[2];
     const { ctx } = this;

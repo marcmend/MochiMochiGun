@@ -1,14 +1,14 @@
 {
   "version": "1.0",
-  "files": 569,
+  "files": 574,
   "phases": {
     "1": {
-      "files": 569,
-      "bytes": 10643849,
-      "pngCount": 419,
-      "pngBytes": 9329123,
-      "runtimePngBytes": 5430578,
-      "referencePngBytes": 3898545,
+      "files": 574,
+      "bytes": 10844756,
+      "pngCount": 424,
+      "pngBytes": 9529202,
+      "runtimePngBytes": 5630655,
+      "referencePngBytes": 3898547,
       "references": 27
     }
   },
@@ -103,6 +103,11 @@
     ],
     "mockups": 27,
     "actions": 74,
+    "hajimeLayers": {
+      "layers": 5,
+      "pixels": 3686400,
+      "mismatches": 0
+    },
     "hudMinimumTouchAt640x360": 44,
     "physicalDeviceTest": false
   },

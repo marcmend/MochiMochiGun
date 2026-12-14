@@ -9,7 +9,7 @@ Jeu d'artillerie au tour par tour, **100 % web, uniquement sur mobile en paysage
 
 ```bash
 npm install
-npm run dev          # http://localhost:5173 (et l'adresse réseau pour tester sur ton téléphone)
+npm run dev          # https://localhost:5173 (et l'adresse réseau pour tester sur ton téléphone)
 ```
 
 - **Sur téléphone** : ouvre l'adresse « Network » affichée par Vite (même Wi-Fi), en paysage.
@@ -27,11 +27,24 @@ npm run dev          # le jeu (port 5173)
 npm run server       # serveur de salons WebSocket (0.0.0.0:2567, ou MMG_PORT)
 ```
 
-- Sur chaque téléphone : `http://<IP de l'ordinateur>:5173/` → オンライン (créer un salon) ou 参加する (code à 4 lettres). Le QR code du salon ouvre directement `?room=ABCD`.
-- Le client se connecte à `ws://<même hôte que la page>:2567` (surcharge : `?ws=ws://hôte:port` ou `VITE_MMG_WS`).
+- Sur chaque téléphone : `https://<IP de l'ordinateur>:5173/` → オンライン (créer un salon) ou 参加する (code à 4 lettres). Le QR code du salon ouvre directement `?room=ABCD`.
+- Le client se connecte à `wss://<même hôte que la page>/ws`, que Vite relaie vers le serveur de salons (`server.proxy` de `vite.config.ts`, port 2567 ou `MMG_PORT`) ; page en HTTP : `ws://<hôte>:2567` en direct. Surcharge : `?ws=ws://hôte:port` ou `VITE_MMG_WS`.
 - Hôte autoritaire : le téléphone du créateur du salon simule la partie ; les autres envoient leurs commandes et affichent l'état reçu (~20 Hz, interpolé). Le serveur ne fait que gérer les salons et relayer.
 - Plusieurs joueurs peuvent prendre le même chat (la couleur de place les distingue). Un joueur qui part est éliminé ; si l'hôte part, le salon est fermé.
 - Test : `node scripts/net-smoke.mjs` (lance son propre serveur sur le port 2598, deux téléphones émulés).
+
+### HTTPS (obligatoire pour la caméra et le micro)
+
+Les navigateurs n'ouvrent la caméra et le micro que sur une page sécurisée : le serveur de dev est donc en **HTTPS avec un certificat auto-signé** (`@vitejs/plugin-basic-ssl`). Sur **chaque téléphone**, à la première visite de `https://<IP>:5173/`, accepte l'avertissement (« Afficher les détails → visiter ce site » sur iPhone, « Paramètres avancés → Continuer » sur Android). `MMG_HTTP=1 npm run dev` repasse en HTTP (sans caméra ni micro sur téléphone).
+
+### Chat vocal et Kawaii Cam
+
+- **Chat vocal** (en ligne) : bouton micro dans le salon et en combat. WebRTC pair-à-pair entre les téléphones du salon (maillage complet, 2 à 4 joueurs ; STUN public `stun.l.google.com` seulement pour trouver un chemin, réseau local visé). Le serveur de salons ne relaie que la signalisation (messages `rtc`). Pastille dorée = le joueur parle.
+- **Kawaii Cam** (facultative) : bouton caméra (salon, combat, et en Pass & Play). Au premier appui, écran d'autorisation (écran 21). Détection du visage sur le téléphone par MediaPipe Face Landmarker (modèle et wasm servis par le jeu depuis `public/mediapipe/`, préparés par `scripts/mediapipe-assets.mjs` avant `dev`/`build`), sinon détecteur natif `FaceDetector`, sinon ovale centré. Le visage seul est détouré (ovale du maillage), recadré image par image, filtré (lissage, éclaircissement, contour autocollant, accessoires de `assets/kawaii-cam/` posés sur les repères), sur fond rayonnant.
+- Pendant le tour d'un joueur qui a activé sa caméra, sa bulle s'affiche dans le coin gauche chez tout le salon (flux déjà filtré 240 px / 15 i/s envoyé seulement pendant ses temps forts). Éjection ou gros dégâts : la bulle grossit (« jagged » / « burst ») ; sans caméra, la réaction animée du chat la remplace. En Pass & Play, la caméra du téléphone montre le joueur actif.
+- Confidentialité : l'image brute de la caméra ne quitte jamais le téléphone, rien n'est enregistré, aucun service tiers.
+- Code : `src/kawaii/` (caméra, suivi, filtre, bulle, écran d'autorisation, chef d'orchestre) et `src/net/rtc/RtcMesh.ts`.
+- Test : `node scripts/rtc-smoke.mjs [url]` (Chrome avec caméra/micro factices ; si `/tmp/mmg-face/face.y4m` ou `MMG_FAKE_VIDEO` existe, cette vidéo de visage sert de caméra). Captures dans `/tmp/mmg-rtc-shots`.
 
 ## Tests automatisés (Chrome sans fenêtre, émulation d'iPhone en paysage)
 

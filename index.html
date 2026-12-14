@@ -31,11 +31,19 @@
     <p id="rotate-ios" hidden>Sur iPhone : <b>Partager ⎋ → Sur l'écran d'accueil</b><br />pour jouer en plein écran.</p>
   </div>
   <div id="desktop-block" hidden>
-    <div class="db-card">
+    <!-- Maquette 01-desktop.png : scène 1920×1080 mise à l'échelle (src/style.css, « Blocage ordinateur ») -->
+    <div class="db-stage">
+      <img class="db-bg" src="./assets/ui/common/bg-night.png" alt="" onerror="this.remove()" />
+      <img class="db-lantern" style="--x:6%;--y:4%;--w:6.5%" src="./assets/ui/screens/menu/lantern.png" alt="" onerror="this.remove()" />
+      <img class="db-lantern" style="--x:15%;--y:1%;--w:4%" src="./assets/ui/screens/menu/lantern.png" alt="" onerror="this.remove()" />
+      <img class="db-lantern" style="--x:85%;--y:1%;--w:4%" src="./assets/ui/screens/menu/lantern.png" alt="" onerror="this.remove()" />
+      <img class="db-lantern" style="--x:94%;--y:4%;--w:6.5%" src="./assets/ui/screens/menu/lantern.png" alt="" onerror="this.remove()" />
+      <img class="db-logo" src="./assets/branding/logo.png" alt="Moshi Moshi Gun" onerror="this.outerHTML='<h1 class=&quot;db-logo&quot;>モシモシ・ガン</h1>'" />
+      <div class="db-qr-frame"><canvas id="db-qr"></canvas></div>
+      <img class="db-arrow" src="./assets/ui/screens/desktop/arrow.png" alt="" onerror="this.remove()" />
+      <img class="db-phone" src="./assets/ui/screens/desktop/phone.png" alt="" onerror="this.remove()" />
       <img class="db-cat" src="./assets/ui/screens/desktop/moshi_closed.png" alt="Moshi, guichet fermé" onerror="this.outerHTML='<div class=&quot;db-cat&quot;>😾</div>'" />
-      <h1>モシモシ・ガン</h1>
       <p class="db-title">Ce jeu se joue sur téléphone, nyaa~</p>
-      <canvas id="db-qr"></canvas>
       <p class="db-hint">Scanne ce QR code avec ton téléphone.</p>
       <a class="db-dev" href="?desktop=1">Mode développeur (jouer quand même)</a>
     </div>

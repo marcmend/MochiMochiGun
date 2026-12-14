@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { playSfx, setSfxRelay, type SfxId, type SfxOpts } from '../audio/sfx';
 import { ASSET_SCALE } from '../config/constants';
 import { JUDGMENTS, type JudgmentDef } from '../config/judgments';
 import { WEAPONS } from '../config/weapons';
@@ -147,7 +148,10 @@ export class NetBattle implements HostSink {
       for (const t of old.slice(-10)) this.onTick(t);
       net.clientSink = (t) => this.onTick(t);
     }
-    this.battle.events.once('shutdown', () => this.detach());
+    this.battle.events.once('shutdown', () => {
+      setSfxRelay(null);
+      this.detach();
+    });
   }
 
   private detach() {
@@ -179,6 +183,8 @@ export class NetBattle implements HostSink {
   private instrumentHost() {
     const b = this.battle;
     b.terrain.onCarve = (x, y, r) => this.emit({ k: 'carve', x, y, r });
+    // Sons de combat (tirs, impacts, coups, mort, éjection) relayés aux autres téléphones
+    setSfxRelay((id, opts) => this.emit({ k: 'fx', m: 'sfx', a: [id, opts] }));
     b.cats.forEach((cat, i) => {
       this.gunOf.set(cat, cat.def.signature);
       const setGun = cat.setGun.bind(cat);
@@ -448,6 +454,11 @@ export class NetBattle implements HostSink {
     const b = this.battle;
     switch (e.k) {
       case 'fx': {
+        if (e.m === 'sfx') {
+          const [id, opts] = e.a as [SfxId, SfxOpts];
+          if (typeof id === 'string') playSfx(b, id, opts ?? {});
+          return;
+        }
         if (!FX_METHODS.has(e.m)) return;
         const fn = (b.fx as unknown as Record<string, (...a: unknown[]) => void>)[e.m];
         if (typeof fn === 'function') fn.apply(b.fx, e.a);

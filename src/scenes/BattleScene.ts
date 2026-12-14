@@ -18,6 +18,8 @@ import { playHitSfx, playSfx } from '../audio/sfx';
 import { NetBattle } from '../net/NetBattle';
 import type { NetSetup } from '../net/NetSession';
 import { showNetBanner } from '../net/netUi';
+import { AimVisuals } from '../ui/AimVisuals';
+import { ArenaProps } from '../game/ArenaProps';
 
 type State = 'start' | 'judgment' | 'banner' | 'play' | 'resolve' | 'between' | 'over';
 
@@ -46,6 +48,7 @@ export class BattleScene extends Phaser.Scene {
   /** [réseau] Adaptateur du mode en ligne ; null en Pass & Play. */
   net: NetBattle | null = null;
   private aimGfx!: Phaser.GameObjects.Graphics;
+  private aimVis!: AimVisuals;
   /** Vagues animées de l'arène (water.png livré : 4 bandes de 512×128). */
   private waves: Phaser.GameObjects.TileSprite[] = [];
   private waveFrames: string[] = [];
@@ -89,6 +92,7 @@ export class BattleScene extends Phaser.Scene {
 
     this.drawSea();
     this.terrain = new Terrain(this, this.setup.arenaId);
+    this.arenaProps(); // props animés, météo et débris de l'arène livrée (src/game/ArenaProps.ts)
     this.fx = new Fx(this);
     if (this.net?.isHost) this.fx = this.net.wrapFx(this.fx); // [réseau] effets rejoués chez les autres
 
@@ -115,6 +119,7 @@ export class BattleScene extends Phaser.Scene {
     });
     this.match = new Match(this.cats);
     this.aimGfx = this.add.graphics().setDepth(60);
+    this.aimVis = new AimVisuals(this); // visée avec le kit HUD livré (src/ui/AimVisuals.ts)
 
     this.scene.launch('Hud', { battle: this });
     this.hud = this.scene.get('Hud') as HudScene;
@@ -578,10 +583,20 @@ export class BattleScene extends Phaser.Scene {
     });
   }
 
+  private arenaProps() {
+    const id = this.setup.arenaId;
+    const sp = this.cache.json.get(`spawns-${id}`) as { bento?: Array<[number, number]> } | undefined;
+    new ArenaProps(this, id, this.terrain, () => this.match?.wind ?? 0, sp?.bento ?? this.terrain.spawns.slice(0, 3));
+  }
+
   private drawAim() {
     const g = this.aimGfx;
     g.clear();
     const cat = this.current;
+    if (this.aimVis.draw({
+      cat: this.state === 'play' ? cat : null, power: this.aiming?.power ?? null, minPower: MIN_POWER,
+      weapon: WEAPONS[this.weapon], wind: this.match.wind, terrain: this.terrain, zoom: this.cameras.main.zoom,
+    })) return;
     if (this.state !== 'play' || !cat) return;
     const def = WEAPONS[this.weapon];
     const a = cat.aimAngle;

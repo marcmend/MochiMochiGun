@@ -22,7 +22,9 @@ import { askMediaPermission } from './permission';
 
 /** Chat observé (sous-ensemble de game/Cat). */
 interface CatLike {
-  furie: number;
+  /** PV restants (système de vies) ; à défaut, Furie (ancien système : monte avec les dégâts). */
+  hp?: number;
+  furie?: number;
   omamori: number;
   alive: boolean;
   def: { id: string };
@@ -55,7 +57,8 @@ export interface MediaLayout {
 }
 
 const REACT_MS = 2300;
-const HIT_FURIE = 18;
+/** Dégâts (PV perdus, ou Furie gagnée) en moins d'une seconde pour déclencher un temps fort. */
+const HIT_DAMAGE = 18;
 const SEND_TAIL_MS = 1500;
 const FALLBACK_TYPE: Record<ReactKind, string> = { ring: 'scream', elim: 'cry', hit: 'shock', laugh: 'laugh' };
 const FRAME_FOR: Record<ReactKind, BubbleKind> = { ring: 'burst', elim: 'burst', hit: 'jagged', laugh: 'round' };
@@ -80,7 +83,7 @@ export class KawaiiDirector {
 
   // Observation du combat
   private battleRef: BattleLike | null = null;
-  private prev: { f: number; om: number; alive: boolean; acc: number; accT: number; hit: boolean }[] = [];
+  private prev: { hurt: number; om: number; alive: boolean; acc: number; accT: number; hit: boolean }[] = [];
   private reactions: Reaction[] = [];
   private laughUntil = new Map<number, number>();
   private liveUntil = 0;
@@ -280,32 +283,35 @@ export class KawaiiDirector {
     this.drawBubble(battle, target, big, reaction, mySeat, curIdx, preview);
 
     // ---- boutons et « qui parle »
-    this.placeControls(showControls, online, !!battle);
+    this.placeControls(showControls, online);
   }
 
   private observe(b: BattleLike, curIdx: number, now: number) {
+    // « Blessure » croissante avec les dégâts : PV perdus (ou Furie gagnée)
+    const hurt = (c: CatLike) => (typeof c.hp === 'number' ? -c.hp : c.furie ?? 0);
     b.cats.forEach((c, i) => {
       const p = this.prev[i];
+      const h = hurt(c);
       if (!p) {
-        this.prev[i] = { f: c.furie, om: c.omamori, alive: c.alive, acc: 0, accT: now, hit: false };
+        this.prev[i] = { hurt: h, om: c.omamori, alive: c.alive, acc: 0, accT: now, hit: false };
         return;
       }
       if (p.alive && !c.alive) this.react(i, 'elim', now);
       else if (c.omamori < p.om) this.react(i, 'ring', now);
-      if (c.furie > p.f + 0.01) {
+      if (h > p.hurt + 0.01 && c.omamori === p.om) {
         if (now - p.accT > 900) {
           p.acc = 0;
           p.hit = false;
         }
-        p.acc += c.furie - p.f;
+        p.acc += h - p.hurt;
         p.accT = now;
-        if (!p.hit && p.acc >= HIT_FURIE && c.alive) {
+        if (!p.hit && p.acc >= HIT_DAMAGE && c.alive) {
           p.hit = true;
           this.react(i, 'hit', now);
           if (curIdx >= 0 && curIdx !== i) this.laughUntil.set(curIdx, now + REACT_MS + 400);
         }
       }
-      p.f = c.furie;
+      p.hurt = h;
       p.om = c.omamori;
       p.alive = c.alive;
     });
@@ -449,7 +455,7 @@ export class KawaiiDirector {
     this.micBtn.setAttribute('aria-pressed', String(this.micOn));
   }
 
-  private placeControls(show: boolean, online: boolean, inBattle: boolean) {
+  private placeControls(show: boolean, online: boolean) {
     const toCss = this.toCss();
     const W = this.game.scale.width;
     const lay: MediaLayout = this.lobbyLayout && this.game.scene.isActive('Lobby')
@@ -467,6 +473,10 @@ export class KawaiiDirector {
     };
     put(this.camBtn, lay.cam, show);
     put(this.micBtn, lay.mic, show && online);
+    // Légendes sous les boutons : seulement dans le salon (en combat, la place est comptée)
+    const labels = lay === this.lobbyLayout;
+    this.camBtn.classList.toggle('kc-nolbl', !labels);
+    this.micBtn.classList.toggle('kc-nolbl', !labels);
     this.micBtn.classList.toggle('kc-speaking', this.micOn && !!net.you && this.mesh.speaking(net.you));
 
     // Qui parle (en combat / intro / résultats ; le salon a ses propres indicateurs)
@@ -487,7 +497,7 @@ export class KawaiiDirector {
       );
     }
     if (talking.length) {
-      const p = toCss(W - 30, (inBattle ? 222 : 140) + 58);
+      const p = toCss(W - 30, lay.mic[1] + lay.size / 2 + 14);
       Object.assign(this.talk.style, { right: `${window.innerWidth - p.x}px`, top: `${p.y}px` });
     }
   }

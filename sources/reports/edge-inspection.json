@@ -716,6 +716,71 @@
       "bottom": 3360
     }
   ],
+  "ui/screens/intro/hajime-fight.png": [
+    {
+      "key": null,
+      "frame": [
+        958,
+        374
+      ],
+      "left": 7,
+      "top": 1,
+      "right": 24,
+      "bottom": 12
+    }
+  ],
+  "ui/screens/intro/hajime-lettering.png": [
+    {
+      "key": null,
+      "frame": [
+        1075,
+        524
+      ],
+      "left": 3,
+      "top": 21,
+      "right": 24,
+      "bottom": 18
+    }
+  ],
+  "ui/screens/intro/hajime-moshi.png": [
+    {
+      "key": null,
+      "frame": [
+        1687,
+        1434
+      ],
+      "left": 29,
+      "top": 5,
+      "right": 19,
+      "bottom": 1527
+    }
+  ],
+  "ui/screens/intro/hajime-rays.png": [
+    {
+      "key": null,
+      "frame": [
+        3360,
+        1440
+      ],
+      "left": 1440,
+      "top": 3360,
+      "right": 1440,
+      "bottom": 3360
+    }
+  ],
+  "ui/screens/intro/hajime-shout.png": [
+    {
+      "key": null,
+      "frame": [
+        1205,
+        922
+      ],
+      "left": 5,
+      "top": 3,
+      "right": 4,
+      "bottom": 3
+    }
+  ],
   "ui/screens/intro/shoji-left.png": [
     {
       "key": null,
@@ -778,6 +843,58 @@
       "left": 0,
       "top": 34,
       "right": 0,
+      "bottom": 0
+    }
+  ],
+  "ui/screens/menu/dress-motif-active.png": [
+    {
+      "key": null,
+      "frame": [
+        220,
+        124
+      ],
+      "left": 70,
+      "top": 176,
+      "right": 70,
+      "bottom": 0
+    }
+  ],
+  "ui/screens/menu/dress-motif-normal.png": [
+    {
+      "key": null,
+      "frame": [
+        220,
+        124
+      ],
+      "left": 70,
+      "top": 176,
+      "right": 70,
+      "bottom": 0
+    }
+  ],
+  "ui/screens/menu/dress-tile-active.png": [
+    {
+      "key": null,
+      "frame": [
+        138,
+        166
+      ],
+      "left": 112,
+      "top": 94,
+      "right": 112,
+      "bottom": 0
+    }
+  ],
+  "ui/screens/menu/dress-tile-normal.png": [
+    {
+      "key": null,
+      "frame": [
+        138,
+        166
+      ],
+      "left": 112,
+      "top": 94,
+      "right": 112,
       "bottom": 0
     }
   ],

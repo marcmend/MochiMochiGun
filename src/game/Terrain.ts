@@ -20,6 +20,8 @@ export class Terrain {
   private dirty = false;
   /** Mode en ligne (hôte) : prévenu de chaque cratère pour le rejouer chez les autres joueurs. */
   onCarve: ((x: number, y: number, r: number) => void) | null = null;
+  /** Bordure de cratère livrée (arenas/<id>/crater_edge.png, 512×64 répétable), si présente. */
+  private craterEdge: CanvasImageSource | null = null;
 
   constructor(private scene: Phaser.Scene, arenaId: string) {
     const key = 'terrain-live';
@@ -30,6 +32,8 @@ export class Terrain {
     this.ctx = tex.context;
     this.mask = new Uint8Array(this.w * this.h);
 
+    const edgeKey = `crater-edge-${arenaId}`;
+    if (scene.textures.exists(edgeKey)) this.craterEdge = scene.textures.get(edgeKey).getSourceImage() as CanvasImageSource;
     const painted = `terrain-${arenaId}`;
     const maskKey = `terrain-mask-${arenaId}`;
     if (scene.textures.exists(painted)) {
@@ -116,12 +120,18 @@ export class Terrain {
     ctx.fill();
     // Bordure brûlée, seulement sur la terre restante
     ctx.globalCompositeOperation = 'source-atop';
-    ctx.strokeStyle = 'rgba(40, 22, 18, 0.85)';
-    ctx.lineWidth = 9;
-    ctx.beginPath();
-    ctx.arc(cx, cy, r + 3, 0, Math.PI * 2);
-    ctx.stroke();
+    if (this.craterEdge) {
+      this.stampCraterEdge(cx, cy, r);
+    } else {
+      ctx.strokeStyle = 'rgba(40, 22, 18, 0.85)';
+      ctx.lineWidth = 9;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r + 3, 0, Math.PI * 2);
+      ctx.stroke();
+    }
     ctx.restore();
+    // Débris et autres effets d'arène (src/game/ArenaProps.ts)
+    this.scene.events.emit('terrain-carve', cx, cy, r);
 
     const x0 = Math.max(0, Math.floor(cx - r));
     const x1 = Math.min(this.w - 1, Math.ceil(cx + r));
@@ -136,6 +146,29 @@ export class Terrain {
       }
     }
     this.dirty = true;
+  }
+
+  /**
+   * Pose la bordure livrée tout autour du cratère : des tranches de crater_edge.png, tournées
+   * le long du cercle, côté dentelé vers le vide (le contexte est déjà en « source-atop »).
+   */
+  private stampCraterEdge(cx: number, cy: number, r: number) {
+    const img = this.craterEdge!;
+    const ctx = this.ctx;
+    const band = Math.min(20, Math.max(10, r * 0.35)); // épaisseur à l'écran (px monde)
+    const k = band / 64; // échelle source → monde
+    const seg = 18; // largeur d'une tranche (px monde)
+    const n = Math.max(8, Math.ceil((2 * Math.PI * (r + band / 2)) / seg));
+    const srcW = seg / k;
+    for (let i = 0; i < n; i++) {
+      const t = (i / n) * Math.PI * 2;
+      const sx = ((i * srcW) % (512 - srcW)) | 0;
+      ctx.save();
+      ctx.translate(cx + Math.cos(t) * (r + band), cy + Math.sin(t) * (r + band));
+      ctx.rotate(t + Math.PI / 2);
+      ctx.drawImage(img, sx, 0, srcW, 64, -seg / 2 - 1, 0, seg + 2, band);
+      ctx.restore();
+    }
   }
 
   /** Creuse un tunnel (rayon du Railgun). */

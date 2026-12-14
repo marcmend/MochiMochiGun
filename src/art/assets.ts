@@ -11,7 +11,8 @@ interface ManifestEntry { path: string; type: string }
 interface Manifest { version: string; assets: ManifestEntry[] }
 interface GunCatalogEntry { id: string; icon?: string; sprite?: string }
 
-type Rule = [RegExp, (m: RegExpMatchArray) => string, 'image' | 'atlas' | 'json' | 'bitmap'];
+/** 'auto' : atlas si un .json du même nom est livré, sinon image. */
+type Rule = [RegExp, (m: RegExpMatchArray) => string, 'image' | 'atlas' | 'json' | 'bitmap' | 'auto'];
 
 /** Correspondance chemin du brief → clé du jeu. La première règle qui correspond gagne. */
 const RULES: Rule[] = [
@@ -41,7 +42,10 @@ const RULES: Rule[] = [
   [/^arenas\/([a-z-]+)\/terrain_inner\.png$/, (m) => `terrain-inner-${m[1]}`, 'image'],
   [/^arenas\/([a-z-]+)\/spawns\.json$/, (m) => `spawns-${m[1]}`, 'json'],
   [/^arenas\/([a-z-]+)\/water\.png$/, (m) => `water-${m[1]}`, 'atlas'],
-  [/^arenas\/([a-z-]+)\/props_([a-z-]+)\.png$/, (m) => `prop-${m[1]}-${m[2]}`, 'image'],
+  // Props : atlas animé (props_X.json + .animations.json → anims `prop-<arène>-<X>:<nom>`), sinon image fixe
+  [/^arenas\/([a-z-]+)\/props_([a-z-]+)\.png$/, (m) => `prop-${m[1]}-${m[2]}`, 'auto'],
+  [/^arenas\/([a-z-]+)\/props_([a-z-]+)\.animations\.json$/, (m) => `anims-prop-${m[1]}-${m[2]}`, 'json'],
+  [/^arenas\/([a-z-]+)\/crater_edge\.png$/, (m) => `crater-edge-${m[1]}`, 'image'],
   [/^arenas\/([a-z-]+)\/debris_(\d+)\.png$/, (m) => `debris-${m[1]}-${m[2]}`, 'image'],
   [/^arenas\/([a-z-]+)\/thumb\.png$/, (m) => `arena-thumb-${m[1]}`, 'image'],
   [/^arenas\/([a-z-]+)\/title_jp\.png$/, (m) => `arena-title-${m[1]}`, 'image'],
@@ -123,6 +127,8 @@ export function queueManifestAssets(scene: Phaser.Scene) {
         const fnt = path.replace(/\.png$/, '.fnt');
         if (!paths.has(fnt)) break;
         scene.load.bitmapFont(key, url, `assets/${fnt}`);
+      } else if (kind === 'auto' && !paths.has(path.replace(/\.png$/, '.json'))) {
+        scene.load.image(key, url);
       } else {
         const json = path.replace(/\.png$/, '.json');
         if (!paths.has(json)) break;

@@ -1,0 +1,157 @@
+{
+  "screen": 12,
+  "name": "Six joueurs avec six races distinctes",
+  "phase": 4,
+  "mockup": "mockups/12-hud-full.png",
+  "canvas": [
+    1280,
+    720
+  ],
+  "pixelRatio": 2,
+  "safe": [
+    48,
+    24,
+    1184,
+    672
+  ],
+  "actions": {
+    "pause": [
+      1142,
+      25,
+      88,
+      88
+    ],
+    "camera-on": [
+      1142,
+      119,
+      88,
+      88
+    ],
+    "move-left": [
+      50,
+      600,
+      90,
+      90
+    ],
+    "move-right": [
+      149,
+      600,
+      90,
+      90
+    ],
+    "jump": [
+      248,
+      600,
+      90,
+      90
+    ],
+    "weapons": [
+      1017,
+      596,
+      94,
+      94
+    ],
+    "hissatsu": [
+      1117,
+      582,
+      112,
+      112
+    ]
+  },
+  "slots": {
+    "player-1": {
+      "rect": [
+        48,
+        25,
+        220,
+        72
+      ],
+      "color": "#E63A2E",
+      "cat": "maine-coon"
+    },
+    "player-2": {
+      "rect": [
+        272,
+        25,
+        220,
+        72
+      ],
+      "color": "#2F80ED",
+      "cat": "siamese"
+    },
+    "player-3": {
+      "rect": [
+        496,
+        25,
+        220,
+        72
+      ],
+      "color": "#27AE60",
+      "cat": "oriental"
+    },
+    "player-4": {
+      "rect": [
+        48,
+        101,
+        220,
+        72
+      ],
+      "color": "#F2C14E",
+      "cat": "bengal"
+    },
+    "player-5": {
+      "rect": [
+        272,
+        101,
+        220,
+        72
+      ],
+      "color": "#9B51E0",
+      "cat": "british-shorthair"
+    },
+    "player-6": {
+      "rect": [
+        496,
+        101,
+        220,
+        72
+      ],
+      "color": "#FF8FB1",
+      "cat": "persian"
+    },
+    "timer": {
+      "rect": [
+        840,
+        24,
+        84,
+        84
+      ]
+    },
+    "wind": {
+      "rect": [
+        733,
+        27,
+        105,
+        73
+      ]
+    },
+    "turn-order": {
+      "rect": [
+        951,
+        31,
+        183.18,
+        60.2
+      ]
+    },
+    "ki": {
+      "rect": [
+        479,
+        630,
+        330,
+        54
+      ]
+    }
+  },
+  "players": 6,
+  "aiming": false
+}

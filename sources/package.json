@@ -3,6 +3,18 @@
   "private": true,
   "type": "module",
   "description": "Atelier de dessin, animation et export des ressources de Moshi Moshi Gun",
+  "scripts": {
+    "build": "node build.mjs",
+    "verify": "node tools/verify.mjs --full",
+    "rebuild-check": "node tools/rebuild-check.mjs",
+    "review": "node tools/actors-review.mjs --full && node tools/edge-review.mjs",
+    "previews": "node tools/scenes-review.mjs && node tools/presentation.mjs && node tools/poster.mjs",
+    "prototype": "node tools/prototype.mjs",
+    "gallery": "node tools/gallery.mjs && node tools/mobile.mjs && node tools/standalone.mjs",
+    "package": "node tools/package.mjs complet",
+    "delivery-check": "node tools/delivery.mjs",
+    "release": "npm run build && npm run verify && npm run rebuild-check && npm run review && npm run previews && npm run prototype && npm run gallery && npm run package && npm run delivery-check"
+  },
   "dependencies": {
     "fontkit": "2.0.4",
     "rolldown": "1.4.0",
