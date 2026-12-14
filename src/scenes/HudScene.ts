@@ -6,6 +6,8 @@ import type { Cat } from '../game/Cat';
 import type { TurnInfo } from '../game/Match';
 import type { BattleScene } from './BattleScene';
 import { Button, bilingualTitle, firstTexture, fitArt, hasKanji, washiPanel } from '../ui/widgets';
+import { buildPauseMenu } from '../ui/PauseMenu';
+import { buildWeaponPanel, hasWeaponKit } from '../ui/WeaponPanel';
 import { playSfx } from '../audio/sfx';
 
 interface Card {
@@ -607,6 +609,24 @@ export class HudScene extends Phaser.Scene {
     if (this.panel) return this.closePanel();
     const t = this.battle.turn;
     if (!t || this.battle.state !== 'play') return;
+    // Kit livré (maquettes 13-weapons*.png) : panneau sombre, lignes 9-slice par arme
+    if (hasWeaponKit(this)) {
+      this.panel = buildWeaponPanel(this, {
+        weapons: t.weapons,
+        current: this.battle.weapon,
+        onPick: (id) => {
+          this.battle.selectWeapon(id);
+          this.refreshWeapon();
+          this.closePanel();
+        },
+        onSkip: () => {
+          this.closePanel();
+          this.battle.skipTurn();
+        },
+        onClose: () => this.closePanel(),
+      });
+      return;
+    }
     const W = this.scale.width;
     const H = this.scale.height;
     const p = this.add.container(0, 0).setDepth(80);
@@ -902,6 +922,26 @@ export class HudScene extends Phaser.Scene {
     if (this.overlay) return;
     const W = this.scale.width;
     const H = this.scale.height;
+    // Kit livré (maquettes 19-pause / 19-pause-confirm) : rouleau, Réglages, confirmation de sortie
+    if (this.textures.exists('ui-scroll_body') && this.textures.exists('scr-pause-title_jp')) {
+      const menu = buildPauseMenu(this, {
+        onResume: () => {
+          menu.destroy();
+          if (this.overlay === menu) this.overlay = null;
+          this.battle.scene.resume();
+        },
+        onQuit: () => {
+          this.battle.scene.stop();
+          this.scene.start('Menu');
+        },
+      });
+      if (this.anims.exists('moshi-idle-ui:idle')) {
+        menu.add(fitArt(this.add.sprite(W / 2 - 440, 470, 'moshi-idle-ui').play('moshi-idle-ui:idle'), 220));
+      }
+      this.overlay = menu;
+      this.battle.scene.pause();
+      return;
+    }
     const o = this.add.container(0, 0).setDepth(99);
     const shade = this.add.rectangle(W / 2, H / 2, W, H, PALETTE.ink, 0.7).setInteractive();
     const panel = washiPanel(this, W / 2, H / 2, 460, 380);

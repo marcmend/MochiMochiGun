@@ -15,7 +15,8 @@
     "sync-art": "node scripts/sync-art.mjs",
     "server": "node --disable-warning=ExperimentalWarning server/index.ts",
     "net-smoke": "node scripts/net-smoke.mjs",
-    "rtc-smoke": "node scripts/rtc-smoke.mjs"
+    "rtc-smoke": "node scripts/rtc-smoke.mjs",
+    "start": "node --disable-warning=ExperimentalWarning server/index.ts"
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "^1.4.0",
@@ -33,5 +34,8 @@
     "playwright-core": "^1.66.0",
     "typescript": "^7.0.2",
     "vite": "^8.4.3"
+  },
+  "engines": {
+    "node": ">=22.18"
   }
 }

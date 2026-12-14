@@ -23,7 +23,7 @@ export async function verify({complete=false,cam=false,online=false,report='veri
  assert.equal(m.version,'1.0')
  assert.deepEqual(m.assets.map(a=>a.path),files,'Inventaire incomplet')
  const entries=new Map(m.assets.map(a=>[a.path,a]))
- const layouts=new Set()
+ const layouts=new Set(),panoramas=[]
  const need=k=>{assert(entries.has(k),'Manque '+k);return entries.get(k)}
  const dim=(k,w,h=w)=>{let item=need(k);assert.deepEqual([item.width,item.height],[w,h],k)}
  const result={version:m.version,files:files.length,phases:budget(m.assets),atlases:0,frames:0,animationClips:0,actors:[],models:[],arenas:[],screens:{ids:[],mockups:0,actions:0},checks:[],warnings:[]}
@@ -128,6 +128,15 @@ export async function verify({complete=false,cam=false,online=false,report='veri
    dim(k,...(n===1?[1920,1080]:n===2?[720,1280]:[2560,1440]))
    if(n===1)for(let y=340;y<740;y++)for(let x=760;x<1160;x++)assert.equal(raw.data.readUInt32BE((y*w+x)*4),0xFFFFFFFF,'QR')
    for(let i=3;i<raw.data.length;i+=4)assert.equal(raw.data[i],255,'Transparence maquette '+k)
+   if(complete&&n>2){
+    const name=path.basename(k),wide=await pngRead(path.join(SRC,'gallery','wide',name))
+    assert.deepEqual([wide.w,wide.h],[3360,1440],name)
+    const center=blank(2560,1440)
+    place(center,wide,0,0,[400,0,2560,1440])
+    assert(center.data.equals(raw.data),'Zone de jeu décalée dans la vue 21:9 de '+name)
+    for(let i=3;i<wide.data.length;i+=4)if(wide.data[i]!==255)throw Error('Transparence latérale '+name)
+    panoramas.push(name)
+   }
    result.screens.mockups++
   }
  }
@@ -267,6 +276,11 @@ export async function verify({complete=false,cam=false,online=false,report='veri
   }
  }
  assert.equal(layouts.size,result.screens.mockups)
+ if(complete){
+  assert.deepEqual(walk(path.join(SRC,'gallery','wide')).sort(),panoramas.sort())
+  result.screens.extended21x9=panoramas.length
+  result.checks.push('Débords 21:9 opaques, 400 pixels source de chaque côté, cadrage central inchangé au pixel près')
+ }
  result.checks.push('Polices, icônes SVG et PNG, maquettes aux formats requis, QR vierge de 400 px','Cibles déclarées disjointes, 44 px logiques minimum, marges de 48 et 24 px')
  if(cam||complete){
   let base='kawaii-cam/',accessories=get(base+'overlays.json')

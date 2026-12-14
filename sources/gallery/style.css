@@ -144,8 +144,8 @@ code,.mono{font:600 13px/1.47 ui-monospace,SFMono-Regular,Consolas,monospace;ove
 .shot.on span{background:var(--ink);color:white}
 .viewer{background:#121220;min-height:265px}
 .device{display:flex;align-items:center;justify-content:center;position:relative;max-width:100%;overflow:hidden;margin:auto;flex-shrink:0}
-.mock{width:auto;position:relative;overflow:hidden}
-.mock img{width:100%;height:100%;object-fit:contain}
+.mock{width:auto;position:relative;flex:none}
+.screen-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .region{position:absolute;display:block;--color:#feaf4f;border:2px solid var(--color);background:#E63A2E1F;box-shadow:0 0 0 1px #1B1B2Fa6}
 .region b{visibility:hidden;position:absolute;top:3px;left:2px;padding:2px 6px;max-width:200px;background:var(--ink);color:white;font-size:12px;line-height:1.35;overflow-wrap:anywhere;width:max-content;border-radius:3px}
 .region:hover,.region:focus{z-index:5}

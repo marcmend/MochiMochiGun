@@ -22,7 +22,7 @@ export async function makeWeapons(){
  for(let [i,t] of ['normal','active','disabled','ultimate'].entries())await nine(13,'weapon_'+t,236,96,choicePanel(236,i===1,i===2,i===3),36)
  for(let ready of [false,true]){
  let ui=ctx(13,ready?'ready':'',ready?'Hissatsu disponible':'Panier en cours de partie')
- let s=match(2,false)+rect(0,0,1280,720,'#17152983')+panel(615,61,598,599,'dark')
+ let s=match(2,false)+rect(-200,0,1680,720,'#17152983')+panel(615,61,598,599,'dark')
  s+=ui.roundel('close','close',1192,66,70)+tabTitle('装備','Choisis ton arme',906,119,380,53)
  let items=[['bazooka-pelote','Bazooka Pelote','Signature  ·  Gros recul'],['lance-daruma','Lance-Daruma','Roule au sol avant d’exploser'],['mochi-blaster','Mochi Blaster','Colle le chat pendant un tour'],['bazooka-pelote','Gatling Avalanche',ready?'Hissatsu  ·  Prêt !':'Hissatsu  ·  Sakura à 80 %']]
  for(let [j,[id,title,hint]] of items.entries()){
@@ -65,7 +65,7 @@ export async function makeJudgment(){
  await ui.finish(s,{judgment:'neko-punch',anchor:[640,415],unroll:'horizontal'})
 }
 function pauseBase(){
- return gameScene(2,false)+rect(0,0,1280,720,'#16152F99')
+ return gameScene(2,false)+rect(-200,0,1680,720,'#16152F99')
 }
 export async function makePause(){
  if(!show(19))return

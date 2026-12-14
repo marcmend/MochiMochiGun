@@ -1,15 +1,15 @@
 {
   "version": "1.0",
-  "files": 566,
+  "files": 569,
   "phases": {
     "1": {
-      "files": 566,
-      "bytes": 10388434,
-      "pngCount": 417,
-      "pngBytes": 9092305,
-      "runtimePngBytes": 5430277,
-      "referencePngBytes": 3662028,
-      "references": 26
+      "files": 569,
+      "bytes": 10643849,
+      "pngCount": 419,
+      "pngBytes": 9329123,
+      "runtimePngBytes": 5430578,
+      "referencePngBytes": 3898545,
+      "references": 27
     }
   },
   "atlases": 18,
@@ -101,10 +101,13 @@
       20,
       22
     ],
-    "mockups": 26,
-    "actions": 66
+    "mockups": 27,
+    "actions": 74,
+    "hudMinimumTouchAt640x360": 44,
+    "physicalDeviceTest": false
   },
   "checks": [
+    "Moshi, Jugements, onomatopées, habillage, panneaux, états de boutons et glyphes japonais",
     "Inventaire complet, empreintes SHA-256, décodage intégral des PNG RGBA 8 bits",
     "Atlas JSON Hash, limites 2048 px, rectangles disjoints et frames non vides",
     "GLB importés par Three.js, pistes animées, limites de triangles et MOSHI_SPOT",
@@ -115,5 +118,39 @@
     "Cibles déclarées disjointes, 44 px logiques minimum, marges de 48 et 24 px"
   ],
   "warnings": [],
+  "fonts": [
+    {
+      "file": "fonts/dela-gothic-one.woff2",
+      "glyphs": 400,
+      "japaneseVerified": 251,
+      "latinFallback": []
+    },
+    {
+      "file": "fonts/m-plus-rounded-1c-bold.woff2",
+      "glyphs": 399,
+      "japaneseVerified": 251,
+      "latinFallback": [
+        " "
+      ]
+    },
+    {
+      "file": "fonts/m-plus-rounded-1c-regular.woff2",
+      "glyphs": 399,
+      "japaneseVerified": 251,
+      "latinFallback": [
+        " "
+      ]
+    },
+    {
+      "file": "fonts/yuji-syuku.woff2",
+      "glyphs": 397,
+      "japaneseVerified": 251,
+      "latinFallback": [
+        "Ō",
+        "ō",
+        " "
+      ]
+    }
+  ],
   "runtimeBudgetOK": true
 }

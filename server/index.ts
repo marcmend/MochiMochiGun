@@ -11,9 +11,14 @@
 import { WebSocketServer, WebSocket } from 'ws';
 import { networkInterfaces } from 'node:os';
 import { randomBytes } from 'node:crypto';
+import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
+import { createReadStream, existsSync, statSync } from 'node:fs';
+import { extname, join, normalize, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import type { ClientMsg, ErrorCode, LobbyPlayer, RoomInfo, ServerMsg } from '../src/net/protocol.ts';
 
-const PORT = Number(process.env.MMG_PORT ?? 2567);
+// PORT : fourni par l'hébergeur (Coolify, Docker…) ; MMG_PORT : réglage local ; 2567 par défaut.
+const PORT = Number(process.env.PORT ?? process.env.MMG_PORT ?? 2567);
 const HOST = process.env.MMG_HOST ?? '0.0.0.0';
 // Valeurs reprises de protocol.ts (import de types seulement, pour rester exécutable sans build)
 const ROOM_MAX_PLAYERS = 4;
@@ -228,7 +233,69 @@ function log(s: string) {
   console.log(`[mmg-server] ${s}`);
 }
 
-const wss = new WebSocketServer({ host: HOST, port: PORT, maxPayload: 256 * 1024 });
+// ---------------------------------------------------------------------------
+// Serveur unique : fichiers du jeu (dist/, après `npm run build`) + WebSocket des salons.
+// En production le jeu se connecte à wss://<domaine>/ws ; le WebSocket accepte n'importe quel chemin
+// (en dev, Vite relaie /ws vers ce serveur). Sans dist/ (ou MMG_STATIC=0) : salons seulement.
+// ---------------------------------------------------------------------------
+const DIST = resolve(fileURLToPath(new URL('.', import.meta.url)), '../dist');
+const SERVE_STATIC = process.env.MMG_STATIC !== '0' && existsSync(join(DIST, 'index.html'));
+const MIME: Record<string, string> = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json',
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.ico': 'image/x-icon',
+  '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.m4a': 'audio/mp4',
+  '.woff': 'font/woff', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.otf': 'font/otf',
+  '.glb': 'model/gltf-binary', '.gltf': 'model/gltf+json', '.wasm': 'application/wasm', '.task': 'application/octet-stream',
+  '.fnt': 'text/plain; charset=utf-8', '.txt': 'text/plain; charset=utf-8',
+};
+
+function serveStatic(req: IncomingMessage, res: ServerResponse) {
+  if (req.url === '/healthz') {
+    res.writeHead(200, { 'content-type': 'text/plain' }).end('ok');
+    return;
+  }
+  if (!SERVE_STATIC || (req.method !== 'GET' && req.method !== 'HEAD')) {
+    res.writeHead(SERVE_STATIC ? 405 : 404, { 'content-type': 'text/plain' }).end(SERVE_STATIC ? 'Method Not Allowed' : 'Serveur de salons Moshi Moshi Gun');
+    return;
+  }
+  let rel: string;
+  try {
+    rel = decodeURIComponent(new URL(req.url ?? '/', 'http://x').pathname);
+  } catch {
+    res.writeHead(400).end();
+    return;
+  }
+  let file = normalize(join(DIST, rel));
+  if (file !== DIST && !file.startsWith(DIST + sep)) {
+    res.writeHead(403).end();
+    return;
+  }
+  if (!existsSync(file) || statSync(file).isDirectory()) {
+    // Fichier inconnu sans extension → page du jeu ; ressource manquante → 404
+    if (extname(rel)) {
+      res.writeHead(404, { 'content-type': 'text/plain' }).end('Not found');
+      return;
+    }
+    file = join(DIST, 'index.html');
+  }
+  const ext = extname(file).toLowerCase();
+  const hashed = file.startsWith(join(DIST, 'assets') + sep) && /-[A-Za-z0-9_-]{8,}\.(js|css)$/.test(file);
+  res.writeHead(200, {
+    'content-type': MIME[ext] ?? 'application/octet-stream',
+    'content-length': statSync(file).size,
+    'cache-control': ext === '.html' ? 'no-cache' : hashed ? 'public, max-age=31536000, immutable' : 'public, max-age=3600',
+    'x-content-type-options': 'nosniff',
+  });
+  if (req.method === 'HEAD') {
+    res.end();
+    return;
+  }
+  createReadStream(file).pipe(res);
+}
+
+const http = createServer(serveStatic);
+const wss = new WebSocketServer({ server: http, maxPayload: 256 * 1024 });
 
 wss.on('connection', (ws) => {
   const c: Conn = { id: randomBytes(6).toString('hex'), room: null, alive: true };
@@ -263,14 +330,16 @@ const heartbeat = setInterval(() => {
   }
 }, 10000);
 
-wss.on('listening', () => {
+http.listen(PORT, HOST, () => {
   log(`WebSocket en écoute sur ws://${HOST}:${PORT}`);
+  if (SERVE_STATIC) log(`  jeu servi depuis ${DIST} sur http://${HOST}:${PORT}/ (salons sur /ws)`);
   for (const ip of lanAddresses()) log(`  depuis un téléphone (même Wi-Fi) : page https://${ip}:5173/  (salons relayés par Vite sur /ws → ws://localhost:${PORT})`);
 });
 
 const stop = () => {
   clearInterval(heartbeat);
   wss.close();
+  http.close();
   process.exit(0);
 };
 process.on('SIGINT', stop);

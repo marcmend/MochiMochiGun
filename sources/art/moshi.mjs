@@ -115,9 +115,16 @@ export function throne(m='hero',i=0,n=6){
  return luckyCloud()+zabuton()+tail+body+left+right+feet+head+held+high+extra
 }
 export function moshiChibi(m='hero',k=1){return at(moshiHead(m),0,0,k)}
-export function hajime(){
- return rect(0,0,1600,900,G)+rays(525,413,1650,1190,31,F,65,.02,.08,2.1)+rays(525,413,1730,1350,84,'#FFF1C7',38,.24,.63,1.16)+rot(at(throne('hajime'),39,6,1.065),-8,538,422)+at(burst(0,0,417,340,15,I,9,I,56,.67)+burst(0,0,404,325,15,R,9,WHITE,56,.67),1208,384)+rot(sticker('始め!',1183,374,281,H,JP,686,15)+sticker('FIGHT !',1202,629,133,WHITE,TITLE,570,11),-9,1180,492)
+export function hajimeLayers(){
+ return {
+  rays:rect(-250,0,2100,900,G)+rays(525,413,1650,1190,31,F,65,.02,.08,2.1)+rays(525,413,1730,1350,84,'#FFF1C7',38,.24,.63,1.16),
+  moshi:rot(at(throne('hajime'),39,6,1.065),-8,538,422),
+  shout:at(burst(0,0,417,340,15,I,9,I,56,.67)+burst(0,0,404,325,15,R,9,WHITE,56,.67),1208,384),
+  jp:rot(sticker('始め!',1183,374,281,H,JP,686,15),-9,1180,492),
+  fight:rot(sticker('FIGHT !',1202,629,133,WHITE,TITLE,570,11),-9,1180,492)
+ }
 }
+export function hajime(){return Object.values(hajimeLayers()).join('')}
 export const portraitsM=['bored','happy','angry','surprised','smug','sleepy']
 export function faceM(m='hero',onlyFace=false){
  return at(moshiHead(m==='happy'?'grin':m,!onlyFace),247,onlyFace?256:298,.885,m==='smug'?-7:0)

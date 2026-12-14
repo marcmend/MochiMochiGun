@@ -16,6 +16,7 @@ import { HudScene } from './scenes/HudScene';
 import { ResultScene } from './scenes/ResultScene';
 import { LobbyScene } from './scenes/LobbyScene';
 import { net } from './net/NetSession';
+import { startKawaii } from './kawaii/KawaiiDirector';
 
 async function waitFonts() {
   const fonts = ['32px "Dela Gothic One"', '32px "M PLUS Rounded 1c"', 'bold 32px "M PLUS Rounded 1c"', '32px "Yuji Syuku"'];
@@ -52,6 +53,7 @@ async function start() {
   });
   // Accès de débogage / tests automatisés (dev uniquement)
   net.game = game; // mode en ligne : la session réseau pilote les changements de scène (lancement, déconnexion)
+  startKawaii(game); // chat vocal + Kawaii Cam (overlays DOM, observe les scènes sans les modifier)
   if (import.meta.env.DEV) {
     (window as unknown as { __mmg: Phaser.Game }).__mmg = game;
     (window as unknown as { __mmgNet: typeof net }).__mmgNet = net;

@@ -6117,8 +6117,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 132513,
-      "sha256": "4e8a7d7479186b6d7ab9b42ccb6b3450147f4d7c5fb008a4bc37cb84a4ce52bb"
+      "bytes": 132538,
+      "sha256": "29309c0e7fc90556f16afb41c448e6c024e1189c671c3998c55a6e01c3692f11"
     },
     {
       "path": "mockups/04-menu-dress.png",
@@ -6127,8 +6127,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 114754,
-      "sha256": "a481d49f1cfbae191fed1a93f69a69efdcfff1d7b0e956bd960d9b8e35e4d9f9"
+      "bytes": 114490,
+      "sha256": "1974d47a464b9748f8fdcb2169cd7dfb86f46f418fdd4cd6fbe8489e8ff80985"
     },
     {
       "path": "mockups/04-menu-full.png",
@@ -6137,8 +6137,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 121198,
-      "sha256": "e0337ede5c918fd83da2873ec8fa152d6a3e1e821a9beefc7736f5f88c7b2e7e"
+      "bytes": 121199,
+      "sha256": "e3f317e27f9e5bb3d8fc420fa243c68f59fee06807d80497bfb2b73e3e56eff6"
     },
     {
       "path": "mockups/04-menu.png",
@@ -6148,7 +6148,7 @@
       "height": 1440,
       "usage": "reference",
       "bytes": 120819,
-      "sha256": "4accf3d0d4baf7932fc20acda963fe9d62f5408d003958cf0b0cd3b8c1e3e45e"
+      "sha256": "c245c0536f22845350458d21e3d50b8b6b44c30cd4b0f439a26aad3dbc4f76ed"
     },
     {
       "path": "mockups/05-room.png",
@@ -6158,7 +6158,7 @@
       "height": 1440,
       "usage": "reference",
       "bytes": 66696,
-      "sha256": "d42bb3f76dc9c2e2f2c9d14360a9fe53a1f1c828e24aa976169258158da25a01"
+      "sha256": "a68a62fdd3577ab8bc14f06a639594eac33cd167a1b1425f882ffc18c826a0cb"
     },
     {
       "path": "mockups/06-lobby-teams.png",
@@ -6167,8 +6167,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 126771,
-      "sha256": "65d2debb9c9a83f23647ab1fc28a6d4e51c4b6b5009eb32fa66119c3f72c22bb"
+      "bytes": 127091,
+      "sha256": "24c077f5289405b7c0107a01fd188542c890828945ba29725a99b5adf4270aa6"
     },
     {
       "path": "mockups/06-lobby.png",
@@ -6177,8 +6177,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 135217,
-      "sha256": "cb1b00857a376e9d44a8c95c550db7cd44c1e752d1a8803a5fb2bf10c6c1572f"
+      "bytes": 135225,
+      "sha256": "7e8946fa377b89e1479ce3d70038a920acff327df98a1b0b3ed416b45ccde6c3"
     },
     {
       "path": "mockups/07-selection.png",
@@ -6187,8 +6187,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 125077,
-      "sha256": "208bdd309ad341dce93e230e1dcd8f1599c97ca82a75b40c8bdee950383ed5db"
+      "bytes": 125084,
+      "sha256": "011ae5b614f95e3eb99dc5949fbde36cbc6743ff022a8263be6d853acde8cfe9"
     },
     {
       "path": "mockups/08-pass-play-full.png",
@@ -6197,8 +6197,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 132845,
-      "sha256": "b3b6298171844517c1e444385b9f65a9718957fb0f65b0005a51e7b3445bc9f7"
+      "bytes": 132848,
+      "sha256": "c8a6a948005874ab304ef137810f91fd804067049408fd734ab34e183d10f63b"
     },
     {
       "path": "mockups/08-pass-play-next.png",
@@ -6207,8 +6207,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 124720,
-      "sha256": "292567994c6346b358383b8d70ab76709e1a33264da19014e3d27d76c85f1bca"
+      "bytes": 124725,
+      "sha256": "61b665334f8d391475c6c98e8f2b91b274b2377fa49491b901ea717d18c1f90b"
     },
     {
       "path": "mockups/08-pass-play-pass.png",
@@ -6217,8 +6217,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 70931,
-      "sha256": "5d5d1d395815d75457022dd0ed7e963e27c7d996f42c17d515d506cc8d56799f"
+      "bytes": 70920,
+      "sha256": "4b4e36a50d89c209136eac6b353ac11d251b9a336122155893a46b9ddc3624cb"
     },
     {
       "path": "mockups/08-pass-play.png",
@@ -6228,7 +6228,7 @@
       "height": 1440,
       "usage": "reference",
       "bytes": 125390,
-      "sha256": "c3ae6f8593b190854fb287708fdcbe02c8c3bfae79a78daa8c229138a75a6e9b"
+      "sha256": "3a16ab83d3b9251bafaacb6035fa533096dfa86f2da94aea1123e134bd23723a"
     },
     {
       "path": "mockups/09-arena-full.png",
@@ -6237,8 +6237,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 228008,
-      "sha256": "7f3fa7e849843e857d939d9b599b2b510a431cd8d3f63d5f21d4167f7f1c3885"
+      "bytes": 227997,
+      "sha256": "b286678fc5a81835a6c9768ab1d354c4dbb5d9855e6e02f3a5127ca2bfac8d2a"
     },
     {
       "path": "mockups/09-arena.png",
@@ -6247,8 +6247,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 225628,
-      "sha256": "5aa31844c3bae257600c414b1eab0bd2bdf09ae97f639c70a0629bfedcb79a39"
+      "bytes": 225620,
+      "sha256": "830251cf0cbc60bafe3ebc0896c34d8330732f1f5d1b2784d2a397860cf526dc"
     },
     {
       "path": "mockups/10-loading.png",
@@ -6257,8 +6257,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 97042,
-      "sha256": "d0b2cce8fe1a0fe34409b498693250af5ff617f78e2cfa3b47f3796f15069b6f"
+      "bytes": 97063,
+      "sha256": "054f77dcae6619cf50172d5465416b12dc12ad7803155aab332160e61baf067f"
     },
     {
       "path": "mockups/11a-intro-shoji.png",
@@ -6267,8 +6267,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 96607,
-      "sha256": "6d62189e66d046e77b8ca1d984f14cfeb0116e43c9d4725f4b633b5c17f56532"
+      "bytes": 96619,
+      "sha256": "20dfee7fef49c67e510be4d34af6f42acb014a0a1de324a118b9fb68fcfcb4f9"
     },
     {
       "path": "mockups/11b-intro-moshi.png",
@@ -6277,8 +6277,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 120794,
-      "sha256": "453cfda82f4841e06b3e921d3e12b78cb4b7a31379536ce1412ea16b6017b4b4"
+      "bytes": 120812,
+      "sha256": "63b2a3bbe42ff37ff0c52541162c812e0860e2e355fb70a854f17420d503d82a"
     },
     {
       "path": "mockups/11c-intro-fighter.png",
@@ -6287,8 +6287,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 103153,
-      "sha256": "3c0d03a46c01694d3f324868b3e9d190dfe94a4376b1b17f87ea058ae87e9c2f"
+      "bytes": 102849,
+      "sha256": "849451a50759528a798e87fe9b6bf5bbbb58c5176251e191bf7fd6252e5e2107"
     },
     {
       "path": "mockups/11d-intro-arena.png",
@@ -6297,8 +6297,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 184415,
-      "sha256": "baa5b7bf64f42ab499dd20473f62dd6b88242f65de4da61d8ce4006144788d72"
+      "bytes": 184412,
+      "sha256": "2f745b1981db625ffa3aae9d736d9179b803413ad69ff892c80a481bf3ded0f2"
     },
     {
       "path": "mockups/11e-intro-hajime.png",
@@ -6307,8 +6307,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 125112,
-      "sha256": "08dbb5e2ee6b33c10aa9068b97a5ee8593ab411488aae2572e485b18e14fc5b1"
+      "bytes": 125117,
+      "sha256": "31b7974718a5f0c2f2322b6bbd12e44e1a172816b54b6dedc12cad970e0a8ce4"
     },
     {
       "path": "mockups/12-hud-four.png",
@@ -6317,8 +6317,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 265165,
-      "sha256": "4766478227dc61e72036cb2b27f183f3a7186c12dcf55abbb7079d9fc2e05394"
+      "bytes": 265201,
+      "sha256": "070aff93376a6aec94a73b100c9c85b35de9dbf996e616f143675486c59876fe"
     },
     {
       "path": "mockups/12-hud-impact.png",
@@ -6327,8 +6327,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 235369,
-      "sha256": "bbb57a0f0dca363ddf46cad421d6e04aef2bb13e6d5664f95a23236c04aa1788"
+      "bytes": 235440,
+      "sha256": "fef7525a7775eb58f509e21ba3e2697f583efc7876d467e665062a2f8341cf05"
     },
     {
       "path": "mockups/12-hud-six.png",
@@ -6337,8 +6337,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 277953,
-      "sha256": "6616d351cac9f0ce3c7af875099c364c35164abe6896df21f38888f90a61e806"
+      "bytes": 277966,
+      "sha256": "d8aece5f0f43f1cee8c0b40764fd4deadecc01328dac9b229bb2ff4d5340e2df"
     },
     {
       "path": "mockups/12-hud.png",
@@ -6347,8 +6347,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 241794,
-      "sha256": "722445833a367fbc1e8e2a125acdbb578190f6ec5fc0180569eb4b7f708bb032"
+      "bytes": 241855,
+      "sha256": "6e82be6c76b5c677a37fb2a124fdd1962d10337ba95e95dc9acccd2fe1bce115"
     },
     {
       "path": "mockups/13-weapons-ready.png",
@@ -6357,8 +6357,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 186696,
-      "sha256": "385492ef7397ef04f785f64aa04da7d9638c29e525770f1c9856c2cdfadb26a7"
+      "bytes": 186716,
+      "sha256": "5a4bebec2acb95da069645cf2106e129d26c8bcc33f1d597cc49bac9e4a1dc62"
     },
     {
       "path": "mockups/13-weapons.png",
@@ -6367,8 +6367,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 186732,
-      "sha256": "7bb38a95298cf9cfbabec71b7e1974ac0bbeb50e32512482adf56d1c74bcb7e9"
+      "bytes": 186744,
+      "sha256": "a5ebc36e965f3e0acfa832f8579b4ef611494a89a03583883dbeb5f8c6fd9d8f"
     },
     {
       "path": "mockups/14-judgment.png",
@@ -6377,8 +6377,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 134925,
-      "sha256": "820d50659878a93789d26ed5b68f0b2467add4475c8ed746b1fe0d3ef55cbcc9"
+      "bytes": 134920,
+      "sha256": "bec628bf97a7bf018a107e38bc5865ed225e78180d2f94cd696b08af9730657d"
     },
     {
       "path": "mockups/15-vote.png",
@@ -6387,8 +6387,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 94350,
-      "sha256": "5ec02342986cadc321895a686ea6c6035c356c1822479dd33d52c03d9e88f67c"
+      "bytes": 94339,
+      "sha256": "5b79c1f6648259cfcad184e685a7cac9b1bf44d95929fc1ac9d9e8501a1da867"
     },
     {
       "path": "mockups/16-hissatsu.png",
@@ -6397,8 +6397,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 96677,
-      "sha256": "0d2a3904d7b3a0467c2a3ac1273314d8e35673deddd68481d07a9b6c695f2530"
+      "bytes": 96666,
+      "sha256": "3dbcc5c3fbdb6a7c9c23ed05cf70481ff27838025de5eba98b4d45aa7aed4626"
     },
     {
       "path": "mockups/17-ring-out.png",
@@ -6407,8 +6407,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 116894,
-      "sha256": "09331c5b30f80920499e74e738acc9ab0a9476e666aaa7fe7e9fa429c2dfcd64"
+      "bytes": 116881,
+      "sha256": "512e26240f9b4d40fc7becdd0309393a8172139c0a0d006d562b3e4ed1c74b68"
     },
     {
       "path": "mockups/18-kawaii-cam-fallback.png",
@@ -6417,8 +6417,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 242806,
-      "sha256": "58fbaebadc58b3b62a3e6354507a79ae92f2c30911b3a3db8c1b48e9aec3bc67"
+      "bytes": 243659,
+      "sha256": "88c341bd2b04e13f6d769a0ecb00004e75b4fc22ae7a8831f536ec4404ac4bdf"
     },
     {
       "path": "mockups/18-kawaii-cam.png",
@@ -6427,8 +6427,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 246001,
-      "sha256": "c083aade8886c0f1c51caccd2b949b442940f4fabd205b599056f381c56f3df0"
+      "bytes": 246615,
+      "sha256": "b7c2e107632751064df8408ff91a68df853004ac9422eaee7f9eb6238bcb3c53"
     },
     {
       "path": "mockups/19-pause-confirm.png",
@@ -6437,8 +6437,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 155555,
-      "sha256": "c15943e7fb0fef3f758ab42d99e3e382c04d9422d15a1a4ff4d6f655a5652454"
+      "bytes": 155582,
+      "sha256": "6e7f364301f59e2d7c6ea1c298a83ceb491615bdb612e20d6aa3823fdea773f4"
     },
     {
       "path": "mockups/19-pause.png",
@@ -6447,8 +6447,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 163250,
-      "sha256": "0592ae8fbca976486a91f724c0d92a4c8e558228c0088c858cd840be40f64318"
+      "bytes": 163267,
+      "sha256": "d6b9ceb18b70d3c0fd114fa1876af2b85ca1f03c3cd4821bf6ecc49b90d3e323"
     },
     {
       "path": "mockups/20-settings.png",
@@ -6457,8 +6457,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 67868,
-      "sha256": "4ec500d093518b8c7c6b8d1fe8a153d946bf1843ec93d6403e71a6fe729af75b"
+      "bytes": 67869,
+      "sha256": "83e31b65535b350607549f7695434711e27f16ed515771bfd35330db32dfc3da"
     },
     {
       "path": "mockups/21-permission.png",
@@ -6467,8 +6467,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 111164,
-      "sha256": "70906ce8ed6356f601e08a2080b4f1d4d473f6555cb96d47c737e9316c99d8d9"
+      "bytes": 111162,
+      "sha256": "a657178bf26f29906518833528e121a81329ab94f7be57635870986d64b00de8"
     },
     {
       "path": "mockups/22-victory.png",
@@ -6477,8 +6477,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 125195,
-      "sha256": "1e5a7221e5d734103c5201930febe70520eeaecabb7c08db0b0451ec3902fa5d"
+      "bytes": 125208,
+      "sha256": "6c20c2ded38d2246b1f79e86d91ee4400fbfe818320d191280deea0d6b0c578e"
     },
     {
       "path": "mockups/23-best-of.png",
@@ -6487,8 +6487,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 118638,
-      "sha256": "17b5fe71ca5ba27f83fdb2c4d617b0a9b6439f94c0458c4de8105e689635c347"
+      "bytes": 118653,
+      "sha256": "4855888550e34ffd22836d0d50fda69edfc4730e2fc4d925dba5eb6d2c48e8a8"
     },
     {
       "path": "mockups/24-tutorial-01-aim.png",
@@ -6497,8 +6497,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 87741,
-      "sha256": "9dea3bd8f2d478e928ac2b3f3f8d2b92a455a18714d79d21c81a7bab4ac535d5"
+      "bytes": 87747,
+      "sha256": "81a5c5fac47e52be96670a6156db60de4a1f7200eb4de8762a36d23a7601a4f7"
     },
     {
       "path": "mockups/24-tutorial-02-furie.png",
@@ -6507,8 +6507,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 96084,
-      "sha256": "c2d5b488702fbe73e6ed53cb3c6d99f1feb3e77228424055b939622a49d898a3"
+      "bytes": 96085,
+      "sha256": "89f7c3ed99c2f053f6383d65842808724c40d208a6453f37f8f71694918bd06e"
     },
     {
       "path": "mockups/24-tutorial-03-omamori.png",
@@ -6517,8 +6517,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 90565,
-      "sha256": "b60313a38ad6d0fdfd31ff64024c781ea58659b3c5b2898d9981e99b34e2ca3d"
+      "bytes": 90568,
+      "sha256": "85a0edd0890bcab88f1a5a49ccf21dc7ee732e2a0b87fd32fcc69821ab89094f"
     },
     {
       "path": "mockups/24-tutorial-04-wind.png",
@@ -6527,8 +6527,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 78885,
-      "sha256": "40a37603d470beb6bebc38187ebdf91f5fc3d8a5fca879964c3eab6f7bff61b8"
+      "bytes": 78898,
+      "sha256": "5c17b8c4ad1765da30420afc81bee44957ae30ad1b5a1a2c724e9ad161502aeb"
     },
     {
       "path": "mockups/24-tutorial-05-judgment.png",
@@ -6537,8 +6537,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 98098,
-      "sha256": "26cee1d4c681e8a527f1439580e6278c8b1df3186e1f756d18519e632498717f"
+      "bytes": 98095,
+      "sha256": "b8b639a7f36578de36557e55806705ae92759c198a8026d338e6b27c60be3d8d"
     },
     {
       "path": "mockups/25-system-error.png",
@@ -6547,8 +6547,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 75069,
-      "sha256": "873cc37fee6746cbf353bf69769a97c29153e0d04a55acc8c51120ef979c99ff"
+      "bytes": 75070,
+      "sha256": "3e99b2a250884b02ffc925ccdc86b2c03792b72b6d191df8e76d7a4a8a1c4451"
     },
     {
       "path": "mockups/25-system-full.png",
@@ -6558,7 +6558,7 @@
       "height": 1440,
       "usage": "reference",
       "bytes": 71746,
-      "sha256": "827d6dbba66ebc31d6975aeeeaefc7e0ae09e454c7e90f9ee556a0fb3a157131"
+      "sha256": "7d36868465caf5ba9f0cf986daab6e9490d16f71041692b8a800c09400b2bc14"
     },
     {
       "path": "mockups/25-system-left.png",
@@ -6568,7 +6568,7 @@
       "height": 1440,
       "usage": "reference",
       "bytes": 70808,
-      "sha256": "2ea420bee3f1c911a2401241b3b51e5c9c5e883f086675de51457ccd1316d843"
+      "sha256": "436eaeb46694ec2672456177409741c9e608fafa1b30626b7360a84df3dbf1e3"
     },
     {
       "path": "mockups/25-system-not-found.png",
@@ -6578,7 +6578,7 @@
       "height": 1440,
       "usage": "reference",
       "bytes": 72187,
-      "sha256": "ec3dd0daf78d95c7e1ea4d484a518df51251a88579c9b71c34195a97f725451b"
+      "sha256": "5cc900eeb7d9bcd201c9f7da12128c9df9e4fc54989c65fd337249b1b622ed57"
     },
     {
       "path": "mockups/25-system-reconnecting.png",
@@ -6587,8 +6587,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 74550,
-      "sha256": "02522ac00df3466c51ddbea2920570e75ed1d276fc3ca2857d08859063851f6f"
+      "bytes": 74551,
+      "sha256": "26312bc0cf11fe0207f54fac8cee83fc65604d44d5ec39d0fd20162a5a4e4f97"
     },
     {
       "path": "moshi/2d/moshi_announce.png",
@@ -9616,6 +9616,51 @@
       "sha256": "c733ab80e541fdab2d4b099277a86d0bb16e90704e26980e6dc598592fd568df"
     },
     {
+      "path": "ui/screens/intro/hajime-fight.png",
+      "type": "image",
+      "phase": 1,
+      "width": 958,
+      "height": 374,
+      "bytes": 6156,
+      "sha256": "add700f56cb94edbe2ce52df84aa6c8450337a6e57dee7f8d67237b2c6d3f281"
+    },
+    {
+      "path": "ui/screens/intro/hajime-lettering.png",
+      "type": "image",
+      "phase": 1,
+      "width": 1075,
+      "height": 524,
+      "bytes": 15025,
+      "sha256": "e5284871b27b15cc2c86f1e92bb986724f7fb297b772e9eff62149fb9c3c9f7c"
+    },
+    {
+      "path": "ui/screens/intro/hajime-moshi.png",
+      "type": "image",
+      "phase": 1,
+      "width": 1687,
+      "height": 1434,
+      "bytes": 82536,
+      "sha256": "c2b93e4379ee024de4dc6711a923958e46a7a33cc31d6a034abb15652ba4fe63"
+    },
+    {
+      "path": "ui/screens/intro/hajime-rays.png",
+      "type": "image",
+      "phase": 1,
+      "width": 3360,
+      "height": 1440,
+      "bytes": 81774,
+      "sha256": "1408e333ebde12ed122dcf4d7871cb8d57cf7c2833b971b1b996bb15de798833"
+    },
+    {
+      "path": "ui/screens/intro/hajime-shout.png",
+      "type": "image",
+      "phase": 1,
+      "width": 1205,
+      "height": 922,
+      "bytes": 14586,
+      "sha256": "5fe86da1c349ee5a1443115f4ffb00380cd213ecad57dfdaccc944a31ad981f5"
+    },
+    {
       "path": "ui/screens/intro/hajime_jp.png",
       "type": "image",
       "phase": 1,
@@ -9656,8 +9701,8 @@
       "path": "ui/screens/intro/layout_e_hajime.json",
       "type": "json",
       "phase": 1,
-      "bytes": 238,
-      "sha256": "2d96b6db3cacece5c1897eef3a7f57122c0a1f21f355953956afe132c8aff258"
+      "bytes": 1066,
+      "sha256": "14cfb172c66806f5463a54c9e3c458e846b7a15401dbf9550dc41679f9fc55d0"
     },
     {
       "path": "ui/screens/intro/lock.png",
@@ -9958,8 +10003,8 @@
       "path": "ui/screens/lobby/layout.json",
       "type": "json",
       "phase": 3,
-      "bytes": 1572,
-      "sha256": "8cfc90b84f3838326db33948beb872a42ab579dc2e2d4a2b60991fd76399bd97"
+      "bytes": 1590,
+      "sha256": "270b02ba6194e4532e67bff04da425855059caf26570c19f1003e9d8304820f4"
     },
     {
       "path": "ui/screens/lobby/layout_teams.json",
@@ -10530,8 +10575,8 @@
       "path": "ui/screens/selection/layout.json",
       "type": "json",
       "phase": 3,
-      "bytes": 1212,
-      "sha256": "dae8aa707a6096117f12dbc515bca24a17b4c3f60e970d80217aa17aa6cfb601"
+      "bytes": 1241,
+      "sha256": "3ac48d85b9d9f92221e49aa3a8fee46fc15ebda63b02d0ffc8c970acac407cf5"
     },
     {
       "path": "ui/screens/selection/portrait-active.png",

@@ -8,8 +8,9 @@ const doc=get('manifest.json'),files=Object.fromEntries(doc.assets.map(({path:k,
  return [k,b.toString('base64')]
 }))
 files['manifest.json']=read('manifest.json').toString('base64')
-const heads=walk(path.join(SRC,'gallery/heads'))
-for(let f of heads)files['@heads/'+f]=source('gallery/heads/'+f).toString('base64')
+for(let dir of ['heads','wide']){
+ for(let f of walk(path.join(SRC,'gallery',dir)))files['@'+dir+'/'+f]=source('gallery/'+dir+'/'+f).toString('base64')
+}
 for(let f of ['INTEGRATION.md','reports/verification.json','gallery/LICENSE-three.txt'])files['$'+f]=source(f).toString('base64')
 const colors=Object.keys(files).filter(k=>k.endsWith('fur_calico.png')||['cat-ears','bunny-ears','paw-hands'].some(n=>k==='kawaii-cam/'+n+'.png'))
 const models=Object.keys(files).filter(k=>k.endsWith('.glb'))

@@ -4,7 +4,7 @@
 // - les deux choisissent leur chat, A lance la partie, les deux arrivent au combat ;
 // - A (hôte) tire : B doit voir le cratère (terrains identiques) et le changement de tour ;
 // - B tire à son tour (commande relayée à l'hôte) : A doit voir le cratère et le tour revenir.
-// Usage : node scripts/net-smoke.mjs [url]   (serveur Vite déjà lancé, par défaut http://localhost:5173/)
+// Usage : node scripts/net-smoke.mjs [url]   (serveur Vite déjà lancé, par défaut https://localhost:5173/)
 import { chromium } from 'playwright-core';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -12,7 +12,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const base = process.argv[2] ?? process.env.MMG_URL ?? 'http://localhost:5173/';
+const base = process.argv[2] ?? process.env.MMG_URL ?? 'https://localhost:5173/'; // serveur de dev en HTTPS (vite.config.ts)
 const WS_PORT = Number(process.env.MMG_TEST_PORT ?? 2598);
 const out = '/tmp/mmg-net';
 fs.rmSync(out, { recursive: true, force: true });
@@ -49,6 +49,7 @@ async function phone(label) {
     deviceScaleFactor: 2,
     isMobile: true,
     hasTouch: true,
+    ignoreHTTPSErrors: true, // certificat auto-signé du serveur de dev
     userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1',
   });
   const page = await ctx.newPage();
@@ -177,6 +178,8 @@ try {
   await B.shot('battle-spectator');
   await A.shot('battle-my-turn');
 
+  // Chiffres de dégâts : compte les popups « -N » rejoués chez B (Fx.damage, via les événements fx)
+  await B.eval(() => { const fx = window.__mmg.scene.getScene('Battle').fx; const f = fx.damage; window.__dmgSeen = []; fx.damage = function (...a) { window.__dmgSeen.push(a[2]); return f.apply(this, a); }; });
   await fireFrom(A);
   await A.wait(500);
   await A.shot('shot');
@@ -188,6 +191,10 @@ try {
   b = await B.battle();
   check(a.solid < solid0, 'tir de A : cratère chez l\'hôte', `${solid0 - a.solid} px creusés`);
   check(b.solid === a.solid, 'B voit exactement le même cratère', `A=${a.solid} B=${b.solid}`);
+  const lost = a.cats.reduce((n, c) => n + (100 - c.hp), 0);
+  const seen = await B.eval(() => window.__dmgSeen ?? []);
+  if (lost > 0) check(seen.reduce((n, x) => n + x, 0) === lost, 'B voit les chiffres de dégâts du tir de A', `PV perdus ${lost}, popups chez B ${JSON.stringify(seen)}`);
+  else console.log('     (tir de A sans dégâts : chiffres non vérifiés)');
   check(a.cur === 1 && b.cur === 1, 'changement de tour vu par les deux (chat 1 = B)');
   const posOk = a.cats.every((c, i) => Math.hypot(c.x - b.cats[i].x, c.y - b.cats[i].y) < 4);
   check(posOk, 'positions des chats synchronisées', JSON.stringify({ A: a.cats, B: b.cats }));

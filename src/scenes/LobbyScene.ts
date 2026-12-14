@@ -8,6 +8,7 @@ import { Button, bilingualTitle, washiPanel } from '../ui/widgets';
 import { loadProfile, net, saveProfile, serverUrl } from '../net/NetSession';
 import { NAME_MAX, ROOM_MAX_PLAYERS, ROOM_MIN_PLAYERS, type RoomInfo, type ServerMsg } from '../net/protocol';
 import { domInput } from '../net/netUi';
+import { kawaii } from '../kawaii/KawaiiDirector';
 
 export interface LobbyData {
   /** 'create' : créer un salon ; 'join' : rejoindre (avec ou sans code déjà connu). */
@@ -50,6 +51,8 @@ export class LobbyScene extends Phaser.Scene {
   private qrFor = '';
   private unsub: (() => void) | null = null;
   private nameTimer: Phaser.Time.TimerEvent | null = null;
+  /** [média] Pastille de place de chaque joueur : entourée d'or quand il parle (chat vocal). */
+  private talkDots = new Map<string, Phaser.GameObjects.Arc>();
 
   constructor() {
     super('Lobby');
@@ -68,6 +71,7 @@ export class LobbyScene extends Phaser.Scene {
     this.events.once('shutdown', () => {
       this.unsub?.();
       this.unsub = null;
+      kawaii()?.setLobbyLayout(null);
     });
 
     // Toujours une étape de saisie d'abord : ton nom (+ le code du salon pour rejoindre sans lien)
@@ -191,6 +195,8 @@ export class LobbyScene extends Phaser.Scene {
         .setOrigin(0.5);
       this.layer.add(hint);
       this.makeQr(url, lx, 418);
+      // [média] boutons Kawaii Cam / micro à droite du QR code, aperçu de sa Kawaii Cam à gauche
+      kawaii()?.setLobbyLayout({ cam: [lx + 207, 360], mic: [lx + 207, 462], size: 62, preview: [lx - 207, 410, 100] });
 
       this.layer.add(washiPanel(this, rx, H / 2, 620, 640));
       this.layer.add(this.add.text(rx, 74, 'プレイヤー · Joueurs', { fontFamily: FONT.title, fontSize: '28px', color: CSS.ink }).setOrigin(0.5));
@@ -221,6 +227,7 @@ export class LobbyScene extends Phaser.Scene {
 
     // Partie dynamique
     this.dyn.removeAll(true);
+    this.talkDots.clear();
     const me = room.players.find((p) => p.id === net.you);
     room.players.forEach((p, i) => {
       const y = 128 + i * 62;
@@ -237,8 +244,12 @@ export class LobbyScene extends Phaser.Scene {
       const name = this.add.text(120, -12, p.name, { fontFamily: FONT.title, fontSize: '20px', color: PLAYER_CSS[p.seat], stroke: CSS.ink, strokeThickness: 4 }).setOrigin(0, 0.5);
       const sub = this.add.text(120, 14, `${cat.nameJp} ${cat.name}`, { fontFamily: FONT.ui, fontSize: '14px', color: CSS.ink, fontStyle: 'bold' }).setOrigin(0, 0.5);
       const tags = [p.id === room.hostId ? 'ホスト · hôte' : '', p.id === net.you ? '(toi)' : ''].filter(Boolean).join('  ');
-      const tag = this.add.text(548, 0, tags, { fontFamily: FONT.ui, fontSize: '15px', color: CSS.vermilion, fontStyle: 'bold' }).setOrigin(1, 0.5);
-      row.add([g, dot, n, img, name, sub, tag]);
+      const media = [p.cam ? '📷 Cam' : '', p.mic ? '🎤 Micro' : ''].filter(Boolean).join('  ');
+      const tag = this.add.text(548, media ? -11 : 0, tags, { fontFamily: FONT.ui, fontSize: '15px', color: CSS.vermilion, fontStyle: 'bold' }).setOrigin(1, 0.5);
+      // [média] statut Kawaii Cam / micro du joueur
+      const mediaTag = this.add.text(548, 13, media, { fontFamily: FONT.ui, fontSize: '13px', color: CSS.ink, fontStyle: 'bold' }).setOrigin(1, 0.5);
+      this.talkDots.set(p.id, dot);
+      row.add([g, dot, n, img, name, sub, tag, mediaTag]);
       this.dyn.add(row);
     });
     for (let i = room.players.length; i < ROOM_MAX_PLAYERS; i++) {
@@ -274,6 +285,18 @@ export class LobbyScene extends Phaser.Scene {
       ? room.players.length < ROOM_MIN_PLAYERS ? 'Il faut au moins 2 joueurs' : `${room.players.length} joueurs prêts : lance quand tu veux !`
       : "ホストを待っています… En attente du lancement par l'hôte";
     this.dyn.add(this.add.text(rx, 600, status, { fontFamily: FONT.ui, fontSize: '16px', color: CSS.ink, fontStyle: 'bold' }).setOrigin(0.5));
+  }
+
+  /** [média] Indicateur « qui parle » (chat vocal). */
+  update() {
+    const k = kawaii();
+    if (!k) return;
+    for (const [id, dot] of this.talkDots) {
+      if (!dot.active) continue;
+      const on = k.speaking(id);
+      dot.setStrokeStyle(on ? 6 : 3, on ? PALETTE.gold : PALETTE.ink);
+      dot.setScale(on ? 1.12 + Math.sin(this.time.now / 90) * 0.06 : 1);
+    }
   }
 
   private setProfile(name: string, catId: string) {

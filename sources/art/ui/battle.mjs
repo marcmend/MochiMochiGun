@@ -30,7 +30,7 @@ export function focus(cx,cy,j,caption=false){
 export function gameScene(n=2,aim=true,impact=false){
  let full=n>2,dx=full?-76:-550,dy=full?134:-78,k=full?.56:.93
  const bg=at(backdrop(0).join(''),-200,0)
- let s=bg+rect(0,0,1280,720,'#FFE9D742')
+ let s=bg+rect(-200,0,1680,720,'#FFE9D742')
  let moshi=full?at(throne('hero'),724,159,.148):at(throne('hero'),695,110,.176)
  s+=moshi+at(surface(0),dx,dy,k)
  let spawns=terrains[0].spawns,point=([x,y])=>[dx+x*k,dy+y*k],all=full?spawns.slice(0,n):spawns.slice(2,4)

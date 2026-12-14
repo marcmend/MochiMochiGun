@@ -911,8 +911,8 @@
       "path": "fonts/dela-gothic-one.woff2",
       "type": "font",
       "phase": 1,
-      "bytes": 35864,
-      "sha256": "3e26890fb2b6e7011d46ed0be7694eb599660db8feece2fa675d4d7d73632f66"
+      "bytes": 38124,
+      "sha256": "7d0f95b8bdb95951a9b10894183a3fe2879549c514ff1bb6dc793582d60c2a9e"
     },
     {
       "path": "fonts/fonts.css",
@@ -925,22 +925,22 @@
       "path": "fonts/m-plus-rounded-1c-bold.woff2",
       "type": "font",
       "phase": 1,
-      "bytes": 49220,
-      "sha256": "192b0b130a7508f5923d280a229ad15c6022df6ca1df2d80fd0793c68d12e62e"
+      "bytes": 52424,
+      "sha256": "bb1fd15bc473bd8837c3b56602a9d7bffdf2c1e15fd605c73026316c9599112d"
     },
     {
       "path": "fonts/m-plus-rounded-1c-regular.woff2",
       "type": "font",
       "phase": 1,
-      "bytes": 46808,
-      "sha256": "098b5eb88d9fe6cc7ee051e95d1a47bc1af8995e141e43fa628b21204f99a390"
+      "bytes": 49932,
+      "sha256": "57e27bf1b3d54c3ba34693f1fe6374800a816328a655d81723aa296199bcd639"
     },
     {
       "path": "fonts/yuji-syuku.woff2",
       "type": "font",
       "phase": 1,
-      "bytes": 122404,
-      "sha256": "56e8701ef72b5c50aae21b8b5b5881d5619ca5d586ee72af822fff41584fc63d"
+      "bytes": 130520,
+      "sha256": "8e988acd80c4787ad4d20e1ab74b0b40784f364d124ae57093e7fda04d76d660"
     },
     {
       "path": "guns/basket/canon-tengu.png",
@@ -1141,8 +1141,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 125053,
-      "sha256": "f064654db201518fedb72f1eee4475583f5efc0300ece32a920692ed3cd5dc98"
+      "bytes": 124720,
+      "sha256": "292567994c6346b358383b8d70ab76709e1a33264da19014e3d27d76c85f1bca"
     },
     {
       "path": "mockups/08-pass-play-pass.png",
@@ -1241,8 +1241,18 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 264677,
-      "sha256": "6a8d0df6bd081fb7852c82e0202e5319444e0a9d100696462a5ebdb03d40aaee"
+      "bytes": 265165,
+      "sha256": "4766478227dc61e72036cb2b27f183f3a7186c12dcf55abbb7079d9fc2e05394"
+    },
+    {
+      "path": "mockups/12-hud-impact.png",
+      "type": "image",
+      "phase": 1,
+      "width": 2560,
+      "height": 1440,
+      "usage": "reference",
+      "bytes": 235369,
+      "sha256": "bbb57a0f0dca363ddf46cad421d6e04aef2bb13e6d5664f95a23236c04aa1788"
     },
     {
       "path": "mockups/12-hud-six.png",
@@ -1251,8 +1261,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 277489,
-      "sha256": "75f6f28e56ff97bae486fe472901ccb6fd1d9fabdf2f77eb5e0b519fe002b8f7"
+      "bytes": 277953,
+      "sha256": "6616d351cac9f0ce3c7af875099c364c35164abe6896df21f38888f90a61e806"
     },
     {
       "path": "mockups/12-hud.png",
@@ -1261,8 +1271,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 241274,
-      "sha256": "03e787eebd86dc7ccd059b43a82aeaeb9f7cde5a411f4a88dbf211a5f756f6d2"
+      "bytes": 241794,
+      "sha256": "722445833a367fbc1e8e2a125acdbb578190f6ec5fc0180569eb4b7f708bb032"
     },
     {
       "path": "mockups/13-weapons-ready.png",
@@ -1271,8 +1281,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 186690,
-      "sha256": "c42da9eab315f178316be7aaa3c611eef5f8456166e4f56cf67a97d6263de747"
+      "bytes": 186696,
+      "sha256": "385492ef7397ef04f785f64aa04da7d9638c29e525770f1c9856c2cdfadb26a7"
     },
     {
       "path": "mockups/13-weapons.png",
@@ -1281,8 +1291,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 186729,
-      "sha256": "de34b98b3703888010f2fa48a172c48ef185e51c4729f26b2c19ce2f4be15206"
+      "bytes": 186732,
+      "sha256": "7bb38a95298cf9cfbabec71b7e1974ac0bbeb50e32512482adf56d1c74bcb7e9"
     },
     {
       "path": "mockups/14-judgment.png",
@@ -3755,8 +3765,8 @@
       "path": "ui/screens/arena/layout.json",
       "type": "json",
       "phase": 1,
-      "bytes": 514,
-      "sha256": "a4420b1bfc83b6f8760baeb8e193c73d36146c98888b88184ff5b2e97e8e74e7"
+      "bytes": 544,
+      "sha256": "61bcee3d6b338ac03260891b15da505600a07f05ef9ad73ce62dc921ac2dae21"
     },
     {
       "path": "ui/screens/arena/preview_moshi-salon.png",
@@ -3947,22 +3957,29 @@
       "path": "ui/screens/hud/layout.json",
       "type": "json",
       "phase": 1,
-      "bytes": 1481,
-      "sha256": "30c741cbf94ca7209556d482760a8c673afb11fa2065a8bd74dd35dd2c5be92d"
+      "bytes": 1482,
+      "sha256": "1b34c91dbbc69cb3962f1880c946391ae9adccb5f9f01e8f19dea363065d710c"
     },
     {
       "path": "ui/screens/hud/layout_four.json",
       "type": "json",
       "phase": 1,
-      "bytes": 1724,
-      "sha256": "3f68b9efa6c99a85e0007aef047446ae625450f81411f393903cddf838057a09"
+      "bytes": 1725,
+      "sha256": "a48f129748bdb22eade50874a44208beed585a2eef3d6c250068c05061f1f3e3"
+    },
+    {
+      "path": "ui/screens/hud/layout_impact.json",
+      "type": "json",
+      "phase": 1,
+      "bytes": 1728,
+      "sha256": "79a41ac56ee827ddcba6698d24a21603fc0974022ad714f4aaddabc57aa72b2a"
     },
     {
       "path": "ui/screens/hud/layout_six.json",
       "type": "json",
       "phase": 1,
-      "bytes": 2038,
-      "sha256": "bebe99f6297f57048c31e4257ea398f2a9a27191e0f47f1916d6a90bc05950b5"
+      "bytes": 2039,
+      "sha256": "bd56eb8b717498f0f3c5a48110386ba9d9dc7c9d6d56e0f3f1b1fbcfa33f53e6"
     },
     {
       "path": "ui/screens/hud/turn-banner.png",
@@ -4291,15 +4308,15 @@
       "path": "ui/screens/pass-play/layout.json",
       "type": "json",
       "phase": 1,
-      "bytes": 922,
-      "sha256": "16e124de0e557898639b5b152e9481f082487924ce26cb6ddecad8981760bcc2"
+      "bytes": 951,
+      "sha256": "e9ee0fe83c90070b3c901426e450fcc56ec787be021bfb336d8fde43cc1cc076"
     },
     {
       "path": "ui/screens/pass-play/layout_next.json",
       "type": "json",
       "phase": 1,
-      "bytes": 860,
-      "sha256": "f348e477c1d5e723f407700da43ee997174ef93a23afad4d145a6624723be882"
+      "bytes": 963,
+      "sha256": "25cac6ba582b6358c5035017f55c7bfd683e2c8b7af8b8543e987ab06ca414a6"
     },
     {
       "path": "ui/screens/pass-play/layout_pass.json",
@@ -4334,6 +4351,15 @@
       "height": 712,
       "bytes": 3940,
       "sha256": "48dba4f2d26ee556b3e5ed09ef97dfb4fec07bdacf6383f287de5fbe7ff89829"
+    },
+    {
+      "path": "ui/screens/pass-play/player-badge.png",
+      "type": "image",
+      "phase": 1,
+      "width": 106,
+      "height": 72,
+      "bytes": 301,
+      "sha256": "13a7ec4d3038b4addbe16a87135caba3d0b729d0b2d88aac999f3d43584b22c1"
     },
     {
       "path": "ui/screens/pass-play/portrait-active.png",

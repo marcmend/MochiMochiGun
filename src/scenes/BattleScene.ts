@@ -261,9 +261,9 @@ export class BattleScene extends Phaser.Scene {
       }
       return;
     }
+    if (id !== this.weapon) playSfx(this, 'weapon-switch');
     this.weapon = id;
     this.current?.setGun(id);
-    playSfx(this, 'weapon-switch');
   }
 
   setWalk(dir: -1 | 0 | 1) {

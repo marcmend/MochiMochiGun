@@ -15,5 +15,58 @@
     672
   ],
   "actions": {},
-  "slots": {}
+  "slots": {
+    "rays": {
+      "rect": [
+        -200,
+        0,
+        1680,
+        720
+      ],
+      "file": "ui/screens/intro/hajime-rays.png"
+    },
+    "moshi": {
+      "rect": [
+        69.5,
+        3,
+        843.5,
+        717
+      ],
+      "file": "ui/screens/intro/hajime-moshi.png"
+    },
+    "shout": {
+      "rect": [
+        654,
+        70,
+        602.5,
+        461
+      ],
+      "file": "ui/screens/intro/hajime-shout.png"
+    },
+    "jp": {
+      "rect": [
+        664,
+        181.5,
+        537.5,
+        262
+      ],
+      "file": "ui/screens/intro/hajime-lettering.png"
+    },
+    "fight": {
+      "rect": [
+        739.5,
+        410,
+        479,
+        187
+      ],
+      "file": "ui/screens/intro/hajime-fight.png"
+    }
+  },
+  "layers": [
+    "rays",
+    "moshi",
+    "shout",
+    "jp",
+    "fight"
+  ]
 }

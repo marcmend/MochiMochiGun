@@ -1,5 +1,5 @@
 import type { NetSession } from '../NetSession';
-import type { RtcIce, RtcSignal, ServerMsg } from '../protocol';
+import type { RtcIce, ServerMsg } from '../protocol';
 
 /**
  * Chat vocal + flux Kawaii Cam : WebRTC pair-à-pair entre les téléphones d'un salon (maillage

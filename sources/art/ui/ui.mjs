@@ -1,4 +1,4 @@
-import {I,R,P,G,M,S,H,min,max,tx,p,ln,c,rect,at,rot,spark,sakura,wave,series,label,JP,TITLE,BODY,sticker,save,json,nm,round} from '../core.mjs'
+import {I,R,P,G,M,S,H,min,max,tx,p,ln,c,rect,at,rot,spark,sakura,wave,series,label,JP,TITLE,BODY,sticker,save,json,nm,round,SRC,blank,place,render,saveRaw} from '../core.mjs'
 import {lantern} from '../motifs.mjs'
 import {icon} from '../icons.mjs'
 import {tileButton,roundButton,brush,paper,crimson,muted,slice} from '../common.mjs'
@@ -85,7 +85,16 @@ export function ctx(id,key='',desc='',stage=''){
  }
  const slot=(k,x,y,width,height,extra={})=>{slots[k]={rect:[x,y,width,height].map(tx),...extra};return ''}
  async function finish(s,extra={}){
-  let bytes=await save(file.slice(0,-4),w*q,h*q,s,{vb:[0,0,w,h],crisp:true})
+  let bytes
+  if(id>2){
+   // Utiliser le même rendu aux deux ratios pour que la zone jouable reste identique.
+   const scene=await render(3360,1440,s,{vb:[-200,0,1680,720],crisp:true})
+   for(let p=3;p<scene.data.length;p+=4)if(scene.data[p]!==255)throw Error('Vide dans le débord de '+name+' au pixel '+((p-3)/4))
+   if(!process.env.ART_OUTPUT)await saveRaw(path.join(SRC,'gallery','wide',name+'.png'),scene)
+   const central=blank(2560,1440)
+   place(central,scene,0,0,[400,0,2560,1440])
+   bytes=await saveRaw(file,central)
+  }else bytes=await save(file.slice(0,-4),w*q,h*q,s,{vb:[0,0,w,h],crisp:true})
   const meta={screen:id,name:desc||spec.title,phase:spec.phase,mockup:file,canvas:[w,h],pixelRatio:q,safe:[48,24,w-96,h-48],actions,slots,...extra}
   json(root(id)+'layout'+(stage?'_'+stage:'')+(key?'_'+key:'')+'.json',meta)
   console.log(name,bytes,'octets',Object.keys(actions).length,'cibles')

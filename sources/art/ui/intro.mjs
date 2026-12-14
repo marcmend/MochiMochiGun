@@ -1,9 +1,9 @@
-import {I,R,P,G,M,WHITE,S,H,mix,p,ln,e,box,c,rect,at,mirror,rot,twin,op,clip,spark,rays,burst,petal,pad,wave,series,JP,TITLE,sticker,shape,OUT} from '../core.mjs'
+import {I,R,P,G,M,WHITE,S,H,mix,p,ln,e,box,c,rect,at,mirror,rot,twin,op,clip,spark,rays,burst,petal,pad,wave,series,JP,TITLE,sticker,bounds,blank,place,render,saveRaw} from '../core.mjs'
 import {omamori} from '../motifs.mjs'
 import {brush,panel,navy,paper,crimson} from '../common.mjs'
 import {cloud,haze,sakuraTree,pagoda} from '../scenery.mjs'
 import {phase,arenas,cats} from '../design.mjs'
-import {throne,hajime} from '../moshi.mjs'
+import {throne,hajime,hajimeLayers} from '../moshi.mjs'
 import {calligraphy,fullPose} from '../characters.mjs'
 import {portrait} from '../faces.mjs'
 import {hissatsu} from '../toys.mjs'
@@ -61,7 +61,7 @@ export async function makeIntro(){
  }
  {
  const d=cats[0],ui=ctx(11,'fighter','Présentation de Taiga','c')
- let s=paperBG('night')+at(backdropCat(R),-145,0)+at(await fullPose(d),11,57,.58)
+ let s=paperBG('night')+at(backdropCat(R),-200,0,1.072,0,1)+at(await fullPose(d),11,57,.58)
  s+=at(fighterBanner(),538,331,.91)+line(d.name,889,456,77,S,495,'center',TITLE,{angle:-9,skew:-9,stroke:3})
  s+=rot(at(calligraphy(d.jp),654,181,.872),-8,895,233)+stripe('Milo',882,585,383,82,G,I,46,TITLE,-5)
  s+=stripe('Joueur 1',958,118,269,64,R,WHITE,31,TITLE,-6)+spark(1160,450,31,H,4)+spark(619,258,37,H,4)+spark(1041,569,21,S,3)
@@ -79,7 +79,20 @@ export async function makeIntro(){
  let ui=ctx(11,'hajime','Hajime !','e')
  await headJP(11,'始め!','hajime_jp',810,248)
  await cut(11,'burst',1680,720,burstFan(G))
- await ui.finish(at(hajime(),0,0,.8))
+ // Les cinq éléments du cri utilisent le même repère. Les parties transparentes sont rognées.
+ const layers=[]
+ for(const [id,body] of Object.entries(hajimeLayers())){
+  const frame=await render(3360,1440,at(body,0,0,.8),{vb:[-200,0,1680,720],crisp:true})
+  const [x,y,w,h]=bounds(frame)
+  const part=blank(w,h)
+  place(part,frame,0,0,[x,y,w,h])
+  const file='ui/screens/intro/hajime-'+(id==='jp'?'lettering':id)+'.png'
+  await saveRaw(file,part)
+  const rect=[x/2-200,y/2,w/2,h/2]
+  ui.slot(id,...rect,{file})
+  layers.push(id)
+ }
+ await ui.finish(at(hajime(),0,0,.8),{layers})
  }
 }
 export function slashLayer(){

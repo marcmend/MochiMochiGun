@@ -3,6 +3,8 @@ import { CSS, FONT } from '../config/constants';
 import { services } from '../services';
 import { playMusic } from '../audio/music';
 import { Button, bilingualTitle, fitArt, washiPanel } from '../ui/widgets';
+import { roundIconButton } from '../ui/artKit';
+import { openSettings } from '../ui/Settings';
 // [réseau] mode en ligne
 import { net } from '../net/NetSession';
 import { netToast } from '../net/netUi';
@@ -59,6 +61,8 @@ export class MenuScene extends Phaser.Scene {
     new Button(this, px, y0 + 104, 'オンライン', () => this.scene.start('Lobby', { mode: 'create' }), { w: 400, h: 84, sub: 'Créer un salon — un téléphone chacun', variant: 'dark' });
     new Button(this, px, y0 + 208, '参加する', () => this.scene.start('Lobby', { mode: 'join' }), { w: 400, h: 84, sub: 'Rejoindre un salon (code ou QR)', variant: 'dark' });
     new Button(this, px, y0 + 312, '遊び方', () => this.showHelp(), { w: 400, h: 84, sub: 'Comment jouer', variant: 'secondary' });
+    // Réglages (maquette 20-settings) : roue crantée en haut à droite
+    roundIconButton(this, W - (W - 1280) / 2 - 84, 62, 'settings', () => openSettings(this));
     if (data?.netMessage) netToast(this, data.netMessage.jp, data.netMessage.fr, 4000);
   }
 

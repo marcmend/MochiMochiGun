@@ -100,5 +100,8 @@ const final = await page.evaluate(() => {
 console.log('tours joués', turns, JSON.stringify(final));
 console.log('captures :', [...shots].join(', '));
 console.log(`--- bonus de trajectoire (${tricks.length}) ---\n` + (tricks.join('\n') || '(aucun)'));
+// Sons joués (relevé dev de src/audio/sfx.ts)
+const sfx = await page.evaluate(() => window.__mmgSfxLog ?? null);
+if (sfx) console.log(`--- sons joués (${sfx.loaded} chargés) ---\n` + Object.entries(sfx.played).sort().map(([k, v]) => `${k}×${v}`).join('  '));
 console.log('--- erreurs ---\n' + (errors.join('\n') || '(aucune)'));
 await browser.close();

@@ -46,6 +46,7 @@ export function makeLoadPlan(manifest,mode='complet'){
   if(k.includes('/screens/hissatsu/'))return 'cut-in'
   if(k.includes('/screens/settings/'))return 'settings'
   if(k.includes('/screens/pause/'))return 'pause'
+  if(k==='moshi/2d/moshi_hajime.png'||k==='ui/screens/intro/hajime_jp.png')return 'flat-hajime'
   if(k.includes('/screens/intro/')||/\/moshi_(announce|hajime)\.png$/.test(k))return 'intro'
   if(/^guns\/(signature|basket)\//.test(k)||/^projectiles\/(?!projectiles\.)/.test(k))return 'standalone-duplicates'
   return 'combat'
