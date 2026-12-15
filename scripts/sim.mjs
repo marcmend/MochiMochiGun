@@ -6,19 +6,21 @@ const out = process.env.MMG_SIM_OUT ?? '/tmp/mmg-sim';
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', args: ['--use-gl=angle'] });
-const ctx = await browser.newContext({ viewport: { width: 844, height: 390 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) Mobile/15E148 Safari/604.1' });
+const ctx = await browser.newContext({ viewport: { width: 844, height: 390 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, ignoreHTTPSErrors: true, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) Mobile/15E148 Safari/604.1' });
 const page = await ctx.newPage();
 const errors = [];
 page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 page.on('pageerror', (e) => errors.push('[pageerror] ' + e.message + '\n' + e.stack));
 const tricks = [];
 page.on('console', (m) => { if (m.text().startsWith('[trick]')) tricks.push(m.text()); });
-await page.goto((process.env.MMG_URL ?? 'http://localhost:5173/'));
+await page.goto((process.env.MMG_URL ?? 'https://localhost:5173/'));
 await page.waitForFunction(() => window.__mmg?.scene.isActive('Title'));
-await page.evaluate(() => window.__mmg.scene.getScene('Title').scene.start('Battle', {
-  players: [{ name: 'Aki', catId: 'maine-coon' }, { name: 'Ben', catId: 'siamese' }, { name: 'Chloé', catId: 'oriental' }, { name: 'Dai', catId: 'bengal' }],
+// Chats de la partie : MMG_SIM_CATS=british-shorthair,persian,ragdoll,sphynx (défaut : les 4 chats d'origine)
+const simCats = (process.env.MMG_SIM_CATS ?? 'maine-coon,siamese,oriental,bengal').split(',').slice(0, 4);
+await page.evaluate((cats) => window.__mmg.scene.getScene('Title').scene.start('Battle', {
+  players: cats.map((catId, i) => ({ name: ['Aki', 'Ben', 'Chloé', 'Dai'][i], catId })),
   arenaId: 'shrine-torii',
-}));
+}), simCats);
 await page.waitForTimeout(1200);
 const shots = new Set();
 let n = 0;
@@ -28,7 +30,8 @@ let turns = 0;
 let lastOm;
 let kos = 0;
 const koSeen = new Set();
-while (Date.now() - t0 < 150000) {
+// Budget de temps (ms) : une partie à 4 chats dure parfois plus de 2 min 30 (MMG_SIM_MS pour l'ajuster)
+while (Date.now() - t0 < Number(process.env.MMG_SIM_MS ?? 260000)) {
   const st = await page.evaluate(() => {
     const g = window.__mmg;
     if (g.scene.isActive('Result')) return { result: true };
@@ -75,9 +78,9 @@ while (Date.now() - t0 < 150000) {
       const dx = t.x - me.x;
       me.aimAngle = Math.atan2(-Math.abs(dx) * 0.6, dx);
       const power = Math.min(1, 0.45 + Math.abs(dx) / 2600 + Math.random() * 0.15);
-      return { me: me.def.id, weapon: w, power };
+      return { me: me.def.id, weapon: w, power, ult: w === me.def.ultimate };
     }, turns);
-    if (info.weapon.includes('gatling') || info.weapon.includes('railgun') || info.weapon.includes('mega') || info.weapon.includes('akimbo')) {
+    if (info.ult) {
       await page.evaluate((p) => window.__mmg.scene.getScene('Battle').fire(p), info.power);
       await page.waitForTimeout(500);
       await shot('cutin-' + info.weapon);

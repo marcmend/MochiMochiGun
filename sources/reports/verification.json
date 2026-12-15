@@ -1,13 +1,13 @@
 {
   "version": "1.0",
-  "files": 1341,
+  "files": 1343,
   "phases": {
     "1": {
-      "files": 574,
-      "bytes": 10948255,
-      "pngCount": 424,
-      "pngBytes": 9604978,
-      "runtimePngBytes": 5707505,
+      "files": 576,
+      "bytes": 10892910,
+      "pngCount": 425,
+      "pngBytes": 9549342,
+      "runtimePngBytes": 5651869,
       "referencePngBytes": 3897473,
       "references": 27
     },
@@ -39,7 +39,7 @@
       "references": 11
     }
   },
-  "atlases": 127,
+  "atlases": 128,
   "frames": 4966,
   "animationClips": 249,
   "actors": [

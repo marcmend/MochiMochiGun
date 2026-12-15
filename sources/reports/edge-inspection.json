@@ -850,11 +850,11 @@
     {
       "key": null,
       "frame": [
-        220,
+        268,
         124
       ],
       "left": 70,
-      "top": 176,
+      "top": 224,
       "right": 70,
       "bottom": 0
     }
@@ -863,11 +863,11 @@
     {
       "key": null,
       "frame": [
-        220,
+        268,
         124
       ],
       "left": 70,
-      "top": 176,
+      "top": 224,
       "right": 70,
       "bottom": 0
     }
@@ -1030,76 +1030,6 @@
   ],
   "vfx/vfx-02.png": [
     {
-      "key": "laser-beam_04",
-      "frame": [
-        64,
-        32
-      ],
-      "left": 24,
-      "top": 0,
-      "right": 24,
-      "bottom": 0
-    },
-    {
-      "key": "speed-lines_03",
-      "frame": [
-        1680,
-        720
-      ],
-      "left": 55,
-      "top": 173,
-      "right": 171,
-      "bottom": 178
-    },
-    {
-      "key": "vignette-slowmo_01",
-      "frame": [
-        1680,
-        720
-      ],
-      "left": 720,
-      "top": 1680,
-      "right": 720,
-      "bottom": 1680
-    }
-  ],
-  "vfx/vfx-03.png": [
-    {
-      "key": "wind-streak_01",
-      "frame": [
-        128,
-        16
-      ],
-      "left": 4,
-      "top": 0,
-      "right": 0,
-      "bottom": 0
-    },
-    {
-      "key": "hissatsu-flash_01",
-      "frame": [
-        1680,
-        720
-      ],
-      "left": 720,
-      "top": 1680,
-      "right": 720,
-      "bottom": 1680
-    },
-    {
-      "key": "hissatsu-flash_02",
-      "frame": [
-        1680,
-        720
-      ],
-      "left": 720,
-      "top": 1680,
-      "right": 720,
-      "bottom": 1680
-    }
-  ],
-  "vfx/vfx-04.png": [
-    {
       "key": "laser-beam_01",
       "frame": [
         64,
@@ -1133,29 +1063,29 @@
       "bottom": 0
     },
     {
-      "key": "hissatsu-flash_03",
+      "key": "laser-beam_04",
       "frame": [
-        1680,
-        720
+        64,
+        32
       ],
-      "left": 720,
-      "top": 1680,
-      "right": 720,
-      "bottom": 1680
+      "left": 24,
+      "top": 0,
+      "right": 24,
+      "bottom": 0
     },
     {
-      "key": "hissatsu-flash_04",
+      "key": "wind-streak_01",
       "frame": [
-        1680,
-        720
+        128,
+        16
       ],
-      "left": 369,
-      "top": 416,
-      "right": 393,
-      "bottom": 497
+      "left": 4,
+      "top": 0,
+      "right": 0,
+      "bottom": 0
     }
   ],
-  "vfx/vfx.png": [
+  "vfx/vfx-03.png": [
     {
       "key": "speed-lines_01",
       "frame": [
@@ -1177,6 +1107,78 @@
       "top": 139,
       "right": 76,
       "bottom": 163
+    }
+  ],
+  "vfx/vfx-04.png": [
+    {
+      "key": "speed-lines_03",
+      "frame": [
+        1680,
+        720
+      ],
+      "left": 55,
+      "top": 173,
+      "right": 171,
+      "bottom": 178
+    },
+    {
+      "key": "vignette-slowmo_01",
+      "frame": [
+        1680,
+        720
+      ],
+      "left": 720,
+      "top": 1680,
+      "right": 720,
+      "bottom": 1680
+    }
+  ],
+  "vfx/vfx-05.png": [
+    {
+      "key": "hissatsu-flash_01",
+      "frame": [
+        1680,
+        720
+      ],
+      "left": 720,
+      "top": 1680,
+      "right": 720,
+      "bottom": 1680
+    },
+    {
+      "key": "hissatsu-flash_02",
+      "frame": [
+        1680,
+        720
+      ],
+      "left": 720,
+      "top": 1680,
+      "right": 720,
+      "bottom": 1680
+    }
+  ],
+  "vfx/vfx-06.png": [
+    {
+      "key": "hissatsu-flash_03",
+      "frame": [
+        1680,
+        720
+      ],
+      "left": 720,
+      "top": 1680,
+      "right": 720,
+      "bottom": 1680
+    },
+    {
+      "key": "hissatsu-flash_04",
+      "frame": [
+        1680,
+        720
+      ],
+      "left": 369,
+      "top": 416,
+      "right": 393,
+      "bottom": 497
     }
   ]
 }

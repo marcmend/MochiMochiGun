@@ -14,6 +14,8 @@ const BEHAVIOR_TEXT: Record<WeaponBehavior, string> = {
   sonic: 'Onde de choc · gros recul',
   ray: 'Rayon qui traverse le décor',
   cone: 'Onde en cône devant toi',
+  sumo: 'Tu t’écrases avec le boulet',
+  harpoon: 'Agrippe et attire la cible',
 };
 
 /** Le kit de l'écran armes (maquettes 13-weapons*.png) est-il livré ? */

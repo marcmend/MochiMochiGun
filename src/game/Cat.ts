@@ -37,6 +37,11 @@ export class Cat {
   deathDone = false;
   private deathT = 0;
 
+  /** Canon Sumo : le chat voyage dans le boulet (position imposée par Combat, corps masqué). */
+  riding = false;
+  /** Malédiction des momies : contrôles gauche/droite inversés pendant N tours de ce chat. */
+  cursedTurns = 0;
+
   omamori = OMAMORI_PER_PLAYER;
   sakura = 0;
   stuckTurns = 0;
@@ -198,7 +203,7 @@ export class Cat {
   knockMul(): number {
     // Courbe légèrement convexe : on reste solide à mi-vie, on devient très léger dans le rouge.
     const lost = Phaser.Math.Clamp(1 - this.hp / this.maxHp, 0, 1);
-    return 1 + 2 * Math.pow(lost, 1.3);
+    return 1 + 2 * (this.def.lowHpFragility ?? 1) * Math.pow(lost, 1.3);
   }
 
   get isDead(): boolean {
@@ -236,7 +241,11 @@ export class Cat {
 
   /** Applique une impulsion de recul (déjà multipliée par knockMul()). Ignorée pendant la mort. */
   knock(ix: number, iy: number) {
-    if (this.dying) return;
+    if (this.dying || this.riding) return;
+    // Ragdoll : tout mou, il encaisse le recul
+    const soft = this.def.knockTaken ?? 1;
+    ix *= soft;
+    iy *= soft;
     this.vx += ix;
     this.vy += iy;
     this.knocked = true;
@@ -277,6 +286,8 @@ export class Cat {
     this.grounded = false;
     this.parachute = true;
     this.stuckTurns = 0;
+    this.cursedTurns = 0;
+    this.riding = false;
     this.mochi.setVisible(false);
     this.spin = 0;
     this.container.setRotation(0);
@@ -284,6 +295,7 @@ export class Cat {
 
   /** Le chat ne bouge plus (utile pour savoir quand le tour peut finir). */
   get settled() {
+    if (this.riding) return false;
     return this.eliminated || (!this.dying && this.grounded && !this.knocked && Math.abs(this.vx) < 1);
   }
 
@@ -291,7 +303,8 @@ export class Cat {
     this.t += dt;
     if (this.eliminated) return;
 
-    if (this.dying) this.updateDeath(dt);
+    if (this.riding) this.grounded = false;
+    else if (this.dying) this.updateDeath(dt);
     else if (this.grounded) this.updateGrounded(dt, terrain, controllable);
     else this.updateAir(dt, terrain);
 
@@ -444,7 +457,11 @@ export class Cat {
 
     let anchorX: number;
     let anchorY: number;
-    let gunHidden = this.knocked || this.parachute || this.dying;
+    let gunHidden = this.knocked || this.parachute || this.dying || this.riding;
+    this.body.setVisible(!this.riding);
+    // Maudit par les momies : teinte violette
+    if (this.cursedTurns > 0) this.body.setTint(0x9f86ff);
+    else this.body.clearTint();
     if (this.art) {
       const state = this.animState(walking);
       const anim = this.art.animations[state]

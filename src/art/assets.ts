@@ -45,6 +45,9 @@ const RULES: Rule[] = [
   // Props : atlas animé (props_X.json + .animations.json → anims `prop-<arène>-<X>:<nom>`), sinon image fixe
   [/^arenas\/([a-z-]+)\/props_([a-z-]+)\.png$/, (m) => `prop-${m[1]}-${m[2]}`, 'auto'],
   [/^arenas\/([a-z-]+)\/props_([a-z-]+)\.animations\.json$/, (m) => `anims-prop-${m[1]}-${m[2]}`, 'json'],
+  // VFX : atlas multi-pages (vfx.png, vfx-02.png… chacune avec son .json) + vfx.animations.json → anims `vfx:<nom>`
+  [/^vfx\/(vfx(?:-\d+)?)\.png$/, (m) => m[1], 'atlas'],
+  [/^vfx\/vfx\.animations\.json$/, () => 'anims-vfx', 'json'],
   [/^arenas\/([a-z-]+)\/crater_edge\.png$/, (m) => `crater-edge-${m[1]}`, 'image'],
   [/^arenas\/([a-z-]+)\/debris_(\d+)\.png$/, (m) => `debris-${m[1]}-${m[2]}`, 'image'],
   [/^arenas\/([a-z-]+)\/thumb\.png$/, (m) => `arena-thumb-${m[1]}`, 'image'],
@@ -64,6 +67,8 @@ const RULES: Rule[] = [
   [/^ui\/hud\/hud\.json$/, () => 'hud-meta', 'json'],
   [/^ui\/screens\/([a-z-]+)\/([a-z0-9_-]+)\.png$/, (m) => `scr-${m[1]}-${m[2]}`, 'image'],
   [/^ui\/screens\/([a-z-]+)\/(layout[a-z0-9_]*)\.json$/, (m) => `scr-${m[1]}-${m[2]}`, 'json'],
+  // Marges 9-slice des visuels d'écran (ex. room/code-seal.json → `scr-room-code-seal.9`)
+  [/^ui\/screens\/([a-z-]+)\/([a-z0-9_-]+)\.json$/, (m) => `scr-${m[1]}-${m[2]}.9`, 'json'],
   // Polices bitmap (chiffres de Furie, chrono)
   [/^fonts\/bitmap\/([a-z-]+)\.png$/, (m) => m[1], 'bitmap'],
   // Branding

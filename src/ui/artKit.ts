@@ -81,7 +81,9 @@ export function roundIconButton(scene: Phaser.Scene, x: number, y: number, icon:
     ? fitArt(scene.add.image(0, -2, `icon-${icon}`), size * 0.5)
     : scene.add.text(0, -2, icon === 'back' ? '←' : icon === 'close' ? '✕' : '?', { fontFamily: FONT.title, fontSize: `${size * 0.45}px`, color: CSS.ink }).setOrigin(0.5);
   c.add(ic);
-  c.setSize(size, size).setInteractive({ useHandCursor: true });
+  // Zone de toucher ≥ 88 px (hud.json « controls.minHitArea », actions des layouts)
+  const hit = Math.max(88, size);
+  c.setSize(hit, hit).setInteractive({ useHandCursor: true });
   const press = (p: boolean) => {
     if (skins[1]) {
       skins[0]?.setVisible(!p);

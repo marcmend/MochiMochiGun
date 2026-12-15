@@ -20,7 +20,7 @@ function sources() {
     'package-lock.json',
     'requirements.txt'
   ]
-  for (let root of ['art', 'fonts', 'gallery', 'previews', 'reports', 'sound', 'tools']) {
+  for (let root of ['art', 'fonts', 'gallery', 'previews', 'reports', 'sound', 'tools', 'motion']) {
     for (let f of walk(path.join(SRC, root))) {
       if (f.includes('__pycache__') || f.endsWith('.pyc') || f === 'complet-zip.json' || f.endsWith('.zip')) continue
       items.push(root + '/' + f)

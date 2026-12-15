@@ -3,6 +3,7 @@ import { playSfx, setSfxRelay, type SfxId, type SfxOpts } from '../audio/sfx';
 import { ASSET_SCALE } from '../config/constants';
 import { JUDGMENTS, type JudgmentDef } from '../config/judgments';
 import { WEAPONS } from '../config/weapons';
+import { projScale } from '../game/Combat';
 import { services } from '../services';
 import { playJingle, playMusic } from '../audio/music';
 import type { Cat } from '../game/Cat';
@@ -21,6 +22,7 @@ const READY_TIMEOUT_MS = 12000;
 
 const FX_METHODS = new Set([
   'shake', 'explosion', 'onomatopoeia', 'popText', 'muzzle', 'gust', 'beam', 'cone', 'splash', 'ringOutStar', 'stickySplat', 'damage',
+  'rope', 'curse',
 ]);
 
 const F_GROUNDED = 1;
@@ -28,6 +30,8 @@ const F_KNOCKED = 2;
 const F_PARACHUTE = 4;
 const F_ELIM = 8;
 const F_DYING = 16;
+const F_RIDING = 32;
+const F_CURSED = 64;
 
 const r1 = (v: number) => Math.round(v * 10) / 10;
 const r3 = (v: number) => Math.round(v * 1000) / 1000;
@@ -227,7 +231,8 @@ export class NetBattle implements HostSink {
     const b = this.battle;
     const cats: CatSnap[] = b.cats.map((c) => [
       r1(c.x), r1(c.y), r1(c.vx), r1(c.vy),
-      (c.grounded ? F_GROUNDED : 0) | (c.knocked ? F_KNOCKED : 0) | (c.parachute ? F_PARACHUTE : 0) | (c.eliminated ? F_ELIM : 0) | (c.dying ? F_DYING : 0),
+      (c.grounded ? F_GROUNDED : 0) | (c.knocked ? F_KNOCKED : 0) | (c.parachute ? F_PARACHUTE : 0) | (c.eliminated ? F_ELIM : 0) | (c.dying ? F_DYING : 0)
+        | (c.riding ? F_RIDING : 0) | (c.cursedTurns > 0 ? F_CURSED : 0),
       r1(c.hp), c.omamori, r1(c.sakura), c.stuckTurns, r1(c.kiLeft), r3(c.aimAngle), c.walkDir, this.gunOf.get(c) ?? c.def.signature,
     ]);
     const cur = b.current;
@@ -368,6 +373,8 @@ export class NetBattle implements HostSink {
       const para = !!(f & F_PARACHUTE);
       if (para && !cat.parachute) cat.container.setRotation(0);
       cat.parachute = para;
+      cat.riding = !!(f & F_RIDING);
+      cat.cursedTurns = f & F_CURSED ? 1 : 0;
       const elim = !!(f & F_ELIM);
       if (elim !== cat.eliminated) cat.eliminated = elim;
       cat.container.setVisible(!elim);
@@ -423,7 +430,7 @@ export class NetBattle implements HostSink {
       let sp = this.projSprites.get(pz[0]);
       if (!sp) {
         const key = b.textures.exists(`proj-${pz[1]}`) ? `proj-${pz[1]}` : '__WHITE';
-        sp = { img: b.add.image(x, y, key).setScale(ASSET_SCALE).setDepth(35), w: pz[1], trailT: 0 };
+        sp = { img: b.add.image(x, y, key).setScale(ASSET_SCALE * projScale(pz[1])).setDepth(35), w: pz[1], trailT: 0 };
         this.projSprites.set(pz[0], sp);
       }
       sp.img.setPosition(x, y).setRotation(pz[4]);

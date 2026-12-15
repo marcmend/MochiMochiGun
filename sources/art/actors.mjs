@@ -555,7 +555,7 @@ export function sprite(spec, id = 'idle', i = 0, pattern = null, fit = 1) {
     scale: tx(a.size * a.hk)
   }
 }
-export function fullArt(spec, id = 'full') {
+export function fullArt(spec, id = 'full', animate) {
   const d = tone(spec),
     j = d.idx,
     a = choreography(d, 'idle', 0)
@@ -620,6 +620,7 @@ export function fullArt(spec, id = 'full') {
     a.other = [-52, -51]
     a.front = 'reach'
   }
+  if (animate) animate(a)
   let { inside } = parts(d, a, 'taunt')
   if (j === 0) {
     inside =

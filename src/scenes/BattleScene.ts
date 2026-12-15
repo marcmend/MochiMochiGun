@@ -63,6 +63,9 @@ export class BattleScene extends Phaser.Scene {
   /** Un cut-in de Hissatsu est à l'écran : le tir n'est pas encore parti. */
   private cutInPending = false;
   private siesteRound = -1;
+  /** Persan (Hime) : seconde salve due (elle n'a pas bougé avant son premier tir). */
+  private extraShotPending = false;
+  private extraShotUsed = false;
 
   constructor() {
     super('Battle');
@@ -116,6 +119,7 @@ export class BattleScene extends Phaser.Scene {
         victim.addSakura(dmg * 0.45);
         if (dmg >= 18) services.bg3d?.setMood('laugh', 1.5);
       },
+      onCurse: (owner) => this.mummyCurse(owner),
     });
     this.match = new Match(this.cats);
     this.aimGfx = this.add.graphics().setDepth(60);
@@ -243,6 +247,9 @@ export class BattleScene extends Phaser.Scene {
     this.state = 'play';
     cat.startTurn();
     this.wasStuck = cat.stuckTurns > 0;
+    this.extraShotPending = false;
+    this.extraShotUsed = false;
+    if (cat.cursedTurns > 0) this.fx.popText(cat.cx, cat.cy - cat.height - 40, '呪い! Contrôles inversés', '#B59CFF');
     this.weapon = cat.def.signature;
     cat.setGun(this.weapon);
     this.timer = TURN_TIME;
@@ -275,7 +282,8 @@ export class BattleScene extends Phaser.Scene {
     const c = this.current;
     if (!c || this.state !== 'play') return;
     if (this.net && !this.net.gate({ a: 'walk', d: dir })) return; // [réseau]
-    c.walkDir = dir;
+    // Malédiction des momies : gauche et droite inversées (appliqué par l'hôte, donc aussi en ligne)
+    c.walkDir = c.cursedTurns > 0 ? (-dir as -1 | 0 | 1) : dir;
   }
 
   jump() {
@@ -298,6 +306,10 @@ export class BattleScene extends Phaser.Scene {
     if (this.net && !this.net.gate({ a: 'fire', ang: cat.aimAngle, pw: power })) return; // [réseau]
     const def = WEAPONS[this.weapon];
     cat.walkDir = 0;
+    // Persan : si elle n'a ni marché ni sauté, elle aura une seconde salve (une fois par tour)
+    if (cat.def.doubleShot && def.kind !== 'ultimate' && !this.extraShotUsed && !this.wasStuck && cat.kiLeft >= cat.def.ki) {
+      this.extraShotPending = true;
+    }
     this.toResolve();
     if (def.kind === 'ultimate') {
       cat.sakura = 0;
@@ -326,11 +338,41 @@ export class BattleScene extends Phaser.Scene {
     this.net?.emit({ k: 'resolve' });
   }
 
+  /** Persan : seconde salve, sans déplacement, avec un chrono court. */
+  private resumeForExtraShot(cat: Cat) {
+    this.extraShotPending = false;
+    this.extraShotUsed = true;
+    this.state = 'play';
+    cat.kiLeft = 0;
+    cat.jumpsLeft = 0;
+    this.weapon = cat.def.signature;
+    cat.setGun(this.weapon);
+    this.timer = 12;
+    cat.setActive(true);
+    this.fx.popText(cat.cx, cat.cy - cat.height - 40, '二発目! Encore un tir', '#F2C14E');
+    if (this.turn) this.hud.onTurnStart(this.turn);
+    playSfx(this, 'turn-start');
+    if (this.net) {
+      this.net.emit({ k: 'play' });
+      if (!this.net.isMyTurn()) this.hud.onResolve();
+    }
+  }
+
+  /** Canon des Momies : le vent s'inverse tout de suite, les adversaires ont les contrôles inversés à leur prochain tour. */
+  private mummyCurse(owner: Cat) {
+    this.match.wind = -this.match.wind;
+    this.registry.set('wind', this.match.wind);
+    if (this.turn) this.turn.wind = this.match.wind;
+    this.fx.curse(owner.cx, owner.cy);
+    for (const c of this.cats) if (c !== owner && c.alive) c.cursedTurns = Math.max(c.cursedTurns, 1);
+  }
+
   private endTurn() {
     const cat = this.current;
     if (cat) {
       cat.setActive(false);
       if (this.wasStuck) cat.consumeStuck();
+      if (cat.cursedTurns > 0) cat.cursedTurns--;
     }
     this.state = 'between';
     if (this.match.over) return this.finish();
@@ -423,7 +465,7 @@ export class BattleScene extends Phaser.Scene {
 
   private checkRingOuts() {
     for (const c of this.cats) {
-      if (!c.alive || c.parachute || c.dying) continue;
+      if (!c.alive || c.parachute || c.dying || c.riding) continue;
       const out = c.x < -OUT_MARGIN || c.x > WORLD_W + OUT_MARGIN || c.y > SEA_Y + 30;
       if (!out) continue;
       playSfx(this, c.y > SEA_Y ? 'splash' : 'ringout', { x: c.x });
@@ -436,6 +478,7 @@ export class BattleScene extends Phaser.Scene {
   /** Perte d'un Omamori (éjection ou K.O.) : réapparition PV pleins, ou élimination. */
   private loseLife(c: Cat, ko: boolean) {
     c.omamori--;
+    if (c === this.current) this.extraShotPending = false; // Persan éjectée : pas de seconde salve
     this.net?.emit({ k: 'ring', i: this.cats.indexOf(c), om: c.omamori, elim: c.omamori <= 0, ko });
     services.bg3d?.setMood('laugh', 2.5);
     this.hud.ringOut(c, ko);
@@ -491,7 +534,11 @@ export class BattleScene extends Phaser.Scene {
         this.resolveTotal += dt;
         const calm = !this.cutInPending && !this.combat.busy && this.cats.every((c) => c.settled);
         this.resolveT = calm ? this.resolveT + dt : 0;
-        if (this.resolveT > 0.7 || this.resolveTotal > 14) this.endTurn();
+        if (this.resolveT > 0.7 || this.resolveTotal > 14) {
+          const cur = this.current;
+          if (this.extraShotPending && cur?.alive && !cur.dying && !cur.isDead && !this.match.over && this.resolveTotal <= 14) this.resumeForExtraShot(cur);
+          else this.endTurn();
+        }
       }
       if (this.net?.isHost) this.net.hostUpdate(dt); // [réseau] diffusion de l'état
     }

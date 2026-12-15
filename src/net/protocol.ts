@@ -100,7 +100,8 @@ export type NetInput =
 
 /**
  * État d'un chat : [x, y, vx, vy, drapeaux, pv, omamori, sakura, englué, ki, visée, marche, gun].
- * Drapeaux : 1 au sol, 2 projeté, 4 parachute, 8 éliminé, 16 mort en cours (chute « à la Mario »).
+ * Drapeaux : 1 au sol, 2 projeté, 4 parachute, 8 éliminé, 16 mort en cours (chute « à la Mario »),
+ * 32 dans le boulet du Canon Sumo, 64 maudit par les momies (contrôles inversés).
  */
 export type CatSnap = [number, number, number, number, number, number, number, number, number, number, number, number, string];
 

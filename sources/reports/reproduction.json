@@ -1,8 +1,8 @@
 {
   "node": "v22.22.0",
-  "manifestSHA256": "2b81d0ec5050bdf7e823ad0f4f677e85184392cc68e2f8917d42ee2f591ac809",
-  "files": 1339,
-  "redrawn": 1154,
+  "manifestSHA256": "2c2928207eb438f6eef46c6d191eeec8595fcdb39cdd3967badf50f6afa10141",
+  "files": 1343,
+  "redrawn": 1158,
   "carriedFromAudioAndFontExports": 185,
   "missing": [],
   "unexpected": [],

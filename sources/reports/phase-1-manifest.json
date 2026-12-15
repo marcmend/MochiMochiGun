@@ -993,8 +993,8 @@
       "path": "guns/guns.json",
       "type": "json",
       "phase": 1,
-      "bytes": 4358,
-      "sha256": "1dffba849f131e1d511a791b8e5c7bb36be17f502931203d9e9ce7153a648b1c"
+      "bytes": 4354,
+      "sha256": "0e88ac4dd309d20b4c6299cb96c217852a138eb5b908dae279ed138d7467275b"
     },
     {
       "path": "guns/guns.meta.json",
@@ -1007,12 +1007,12 @@
       "path": "guns/guns.png",
       "type": "atlas",
       "phase": 1,
-      "width": 1816,
-      "height": 524,
+      "width": 520,
+      "height": 1568,
       "json": "guns/guns.json",
       "meta": "guns/guns.meta.json",
-      "bytes": 42340,
-      "sha256": "5b88e491c6ade7e9f368a35904feb5795c1b64412b6573a8c18a8058df853a1f"
+      "bytes": 40139,
+      "sha256": "ce3982aad9575e5b2846301c2ee9f71b8d68b9132c8f1527d991f04e3d91fc8f"
     },
     {
       "path": "guns/signature/bazooka-pelote.png",
@@ -1131,8 +1131,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 120819,
-      "sha256": "c245c0536f22845350458d21e3d50b8b6b44c30cd4b0f439a26aad3dbc4f76ed"
+      "bytes": 120226,
+      "sha256": "dd1095e77d37e180c31358aed8a87ce8a14d90cb97066227230431d9a0e47f07"
     },
     {
       "path": "mockups/08-pass-play-next.png",
@@ -1261,8 +1261,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 277966,
-      "sha256": "d8aece5f0f43f1cee8c0b40764fd4deadecc01328dac9b229bb2ff4d5340e2df"
+      "bytes": 278466,
+      "sha256": "734d942609cfb1b0aeb1758bc5f25177fe6a2df57dde79cc8a5e375142077d92"
     },
     {
       "path": "mockups/12-hud.png",
@@ -1351,8 +1351,8 @@
       "width": 2560,
       "height": 1440,
       "usage": "reference",
-      "bytes": 67869,
-      "sha256": "83e31b65535b350607549f7695434711e27f16ed515771bfd35330db32dfc3da"
+      "bytes": 66888,
+      "sha256": "fff58e2f50f81dfa3a546488f05a4355c0f3487978eaac998ee8aced07838bdf"
     },
     {
       "path": "mockups/22-victory.png",
@@ -1662,8 +1662,8 @@
       "path": "projectiles/projectiles.json",
       "type": "json",
       "phase": 1,
-      "bytes": 8345,
-      "sha256": "0acd71223c41399f6e7b4f2e40cf7739776784c2b2613942a0b230f965af811a"
+      "bytes": 8364,
+      "sha256": "08629838eab3c43ea737977bc29418167d323c773434e2afb122d378f3f5082f"
     },
     {
       "path": "projectiles/projectiles.meta.json",
@@ -1676,13 +1676,13 @@
       "path": "projectiles/projectiles.png",
       "type": "atlas",
       "phase": 1,
-      "width": 1980,
-      "height": 1176,
+      "width": 396,
+      "height": 1008,
       "json": "projectiles/projectiles.json",
       "meta": "projectiles/projectiles.meta.json",
       "animations": "projectiles/projectiles.animations.json",
-      "bytes": 37859,
-      "sha256": "d30aac4291aa9ddee519ecbb6bd51f9e43fc7a957cd48117314f75568240fe50"
+      "bytes": 27428,
+      "sha256": "9c6ce10c1c1ba59381e8c5714bb489821d5c1fecaebbecf3e8f416dd8cdb90b1"
     },
     {
       "path": "projectiles/railgun-miaou.png",
@@ -3765,8 +3765,8 @@
       "path": "ui/screens/arena/layout.json",
       "type": "json",
       "phase": 1,
-      "bytes": 544,
-      "sha256": "61bcee3d6b338ac03260891b15da505600a07f05ef9ad73ce62dc921ac2dae21"
+      "bytes": 688,
+      "sha256": "579c7924ca893cd0fdc26935f8616f0bea5dd5092bb0eeba9b4145b65777e676"
     },
     {
       "path": "ui/screens/arena/preview_moshi-salon.png",
@@ -3978,8 +3978,8 @@
       "path": "ui/screens/hud/layout_six.json",
       "type": "json",
       "phase": 1,
-      "bytes": 2039,
-      "sha256": "bd56eb8b717498f0f3c5a48110386ba9d9dc7c9d6d56e0f3f1b1fbcfa33f53e6"
+      "bytes": 2032,
+      "sha256": "fe875b5758c6064b01599bcc2d2ac488a6460a0ce2ee3fa6e0fa06a2885a8d13"
     },
     {
       "path": "ui/screens/hud/turn-banner.png",
@@ -4328,8 +4328,8 @@
       "path": "ui/screens/menu/layout.json",
       "type": "json",
       "phase": 1,
-      "bytes": 697,
-      "sha256": "0b4544e4e1c9047b6d8a84aa1c1f9331f420a3ca11ad834f7069bba2c83fc5b7"
+      "bytes": 1043,
+      "sha256": "87ed6a0d8f1d0b7eebb35f096367406a3ef8cf72176e7b18f6facbb2764c202c"
     },
     {
       "path": "ui/screens/menu/title_jp.png",
@@ -4353,22 +4353,22 @@
       "path": "ui/screens/pass-play/layout.json",
       "type": "json",
       "phase": 1,
-      "bytes": 951,
-      "sha256": "e9ee0fe83c90070b3c901426e450fcc56ec787be021bfb336d8fde43cc1cc076"
+      "bytes": 1095,
+      "sha256": "ee8d1b3600637875ce18d13e63040878ddeb9b461f27ca984e3ed2ca80249d22"
     },
     {
       "path": "ui/screens/pass-play/layout_next.json",
       "type": "json",
       "phase": 1,
-      "bytes": 963,
-      "sha256": "25cac6ba582b6358c5035017f55c7bfd683e2c8b7af8b8543e987ab06ca414a6"
+      "bytes": 1107,
+      "sha256": "4cc0dfd217f68d3f96ba67709737cd999933bea86ea1a52cb82d1e6a18906de5"
     },
     {
       "path": "ui/screens/pass-play/layout_pass.json",
       "type": "json",
       "phase": 1,
-      "bytes": 321,
-      "sha256": "d355121dc5d3bfa77cf1f8a8ebe5c89f54bd57ca4cfb9cd7d3ac9eafa7e8d7cd"
+      "bytes": 409,
+      "sha256": "d2791e6985b9cf2dc491fdfa79d3fee95455d8020aea63c64623fae5499aca90"
     },
     {
       "path": "ui/screens/pass-play/paint.png",
@@ -4491,15 +4491,15 @@
       "path": "ui/screens/pause/layout.json",
       "type": "json",
       "phase": 1,
-      "bytes": 424,
-      "sha256": "8f14d0311da40a77b334fbef3237a80900ef627c6d05535ea1c2bd509dc432e2"
+      "bytes": 644,
+      "sha256": "4dde3f13d5bb098cc907f710775f6f11eb79651e2f32c4d299ddd95c1588dfbc"
     },
     {
       "path": "ui/screens/pause/layout_confirm.json",
       "type": "json",
       "phase": 1,
-      "bytes": 380,
-      "sha256": "f1703352dabbd8987ea2768c44bbfa8453d38f7296046be8e5cd127f7924453b"
+      "bytes": 532,
+      "sha256": "e89fcfeac984705a42efec790f99742954c2c11091ff10829da961cdcfc990ff"
     },
     {
       "path": "ui/screens/pause/scrim.png",
@@ -4609,8 +4609,8 @@
       "path": "ui/screens/settings/layout.json",
       "type": "json",
       "phase": 1,
-      "bytes": 727,
-      "sha256": "62de91df33ca2b346a6ab6e3128c2f176ad92484063ca8afa9129482dc08474b"
+      "bytes": 1203,
+      "sha256": "bee62f7fc2832fcdaba8b0f782fdb71c13f7fb71a3b5704be4abf735665cfe7a"
     },
     {
       "path": "ui/screens/settings/row-separator.png",
@@ -4668,8 +4668,8 @@
       "path": "ui/screens/victory/layout.json",
       "type": "json",
       "phase": 1,
-      "bytes": 363,
-      "sha256": "6aad0f9e6f2b909e3f39c4eb2e5b907f833184afef55627656d5b19755e05499"
+      "bytes": 515,
+      "sha256": "2305f5faf4dfa27770a2d7d16cb97b28e12fabc67a387631715b495ce616d093"
     },
     {
       "path": "ui/screens/victory/lose.png",
@@ -4765,15 +4765,15 @@
       "path": "ui/screens/weapons/layout.json",
       "type": "json",
       "phase": 1,
-      "bytes": 547,
-      "sha256": "15efe7ddcb08c2694ce6e4f46b7835bf53178c9f62f2e57b4d16177ac5249dce"
+      "bytes": 629,
+      "sha256": "da723028a1d7e18a9e3ccd63a0806b0ce357f4152523197da163c78acdcff1ce"
     },
     {
       "path": "ui/screens/weapons/layout_ready.json",
       "type": "json",
       "phase": 1,
-      "bytes": 612,
-      "sha256": "fcc8f7d5e7af35018433b6b89ad228d30c21b5f9d6ab49b7d21680ff7c097432"
+      "bytes": 694,
+      "sha256": "2569a72e2ce7da6be35d53b059d8d487f94351027bba5b012c6574bc856a0b1f"
     },
     {
       "path": "ui/screens/weapons/title_jp.png",
@@ -4944,94 +4944,111 @@
       "path": "vfx/vfx-02.json",
       "type": "json",
       "phase": 1,
-      "bytes": 9598,
-      "sha256": "6de503deb29b60931c298c4af04c3ebae3cfabe2f27fa9dc7d82fda51fb4cf03"
+      "bytes": 30603,
+      "sha256": "858bf3f9b57ce51514157d9bc2cdd1dc24f553fa9ef5cc597180ef9284080b90"
     },
     {
       "path": "vfx/vfx-02.png",
       "type": "atlas",
       "phase": 1,
-      "width": 2048,
+      "width": 1560,
       "height": 2048,
       "json": "vfx/vfx-02.json",
-      "bytes": 143496,
-      "sha256": "60dbaf2537cf7464d7872d606cf92dea080998bf7c92e5b9ca01c5952e23e277"
+      "bytes": 181040,
+      "sha256": "6a0263b20a60ddc39eeab8eb3b0d0c1c8cf235fc0935ad8a4742b4bd61d5f14a"
     },
     {
       "path": "vfx/vfx-03.json",
       "type": "json",
       "phase": 1,
-      "bytes": 11958,
-      "sha256": "81a8cea5c1aa9e0b315b4c7da5636dc5bead587fe70f5f2ac3ec979a66ff14c1"
+      "bytes": 904,
+      "sha256": "9cc4098e373fafae8fa1834e5599e9c85583766b4309686323730e57a4c4386f"
     },
     {
       "path": "vfx/vfx-03.png",
       "type": "atlas",
       "phase": 1,
-      "width": 2048,
-      "height": 2048,
+      "width": 1684,
+      "height": 1448,
       "json": "vfx/vfx-03.json",
-      "bytes": 112148,
-      "sha256": "7522d7272e810421f4320a020a695b52985f81ea3418b296dc32a4b2cb099c65"
+      "bytes": 39717,
+      "sha256": "c7d4fd69618019edf31fc42f62597bc1ba4dbc75aa1d58c9668de1ff97770f9d"
     },
     {
       "path": "vfx/vfx-04.json",
       "type": "json",
       "phase": 1,
-      "bytes": 16418,
-      "sha256": "4bae0acf01f7069c623a3fc6ad6b27ea339180c5e14135f48693a3002aba618c"
+      "bytes": 908,
+      "sha256": "f3857ce8391278c97e36378f715a1ea4f1398d0afe5a9a000d1f890ce3c1f065"
     },
     {
       "path": "vfx/vfx-04.png",
       "type": "atlas",
       "phase": 1,
-      "width": 2048,
-      "height": 2048,
+      "width": 1684,
+      "height": 1448,
       "json": "vfx/vfx-04.json",
-      "bytes": 128786,
-      "sha256": "7ad43c42b717725cebe6f0f19308900330c171ee99e610de0e222debf1fd8c76"
+      "bytes": 43626,
+      "sha256": "5ff10e6c79c9ecef50e839ef361fb7b0da760a8c1cead76ddf4b884057c05f30"
     },
     {
       "path": "vfx/vfx-05.json",
       "type": "json",
       "phase": 1,
-      "bytes": 4355,
-      "sha256": "82b17757527b5bf5204384183a1e216056f8b8efbebe4520cc9ade2e295d92ed"
+      "bytes": 910,
+      "sha256": "450840647422e347f07c91bd66f982cd39ee350be20e5a8feaeeff2aada18810"
     },
     {
       "path": "vfx/vfx-05.png",
       "type": "atlas",
       "phase": 1,
-      "width": 620,
-      "height": 1712,
+      "width": 1684,
+      "height": 1448,
       "json": "vfx/vfx-05.json",
-      "bytes": 43799,
-      "sha256": "2b291a9f02213a7b2e1110b9542eb0cf2b935a1793b8814c67ac410732f8c394"
+      "bytes": 33942,
+      "sha256": "e3f32f1bd684843cd8136ccf328ec5cb5449f75047f72b7724dd6e704ee90cf0"
+    },
+    {
+      "path": "vfx/vfx-06.json",
+      "type": "json",
+      "phase": 1,
+      "bytes": 910,
+      "sha256": "6a11cb7d2385021b8bb8fa67f6b62929cc7c01e261a12b3e793f07fe03ffd038"
+    },
+    {
+      "path": "vfx/vfx-06.png",
+      "type": "atlas",
+      "phase": 1,
+      "width": 1684,
+      "height": 1448,
+      "json": "vfx/vfx-06.json",
+      "bytes": 34930,
+      "sha256": "203e089a47507673b6f56601c798a530204e880bce7c7f6ecfa4da2e55e34b43"
     },
     {
       "path": "vfx/vfx.animations.json",
       "type": "json",
       "phase": 1,
-      "bytes": 11083,
-      "sha256": "dc81fd78a6a0617a241ed7c8e91728953ab3a77ee9d50c17e4f5452e5b22cacc"
+      "bytes": 11177,
+      "sha256": "1fbd047abfe9d95da5e2787b02a05187ee7b7817f96b719d04edeab74ec83edd"
     },
     {
       "path": "vfx/vfx.json",
       "type": "json",
       "phase": 1,
-      "bytes": 6465,
-      "sha256": "f27c5984ace992827e7c94103fe235ae00f6e4cb6ec5dedcd8361f60355e55f4"
+      "bytes": 14743,
+      "sha256": "a0f3a572672ad8849978efca553928366efbf8fe691a65ba7f4b5e060c399265"
     },
     {
       "path": "vfx/vfx.png",
       "type": "atlas",
       "phase": 1,
-      "width": 2048,
+      "width": 2040,
       "height": 2048,
       "json": "vfx/vfx.json",
       "animations": "vfx/vfx.animations.json",
-      "bytes": 111319,
-      "sha256": "af93efede570512d5c5e7b876bd979a49d1672db2f8b5311581067718cbff318"
+      "bytes": 171127,
+      "sha256": "e280d4db4af85a82ffb6bccac77dbd8e3f12e90a6c76b65fcaba63595ab44b03"
     }
   ]
 }

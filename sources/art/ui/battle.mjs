@@ -110,7 +110,8 @@ export function gameScene(n = 2, aim = true, impact = false, expanded = false) {
   return s
 }
 const heroes = ['Milo', 'Yuzu', 'Nami', 'Tora', 'Ren', 'Luna']
-export function hudTop(ui, n = 2, low = false, impact = false, expanded = false) {
+export function hudTop(ui, n = 2, low = false, impact = false, expanded = false, firstTurnSeconds) {
+  const firstTurn = Number.isFinite(firstTurnSeconds)
   let s = '',
     wide = n >= 5,
     cols = n === 4 ? 2 : 3
@@ -122,12 +123,12 @@ export function hudTop(ui, n = 2, low = false, impact = false, expanded = false)
       x,
       y,
       j,
-      [72, 231, 124, 3, 300, 65][j],
-      [3, 2, 2, 1, 1, 3][j],
-      [0.8, 0.43, 0.48, 0.88, 0.36, 0.91][j],
+      firstTurn ? 0 : [72, 231, 124, 3, 300, 65][j],
+      firstTurn ? 3 : [3, 2, 2, 1, 1, 3][j],
+      firstTurn ? 0 : [0.8, 0.43, 0.48, 0.88, 0.36, 0.91][j],
       j === 0,
       heroes[j],
-      ['neutral', 'hurt', 'happy', 'angry', 'panic', 'neutral'][j],
+      firstTurn ? 'neutral' : ['neutral', 'hurt', 'happy', 'angry', 'panic', 'neutral'][j],
       cat
     )
     if (ui) ui.slot('player-' + (j + 1), x, y, 220, 72, { color: players[j], cat: cats[cat].id })
@@ -138,7 +139,9 @@ export function hudTop(ui, n = 2, low = false, impact = false, expanded = false)
     at(windArrow(), xw + 17, 74, 0.68) +
     label('5', xw + 78, 82, 22, WHITE, TITLE, { stroke: 2 })
   let xt = xw + 107
-  s += at(dial(low), xt, 24) + digits(low ? 4 : 18, xt + 42, 63, 45, 'timer', low ? H : S)
+  s +=
+    at(dial(low), xt, 24) +
+    digits(firstTurn ? firstTurnSeconds : low ? 4 : 18, xt + 42, 63, 45, 'timer', low ? H : S)
   let xo = wide || n === 3 ? 951 : 876,
     step = n > 4 ? 29 : 44
   let scale = n > 4 ? 0.86 : 1
@@ -172,16 +175,16 @@ export function hudTop(ui, n = 2, low = false, impact = false, expanded = false)
   }
   return s + ctrl('pause', 1186, 69) + ctrl(impact ? 'camera-off' : 'camera-on', 1186, 163)
 }
-export function hudBottom(ui, n = 2) {
+export function hudBottom(ui, n = 2, fresh = false) {
   let s = ''
   for (let [j, id] of ['move-left', 'move-right', 'jump'].entries()) {
     let x = 50 + 99 * j
     s += at(moveButton(id), x, 600)
     if (ui) ui.rect(id, x, 600, 90, 90)
   }
-  s += at(gaugeKi(0.645), 489, 634)
+  s += at(gaugeKi(fresh ? 1 : 0.645), 489, 634)
   if (ui) ui.slot('ki', 479, 630, 330, 54)
-  s += at(toyIcon(cats[0].gun), 1017, 596, 0.585) + at(blossomButton(n === 6 ? 5 : 4), 1117, 582)
+  s += at(toyIcon(cats[0].gun), 1017, 596, 0.585) + at(blossomButton(fresh ? 0 : n === 6 ? 5 : 4), 1117, 582)
   if (ui) {
     ui.rect('weapons', 1017, 596, 94, 94)
     ui.rect('hissatsu', 1117, 582, 112, 112)

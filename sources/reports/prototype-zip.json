@@ -1,18 +1,18 @@
 {
   "archive": "moshi-moshi-gun-prototype.zip",
-  "sha256": "79622043663fec68eefd1ad011843aff0ea4b4fcd6eb28129652f396952a016e",
-  "bytes": 5657939,
-  "manifestSHA256": "60b629546806bcc7d9f93be07ac607224dd70f2191d660ebf99aacab70e8bdab",
-  "assets": 547,
+  "sha256": "c691e5991976fb86296137c4a41ba17ade33e3d4b1b8c2bb01dae3b5676166a5",
+  "bytes": 5636198,
+  "manifestSHA256": "04cc482d73a8baf0147bcdf9bbe933b57d152c80600983279a26da13abcb4a88",
+  "assets": 549,
   "sources": 0,
-  "verifiedAfterExtraction": 548,
+  "verifiedAfterExtraction": 550,
   "phases": {
     "1": {
-      "files": 547,
-      "bytes": 6946209,
-      "pngCount": 397,
-      "pngBytes": 5630655,
-      "runtimePngBytes": 5630655,
+      "files": 549,
+      "bytes": 6900727,
+      "pngCount": 398,
+      "pngBytes": 5582857,
+      "runtimePngBytes": 5582857,
       "referencePngBytes": 0,
       "references": 0
     }

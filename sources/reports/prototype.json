@@ -1,18 +1,18 @@
 {
   "version": "1.0",
-  "files": 574,
+  "files": 576,
   "phases": {
     "1": {
-      "files": 574,
-      "bytes": 10844756,
-      "pngCount": 424,
-      "pngBytes": 9529202,
-      "runtimePngBytes": 5630655,
-      "referencePngBytes": 3898547,
+      "files": 576,
+      "bytes": 10798200,
+      "pngCount": 425,
+      "pngBytes": 9480330,
+      "runtimePngBytes": 5582857,
+      "referencePngBytes": 3897473,
       "references": 27
     }
   },
-  "atlases": 18,
+  "atlases": 19,
   "frames": 530,
   "animationClips": 113,
   "actors": [
@@ -103,12 +103,14 @@
     ],
     "mockups": 27,
     "actions": 74,
+    "enlargedTargets": 28,
+    "minimumTouchAt640x360": 44,
+    "hudMinimumTouchAt640x360": 44,
     "hajimeLayers": {
       "layers": 5,
       "pixels": 3686400,
       "mismatches": 0
     },
-    "hudMinimumTouchAt640x360": 44,
     "physicalDeviceTest": false
   },
   "checks": [
@@ -120,7 +122,7 @@
     "Guns, projectiles, compte et dimensions des effets",
     "Masques de collision identiques au pixel près, épaisseur, pente, six apparitions et trois caisses",
     "Polices, icônes SVG et PNG, maquettes aux formats requis, QR vierge de 400 px",
-    "Cibles déclarées disjointes, 44 px logiques minimum, marges de 48 et 24 px"
+    "Cibles disjointes contenant leur dessin, 44 px CSS minimum à 640 × 360, marges logiques de 48 et 24 px"
   ],
   "warnings": [],
   "fonts": [

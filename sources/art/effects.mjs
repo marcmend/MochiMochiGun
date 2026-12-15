@@ -51,7 +51,7 @@ import {
 } from './core.mjs'
 import { knot, omamori, yarn } from './motifs.mjs'
 import { feather } from './toys.mjs'
-import { atlas } from './atlas.mjs'
+import { exportPages, pack } from './atlas.mjs'
 import { phase } from './design.mjs'
 import path from 'node:path'
 const aqua = '#9DF6FA',
@@ -491,7 +491,25 @@ export async function makeEffects() {
     }
     animations[id] = { frames: keys, fps, loop, ...(id === 'laser-beam' ? { repeatX: 64 } : {}), phase: part }
   }
-  const pages = await atlas('vfx/vfx', frames, { pad: 2, animations })
+  // Séparer le combat courant, le ralenti et le Hissatsu pour libérer les grandes textures.
+  // Les deux premières pages restent utilisables sans charger les quatre pages plein écran.
+  const impact = [],
+    common = [],
+    slow = [],
+    special = []
+  for (const frame of frames) {
+    if (/^(explosion-|muzzle-)/.test(frame.name)) impact.push(frame)
+    else if (frame.name.startsWith('hissatsu-flash_')) special.push(frame)
+    else if (frame.raw.w === 1680) slow.push(frame)
+    else common.push(frame)
+  }
+  const layout = [
+    ...pack(impact, { maxWidth: 2040, one: true, pad: 2 }),
+    ...pack(common, { maxWidth: 1560, one: true, pad: 2 }),
+    ...pack(slow, { maxWidth: 1684, rows: true, pad: 2 }),
+    ...pack(special, { maxWidth: 1684, rows: true, pad: 2 })
+  ]
+  const pages = await exportPages('vfx/vfx', frames, layout, { animations })
   console.log(
     frames.length,
     'frames',

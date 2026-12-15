@@ -1,0 +1,60 @@
+{
+  "version": "1.0",
+  "archives": {
+    "prototype": {
+      "sha256": "c691e5991976fb86296137c4a41ba17ade33e3d4b1b8c2bb01dae3b5676166a5",
+      "bytes": 5636198,
+      "files": 550,
+      "assets": 549
+    },
+    "complet": {
+      "sha256": "29e5ff7f96000e8f2f76e5ede8445b9aa100de8dbcf5dce4a2f94c275c147ba8",
+      "bytes": 95396012,
+      "files": 1701,
+      "assets": 1343
+    }
+  },
+  "checksums": {
+    "moshi-moshi-gun-prototype.zip": "c691e5991976fb86296137c4a41ba17ade33e3d4b1b8c2bb01dae3b5676166a5",
+    "moshi-moshi-gun-complet.zip": "29e5ff7f96000e8f2f76e5ede8445b9aa100de8dbcf5dce4a2f94c275c147ba8",
+    "atelier-moshi.html": "e3d9c67cd83dadeef24cb8ac325784b72222207499746dc9e66f1874122d4508",
+    "test-hud.html": "436a2ba2f72a15cda3824f18b43203d7b5ed9f19145d61a075c375793438736c",
+    "../previews/entree.mp4": "f8e14e4c98ca290b771135dbda375070378428fccc650b2c4846e1b04beca6f0",
+    "../previews/tournoi.png": "eecf8edcff29de03e3fdf972ec64376f464a4b46a9ef192cf03ef4e8a8580a51",
+    "../INTEGRATION.md": "978ac962f91ffa1b3afedb5df3707ad5c25e59b4a9dca19ca22c42e3e0a47d94",
+    "../reports/verification.json": "8867ea08538f3498af33fda45329dca75cf3509410ba54079997a072a6811150",
+    "../../assets/manifest.json": "2c2928207eb438f6eef46c6d191eeec8595fcdb39cdd3967badf50f6afa10141"
+  },
+  "verified": {
+    "blender": {
+      "version": "5.3.1",
+      "files": 5,
+      "transitionsPerScene": 110
+    },
+    "phaser": {
+      "prototype": {
+        "versions": [
+          "3.90.0",
+          "4.3.0"
+        ],
+        "pages": 19,
+        "frames": 530
+      },
+      "complet": {
+        "versions": [
+          "3.90.0",
+          "4.3.0"
+        ],
+        "pages": 128,
+        "frames": 4966
+      }
+    },
+    "guideLinks": 31,
+    "atelier": {
+      "assets": 1343,
+      "embedded": 1411,
+      "mockups": 51
+    },
+    "mobileViews": 4
+  }
+}

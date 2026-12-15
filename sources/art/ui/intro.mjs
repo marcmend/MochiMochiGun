@@ -86,7 +86,7 @@ export function burstFan(tint = R) {
     rays(864, 367, 1288, 890, 52, mix(tint, H, 0.72), 96, 0.44, 0.74, 1.4)
   )
 }
-function court() {
+export function court() {
   let s =
     rect(0, 0, 1680, 720, '#353375') +
     c(829, 325, 387, '#F68D52') +

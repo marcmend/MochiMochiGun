@@ -8,6 +8,20 @@ const BOOM = ['ドーン!', 'バーン!', 'ズドン!'];
 export class Fx {
   constructor(private scene: Phaser.Scene) {}
 
+  /** Joue une animation de l'atlas VFX livré (vfx:<nom>) ; false si elle n'existe pas. */
+  vfx(name: string, x: number, y: number, size: number, opts: { depth?: number; angle?: number; originX?: number } = {}) {
+    const key = `vfx:${name}`;
+    const s = this.scene;
+    if (!s.anims.exists(key)) return false;
+    const first = s.anims.get(key)?.frames[0]?.frame;
+    const spr = s.add.sprite(x, y, first?.texture.key ?? 'vfx', first?.name).setDepth(opts.depth ?? 41);
+    spr.setOrigin(opts.originX ?? 0.5, 0.5).setRotation(opts.angle ?? 0);
+    spr.setScale(size / Math.max(spr.width, spr.height));
+    spr.play(key);
+    spr.once('animationcomplete', () => spr.destroy());
+    return true;
+  }
+
   shake(intensity: number, duration = 220) {
     this.scene.cameras.main.shake(duration, intensity);
   }
@@ -16,8 +30,11 @@ export class Fx {
     const s = this.scene;
     const flash = s.add.circle(x, y, r * 0.6, 0xffffff, 1).setDepth(40);
     s.tweens.add({ targets: flash, scale: 1.8, alpha: 0, duration: 160, onComplete: () => flash.destroy() });
-    const ball = s.add.circle(x, y, r * 0.5, color, 1).setDepth(39).setStrokeStyle(5, PALETTE.ink);
-    s.tweens.add({ targets: ball, scale: 2, alpha: 0, duration: 380, ease: 'Cubic.easeOut', onComplete: () => ball.destroy() });
+    // Explosion animée livrée (vfx explosion-s/m/l selon le rayon), sinon boule vectorielle
+    if (!this.vfx(r < 30 ? 'explosion-s' : r < 55 ? 'explosion-m' : 'explosion-l', x, y, r * 3.4, { depth: 39 })) {
+      const ball = s.add.circle(x, y, r * 0.5, color, 1).setDepth(39).setStrokeStyle(5, PALETTE.ink);
+      s.tweens.add({ targets: ball, scale: 2, alpha: 0, duration: 380, ease: 'Cubic.easeOut', onComplete: () => ball.destroy() });
+    }
 
     for (let i = 0; i < 7; i++) {
       const a = Math.random() * Math.PI * 2;
@@ -88,8 +105,10 @@ export class Fx {
 
   muzzle(x: number, y: number, angle: number, color = 0xffe08a) {
     const s = this.scene;
-    const f = s.add.star(x, y, 6, 8, 26, color).setDepth(41).setRotation(angle).setStrokeStyle(3, PALETTE.ink);
-    s.tweens.add({ targets: f, scale: 1.6, alpha: 0, duration: 140, onComplete: () => f.destroy() });
+    if (!this.vfx('muzzle-normal', x, y, 90, { angle, originX: 0.2 })) {
+      const f = s.add.star(x, y, 6, 8, 26, color).setDepth(41).setRotation(angle).setStrokeStyle(3, PALETTE.ink);
+      s.tweens.add({ targets: f, scale: 1.6, alpha: 0, duration: 140, onComplete: () => f.destroy() });
+    }
     this.shake(0.004, 80);
   }
 
@@ -126,6 +145,42 @@ export class Fx {
     this.shake(0.015, 350);
   }
 
+  /** Corde du Harpon-Câlin entre le tireur et sa cible (arguments sérialisables : rejoué en ligne). */
+  rope(x0: number, y0: number, x1: number, y1: number) {
+    const s = this.scene;
+    const g = s.add.graphics().setDepth(42);
+    g.lineStyle(10, PALETTE.ink, 1);
+    g.lineBetween(x0, y0, x1, y1);
+    g.lineStyle(5, 0xff8fb1, 1);
+    g.lineBetween(x0, y0, x1, y1);
+    const heart = s.add.text(x1, y1, '♥', { fontFamily: FONT.title, fontSize: '54px', color: '#FF8FB1', stroke: '#1B1B2F', strokeThickness: 8 })
+      .setOrigin(0.5).setDepth(43);
+    s.tweens.add({ targets: [g, heart], alpha: 0, delay: 350, duration: 500, onComplete: () => { g.destroy(); heart.destroy(); } });
+    this.shake(0.008, 200);
+  }
+
+  /** Malédiction des momies : bandelettes et vent inversé autour du point (x, y). */
+  curse(x: number, y: number) {
+    const s = this.scene;
+    for (let i = 0; i < 10; i++) {
+      const a = (i / 10) * Math.PI * 2;
+      const band = s.add.rectangle(x + Math.cos(a) * 40, y + Math.sin(a) * 40, 70, 12, 0xeadfc4, 0.95)
+        .setStrokeStyle(2, PALETTE.ink).setRotation(a + Math.PI / 2).setDepth(42);
+      s.tweens.add({
+        targets: band,
+        x: x + Math.cos(a) * 190,
+        y: y + Math.sin(a) * 190,
+        angle: band.angle + 220,
+        alpha: 0,
+        duration: 900,
+        ease: 'Cubic.easeOut',
+        onComplete: () => band.destroy(),
+      });
+    }
+    this.onomatopoeia(x, y - 80, '逆風!', 64, '#B59CFF');
+    this.shake(0.012, 400);
+  }
+
   cone(x: number, y: number, angle: number, radius: number) {
     const s = this.scene;
     for (let i = 0; i < 4; i++) {
@@ -151,6 +206,7 @@ export class Fx {
 
   splash(x: number, y: number) {
     const s = this.scene;
+    this.vfx('water-splash', x, y - 60, 240, { depth: 42 }); // gerbe livrée par-dessus les gouttes
     for (let i = 0; i < 16; i++) {
       const d = s.add.circle(x, y, 5 + Math.random() * 6, 0xbfe9ff).setDepth(41).setStrokeStyle(2, PALETTE.ink);
       s.tweens.add({
@@ -168,8 +224,10 @@ export class Fx {
 
   ringOutStar(x: number, y: number) {
     const s = this.scene;
-    const star = s.add.star(x, y, 5, 8, 22, 0xffffff).setDepth(46).setStrokeStyle(3, PALETTE.gold);
-    s.tweens.add({ targets: star, scale: 2.4, angle: 180, alpha: 0, duration: 900, onComplete: () => star.destroy() });
+    if (!this.vfx('ring-out-star', x, y, 200, { depth: 46 })) {
+      const star = s.add.star(x, y, 5, 8, 22, 0xffffff).setDepth(46).setStrokeStyle(3, PALETTE.gold);
+      s.tweens.add({ targets: star, scale: 2.4, angle: 180, alpha: 0, duration: 900, onComplete: () => star.destroy() });
+    }
     this.onomatopoeia(x, y - 40, 'キラーン!', 46, '#FFFFFF');
   }
 

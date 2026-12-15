@@ -11,7 +11,24 @@ export const MUSIC_TRACKS = ['title', 'menu', 'battle-shrine', 'judgment-sting',
 export type MusicId = (typeof MUSIC_TRACKS)[number];
 
 const LOOPS: MusicId[] = ['title', 'menu', 'battle-shrine', 'sieste-lofi'];
-const VOLUME = 0.55;
+const BASE_VOLUME = 0.55;
+/** Réglage joueur (écran Réglages), conservé dans localStorage. */
+let userVolume = (() => {
+  try {
+    const v = Number(localStorage.getItem('mmg-music-volume'));
+    return localStorage.getItem('mmg-music-volume') === null || !Number.isFinite(v) ? 1 : Math.min(1, Math.max(0, v));
+  } catch {
+    return 1;
+  }
+})();
+let VOLUME = BASE_VOLUME * userVolume;
+
+/** Appelé par l'écran Réglages : s'applique à la musique en cours et aux suivantes. */
+export function setMusicVolume(v: number) {
+  userVolume = Math.min(1, Math.max(0, v));
+  VOLUME = BASE_VOLUME * userVolume;
+  if (current?.sound) (current.sound as Phaser.Sound.WebAudioSound).setVolume?.(VOLUME);
+}
 
 let game: Phaser.Game | null = null;
 let current: { id: MusicId; sound: Phaser.Sound.BaseSound } | null = null;
@@ -70,7 +87,7 @@ export function playJingle(scene: Phaser.Scene, id: MusicId) {
   if (!game || !has(id)) return;
   const bg = current?.sound as Phaser.Sound.WebAudioSound | undefined;
   if (bg) scene.tweens.add({ targets: bg, volume: VOLUME * 0.25, duration: 200 });
-  const s = game.sound.add(key(id), { volume: 0.85 });
+  const s = game.sound.add(key(id), { volume: 0.85 * userVolume });
   s.once('complete', () => {
     s.destroy();
     if (bg && current?.sound === bg) (bg as Phaser.Sound.WebAudioSound).setVolume(VOLUME);

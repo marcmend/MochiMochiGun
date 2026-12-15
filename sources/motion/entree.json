@@ -1,0 +1,239 @@
+{
+  "name": "Tournoi de Moshi · Ouverture du duel",
+  "size": [
+    1920,
+    1080
+  ],
+  "fps": 60,
+  "bpm": 144,
+  "frames": 800,
+  "units": "frames",
+  "first": 0,
+  "last": 799,
+  "segments": [
+    {
+      "start": 0,
+      "layout": "intro/layout_a_shoji",
+      "name": "Le sceau de Moshi",
+      "hits": {
+        "0": "Shōji fermé",
+        "23": "Sceau libéré",
+        "32": "Ouverture"
+      }
+    },
+    {
+      "start": 50,
+      "layout": "intro/layout_b_moshi",
+      "name": "Le combat commence !",
+      "hits": {
+        "58": "Éventail levé",
+        "64": "戦闘開始",
+        "76": "Sous-titre"
+      }
+    },
+    {
+      "start": 150,
+      "layout": "intro/layout_c_fighter",
+      "name": "Taiga",
+      "player": 1,
+      "cat": "maine-coon",
+      "user": "Milo",
+      "hits": {
+        "160": "Entrée",
+        "175": "Nom et pseudo"
+      }
+    },
+    {
+      "start": 250,
+      "layout": "intro/layout_c_fighter",
+      "name": "Kōmori",
+      "player": 2,
+      "cat": "oriental",
+      "user": "Yuzu",
+      "hits": {
+        "260": "Entrée",
+        "275": "Nom et pseudo"
+      }
+    },
+    {
+      "start": 350,
+      "layout": "intro/layout_d_arena",
+      "name": "Sanctuaire Torii",
+      "hits": {
+        "364": "鳥居",
+        "400": "Milo commence !"
+      }
+    },
+    {
+      "start": 475,
+      "layout": "intro/layout_e_hajime",
+      "name": "Hajime !",
+      "hits": {
+        "475": "Éventail",
+        "486": "始め!",
+        "520": "FIGHT !"
+      }
+    },
+    {
+      "start": 575,
+      "layout": "hud/layout",
+      "name": "Premier tour",
+      "hits": {
+        "611": "Atterrissage",
+        "626": "Commandes",
+        "672": "Visée"
+      }
+    },
+    {
+      "start": 768,
+      "layout": "intro/layout_a_shoji",
+      "name": "Retour au sceau",
+      "hits": {
+        "787": "Fermeture",
+        "793": "Tampon"
+      }
+    }
+  ],
+  "sounds": [
+    [
+      "foley/taiko",
+      0,
+      0.54
+    ],
+    [
+      "foley/scroll",
+      27,
+      0.54
+    ],
+    [
+      "foley/taiko",
+      50,
+      0.72
+    ],
+    [
+      "moshi/meow",
+      52,
+      0.54
+    ],
+    [
+      "foley/hanko",
+      64,
+      0.49
+    ],
+    [
+      "foley/scroll",
+      144,
+      0.55
+    ],
+    [
+      "foley/taiko",
+      153,
+      0.66
+    ],
+    [
+      "cats/maine-coon_attack",
+      164,
+      0.52
+    ],
+    [
+      "foley/hanko",
+      175,
+      0.57
+    ],
+    [
+      "foley/scroll",
+      244,
+      0.58
+    ],
+    [
+      "foley/taiko",
+      253,
+      0.6
+    ],
+    [
+      "cats/oriental_attack",
+      261,
+      0.5
+    ],
+    [
+      "foley/hanko",
+      275,
+      0.54
+    ],
+    [
+      "foley/scroll",
+      344,
+      0.43
+    ],
+    [
+      "foley/kiran",
+      364,
+      0.4
+    ],
+    [
+      "foley/hanko",
+      400,
+      0.62
+    ],
+    [
+      "foley/taiko",
+      450,
+      0.61
+    ],
+    [
+      "foley/taiko",
+      462,
+      0.43
+    ],
+    [
+      "moshi/hajime",
+      474,
+      0.94
+    ],
+    [
+      "foley/taiko",
+      479,
+      0.46
+    ],
+    [
+      "foley/gong",
+      520,
+      0.64
+    ],
+    [
+      "foley/taiko",
+      519,
+      0.63
+    ],
+    [
+      "foley/kiran",
+      582,
+      0.39
+    ],
+    [
+      "foley/land",
+      611,
+      0.7
+    ],
+    [
+      "foley/land",
+      616,
+      0.45
+    ],
+    [
+      "foley/ui-click",
+      675,
+      0.44
+    ],
+    [
+      "foley/scroll",
+      763,
+      0.65
+    ],
+    [
+      "foley/hanko",
+      790,
+      0.76
+    ]
+  ]
+}

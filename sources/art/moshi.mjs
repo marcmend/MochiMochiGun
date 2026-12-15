@@ -328,7 +328,7 @@ function hanko() {
     1.2
   )
 }
-export function throne(m = 'hero', i = 0, n = 6) {
+export function throne(m = 'hero', i = 0, n = 6, motion) {
   let t = (i / n) * 2 * PI,
     dy = round(sin(t) * 5),
     tail = rot(
@@ -358,7 +358,13 @@ export function throne(m = 'hero', i = 0, n = 6) {
     }[m] || 0
   if (m === 'idle') headangle += 3 * cos(t)
   let hmode = m === 'idle' ? ['hero', 'hero', 'blink', 'hero', 'yawn', 'hero'][i] : m
-  let head = at(moshiHead(hmode), 500, 300 + dy + (['sleep', 'sieste'].includes(m) ? 30 : 0), 1, headangle)
+  let head = at(
+    moshiHead(motion?.face || hmode),
+    500,
+    300 + dy + (['sleep', 'sieste'].includes(m) ? 30 : 0) + (motion?.nod || 0),
+    1,
+    headangle + (motion?.tilt || 0)
+  )
   let fliparm = ['hajime', 'announce', 'vexe'].includes(m)
   let nofan = ['closed', 'stamp', 'sleep', 'sieste', 'faim', 'neko-punch', 'patte'].includes(m)
   let ax = fliparm ? 171 : 201,
@@ -414,19 +420,28 @@ export function throne(m = 'hero', i = 0, n = 6) {
     held = at(mirror(fist()), 271, 574, 1.22, 0)
     extra = m === 'sleep' ? sleeping(808, 315, 1.03) : sleeping(795, 240, 1.16)
   }
+  if (motion) {
+    // Rotation du coude, flexion du poignet et inertie de la manche cérémonielle.
+    const { wrist = 0, arm = 0, wave = 0, twinkle = 1 } = motion
+    left = rot(left, arm, 320, 480)
+    held = rot(rot(held, wrist, ax, ay), arm, 320, 480)
+    right = rot(right, wave * 0.78, 691, 476)
+    high = rot(high, wave, 691, 476)
+    extra = op(extra, twinkle)
+  }
   let feet = twin(lapPaw(329, 691, 1.22, -31), 500)
   return luckyCloud() + zabuton() + tail + body + left + right + feet + head + held + high + extra
 }
 export function moshiChibi(m = 'hero', k = 1) {
   return at(moshiHead(m), 0, 0, k)
 }
-export function hajimeLayers() {
+export function hajimeLayers(motion) {
   return {
     rays:
       rect(-250, 0, 2100, 900, G) +
       rays(525, 413, 1650, 1190, 31, F, 65, 0.02, 0.08, 2.1) +
       rays(525, 413, 1730, 1350, 84, '#FFF1C7', 38, 0.24, 0.63, 1.16),
-    moshi: rot(at(throne('hajime'), 39, 6, 1.065), -8, 538, 422),
+    moshi: rot(at(throne('hajime', motion?.step || 0, 68, motion), 39, 6, 1.065), -8, 538, 422),
     shout: at(
       burst(0, 0, 417, 340, 15, I, 9, I, 56, 0.67) + burst(0, 0, 404, 325, 15, R, 9, WHITE, 56, 0.67),
       1208,

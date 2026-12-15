@@ -132,7 +132,8 @@ try {
   check(/^[A-Z]{4}$/.test(code), 'A crée un salon', `code ${code}`);
   await A.wait(400);
   // A choisit le Maine Coon (1re carte)
-  await A.tap(W / 2 + 290 - 225, 520);
+  // Rangée de 8 cases (LobbyScene : rx + (i − 3,5) × 72, y 506)
+  await A.tap(W / 2 + 290 - 3.5 * 72, 506);
   await A.shot('lobby');
 
   // ---------------------------------------------------------------- B rejoint via le lien ?room=
@@ -147,7 +148,7 @@ try {
   await B.page.press('#mmg-entry-name', 'Enter');
   await B.until(() => window.__mmgNet?.room?.players?.length === 2);
   await B.wait(300);
-  await B.tap(WB / 2 + 290 - 225 + 2 * 150, 520); // B choisit l'Oriental (3e carte)
+  await B.tap(WB / 2 + 290 - 1.5 * 72, 506); // B choisit l'Oriental (3e carte)
   await A.until(() => window.__mmgNet.room.players.length === 2 && window.__mmgNet.room.players[1].catId === 'oriental');
   const players = await A.eval(() => window.__mmgNet.room.players.map((p) => `${p.seat}:${p.name}/${p.catId}`));
   check(players.length === 2 && players[0] === '0:Aki/maine-coon' && players[1] === '1:Ben/oriental', 'B rejoint par le lien ?room= et choisit son chat', players.join(', '));
@@ -218,6 +219,71 @@ try {
   await A.shot('turn-3');
   await B.shot('turn-3');
   console.log('état final', JSON.stringify({ A: a2, B: b2 }));
+
+  // ---------------------------------------------------------------- nouveaux chats : Canon Sumo, Harpon-Câlin, Canon des Momies
+  // L'hôte tire directement (Combat.fire) ; B doit voir le chat dans le boulet, la corde du harpon et la malédiction.
+  await B.eval(() => {
+    const bt = window.__mmg.scene.getScene('Battle');
+    window.__fxSeen = [];
+    for (const m of ['rope', 'curse']) { const f = bt.fx[m]; bt.fx[m] = function (...x) { window.__fxSeen.push(m); return f.apply(this, x); }; }
+    window.__ridingSeen = false;
+    window.__ridingIv = setInterval(() => { if (bt.cats[0].riding) window.__ridingSeen = true; }, 25);
+  });
+  const settle = () => A.until(() => { const bt = window.__mmg.scene.getScene('Battle'); return !bt.combat.busy && bt.cats.every((c) => c.settled); }, null, 15000);
+  await A.eval(() => {
+    const bt = window.__mmg.scene.getScene('Battle'); const me = bt.cats[0]; const foe = bt.cats[1];
+    // presque à la verticale : le boulet retombe près du départ (pas de plongeon dans la mer)
+    me.aimAngle = Math.atan2(-6, Math.sign(foe.x - me.x) || 1);
+    bt.combat.fire(me, 'canon-sumo', 0.5);
+  });
+  await B.until(() => window.__ridingSeen, null, 5000).catch(() => undefined);
+  check(await B.eval(() => window.__ridingSeen), 'Canon Sumo : B voit le chat de A voyager dans le boulet');
+  await settle();
+  await A.eval(() => {
+    const bt = window.__mmg.scene.getScene('Battle'); const me = bt.cats[0]; const foe = bt.cats[1];
+    // cible posée à 260 px sur le même sol, harpon tiré droit dessus
+    // Tir horizontal depuis un point d'apparition ; la cible est posée en l'air, pile dans l'axe, à 220 px
+    // (trajectoire déterministe, sans relief entre les deux).
+    let placed = false;
+    for (const sp of bt.terrain.spawns) {
+      const sy = bt.terrain.groundBelow(sp[0], sp[1] - 150);
+      if (!sy) continue;
+      for (const dir of [1, -1]) {
+        Object.assign(me, { x: sp[0], y: sy, vx: 0, vy: 0, grounded: true, knocked: false, facing: dir });
+        me.setGun('harpon-calin');
+        me.aimAngle = dir > 0 ? 0 : Math.PI;
+        const m = me.muzzleWorld();
+        let clear = true;
+        for (let t = 0; t <= 260; t += 8) if (bt.terrain.isSolid(m.x + dir * t, m.y) || bt.terrain.isSolid(m.x + dir * t, m.y - 40)) clear = false;
+        if (!clear) continue;
+        Object.assign(foe, { x: m.x + dir * 220, y: m.y + foe.height * 0.5, vx: 0, vy: 0, grounded: false, knocked: false });
+        placed = true;
+        break;
+      }
+      if (placed) break;
+    }
+    window.__harpoonPlaced = placed;
+    window.__hostTrace = [];
+    const c = bt.combat; const h = c.harpoon.bind(c); c.harpoon = (p, cat) => { window.__hostTrace.push('harpoon ' + cat.def.id); return h(p, cat); };
+    const im = c.impact.bind(c); c.impact = (p) => { window.__hostTrace.push('impact ' + p.def.id + ' ' + Math.round(p.x) + ',' + Math.round(p.y)); return im(p); };
+    bt.combat.fire(me, 'harpon-calin', 1);
+  });
+  await settle();
+  await A.eval(() => { const bt = window.__mmg.scene.getScene('Battle'); const me = bt.cats[0]; me.aimAngle = -1.3; bt.combat.fire(me, 'canon-des-momies', 0.4); });
+  await settle();
+  await B.wait(400);
+  const seenFx = await B.eval(() => { clearInterval(window.__ridingIv); return window.__fxSeen; });
+  check(seenFx.includes('rope'), 'Harpon-Câlin : B voit la corde (Fx.rope rejoué)', `${seenFx.join(', ')} (cible posée : ${await A.eval(() => window.__harpoonPlaced)}, hôte : ${await A.eval(() => (window.__hostTrace ?? []).join(' | '))})`);
+  check(seenFx.includes('curse'), 'Canon des Momies : B voit la malédiction (Fx.curse rejoué)', seenFx.join(', '));
+  const cursedB = await B.eval(() => window.__mmg.scene.getScene('Battle').cats[1].cursedTurns);
+  const cursedA = await A.eval(() => window.__mmg.scene.getScene('Battle').cats[1].cursedTurns);
+  check(cursedA === 1 && cursedB === 1, 'Canon des Momies : la malédiction du chat de B est synchronisée', `hôte=${cursedA} B=${cursedB}`);
+  const a4 = await A.battle();
+  const b4 = await B.battle();
+  check(a4.cats.every((c, i) => Math.hypot(c.x - b4.cats[i].x, c.y - b4.cats[i].y) < 4) && a4.solid === b4.solid, 'après Sumo/Harpon/Momies : positions et terrains identiques', JSON.stringify({ A: a4.cats, B: b4.cats }));
+  // Remise à zéro pour la suite du test (K.O.)
+  await A.eval(() => { for (const c of window.__mmg.scene.getScene('Battle').cats) { c.omamori = 3; c.hp = 100; c.cursedTurns = 0; } });
+  await B.until(() => window.__mmg.scene.getScene('Battle').cats.every((c) => c.omamori === 3), null, 5000);
 
   // ---------------------------------------------------------------- K.O. (PV à 0) : mort « à la Mario » vue par tous
   await A.eval(() => window.__mmg.scene.getScene('Battle').cats[1].takeDamage(999));

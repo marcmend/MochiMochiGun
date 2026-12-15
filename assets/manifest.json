@@ -5483,8 +5483,8 @@
       "path": "guns/guns.json",
       "type": "json",
       "phase": 1,
-      "bytes": 8220,
-      "sha256": "07d25aa01f32912d02825a58b3befa337433a6b2320c24c56343b4dd1934062a"
+      "bytes": 8217,
+      "sha256": "5469420e2bcdf31d1d00d74e843ff1e22fc912c7eeb2c39b93666878206dba45"
     },
     {
       "path": "guns/guns.meta.json",
@@ -5497,12 +5497,12 @@
       "path": "guns/guns.png",
       "type": "atlas",
       "phase": 1,
-      "width": 1816,
-      "height": 1040,
+      "width": 1560,
+      "height": 1048,
       "json": "guns/guns.json",
       "meta": "guns/guns.meta.json",
-      "bytes": 77213,
-      "sha256": "90121356024c166554034ebc57e1260411b91e83e5cfd97d15648ad9d09f5fcd"
+      "bytes": 75985,
+      "sha256": "84082ee653a9d8cf9798fd79ab52093735b43da8a1bc6a59457d86acca358d22"
     },
     {
       "path": "guns/signature/bazooka-pelote.png",
@@ -7006,8 +7006,8 @@
       "path": "projectiles/projectiles.json",
       "type": "json",
       "phase": 1,
-      "bytes": 18920,
-      "sha256": "36a7ee04e3baa6de285419cce732c9dd32ee1be8994577cc9ad6cc88ea534f16"
+      "bytes": 18937,
+      "sha256": "55a6e1527ee38295f41395012dbf1847e96a29a0012759d2384171c9fe603b45"
     },
     {
       "path": "projectiles/projectiles.meta.json",
@@ -7020,13 +7020,13 @@
       "path": "projectiles/projectiles.png",
       "type": "atlas",
       "phase": 1,
-      "width": 2048,
-      "height": 1980,
+      "width": 512,
+      "height": 1724,
       "json": "projectiles/projectiles.json",
       "meta": "projectiles/projectiles.meta.json",
       "animations": "projectiles/projectiles.animations.json",
-      "bytes": 74335,
-      "sha256": "bc0f536af50e62b014a99530c9744c0eceedf1f973f49f8188fb2835bd03a533"
+      "bytes": 55001,
+      "sha256": "eb62390ba220212b14251bc4ef74182cc2bf23401fb94b4235ec7ff5dc280164"
     },
     {
       "path": "projectiles/railgun-miaou.png",
@@ -11270,94 +11270,111 @@
       "path": "vfx/vfx-02.json",
       "type": "json",
       "phase": 1,
-      "bytes": 10630,
-      "sha256": "03b19d9fe3da282bd8b652adfbd240a9d8b13428fe26c5620c997b1ab1f917bd"
+      "bytes": 30603,
+      "sha256": "858bf3f9b57ce51514157d9bc2cdd1dc24f553fa9ef5cc597180ef9284080b90"
     },
     {
       "path": "vfx/vfx-02.png",
       "type": "atlas",
       "phase": 1,
-      "width": 2048,
+      "width": 1560,
       "height": 2048,
       "json": "vfx/vfx-02.json",
-      "bytes": 146621,
-      "sha256": "db475fe05a0591cb7f61a6a6b46cd4034bbd830e2782ce68f0bd3b3173424001"
+      "bytes": 181040,
+      "sha256": "6a0263b20a60ddc39eeab8eb3b0d0c1c8cf235fc0935ad8a4742b4bd61d5f14a"
     },
     {
       "path": "vfx/vfx-03.json",
       "type": "json",
       "phase": 1,
-      "bytes": 11972,
-      "sha256": "853ec0a0ebe63f29728a98b52ac37331b9971175eb5c1237b6c517bd5ab24a76"
+      "bytes": 904,
+      "sha256": "9cc4098e373fafae8fa1834e5599e9c85583766b4309686323730e57a4c4386f"
     },
     {
       "path": "vfx/vfx-03.png",
       "type": "atlas",
       "phase": 1,
-      "width": 2048,
-      "height": 2048,
+      "width": 1684,
+      "height": 1448,
       "json": "vfx/vfx-03.json",
-      "bytes": 114160,
-      "sha256": "bce1604b17f274dac0c5d0003e29d8b06efd3916b2478f10793fd0342e9337de"
+      "bytes": 39717,
+      "sha256": "c7d4fd69618019edf31fc42f62597bc1ba4dbc75aa1d58c9668de1ff97770f9d"
     },
     {
       "path": "vfx/vfx-04.json",
       "type": "json",
       "phase": 1,
-      "bytes": 16083,
-      "sha256": "12424ed963f00599bdfefae79f7fd525627d085945822718005400ea8ef74c2a"
+      "bytes": 908,
+      "sha256": "f3857ce8391278c97e36378f715a1ea4f1398d0afe5a9a000d1f890ce3c1f065"
     },
     {
       "path": "vfx/vfx-04.png",
       "type": "atlas",
       "phase": 1,
-      "width": 2048,
-      "height": 2048,
+      "width": 1684,
+      "height": 1448,
       "json": "vfx/vfx-04.json",
-      "bytes": 127183,
-      "sha256": "46b12820f03f25cd311c130055898c1ea0be67aeee82613041f36293774f5a47"
+      "bytes": 43626,
+      "sha256": "5ff10e6c79c9ecef50e839ef361fb7b0da760a8c1cead76ddf4b884057c05f30"
     },
     {
       "path": "vfx/vfx-05.json",
       "type": "json",
       "phase": 1,
-      "bytes": 4355,
-      "sha256": "82b17757527b5bf5204384183a1e216056f8b8efbebe4520cc9ade2e295d92ed"
+      "bytes": 910,
+      "sha256": "450840647422e347f07c91bd66f982cd39ee350be20e5a8feaeeff2aada18810"
     },
     {
       "path": "vfx/vfx-05.png",
       "type": "atlas",
       "phase": 1,
-      "width": 620,
-      "height": 1712,
+      "width": 1684,
+      "height": 1448,
       "json": "vfx/vfx-05.json",
-      "bytes": 43799,
-      "sha256": "2b291a9f02213a7b2e1110b9542eb0cf2b935a1793b8814c67ac410732f8c394"
+      "bytes": 33942,
+      "sha256": "e3f32f1bd684843cd8136ccf328ec5cb5449f75047f72b7724dd6e704ee90cf0"
+    },
+    {
+      "path": "vfx/vfx-06.json",
+      "type": "json",
+      "phase": 1,
+      "bytes": 910,
+      "sha256": "6a11cb7d2385021b8bb8fa67f6b62929cc7c01e261a12b3e793f07fe03ffd038"
+    },
+    {
+      "path": "vfx/vfx-06.png",
+      "type": "atlas",
+      "phase": 1,
+      "width": 1684,
+      "height": 1448,
+      "json": "vfx/vfx-06.json",
+      "bytes": 34930,
+      "sha256": "203e089a47507673b6f56601c798a530204e880bce7c7f6ecfa4da2e55e34b43"
     },
     {
       "path": "vfx/vfx.animations.json",
       "type": "json",
       "phase": 1,
-      "bytes": 11641,
-      "sha256": "a828c94be464ba82f73938830494307eef0e7f2a1b35b7807005d68b0dd43027"
+      "bytes": 11735,
+      "sha256": "e2395c39e3c085080594cbf6dc96dd8f0588a5cf9a24e2083808db45ecced460"
     },
     {
       "path": "vfx/vfx.json",
       "type": "json",
       "phase": 1,
-      "bytes": 7828,
-      "sha256": "db472b6debc0cefca2ba672518c9bd2dfead0b5c44665f6a05fe672941ce407d"
+      "bytes": 16816,
+      "sha256": "ca57c1105ec47a19a0572cfce2e0b44c7eb4ed6ecfddcb8b2b4ac4f3002b8b49"
     },
     {
       "path": "vfx/vfx.png",
       "type": "atlas",
       "phase": 1,
-      "width": 2048,
+      "width": 2040,
       "height": 2048,
       "json": "vfx/vfx.json",
       "animations": "vfx/vfx.animations.json",
-      "bytes": 113286,
-      "sha256": "43212da87bd809533b843da2a319e55e2f42a6e01b77b23b8c8c430103e905f9"
+      "bytes": 176720,
+      "sha256": "ebaca9d01fa232840bd582a54f8c5d8a24dc2484dacc5e3281a7aee7f1cf48ca"
     }
   ]
 }

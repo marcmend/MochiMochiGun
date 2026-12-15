@@ -625,7 +625,7 @@ export async function makeToys() {
     } = toy(name.replace('_ultimate', ''), name.endsWith('_ultimate'))
     frames.push({ name, raw: await render(w, h, art, { crisp: true }) })
   }
-  await atlas('guns/guns', frames, { one: true, pad: 2, trim: false })
+  await atlas('guns/guns', frames, { one: true, pad: 2, trim: false, maxWidth: phase === 1 ? 520 : 1560 })
   json('guns/guns.meta.json', meta)
   json('guns/catalog.json', catalog)
 }

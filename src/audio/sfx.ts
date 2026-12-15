@@ -12,9 +12,12 @@ export const SFX_IDS = [
   'fire-bazooka-pelote', 'fire-sniper-laser', 'fire-canon-sonique', 'fire-smg-griffes',
   'fire-kunai-gun', 'fire-lance-daruma', 'fire-canon-tengu', 'fire-mochi-blaster',
   'fire-gatling-avalanche', 'fire-railgun-miaou', 'fire-mega-nyaa-boom', 'fire-akimbo-sauvage',
+  'fire-lance-grenades-croquettes', 'fire-pistolets-paillettes', 'fire-fusil-plumeau', 'fire-blaster-ankh',
+  'fire-canon-sumo', 'fire-revolver-imperial', 'fire-harpon-calin', 'fire-canon-des-momies',
   // Impacts (un par type de projectile)
   'impact-pelote', 'impact-laser', 'impact-sonic', 'impact-griffe', 'impact-kunai',
   'impact-daruma', 'impact-tengu', 'impact-mochi', 'impact-railgun',
+  'impact-croquette', 'impact-paillette', 'impact-plume', 'impact-ankh', 'impact-sumo', 'impact-harpon', 'impact-momies',
   // Chats / partie
   'bounce', 'hit-cat', 'big-damage', 'ringout', 'death', 'splash', 'jump', 'step',
   'aim', 'weapon-switch', 'turn-start', 'hissatsu-cutin', 'ui-click',
@@ -38,9 +41,17 @@ const WEAPON_SFX: Record<string, { fly: SfxId | null; impact: SfxId }> = {
   'railgun-miaou': { fly: null, impact: 'impact-railgun' },
   'mega-nyaa-boom': { fly: null, impact: 'impact-sonic' },
   'akimbo-sauvage': { fly: 'fly-bullet', impact: 'impact-griffe' },
+  'lance-grenades-croquettes': { fly: 'fly-pelote', impact: 'impact-croquette' },
+  'pistolets-paillettes': { fly: 'fly-bullet', impact: 'impact-paillette' },
+  'fusil-plumeau': { fly: null, impact: 'impact-plume' },
+  'blaster-ankh': { fly: 'fly-sonic', impact: 'impact-ankh' },
+  'canon-sumo': { fly: 'fly-daruma', impact: 'impact-sumo' },
+  'revolver-imperial': { fly: 'fly-bullet', impact: 'impact-paillette' },
+  'harpon-calin': { fly: 'fly-kunai', impact: 'impact-harpon' },
+  'canon-des-momies': { fly: 'fly-tengu', impact: 'impact-momies' },
 };
 /** Rafales dont le son de tir couvre déjà toute la salve : joué au premier coup seulement. */
-const BURST_ONCE = new Set(['gatling-avalanche', 'akimbo-sauvage']);
+const BURST_ONCE = new Set(['gatling-avalanche', 'akimbo-sauvage', 'pistolets-paillettes', 'fusil-plumeau', 'revolver-imperial']);
 
 /** Volume de base par son (mixage). */
 const BASE_VOL: Partial<Record<SfxId, number>> = {

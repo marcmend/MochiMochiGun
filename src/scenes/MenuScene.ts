@@ -5,6 +5,8 @@ import { playMusic } from '../audio/music';
 import { Button, bilingualTitle, fitArt, washiPanel } from '../ui/widgets';
 import { roundIconButton } from '../ui/artKit';
 import { openSettings } from '../ui/Settings';
+import { hasTutorialKit, openTutorial } from '../ui/Tutorial';
+import { hasSystemKit, openSystemScreen } from '../ui/SystemScreen';
 // [réseau] mode en ligne
 import { net } from '../net/NetSession';
 import { netToast } from '../net/netUi';
@@ -63,10 +65,19 @@ export class MenuScene extends Phaser.Scene {
     new Button(this, px, y0 + 312, '遊び方', () => this.showHelp(), { w: 400, h: 84, sub: 'Comment jouer', variant: 'secondary' });
     // Réglages (maquette 20-settings) : roue crantée en haut à droite
     roundIconButton(this, W - (W - 1280) / 2 - 84, 62, 'settings', () => openSettings(this));
-    if (data?.netMessage) netToast(this, data.netMessage.jp, data.netMessage.fr, 4000);
+    if (data?.netMessage) {
+      // Écran système livré (salon fermé / connexion perdue), sinon simple bandeau
+      const m = data.netMessage;
+      const state = m.jp === '部屋が閉じた' ? 'left' : 'reconnecting';
+      if (hasSystemKit(this, state)) {
+        if (state === 'left') openSystemScreen(this, state, 'Salon fermé', m.fr, [{ label: 'Continuer', icon: 'user', onClick: () => {} }]);
+        else openSystemScreen(this, state, 'Connexion perdue', m.fr, [{ label: 'Retour au menu', icon: 'home', onClick: () => {}, secondary: true }]);
+      } else netToast(this, m.jp, m.fr, 4000);
+    }
   }
 
   private showHelp() {
+    if (hasTutorialKit(this)) return void openTutorial(this); // tutoriel illustré livré (src/ui/Tutorial.ts)
     const { width: W, height: H } = this.scale;
     const layer = this.add.container(0, 0).setDepth(100);
     const bg = this.add.rectangle(W / 2, H / 2, W, H, 0x1b1b2f, 0.7).setInteractive();

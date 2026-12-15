@@ -64,7 +64,9 @@ const FALLBACK_TYPE: Record<ReactKind, string> = { ring: 'scream', elim: 'cry', 
 const FRAME_FOR: Record<ReactKind, BubbleKind> = { ring: 'burst', elim: 'burst', hit: 'jagged', laugh: 'round' };
 const PRESET_FOR: Record<ReactKind, PresetId> = { ring: 'shriek', elim: 'cry', hit: 'shriek', laugh: 'laugh' };
 /** Couleur des oreilles / pattes teintables : pelage du chat choisi. */
-const FUR: Record<string, string> = { 'maine-coon': '#E0954F', siamese: '#EFE2C8', oriental: '#9A6A4A', bengal: '#E8A93C' };
+const FUR: Record<string, string> = { 'maine-coon': '#E0954F', siamese: '#EFE2C8', oriental: '#9A6A4A', bengal: '#E8A93C',
+  'british-shorthair': '#8A97A8', persian: '#F4EAD8', ragdoll: '#E9DFD2', sphynx: '#E9B8A8',
+};
 
 export class KawaiiDirector {
   readonly mesh = new RtcMesh(net);
@@ -435,8 +437,16 @@ export class KawaiiDirector {
     this.camBtn.setAttribute('aria-pressed', String(this.camOn));
     const [micImg] = this.micBtn.querySelectorAll('img');
     const want = hud(`hud/btn-mic-${this.micOn ? 'on' : 'off'}_normal.png`);
+    // Texture livrée ? (le chargeur la nomme hud-btn-mic-*) Sinon, repli direct, sans requête 404
+    const delivered = this.game.textures.exists(`hud-btn-mic-${this.micOn ? 'on' : 'off'}_normal`);
     if (micImg.dataset.want !== want) {
       micImg.dataset.want = want;
+      if (!delivered) {
+        micImg.onerror = null;
+        micImg.src = hud('common/btn-round_normal.png');
+        this.micIco.src = hud(`icons/mic-${this.micOn ? 'on' : 'off'}.png`);
+        this.micIco.style.display = '';
+      } else {
       micImg.onerror = () => {
         // Repli : bouton rond du kit + icône micro
         micImg.onerror = null;
@@ -448,6 +458,7 @@ export class KawaiiDirector {
         if (micImg.src === want) this.micIco.style.display = 'none';
       };
       micImg.src = want;
+      }
     }
     if (this.micIco.style.display !== 'none') this.micIco.src = hud(`icons/mic-${this.micOn ? 'on' : 'off'}.png`);
     this.micBtn.querySelector('.kc-lbl')!.textContent = this.micOn ? 'Micro ON' : 'Micro';

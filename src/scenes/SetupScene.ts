@@ -9,7 +9,7 @@ import { brushBanner, fitRect, hueShift, lanterns, nightBackground, roundIconBut
 import { playableArenas } from './ArenaScene';
 
 /** Cases de poids livrées (weight_1..4) d'après l'étiquette du chat. */
-const WEIGHT_STEPS: Record<string, number> = { Plume: 1, Léger: 2, Moyen: 3, Lourd: 4 };
+const WEIGHT_STEPS: Record<string, number> = { Plume: 1, 'Très léger': 1, Léger: 2, Moyen: 3, Lourd: 4 };
 
 /**
  * Pass & Play (maquettes 08-pass-play*.png, ui/screens/pass-play/layout*.json) :
@@ -134,11 +134,15 @@ export class SetupScene extends Phaser.Scene {
     else this.layer.add(this.add.text(tx, 55, '戦士選択', { fontFamily: FONT.brush, fontSize: '52px', color: CSS.washi, stroke: CSS.ink, strokeThickness: 8 }).setOrigin(0.5));
     this.layer.add(brushBanner(this, tx, 98, `Joueur ${idx + 1}, choisis ton chat`, { fontSize: 22, color: PLAYER_COLORS[idx] }));
 
-    // Portraits (4 cases de la maquette ; au-delà, une rangée de plus)
+    // Portraits : 4 cases de la maquette ; au-delà de 4 chats, deux rangées de cases réduites
+    // (la fiche descend d'autant, cf. renderDetail).
+    const compact = CATS.length > 4;
     CATS.forEach((c, i) => {
-      const x = ox + 597 + (i % 4) * 153 + 68;
-      const y = 154 + Math.floor(i / 4) * 150 + 68;
-      this.layer.add(this.portrait(c, x, y, idx));
+      const x = compact ? ox + 894.5 + ((i % 4) - 1.5) * 124 : ox + 597 + (i % 4) * 153 + 68;
+      const y = compact ? 178 + Math.floor(i / 4) * 114 : 154 + Math.floor(i / 4) * 150 + 68;
+      const card = this.portrait(c, x, y, idx);
+      if (compact) card.setScale(0.8);
+      this.layer.add(card);
     });
 
     // Bouton Valider (rect de la maquette : 686,590 437×80)
@@ -209,16 +213,19 @@ export class SetupScene extends Phaser.Scene {
     d.add(brushBanner(this, ox + 300, 640, c.name, { color: PALETTE.ink, textColor: CSS.gold, fontSize: 34, angle: -3, padX: 80 }));
 
     // Fiche : poids, signature, hissatsu
+    // Plus de 4 chats : les portraits prennent deux rangées, la fiche est plus basse et plus serrée
+    const compact = CATS.length > 4;
     const px = ox + 892;
-    d.add(washiPanel(this, px, 434, 616, 244));
+    d.add(compact ? washiPanel(this, px, 462, 616, 196) : washiPanel(this, px, 434, 616, 244));
     const muted = '#6B5A8A';
     const rowFont = { fontFamily: FONT.title, fontSize: '22px', color: CSS.ink };
-    d.add(this.add.text(ox + 620, 348, 'Poids', { fontFamily: FONT.ui, fontSize: '22px', color: muted, fontStyle: 'bold' }).setOrigin(0, 0.5));
+    const wy = compact ? 390 : 348;
+    d.add(this.add.text(ox + 620, wy, 'Poids', { fontFamily: FONT.ui, fontSize: '22px', color: muted, fontStyle: 'bold' }).setOrigin(0, 0.5));
     const steps = WEIGHT_STEPS[c.weightLabel] ?? 2;
-    if (this.textures.exists(`scr-pass-play-weight_${steps}`)) d.add(this.add.image(ox + 855, 347, `scr-pass-play-weight_${steps}`).setScale(ASSET_SCALE));
-    d.add(this.add.text(ox + 1154, 348, c.weightLabel, rowFont).setOrigin(1, 0.5));
+    if (this.textures.exists(`scr-pass-play-weight_${steps}`)) d.add(this.add.image(ox + 855, wy - 1, `scr-pass-play-weight_${steps}`).setScale(ASSET_SCALE));
+    d.add(this.add.text(ox + 1154, wy, c.weightLabel, rowFont).setOrigin(1, 0.5));
     const g = this.add.graphics();
-    g.lineStyle(2, 0xc0874f, 1).lineBetween(ox + 616, 372, ox + 1168, 372);
+    g.lineStyle(2, 0xc0874f, 1).lineBetween(ox + 616, wy + 23, ox + 1168, wy + 23);
     d.add(g);
 
     const rows: Array<[string, string, string, string]> = [
@@ -226,15 +233,18 @@ export class SetupScene extends Phaser.Scene {
       [c.ultimate, 'Hissatsu', '#9E1B14', WEAPONS[c.ultimate]?.name ?? c.ultimate],
     ];
     rows.forEach(([wid, label, color, wname], i) => {
-      const y = 416 + i * 84;
+      const y = compact ? 448 + i * 62 : 416 + i * 84;
+      const fs = compact ? 54 : 68; // taille du cadre d'icône
       const frame = this.add.graphics();
-      frame.fillStyle(PALETTE.ink, 1).fillRoundedRect(ox + 609, y - 34, 68, 68, 10);
-      frame.fillStyle(i === 0 ? 0xfbe1dc : 0xfff1c8, 1).fillRoundedRect(ox + 612, y - 31, 62, 62, 8);
+      frame.fillStyle(PALETTE.ink, 1).fillRoundedRect(ox + 609, y - fs / 2, fs, fs, 10);
+      frame.fillStyle(i === 0 ? 0xfbe1dc : 0xfff1c8, 1).fillRoundedRect(ox + 612, y - fs / 2 + 3, fs - 6, fs - 6, 8);
       d.add(frame);
       const key = this.textures.exists(`gun-icon-${wid}`) ? `gun-icon-${wid}` : this.textures.exists(`gun-${wid}`) ? `gun-${wid}` : null;
-      if (key) d.add(fitArt(this.add.image(ox + 643, y, key), 58));
-      d.add(this.add.text(ox + 695, y, label, { fontFamily: FONT.ui, fontSize: '21px', color, fontStyle: 'bold' }).setOrigin(0, 0.5));
-      d.add(this.add.text(ox + 1154, y, wname, { ...rowFont, fontSize: '24px' }).setOrigin(1, 0.5));
+      if (key) d.add(fitArt(this.add.image(ox + 609 + fs / 2, y, key), fs - 10));
+      d.add(this.add.text(ox + (compact ? 678 : 695), y, label, { fontFamily: FONT.ui, fontSize: '21px', color, fontStyle: 'bold' }).setOrigin(0, 0.5));
+      const wt = this.add.text(ox + 1154, y, wname, { ...rowFont, fontSize: '24px' }).setOrigin(1, 0.5);
+      if (wt.width > 350) wt.setScale(350 / wt.width); // noms longs (Lance-grenades Croquettes)
+      d.add(wt);
     });
     if (c.passive) {
       d.add(this.add.text(px, 575 - 12, `✨ ${c.passive}`, { fontFamily: FONT.ui, fontSize: '15px', color: CSS.washi, fontStyle: 'bold' }).setOrigin(0.5).setAlpha(0.9));
@@ -331,8 +341,9 @@ export class SetupScene extends Phaser.Scene {
     this.layer.add(head);
     const gridX = 60 + (W - 1280) / 2;
     CATS.forEach((c, i) => {
-      const x = gridX + 110 + (i % 2) * 210;
-      const y = 180 + Math.floor(i / 2) * 230;
+      const cols = CATS.length > 4 ? 4 : 2;
+      const x = gridX + 110 + (i % cols) * 210;
+      const y = 180 + Math.floor(i / cols) * 230;
       const card = this.add.container(x, y);
       const g = this.add.graphics();
       const sel = this.selected.id === c.id;

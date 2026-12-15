@@ -9,11 +9,13 @@
     "rebuild-check": "node tools/rebuild-check.mjs",
     "review": "node tools/actors-review.mjs --full && node tools/edge-review.mjs",
     "previews": "node tools/scenes-review.mjs && node tools/presentation.mjs && node tools/poster.mjs",
+    "motion": "node motion/render.mjs",
+    "blender": "blender -b --factory-startup --disable-autoexec --python-exit-code 1 --python tools/blender.py",
     "prototype": "node tools/prototype.mjs",
     "gallery": "node tools/gallery.mjs && node tools/mobile.mjs && node tools/standalone.mjs",
     "package": "node tools/package.mjs complet",
     "delivery-check": "node tools/delivery.mjs",
-    "release": "npm run build && npm run verify && npm run rebuild-check && npm run review && npm run previews && npm run prototype && npm run gallery && npm run package && npm run delivery-check"
+    "release": "npm run build && npm run verify && npm run rebuild-check && npm run review && npm run previews && npm run motion && npm run prototype && npm run gallery && npm run package && npm run delivery-check"
   },
   "dependencies": {
     "fontkit": "2.0.4",

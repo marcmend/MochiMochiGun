@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { get, read, write, json, SRC } from '../art/core.mjs'
+import { get, read, write, SRC } from '../art/core.mjs'
 import { walk, sha } from './manifest.mjs'
 const source = (k) => fs.readFileSync(path.join(SRC, k)),
   text = (k) => source(k).toString('utf8')

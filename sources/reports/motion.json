@@ -1,0 +1,15 @@
+{
+  "file": "previews/entree.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 60,
+  "frames": 800,
+  "duration": 13.333333,
+  "format": "h264",
+  "pixels": "yuv420p",
+  "sound": "aac",
+  "rate": 48000,
+  "channels": 2,
+  "bytes": 18160072,
+  "sha256": "f8e14e4c98ca290b771135dbda375070378428fccc650b2c4846e1b04beca6f0"
+}

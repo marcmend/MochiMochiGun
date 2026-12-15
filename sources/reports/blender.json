@@ -1,0 +1,163 @@
+{
+  "blender": "5.3.1",
+  "files": [
+    {
+      "path": "moshi/3d/moshi.glb",
+      "sourceSHA256": "059d10f68072f0faa6863c7a79445b587182038911f76f0f4021b4a66becc0d1",
+      "triangles": 4124,
+      "meshes": 1,
+      "clips": [
+        "angry",
+        "announce",
+        "ears_unfold",
+        "eat",
+        "idle",
+        "laugh",
+        "paw_down",
+        "punch",
+        "sleep",
+        "stamp",
+        "watch"
+      ],
+      "rigJoints": 20,
+      "channelsPerAction": 84,
+      "distinctSampledPoses": {
+        "angry": 6,
+        "announce": 6,
+        "ears_unfold": 6,
+        "eat": 6,
+        "idle": 6,
+        "laugh": 6,
+        "paw_down": 6,
+        "punch": 6,
+        "sleep": 6,
+        "stamp": 6,
+        "watch": 6
+      },
+      "transitions": 110,
+      "blend": "art/blender/moshi.blend",
+      "sha256": "f0941d2f02d5a3190310fbb8bcde08a425726f9e9b137c3cccc7715c57ba9530",
+      "bytes": 235798
+    },
+    {
+      "path": "arenas/moshi-salon/scene.glb",
+      "sourceSHA256": "cd8e7ec96aae4d8e13233c1f8c5b3badf2eda10b55cc8157c71e5b4af3fa7f0d",
+      "triangles": 12228,
+      "meshes": 9,
+      "clips": [
+        "kotatsu"
+      ],
+      "rigJoints": 20,
+      "channelsPerAction": 84,
+      "anchor": "MOSHI_SPOT",
+      "distinctSampledPoses": {
+        "angry": 6,
+        "announce": 6,
+        "ears_unfold": 6,
+        "eat": 6,
+        "idle": 6,
+        "laugh": 6,
+        "paw_down": 6,
+        "punch": 6,
+        "sleep": 6,
+        "stamp": 6,
+        "watch": 6
+      },
+      "transitions": 110,
+      "ambientSamples": 5,
+      "blend": "art/blender/moshi-salon.blend",
+      "sha256": "fedf80d01f164aec9d5409a4416a301f2fe9312ef17849d560c57a22a36fad74",
+      "bytes": 679898
+    },
+    {
+      "path": "arenas/neo-shibuya/scene.glb",
+      "sourceSHA256": "50ac113b53d8049eb1df3f5e851c7755f9673f095a175e94204a4788133b07fa",
+      "triangles": 9364,
+      "meshes": 9,
+      "clips": [
+        "city-lights"
+      ],
+      "rigJoints": 20,
+      "channelsPerAction": 84,
+      "anchor": "MOSHI_SPOT",
+      "distinctSampledPoses": {
+        "angry": 6,
+        "announce": 6,
+        "ears_unfold": 6,
+        "eat": 6,
+        "idle": 6,
+        "laugh": 6,
+        "paw_down": 6,
+        "punch": 6,
+        "sleep": 6,
+        "stamp": 6,
+        "watch": 6
+      },
+      "transitions": 110,
+      "ambientSamples": 5,
+      "blend": "art/blender/neo-shibuya.blend",
+      "sha256": "80eefb1d6edbacddb2e770ccd06d9f39815dc6fb6d1daaa9fab861b5580e741b",
+      "bytes": 524221
+    },
+    {
+      "path": "arenas/onsen-volcan/scene.glb",
+      "sourceSHA256": "ff696f33f7046561d4917e7d7cdca6bd41c6d4af5e9668f8d8ef7597c36c1092",
+      "triangles": 14139,
+      "meshes": 15,
+      "clips": [
+        "onsen"
+      ],
+      "rigJoints": 20,
+      "channelsPerAction": 84,
+      "anchor": "MOSHI_SPOT",
+      "distinctSampledPoses": {
+        "angry": 6,
+        "announce": 6,
+        "ears_unfold": 6,
+        "eat": 6,
+        "idle": 6,
+        "laugh": 6,
+        "paw_down": 6,
+        "punch": 6,
+        "sleep": 6,
+        "stamp": 6,
+        "watch": 6
+      },
+      "transitions": 110,
+      "ambientSamples": 5,
+      "blend": "art/blender/onsen-volcan.blend",
+      "sha256": "4ac7f7e66665a7d3bcbc027f125600853a844cafa7cb287d773ce6b2b287563b",
+      "bytes": 705982
+    },
+    {
+      "path": "arenas/shrine-torii/scene.glb",
+      "sourceSHA256": "4876179f53031f924a067c085fddb811f83330bcb02261dc1758c6447a5215f1",
+      "triangles": 14170,
+      "meshes": 7,
+      "clips": [
+        "breeze"
+      ],
+      "rigJoints": 20,
+      "channelsPerAction": 84,
+      "anchor": "MOSHI_SPOT",
+      "distinctSampledPoses": {
+        "angry": 6,
+        "announce": 6,
+        "ears_unfold": 6,
+        "eat": 6,
+        "idle": 6,
+        "laugh": 6,
+        "paw_down": 6,
+        "punch": 6,
+        "sleep": 6,
+        "stamp": 6,
+        "watch": 6
+      },
+      "transitions": 110,
+      "ambientSamples": 5,
+      "blend": "art/blender/shrine-torii.blend",
+      "sha256": "ae17a25e0899cce63b38990f0505f7e18b542162d3e49754ac16a981aaa3ece1",
+      "bytes": 683132
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "frames": {
+    "hissatsu-flash_03": {
+      "frame": {
+        "x": 2,
+        "y": 2,
+        "w": 1680,
+        "h": 720
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1680,
+        "h": 720
+      },
+      "sourceSize": {
+        "w": 1680,
+        "h": 720
+      }
+    },
+    "hissatsu-flash_04": {
+      "frame": {
+        "x": 2,
+        "y": 726,
+        "w": 1680,
+        "h": 720
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 1680,
+        "h": 720
+      },
+      "sourceSize": {
+        "w": 1680,
+        "h": 720
+      }
+    }
+  },
+  "meta": {
+    "app": "Moshi Moshi Gun",
+    "version": "1.0",
+    "format": "RGBA8888",
+    "image": "vfx-06.png",
+    "size": {
+      "w": 1684,
+      "h": 1448
+    },
+    "scale": "1"
+  }
+}

@@ -12,6 +12,7 @@
   "scenarios": {
     "desktop": {
       "bytes": 420073,
+      "rgbaBytes": 67759520,
       "groups": [
         "desktop",
         "shared-backdrop",
@@ -20,19 +21,22 @@
     },
     "title": {
       "bytes": 307092,
+      "rgbaBytes": 40072384,
       "groups": [
         "title"
       ]
     },
     "portrait": {
       "bytes": 453883,
+      "rgbaBytes": 54635904,
       "groups": [
         "portrait",
         "title"
       ]
     },
     "menu": {
-      "bytes": 870888,
+      "bytes": 871234,
+      "rgbaBytes": 76487648,
       "groups": [
         "title",
         "shared-backdrop",
@@ -40,21 +44,29 @@
       ]
     },
     "selection": {
-      "bytes": 1231801,
-      "groups": [
-        "title",
-        "shared-backdrop",
-        "menu",
-        "local"
-      ]
-    },
-    "duel2d": {
-      "bytes": 4099030,
+      "bytes": 1335400,
+      "rgbaBytes": 132006752,
       "groups": [
         "title",
         "shared-backdrop",
         "menu",
         "local",
+        "toy-icons",
+        "presentation-maine-coon",
+        "presentation-oriental"
+      ]
+    },
+    "duel2d": {
+      "bytes": 3779046,
+      "rgbaBytes": 416493120,
+      "groups": [
+        "title",
+        "shared-backdrop",
+        "menu",
+        "local",
+        "toy-icons",
+        "presentation-maine-coon",
+        "presentation-oriental",
         "cat-maine-coon",
         "cat-oriental",
         "intro",
@@ -64,12 +76,16 @@
       ]
     },
     "duel3d": {
-      "bytes": 4617909,
+      "bytes": 4297925,
+      "rgbaBytes": 397139520,
       "groups": [
         "title",
         "shared-backdrop",
         "menu",
         "local",
+        "toy-icons",
+        "presentation-maine-coon",
+        "presentation-oriental",
         "cat-maine-coon",
         "cat-oriental",
         "intro",
@@ -78,18 +94,612 @@
         "torii-3d"
       ]
     },
+    "slowmo": {
+      "bytes": 85155,
+      "rgbaBytes": 19507456,
+      "groups": [
+        "slow-motion"
+      ]
+    },
     "special": {
-      "bytes": 175459,
+      "bytes": 246151,
+      "rgbaBytes": 56451408,
       "groups": [
         "special-maine-coon",
         "special-oriental",
-        "cut-in"
+        "cut-in",
+        "special-flash"
       ]
+    }
+  },
+  "textures": {
+    "pixelFormat": "RGBA8",
+    "copies": 1,
+    "mipmaps": false,
+    "scenes": {
+      "title": {
+        "blocks": [
+          "title"
+        ],
+        "rgbaBytes": 40072384
+      },
+      "menu": {
+        "blocks": [
+          "menu",
+          "night",
+          "mascot"
+        ],
+        "rgbaBytes": 36415264
+      },
+      "selection": {
+        "blocks": [
+          "menu",
+          "night",
+          "selection",
+          "sash",
+          "toy-icons",
+          "fighters",
+          "cards"
+        ],
+        "rgbaBytes": 64451872
+      },
+      "chooseArena": {
+        "blocks": [
+          "menu",
+          "night",
+          "previews"
+        ],
+        "rgbaBytes": 43797664
+      },
+      "loading": {
+        "blocks": [
+          "menu",
+          "night",
+          "loading",
+          "mask"
+        ],
+        "rgbaBytes": 48700192
+      },
+      "shoji": {
+        "blocks": [
+          "shoji"
+        ],
+        "rgbaBytes": 20086336
+      },
+      "announce": {
+        "blocks": [
+          "announce"
+        ],
+        "rgbaBytes": 25845760
+      },
+      "fighters": {
+        "blocks": [
+          "fighter-intro",
+          "sash",
+          "fighters",
+          "night",
+          "cards"
+        ],
+        "rgbaBytes": 51937280
+      },
+      "arena2d": {
+        "blocks": [
+          "arena",
+          "flat",
+          "previews",
+          "cards"
+        ],
+        "rgbaBytes": 85529984
+      },
+      "hajime": {
+        "blocks": [
+          "hajime"
+        ],
+        "rgbaBytes": 37160640
+      },
+      "duel2d": {
+        "blocks": [
+          "arena",
+          "hud",
+          "cats",
+          "cards",
+          "toy-icons",
+          "flat",
+          "mascot"
+        ],
+        "rgbaBytes": 175471584
+      },
+      "duel3d": {
+        "blocks": [
+          "arena",
+          "hud",
+          "cats",
+          "cards",
+          "toy-icons"
+        ],
+        "rgbaBytes": 149826528
+      },
+      "victory": {
+        "blocks": [
+          "menu",
+          "night",
+          "results",
+          "cats",
+          "cards"
+        ],
+        "rgbaBytes": 77093840
+      }
+    },
+    "optional": [
+      "ambient",
+      "slowmo",
+      "special",
+      "judgments"
+    ],
+    "blocks": {
+      "title": {
+        "rgbaBytes": 40072384,
+        "files": [
+          "branding/favicon-32.png",
+          "branding/logo_small.png",
+          "moshi/2d/moshi_hero.png",
+          "ui/screens/title/bg-sakura.png",
+          "ui/screens/title/start-ink.png",
+          "ui/screens/title/start_jp.png"
+        ]
+      },
+      "night": {
+        "rgbaBytes": 19353600,
+        "files": [
+          "ui/common/bg-night.png"
+        ]
+      },
+      "menu": {
+        "rgbaBytes": 10770208,
+        "files": [
+          "ui/common/badge.png",
+          "ui/common/btn-close_disabled.png",
+          "ui/common/btn-close_normal.png",
+          "ui/common/btn-close_pressed.png",
+          "ui/common/btn-primary_disabled.png",
+          "ui/common/btn-primary_normal.png",
+          "ui/common/btn-primary_pressed.png",
+          "ui/common/btn-round_disabled.png",
+          "ui/common/btn-round_normal.png",
+          "ui/common/btn-round_pressed.png",
+          "ui/common/btn-secondary_disabled.png",
+          "ui/common/btn-secondary_normal.png",
+          "ui/common/btn-secondary_pressed.png",
+          "ui/common/checkbox_off.png",
+          "ui/common/checkbox_on.png",
+          "ui/common/dialog-bubble.png",
+          "ui/common/divider.png",
+          "ui/common/hanko-stamp_round.png",
+          "ui/common/hanko-stamp_square.png",
+          "ui/common/input-field.png",
+          "ui/common/loading-spinner.png",
+          "ui/common/panel-dark.png",
+          "ui/common/panel-washi.png",
+          "ui/common/scroll_body.png",
+          "ui/common/scroll_bottom.png",
+          "ui/common/scroll_top.png",
+          "ui/common/slider_rail.png",
+          "ui/common/slider_thumb.png",
+          "ui/common/tab_active.png",
+          "ui/common/tab_inactive.png",
+          "ui/common/toggle_off.png",
+          "ui/common/toggle_on.png",
+          "ui/common/tooltip.png",
+          "ui/common/washi-fibers.png",
+          "ui/icons/back.png",
+          "ui/icons/block.png",
+          "ui/icons/camera-off.png",
+          "ui/icons/camera-on.png",
+          "ui/icons/check.png",
+          "ui/icons/close.png",
+          "ui/icons/copy.png",
+          "ui/icons/crown.png",
+          "ui/icons/download.png",
+          "ui/icons/fire.png",
+          "ui/icons/furie.png",
+          "ui/icons/help.png",
+          "ui/icons/home.png",
+          "ui/icons/info.png",
+          "ui/icons/jump.png",
+          "ui/icons/ki.png",
+          "ui/icons/link.png",
+          "ui/icons/lock.png",
+          "ui/icons/mic-off.png",
+          "ui/icons/mic-on.png",
+          "ui/icons/move-left.png",
+          "ui/icons/move-right.png",
+          "ui/icons/music-off.png",
+          "ui/icons/music-on.png",
+          "ui/icons/omamori.png",
+          "ui/icons/pause.png",
+          "ui/icons/play.png",
+          "ui/icons/qr.png",
+          "ui/icons/refresh.png",
+          "ui/icons/report.png",
+          "ui/icons/rotate-phone.png",
+          "ui/icons/sakura.png",
+          "ui/icons/settings.png",
+          "ui/icons/share.png",
+          "ui/icons/skip-turn.png",
+          "ui/icons/sound-off.png",
+          "ui/icons/sound-on.png",
+          "ui/icons/swap-weapon.png",
+          "ui/icons/team.png",
+          "ui/icons/timer.png",
+          "ui/icons/trophy.png",
+          "ui/icons/user.png",
+          "ui/icons/users.png",
+          "ui/icons/vibration.png",
+          "ui/icons/wifi-off.png",
+          "ui/icons/wind.png",
+          "ui/screens/menu/lantern.png",
+          "ui/screens/menu/title_jp.png"
+        ]
+      },
+      "mascot": {
+        "rgbaBytes": 6291456,
+        "files": [
+          "moshi/2d/moshi_idle_ui.png"
+        ]
+      },
+      "cards": {
+        "rgbaBytes": 425984,
+        "files": [
+          "cats/maine-coon/icon.png",
+          "cats/maine-coon/portrait_neutral.png",
+          "cats/oriental/icon.png",
+          "cats/oriental/portrait_neutral.png"
+        ]
+      },
+      "toy-icons": {
+        "rgbaBytes": 1228800,
+        "files": [
+          "ui/icons/gun_bazooka-pelote.png",
+          "ui/icons/gun_bazooka-pelote_ultimate.png",
+          "ui/icons/gun_canon-sonique.png",
+          "ui/icons/gun_canon-sonique_ultimate.png",
+          "ui/icons/gun_canon-tengu.png",
+          "ui/icons/gun_kunai-gun.png",
+          "ui/icons/gun_lance-daruma.png",
+          "ui/icons/gun_mochi-blaster.png",
+          "ui/icons/gun_smg-griffes.png",
+          "ui/icons/gun_smg-griffes_ultimate.png",
+          "ui/icons/gun_sniper-laser.png",
+          "ui/icons/gun_sniper-laser_ultimate.png"
+        ]
+      },
+      "sash": {
+        "rgbaBytes": 19353600,
+        "files": [
+          "ui/screens/pass-play/sash.png"
+        ]
+      },
+      "selection": {
+        "rgbaBytes": 3971072,
+        "files": [
+          "cats/bengal/icon.png",
+          "cats/bengal/portrait_neutral.png",
+          "cats/siamese/icon.png",
+          "cats/siamese/portrait_neutral.png",
+          "ui/screens/pass-play/hand.png",
+          "ui/screens/pass-play/paint.png",
+          "ui/screens/pass-play/pass_jp.png",
+          "ui/screens/pass-play/phone.png",
+          "ui/screens/pass-play/player-badge.png",
+          "ui/screens/pass-play/portrait-active.png",
+          "ui/screens/pass-play/portrait-frame.png",
+          "ui/screens/pass-play/selected.png",
+          "ui/screens/pass-play/title_jp.png",
+          "ui/screens/pass-play/weight_1.png",
+          "ui/screens/pass-play/weight_2.png",
+          "ui/screens/pass-play/weight_3.png",
+          "ui/screens/pass-play/weight_4.png"
+        ]
+      },
+      "fighters": {
+        "rgbaBytes": 9348608,
+        "files": [
+          "cats/maine-coon/art_full.png",
+          "cats/maine-coon/name_jp.png",
+          "cats/oriental/art_full.png",
+          "cats/oriental/name_jp.png"
+        ]
+      },
+      "previews": {
+        "rgbaBytes": 13673856,
+        "files": [
+          "arenas/shrine-torii/thumb.png",
+          "arenas/shrine-torii/title_jp.png",
+          "ui/screens/arena/label.png",
+          "ui/screens/arena/preview_moshi-salon.png",
+          "ui/screens/arena/preview_neo-shibuya.png",
+          "ui/screens/arena/preview_onsen-volcan.png",
+          "ui/screens/arena/thumb_active.png",
+          "ui/screens/arena/thumb_locked.png",
+          "ui/screens/arena/thumb_normal.png",
+          "ui/screens/arena/title_jp.png"
+        ]
+      },
+      "loading": {
+        "rgbaBytes": 7517184,
+        "files": [
+          "moshi/2d/moshi_sleep.png",
+          "ui/screens/loading/thread.png",
+          "ui/screens/loading/track.png",
+          "ui/screens/loading/yarn.png"
+        ]
+      },
+      "shoji": {
+        "rgbaBytes": 20086336,
+        "files": [
+          "ui/screens/intro/lock.png",
+          "ui/screens/intro/shoji-left.png",
+          "ui/screens/intro/shoji-right.png"
+        ]
+      },
+      "announce": {
+        "rgbaBytes": 25845760,
+        "files": [
+          "moshi/2d/moshi_announce.png",
+          "ui/screens/intro/battle_jp.png",
+          "ui/screens/intro/court.png"
+        ]
+      },
+      "fighter-intro": {
+        "rgbaBytes": 3455488,
+        "files": [
+          "ui/screens/intro/fighter-sash.png"
+        ]
+      },
+      "hajime": {
+        "rgbaBytes": 37160640,
+        "files": [
+          "ui/screens/intro/hajime-fight.png",
+          "ui/screens/intro/hajime-lettering.png",
+          "ui/screens/intro/hajime-moshi.png",
+          "ui/screens/intro/hajime-rays.png",
+          "ui/screens/intro/hajime-shout.png"
+        ]
+      },
+      "arena": {
+        "rgbaBytes": 52076544,
+        "files": [
+          "arenas/shrine-torii/bg_far.png",
+          "arenas/shrine-torii/crater_edge.png",
+          "arenas/shrine-torii/debris_01.png",
+          "arenas/shrine-torii/debris_02.png",
+          "arenas/shrine-torii/debris_03.png",
+          "arenas/shrine-torii/debris_04.png",
+          "arenas/shrine-torii/debris_05.png",
+          "arenas/shrine-torii/sky.png",
+          "arenas/shrine-torii/terrain.png",
+          "arenas/shrine-torii/terrain_inner.png",
+          "arenas/shrine-torii/water.png"
+        ]
+      },
+      "mask": {
+        "rgbaBytes": 11059200,
+        "files": [
+          "arenas/shrine-torii/terrain_mask.png"
+        ]
+      },
+      "flat": {
+        "rgbaBytes": 19353600,
+        "files": [
+          "arenas/shrine-torii/bg_mid.png"
+        ]
+      },
+      "hud": {
+        "rgbaBytes": 61066208,
+        "files": [
+          "fonts/bitmap/furie-digits.png",
+          "fonts/bitmap/timer-digits.png",
+          "guns/guns.png",
+          "moshi/2d/moshi_chibi.png",
+          "moshi/2d/moshi_portraits_angry.png",
+          "moshi/2d/moshi_portraits_bored.png",
+          "moshi/2d/moshi_portraits_happy.png",
+          "moshi/2d/moshi_portraits_sleepy.png",
+          "moshi/2d/moshi_portraits_smug.png",
+          "moshi/2d/moshi_portraits_surprised.png",
+          "projectiles/projectiles.png",
+          "ui/hud/aim-arrow.png",
+          "ui/hud/aim-handle.png",
+          "ui/hud/btn-camera-off_disabled.png",
+          "ui/hud/btn-camera-off_normal.png",
+          "ui/hud/btn-camera-off_pressed.png",
+          "ui/hud/btn-camera-on_disabled.png",
+          "ui/hud/btn-camera-on_normal.png",
+          "ui/hud/btn-camera-on_pressed.png",
+          "ui/hud/btn-hissatsu_disabled.png",
+          "ui/hud/btn-hissatsu_normal.png",
+          "ui/hud/btn-hissatsu_pressed.png",
+          "ui/hud/btn-pause_disabled.png",
+          "ui/hud/btn-pause_normal.png",
+          "ui/hud/btn-pause_pressed.png",
+          "ui/hud/btn-weapon_disabled.png",
+          "ui/hud/btn-weapon_normal.png",
+          "ui/hud/btn-weapon_pressed.png",
+          "ui/hud/elastic.png",
+          "ui/hud/furie-popup.png",
+          "ui/hud/hissatsu_0.png",
+          "ui/hud/hissatsu_1.png",
+          "ui/hud/hissatsu_2.png",
+          "ui/hud/hissatsu_3.png",
+          "ui/hud/hissatsu_4.png",
+          "ui/hud/hissatsu_5.png",
+          "ui/hud/jump_disabled.png",
+          "ui/hud/jump_normal.png",
+          "ui/hud/jump_pressed.png",
+          "ui/hud/ki-fill.png",
+          "ui/hud/ki-track.png",
+          "ui/hud/koinobori_medium.png",
+          "ui/hud/koinobori_strong.png",
+          "ui/hud/koinobori_weak.png",
+          "ui/hud/marker_blue.png",
+          "ui/hud/marker_green.png",
+          "ui/hud/marker_pink.png",
+          "ui/hud/marker_purple.png",
+          "ui/hud/marker_red.png",
+          "ui/hud/marker_yellow.png",
+          "ui/hud/move-left_disabled.png",
+          "ui/hud/move-left_normal.png",
+          "ui/hud/move-left_pressed.png",
+          "ui/hud/move-right_disabled.png",
+          "ui/hud/move-right_normal.png",
+          "ui/hud/move-right_pressed.png",
+          "ui/hud/offscreen_blue.png",
+          "ui/hud/offscreen_green.png",
+          "ui/hud/offscreen_pink.png",
+          "ui/hud/offscreen_purple.png",
+          "ui/hud/offscreen_red.png",
+          "ui/hud/offscreen_yellow.png",
+          "ui/hud/omamori-broken.png",
+          "ui/hud/omamori-full.png",
+          "ui/hud/player-card_blue.png",
+          "ui/hud/player-card_blue_active.png",
+          "ui/hud/player-card_green.png",
+          "ui/hud/player-card_green_active.png",
+          "ui/hud/player-card_pink.png",
+          "ui/hud/player-card_pink_active.png",
+          "ui/hud/player-card_purple.png",
+          "ui/hud/player-card_purple_active.png",
+          "ui/hud/player-card_red.png",
+          "ui/hud/player-card_red_active.png",
+          "ui/hud/player-card_yellow.png",
+          "ui/hud/player-card_yellow_active.png",
+          "ui/hud/power-fill.png",
+          "ui/hud/power-track.png",
+          "ui/hud/sakura-fill.png",
+          "ui/hud/sakura-track.png",
+          "ui/hud/timer-low.png",
+          "ui/hud/timer.png",
+          "ui/hud/trajectory-dot.png",
+          "ui/hud/turn-active.png",
+          "ui/hud/turn.png",
+          "ui/hud/wind-arrow.png",
+          "ui/screens/hud/angle.png",
+          "ui/screens/hud/turn-banner.png",
+          "ui/screens/hud/turn_jp.png",
+          "ui/screens/ring-out/banner.png",
+          "ui/screens/ring-out/burst.png",
+          "ui/screens/ring-out/omamori_bottom.png",
+          "ui/screens/ring-out/omamori_top.png",
+          "ui/screens/ring-out/title_jp.png",
+          "ui/screens/weapons/title_jp.png",
+          "ui/screens/weapons/weapon_active.png",
+          "ui/screens/weapons/weapon_disabled.png",
+          "ui/screens/weapons/weapon_normal.png",
+          "ui/screens/weapons/weapon_ultimate.png",
+          "vfx/sfx-text/baan.png",
+          "vfx/sfx-text/becha.png",
+          "vfx/sfx-text/byuun.png",
+          "vfx/sfx-text/doon.png",
+          "vfx/sfx-text/gyaa.png",
+          "vfx/sfx-text/kiraan.png",
+          "vfx/sfx-text/nyaa.png",
+          "vfx/sfx-text/pon.png",
+          "vfx/sfx-text/zudon.png",
+          "vfx/vfx-02.png",
+          "vfx/vfx.png"
+        ]
+      },
+      "cats": {
+        "rgbaBytes": 35028992,
+        "files": [
+          "cats/maine-coon/maine-coon.png",
+          "cats/maine-coon/portrait_angry.png",
+          "cats/maine-coon/portrait_happy.png",
+          "cats/maine-coon/portrait_hurt.png",
+          "cats/maine-coon/portrait_ko.png",
+          "cats/maine-coon/portrait_panic.png",
+          "cats/oriental/oriental.png",
+          "cats/oriental/portrait_angry.png",
+          "cats/oriental/portrait_happy.png",
+          "cats/oriental/portrait_hurt.png",
+          "cats/oriental/portrait_ko.png",
+          "cats/oriental/portrait_panic.png"
+        ]
+      },
+      "slowmo": {
+        "rgbaBytes": 19507456,
+        "files": [
+          "vfx/vfx-03.png",
+          "vfx/vfx-04.png"
+        ]
+      },
+      "special": {
+        "rgbaBytes": 56451408,
+        "files": [
+          "cats/maine-coon/art_hissatsu.png",
+          "cats/oriental/art_hissatsu.png",
+          "ui/screens/hissatsu/ink.png",
+          "ui/screens/hissatsu/slashes.png",
+          "ui/screens/hissatsu/title_akimbo-sauvage.png",
+          "ui/screens/hissatsu/title_gatling-avalanche.png",
+          "ui/screens/hissatsu/title_jp.png",
+          "ui/screens/hissatsu/title_mega-nyaa-boom.png",
+          "ui/screens/hissatsu/title_railgun-miaou.png",
+          "vfx/vfx-05.png",
+          "vfx/vfx-06.png"
+        ]
+      },
+      "ambient": {
+        "rgbaBytes": 4489216,
+        "files": [
+          "arenas/shrine-torii/props_flag.png",
+          "arenas/shrine-torii/props_koinobori.png",
+          "arenas/shrine-torii/props_lantern.png",
+          "arenas/shrine-torii/props_stone-lamp.png",
+          "arenas/shrine-torii/props_torii.png"
+        ]
+      },
+      "results": {
+        "rgbaBytes": 11515056,
+        "files": [
+          "moshi/2d/moshi_stamp.png",
+          "ui/screens/victory/lose.png",
+          "ui/screens/victory/medallion.png",
+          "ui/screens/victory/rank_01.png",
+          "ui/screens/victory/rank_02.png",
+          "ui/screens/victory/rank_03.png",
+          "ui/screens/victory/rank_04.png",
+          "ui/screens/victory/rank_05.png",
+          "ui/screens/victory/rank_06.png",
+          "ui/screens/victory/title_jp.png",
+          "ui/screens/victory/win.png"
+        ]
+      },
+      "judgments": {
+        "rgbaBytes": 23527216,
+        "files": [
+          "moshi/2d/moshi_judgment_neko-punch.png",
+          "moshi/2d/moshi_judgment_sieste.png",
+          "moshi/2d/moshi_judgment_vexe.png",
+          "ui/screens/judgment/gong.png",
+          "ui/screens/judgment/icon_neko-punch.png",
+          "ui/screens/judgment/icon_sieste.png",
+          "ui/screens/judgment/icon_vexe.png",
+          "ui/screens/judgment/judgment_jp.png",
+          "ui/screens/judgment/scroll-body.png",
+          "ui/screens/judgment/scroll-left.png",
+          "ui/screens/judgment/scroll-right.png",
+          "ui/screens/judgment/title_neko-punch.png",
+          "ui/screens/judgment/title_sieste.png",
+          "ui/screens/judgment/title_vexe.png"
+        ]
+      }
     }
   },
   "groups": {
     "torii": {
       "bytes": 225505,
+      "rgbaBytes": 63135744,
       "files": [
         "arenas/shrine-torii/bg_far.png",
         "arenas/shrine-torii/crater_edge.png",
@@ -111,12 +721,14 @@
     },
     "torii-2d": {
       "bytes": 148097,
+      "rgbaBytes": 19353600,
       "files": [
         "arenas/shrine-torii/bg_mid.png"
       ]
     },
     "ambient": {
       "bytes": 45052,
+      "rgbaBytes": 4489216,
       "files": [
         "arenas/shrine-torii/props_flag.animations.json",
         "arenas/shrine-torii/props_flag.json",
@@ -133,13 +745,15 @@
     },
     "torii-3d": {
       "bytes": 666976,
+      "rgbaBytes": 0,
       "files": [
         "arenas/shrine-torii/scene.glb",
         "moshi/3d/moshi.glb"
       ]
     },
     "local": {
-      "bytes": 360913,
+      "bytes": 361433,
+      "rgbaBytes": 44941696,
       "files": [
         "arenas/shrine-torii/thumb.png",
         "arenas/shrine-torii/title_jp.png",
@@ -186,6 +800,7 @@
     },
     "brand-on-demand": {
       "bytes": 471307,
+      "rgbaBytes": 28532416,
       "files": [
         "branding/apple-touch-icon.png",
         "branding/icon-192.png",
@@ -198,6 +813,7 @@
     },
     "title": {
       "bytes": 307092,
+      "rgbaBytes": 40072384,
       "files": [
         "branding/favicon-32.png",
         "branding/logo_small.png",
@@ -213,6 +829,7 @@
     },
     "sources-and-licenses": {
       "bytes": 44430,
+      "rgbaBytes": 0,
       "files": [
         "branding/favicon.svg",
         "fonts/LICENSES/dela-gothic-one.txt",
@@ -266,15 +883,29 @@
         "ui/icons/wind.svg"
       ]
     },
-    "cat-bengal": {
-      "bytes": 347383,
+    "presentation-bengal": {
+      "bytes": 26766,
+      "rgbaBytes": 4674304,
       "files": [
         "cats/bengal/art_full.png",
+        "cats/bengal/name_jp.png"
+      ]
+    },
+    "special-bengal": {
+      "bytes": 45240,
+      "rgbaBytes": 5760000,
+      "files": [
+        "cats/bengal/art_hissatsu.png"
+      ]
+    },
+    "cat-bengal": {
+      "bytes": 320617,
+      "rgbaBytes": 17514496,
+      "files": [
         "cats/bengal/bengal.animations.json",
         "cats/bengal/bengal.json",
         "cats/bengal/bengal.meta.json",
         "cats/bengal/bengal.png",
-        "cats/bengal/name_jp.png",
         "cats/bengal/portrait_angry.png",
         "cats/bengal/portrait_happy.png",
         "cats/bengal/portrait_hurt.png",
@@ -282,21 +913,29 @@
         "cats/bengal/portrait_panic.png"
       ]
     },
-    "special-bengal": {
-      "bytes": 45240,
+    "presentation-maine-coon": {
+      "bytes": 34545,
+      "rgbaBytes": 4674304,
       "files": [
-        "cats/bengal/art_hissatsu.png"
+        "cats/maine-coon/art_full.png",
+        "cats/maine-coon/name_jp.png"
+      ]
+    },
+    "special-maine-coon": {
+      "bytes": 55249,
+      "rgbaBytes": 5760000,
+      "files": [
+        "cats/maine-coon/art_hissatsu.png"
       ]
     },
     "cat-maine-coon": {
-      "bytes": 364318,
+      "bytes": 329773,
+      "rgbaBytes": 17514496,
       "files": [
-        "cats/maine-coon/art_full.png",
         "cats/maine-coon/maine-coon.animations.json",
         "cats/maine-coon/maine-coon.json",
         "cats/maine-coon/maine-coon.meta.json",
         "cats/maine-coon/maine-coon.png",
-        "cats/maine-coon/name_jp.png",
         "cats/maine-coon/portrait_angry.png",
         "cats/maine-coon/portrait_happy.png",
         "cats/maine-coon/portrait_hurt.png",
@@ -304,17 +943,25 @@
         "cats/maine-coon/portrait_panic.png"
       ]
     },
-    "special-maine-coon": {
-      "bytes": 55249,
+    "presentation-oriental": {
+      "bytes": 31257,
+      "rgbaBytes": 4674304,
       "files": [
-        "cats/maine-coon/art_hissatsu.png"
+        "cats/oriental/art_full.png",
+        "cats/oriental/name_jp.png"
+      ]
+    },
+    "special-oriental": {
+      "bytes": 50162,
+      "rgbaBytes": 5760000,
+      "files": [
+        "cats/oriental/art_hissatsu.png"
       ]
     },
     "cat-oriental": {
-      "bytes": 375370,
+      "bytes": 344113,
+      "rgbaBytes": 17514496,
       "files": [
-        "cats/oriental/art_full.png",
-        "cats/oriental/name_jp.png",
         "cats/oriental/oriental.animations.json",
         "cats/oriental/oriental.json",
         "cats/oriental/oriental.meta.json",
@@ -326,17 +973,25 @@
         "cats/oriental/portrait_panic.png"
       ]
     },
-    "special-oriental": {
-      "bytes": 50162,
+    "presentation-siamese": {
+      "bytes": 25258,
+      "rgbaBytes": 4674304,
       "files": [
-        "cats/oriental/art_hissatsu.png"
+        "cats/siamese/art_full.png",
+        "cats/siamese/name_jp.png"
+      ]
+    },
+    "special-siamese": {
+      "bytes": 40521,
+      "rgbaBytes": 5760000,
+      "files": [
+        "cats/siamese/art_hissatsu.png"
       ]
     },
     "cat-siamese": {
-      "bytes": 303499,
+      "bytes": 278241,
+      "rgbaBytes": 17514496,
       "files": [
-        "cats/siamese/art_full.png",
-        "cats/siamese/name_jp.png",
         "cats/siamese/portrait_angry.png",
         "cats/siamese/portrait_happy.png",
         "cats/siamese/portrait_hurt.png",
@@ -348,14 +1003,9 @@
         "cats/siamese/siamese.png"
       ]
     },
-    "special-siamese": {
-      "bytes": 40521,
-      "files": [
-        "cats/siamese/art_hissatsu.png"
-      ]
-    },
     "combat": {
-      "bytes": 1247149,
+      "bytes": 889368,
+      "rgbaBytes": 61066208,
       "files": [
         "fonts/bitmap/furie-digits.fnt",
         "fonts/bitmap/furie-digits.png",
@@ -376,8 +1026,6 @@
         "projectiles/projectiles.json",
         "projectiles/projectiles.meta.json",
         "projectiles/projectiles.png",
-        "ui/common/bg-dawn.png",
-        "ui/common/bg-paper.png",
         "ui/hud/aim-arrow.png",
         "ui/hud/aim-handle.png",
         "ui/hud/btn-camera-off_disabled.png",
@@ -454,18 +1102,6 @@
         "ui/hud/turn-active.png",
         "ui/hud/turn.png",
         "ui/hud/wind-arrow.png",
-        "ui/icons/gun_bazooka-pelote.png",
-        "ui/icons/gun_bazooka-pelote_ultimate.png",
-        "ui/icons/gun_canon-sonique.png",
-        "ui/icons/gun_canon-sonique_ultimate.png",
-        "ui/icons/gun_canon-tengu.png",
-        "ui/icons/gun_kunai-gun.png",
-        "ui/icons/gun_lance-daruma.png",
-        "ui/icons/gun_mochi-blaster.png",
-        "ui/icons/gun_smg-griffes.png",
-        "ui/icons/gun_smg-griffes_ultimate.png",
-        "ui/icons/gun_sniper-laser.png",
-        "ui/icons/gun_sniper-laser_ultimate.png",
         "ui/screens/hud/angle.png",
         "ui/screens/hud/layout.json",
         "ui/screens/hud/layout_four.json",
@@ -502,19 +1138,14 @@
         "vfx/sfx-text/zudon.png",
         "vfx/vfx-02.json",
         "vfx/vfx-02.png",
-        "vfx/vfx-03.json",
-        "vfx/vfx-03.png",
-        "vfx/vfx-04.json",
-        "vfx/vfx-04.png",
-        "vfx/vfx-05.json",
-        "vfx/vfx-05.png",
         "vfx/vfx.animations.json",
         "vfx/vfx.json",
         "vfx/vfx.png"
       ]
     },
     "menu": {
-      "bytes": 508969,
+      "bytes": 509315,
+      "rgbaBytes": 17061664,
       "files": [
         "fonts/m-plus-rounded-1c-regular.woff2",
         "fonts/yuji-syuku.woff2",
@@ -625,6 +1256,7 @@
     },
     "standalone-duplicates": {
       "bytes": 52850,
+      "rgbaBytes": 3842048,
       "files": [
         "guns/basket/canon-tengu.png",
         "guns/basket/kunai-gun.png",
@@ -654,6 +1286,7 @@
     },
     "intro": {
       "bytes": 506790,
+      "rgbaBytes": 105901824,
       "files": [
         "moshi/2d/moshi_announce.png",
         "ui/screens/intro/battle_jp.png",
@@ -677,6 +1310,7 @@
     },
     "flat-hajime": {
       "bytes": 75124,
+      "rgbaBytes": 6563520,
       "files": [
         "moshi/2d/moshi_hajime.png",
         "ui/screens/intro/hajime_jp.png"
@@ -684,6 +1318,7 @@
     },
     "judgments": {
       "bytes": 264956,
+      "rgbaBytes": 23527216,
       "files": [
         "moshi/2d/moshi_judgment_neko-punch.png",
         "moshi/2d/moshi_judgment_sieste.png",
@@ -707,6 +1342,7 @@
     },
     "portrait": {
       "bytes": 146791,
+      "rgbaBytes": 14563520,
       "files": [
         "moshi/2d/moshi_roll.animations.json",
         "moshi/2d/moshi_roll.json",
@@ -718,7 +1354,8 @@
       ]
     },
     "results": {
-      "bytes": 99819,
+      "bytes": 99971,
+      "rgbaBytes": 11515056,
       "files": [
         "moshi/2d/moshi_stamp.png",
         "ui/screens/victory/layout.json",
@@ -734,14 +1371,42 @@
         "ui/screens/victory/win.png"
       ]
     },
+    "alternative-backdrops": {
+      "bytes": 117655,
+      "rgbaBytes": 38707200,
+      "files": [
+        "ui/common/bg-dawn.png",
+        "ui/common/bg-paper.png"
+      ]
+    },
     "shared-backdrop": {
       "bytes": 54827,
+      "rgbaBytes": 19353600,
       "files": [
         "ui/common/bg-night.png"
       ]
     },
+    "toy-icons": {
+      "bytes": 36931,
+      "rgbaBytes": 1228800,
+      "files": [
+        "ui/icons/gun_bazooka-pelote.png",
+        "ui/icons/gun_bazooka-pelote_ultimate.png",
+        "ui/icons/gun_canon-sonique.png",
+        "ui/icons/gun_canon-sonique_ultimate.png",
+        "ui/icons/gun_canon-tengu.png",
+        "ui/icons/gun_kunai-gun.png",
+        "ui/icons/gun_lance-daruma.png",
+        "ui/icons/gun_mochi-blaster.png",
+        "ui/icons/gun_smg-griffes.png",
+        "ui/icons/gun_smg-griffes_ultimate.png",
+        "ui/icons/gun_sniper-laser.png",
+        "ui/icons/gun_sniper-laser_ultimate.png"
+      ]
+    },
     "desktop": {
       "bytes": 58154,
+      "rgbaBytes": 8333536,
       "files": [
         "ui/screens/desktop/arrow.png",
         "ui/screens/desktop/layout.json",
@@ -752,6 +1417,7 @@
     },
     "cut-in": {
       "bytes": 70048,
+      "rgbaBytes": 25423952,
       "files": [
         "ui/screens/hissatsu/ink.png",
         "ui/screens/hissatsu/layout.json",
@@ -764,7 +1430,8 @@
       ]
     },
     "pause": {
-      "bytes": 5419,
+      "bytes": 5791,
+      "rgbaBytes": 461920,
       "files": [
         "ui/screens/pause/layout.json",
         "ui/screens/pause/layout_confirm.json",
@@ -773,11 +1440,32 @@
       ]
     },
     "settings": {
-      "bytes": 4199,
+      "bytes": 4675,
+      "rgbaBytes": 502656,
       "files": [
         "ui/screens/settings/layout.json",
         "ui/screens/settings/row-separator.png",
         "ui/screens/settings/title_jp.png"
+      ]
+    },
+    "slow-motion": {
+      "bytes": 85155,
+      "rgbaBytes": 19507456,
+      "files": [
+        "vfx/vfx-03.json",
+        "vfx/vfx-03.png",
+        "vfx/vfx-04.json",
+        "vfx/vfx-04.png"
+      ]
+    },
+    "special-flash": {
+      "bytes": 70692,
+      "rgbaBytes": 19507456,
+      "files": [
+        "vfx/vfx-05.json",
+        "vfx/vfx-05.png",
+        "vfx/vfx-06.json",
+        "vfx/vfx-06.png"
       ]
     }
   }

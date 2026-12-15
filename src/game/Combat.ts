@@ -13,6 +13,8 @@ const BASE_KNOCK = 270;
 export interface CombatEvents {
   /** `damage` = PV réellement retirés (0 pour une bourrasque sans dégât). */
   onHit(attacker: Cat, victim: Cat, damage: number): void;
+  /** Canon des Momies : malédiction (vent inversé, contrôles adverses inversés un tour). */
+  onCurse?(owner: Cat): void;
 }
 
 /** Dégâts en attente d'affichage (cumul des plombs d'une même frame sur un chat). */
@@ -34,6 +36,8 @@ class Projectile {
   rollTime = 0;
   trailT = 0;
   sprite: Phaser.GameObjects.Image;
+  /** Canon Sumo : le tireur voyage dans le boulet. */
+  rider: Cat | null = null;
 
   // ---- Suivi de trajectoire (bonus de difficulté) ----
   readonly x0: number;
@@ -61,7 +65,7 @@ class Projectile {
     this.x0 = x;
     this.y0 = y;
     this.minY = y;
-    this.sprite = scene.add.image(x, y, `proj-${def.id}`).setScale(ASSET_SCALE).setDepth(35);
+    this.sprite = scene.add.image(x, y, `proj-${def.id}`).setScale(ASSET_SCALE * projScale(def.id)).setDepth(35);
     attachFlyLoop(scene, this, def.id);
   }
 
@@ -70,6 +74,11 @@ class Projectile {
     this.alive = false;
     this.sprite.destroy();
   }
+}
+
+/** Taille d'affichage d'un projectile (le boulet du Canon Sumo contient le chat : plus gros). Partagé avec le mode en ligne. */
+export function projScale(weaponId: string) {
+  return WEAPONS[weaponId]?.behavior === 'sumo' ? 1.6 : 1;
 }
 
 /** Tirs, projectiles, explosions et reculs. Logique pure côté jeu (portable vers le serveur en ligne). */
@@ -111,6 +120,7 @@ export class Combat {
 
     if (def.behavior === 'ray') return this.fireRay(cat, def);
     if (def.behavior === 'cone') return this.fireCone(cat, def);
+    if (def.curse) this.events.onCurse?.(cat);
 
     const shots = def.shots ?? 1;
     const delay = (def.shotDelay ?? 0) * 1000;
@@ -119,16 +129,86 @@ export class Combat {
       this.scene.time.delayedCall(i * delay, () => {
         this.pending--;
         if (!cat.alive) return;
-        const spread = (def.spread ?? 0) * (shots > 1 ? (Math.random() - 0.5) * 2 : 0);
+        const spread = def.fan && shots > 1
+          ? (def.spread ?? 0) * ((i / (shots - 1)) * 2 - 1)
+          : (def.spread ?? 0) * (shots > 1 ? (Math.random() - 0.5) * 2 : 0);
         const a = cat.aimAngle + spread;
         const m = cat.muzzleWorld();
         cat.playShoot();
         playFireSfx(this.scene, def.id, i, m.x);
         const v = def.speed * Phaser.Math.Clamp(power, 0.08, 1);
-        this.projectiles.push(new Projectile(this.scene, m.x, m.y, Math.cos(a) * v, Math.sin(a) * v, def, cat));
+        const p = new Projectile(this.scene, m.x, m.y, Math.cos(a) * v, Math.sin(a) * v, def, cat);
+        this.projectiles.push(p);
         this.fx.muzzle(m.x, m.y, a, def.color);
+        if (def.behavior === 'sumo') {
+          // Le chat entre dans le boulet : il voyage avec lui jusqu'à l'impact
+          p.rider = cat;
+          cat.riding = true;
+          this.fx.onomatopoeia(m.x, m.y - 60, 'ドスコイ!', 56, '#F2C14E');
+        }
       });
     }
+    // Revolver Impérial : après la salve, décret royal qui repousse tous les adversaires
+    if (def.pushAll) {
+      this.pending++;
+      this.scene.time.delayedCall((shots - 1) * delay + 280, () => {
+        this.pending--;
+        if (cat.alive) this.royalPush(cat, def);
+      });
+    }
+  }
+
+  private royalPush(owner: Cat, d: WeaponDef) {
+    this.fx.onomatopoeia(owner.cx, owner.cy - owner.height - 30, '控えおろう!', 58, '#F2C14E');
+    this.fx.shake(0.012, 300);
+    for (const c of this.cats()) {
+      if (!c.alive || c === owner || c.dying) continue;
+      const dir = Math.sign(c.x - owner.x) || 1;
+      const mag = (BASE_KNOCK * (d.pushAll ?? 1) * c.knockMul()) / c.def.weight;
+      this.fx.gust(c.cx - dir * 40, c.cy, dir, 140);
+      c.knock(dir * mag, -mag * 0.55);
+      this.events.onHit(owner, c, 0);
+    }
+  }
+
+  /** Canon Sumo : le boulet a fini sa course, le chat en ressort (rebondit, ou tombe s'il est hors du monde). */
+  private releaseRider(p: Projectile) {
+    const c = p.rider;
+    if (!c) return;
+    p.rider = null;
+    c.riding = false;
+    c.x = p.x;
+    c.y = p.y + c.height * 0.45;
+    c.vx = 0;
+    c.vy = 0;
+    c.knock(-Math.sign(p.vx || 1) * 90, -260);
+  }
+
+  /** Harpon-Câlin : agrippe le chat touché et le tire vers le tireur (atterrit à côté de lui). */
+  private harpoon(p: Projectile, c: Cat) {
+    const d = p.def;
+    const owner = p.owner;
+    const trick = this.trickShot(p);
+    playImpactSfx(this.scene, d.id, p.x);
+    const m = owner.muzzleWorld();
+    this.fx.rope(m.x, m.y, c.cx, c.cy);
+    this.fx.onomatopoeia(c.cx, c.cy - c.height, 'ギュッ!', 50, '#FF8FB1');
+    const removed = this.hurt(c, d.damage * (trick.mul > 1 ? trick.mul : 1), trick.mul > 1 ? trick : null);
+    // Vitesse initiale pour retomber à ~50 px du tireur (gravité + freinage de l'air de Cat.updateAir)
+    const side = Math.sign(c.x - owner.x) || 1;
+    const dx = owner.x + side * 55 - c.x;
+    const dy = owner.y - c.y;
+    const vy0 = 560;
+    const disc = vy0 * vy0 + 2 * GRAVITY * dy;
+    const T = disc > 0 ? (vy0 + Math.sqrt(disc)) / GRAVITY : (2 * vy0) / GRAVITY;
+    const drag = -Math.log(0.6);
+    const vx0 = Phaser.Math.Clamp((dx * drag) / (1 - Math.pow(0.6, T)), -1500, 1500);
+    c.vx = 0;
+    c.vy = 0;
+    c.knock(vx0, -vy0);
+    if (removed > 0) this.events.onHit(owner, c, removed);
+    else this.events.onHit(owner, c, 0);
+    p.destroy();
   }
 
   update(dt: number, wind: number) {
@@ -138,9 +218,16 @@ export class Combat {
       p.age += dt;
       if (p.rolling) this.updateRolling(p, dt);
       else this.updateFlying(p, dt, wind);
+      if (p.rider) {
+        if (p.alive) {
+          p.rider.x = p.x;
+          p.rider.y = p.y + p.rider.height * 0.45;
+        } else this.releaseRider(p);
+      }
       if (p.alive) {
         p.sprite.setPosition(p.x, p.y);
-        if (!p.rolling) p.sprite.setRotation(Math.atan2(p.vy, p.vx));
+        if (p.def.behavior === 'sumo') p.sprite.rotation += Math.sign(p.vx || 1) * dt * 9;
+        else if (!p.rolling) p.sprite.setRotation(Math.atan2(p.vy, p.vx));
         else p.sprite.rotation += Math.sign(p.vx) * dt * 10;
         p.trailT += dt;
         if (p.trailT > 0.03 && !p.rolling) {
@@ -158,6 +245,12 @@ export class Combat {
     const steps = Math.max(1, Math.ceil((speed * dt) / 5));
     const sdt = dt / steps;
     const r = p.def.size * 0.6;
+    // Courte portée (Plumeau) : les plumes retombent sans effet
+    if (p.def.life && p.age > p.def.life) {
+      this.fx.trail(p.x, p.y, p.def.color);
+      p.destroy();
+      return;
+    }
     for (let i = 0; i < steps && p.alive; i++) {
       p.vy += GRAVITY * p.def.gravityScale * sdt;
       const wa = wind * WIND_ACCEL * p.def.windScale * sdt;
@@ -175,12 +268,13 @@ export class Combat {
 
       // Contact chat
       const hitCat = this.cats().find(
-        (c) => c.alive && !(c === p.owner && p.age < 0.3) && Math.hypot(c.cx - nx, c.cy - ny) < c.hitRadius + r,
+        (c) => c.alive && !c.dying && !(c === p.owner && (p.age < 0.3 || p.rider === c)) && Math.hypot(c.cx - nx, c.cy - ny) < c.hitRadius + r,
       );
       if (hitCat) {
         p.x = nx;
         p.y = ny;
-        this.impact(p);
+        if (p.def.behavior === 'harpoon') this.harpoon(p, hitCat);
+        else this.impact(p);
         return;
       }
 
@@ -282,19 +376,33 @@ export class Combat {
         this.fx.explosion(p.x, p.y, d.radius, 0x9ef0c8);
         this.blast(p.x, p.y, d, p.owner, { trick });
         break;
+      case 'sumo':
+        // Le chat s'écrase avec son boulet : gros cratère, il ne se blesse pas lui-même
+        this.terrain.carve(p.x, p.y, d.radius * 0.8);
+        this.fx.explosion(p.x, p.y, d.radius, 0x8a97a8);
+        this.fx.onomatopoeia(p.x, p.y - d.radius - 20, 'ドスーン!!', 70, '#F2C14E');
+        this.blast(p.x, p.y, d, p.owner, { trick, skip: p.owner });
+        this.releaseRider(p);
+        break;
+      case 'harpoon':
+        // Harpon planté dans le décor : petite explosion, pas de câlin
+        this.terrain.carve(p.x, p.y, d.radius * 0.6);
+        this.fx.explosion(p.x, p.y, d.radius, 0xff8fb1);
+        this.blast(p.x, p.y, { ...d, damage: d.damage * 0.5 }, p.owner, { trick });
+        break;
       default:
         this.terrain.carve(p.x, p.y, d.radius);
-        this.fx.explosion(p.x, p.y, d.radius);
+        this.fx.explosion(p.x, p.y, d.radius, d.boomColor ?? 0xff9f1c);
         this.blast(p.x, p.y, d, p.owner, { trick });
     }
     p.destroy();
   }
 
   /** Dégâts (PV) + recul autour d'un point. `trick` : bonus de trajectoire du projectile. */
-  private blast(x: number, y: number, d: WeaponDef, owner: Cat, opts: { stick?: boolean; trick?: TrickResult } = {}) {
+  private blast(x: number, y: number, d: WeaponDef, owner: Cat, opts: { stick?: boolean; trick?: TrickResult; skip?: Cat } = {}) {
     const reach = Math.max(70, d.radius * 1.7);
     for (const c of this.cats()) {
-      if (!c.alive) continue;
+      if (!c.alive || c === opts.skip) continue;
       const dist = Math.max(0, Math.hypot(c.cx - x, c.cy - y) - c.hitRadius);
       if (dist > reach) continue;
       const fall = Phaser.Math.Clamp(1 - dist / reach, 0, 1);
@@ -380,7 +488,7 @@ export class Combat {
 
   /** Retire des PV au chat et met le chiffre en file d'affichage. Renvoie les PV réellement retirés. */
   private hurt(c: Cat, amount: number, trick: TrickResult | null): number {
-    const removed = c.takeDamage(Math.round(amount));
+    const removed = c.takeDamage(Math.round(amount * (c.def.damageTaken ?? 1)));
     if (removed <= 0) return 0;
     const q = this.hurtQueue.get(c) ?? { cat: c, amount: 0, mul: 1, labels: [] };
     q.amount += removed;
@@ -406,7 +514,10 @@ export class Combat {
   }
 
   clear() {
-    for (const p of this.projectiles) p.destroy();
+    for (const p of this.projectiles) {
+      p.destroy();
+      this.releaseRider(p);
+    }
     this.projectiles = [];
     this.hurtQueue.clear();
   }

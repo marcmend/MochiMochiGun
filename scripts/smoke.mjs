@@ -49,9 +49,9 @@ await shot('setup-count');
 await tap(W / 2 - 250, 375); // 2 joueurs (cartes de SetupScene.stepCount)
 await wait(500);
 await shot('pick-p1');
-// joueur 1 choisit l'Oriental (3e portrait ; maquette 08-pass-play : 597 + i×153, 154, 136×136)
+// joueur 1 choisit l'Oriental (3e portrait ; 8 chats → 2 rangées de 4 : SetupScene.stepPick)
 const ox = (W - 1280) / 2;
-const portrait = (i) => tap(ox + 597 + i * 153 + 68, 154 + 68);
+const portrait = (i) => tap(ox + 894.5 + ((i % 4) - 1.5) * 124, 178 + Math.floor(i / 4) * 114);
 await portrait(2);
 await wait(300);
 await shot('pick-p1-oriental');

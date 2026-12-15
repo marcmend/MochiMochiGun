@@ -229,7 +229,14 @@ export async function makeObjects() {
     }
     animations[id] = { frames: names, fps: id === 'tanuki-idle' ? 8 : 12, loop: !id.endsWith('boom') && n > 1 }
   }
-  await atlas('projectiles/projectiles', frames, { one: true, trim: false, pad: 2, animations })
+  // Largeur de la page, sans toucher à la taille ni au pivot des dessins.
+  await atlas('projectiles/projectiles', frames, {
+    one: true,
+    trim: false,
+    pad: 2,
+    animations,
+    maxWidth: phase === 1 ? 396 : 512
+  })
   json('projectiles/projectiles.meta.json', {
     sources,
     variants: { 'mochi-blaster': ['mochi-white', 'mochi-pink', 'mochi-matcha'] },

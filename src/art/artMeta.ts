@@ -43,13 +43,16 @@ export function applyArtMeta(scene: Phaser.Scene) {
   for (const key of json.getKeys()) {
     const m = key.match(/^anims-(.+)$/);
     if (!m || !scene.textures.exists(m[1])) continue;
-    const file = json.get(key) as { animations?: Record<string, { frames: string[]; fps: number; loop?: boolean }> };
+    const file = json.get(key) as { pages?: Array<{ image: string }>; animations?: Record<string, { frames: string[]; fps: number; loop?: boolean }> };
+    // Atlas sur plusieurs pages (ex. vfx.png, vfx-02.png…) : chaque frame est cherchée dans la page qui la contient
+    const pages = [m[1], ...(file.pages ?? []).map((p) => p.image.replace(/\.png$/, ''))].filter((k, i, all) => all.indexOf(k) === i && scene.textures.exists(k));
+    const pageOf = (frame: string) => pages.find((k) => scene.textures.get(k).has(frame)) ?? m[1];
     for (const [name, a] of Object.entries(file.animations ?? {})) {
       const animKey = `${m[1]}:${name}`;
       if (scene.anims.exists(animKey)) continue;
       scene.anims.create({
         key: animKey,
-        frames: a.frames.map((frame) => ({ key: m[1], frame })),
+        frames: a.frames.map((frame) => ({ key: pageOf(frame), frame })),
         frameRate: a.fps,
         repeat: a.loop ? -1 : 0,
       });

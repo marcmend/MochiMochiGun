@@ -1,0 +1,56 @@
+{
+  "complet": {
+    "manifestSHA256": "2c2928207eb438f6eef46c6d191eeec8595fcdb39cdd3967badf50f6afa10141",
+    "parsers": [
+      {
+        "version": "3.90.0",
+        "parserSHA256": "c4ce9ce006d95f8481883092a22e64b343541dbeb7fc138e4c7b744c8971a902",
+        "frameSHA256": "9d957c7c8282c31a3c0cb8784e6006768cae2de23980121a2a540dda89d93403",
+        "vOrigin": "top",
+        "atlases": 128,
+        "frames": 4966,
+        "trimmed": 4611,
+        "pivots": 4480,
+        "geometrySHA256": "07754ac7bd3fc9ddb9e74efc7267cacd2440651fbff9d5d791eed7407f068412"
+      },
+      {
+        "version": "4.3.0",
+        "parserSHA256": "477cc36dfa2cd59ab573a014c353e4b9cc9a8fe5fd0b37edaf04bd7e8de0e550",
+        "frameSHA256": "fc6b4e0f2250e04d675925f6f9622d00cbe213e8fe45602d0472d29b7fa12fed",
+        "vOrigin": "bottom",
+        "atlases": 128,
+        "frames": 4966,
+        "trimmed": 4611,
+        "pivots": 4480,
+        "geometrySHA256": "07754ac7bd3fc9ddb9e74efc7267cacd2440651fbff9d5d791eed7407f068412"
+      }
+    ]
+  },
+  "prototype": {
+    "manifestSHA256": "04cc482d73a8baf0147bcdf9bbe933b57d152c80600983279a26da13abcb4a88",
+    "parsers": [
+      {
+        "version": "3.90.0",
+        "parserSHA256": "c4ce9ce006d95f8481883092a22e64b343541dbeb7fc138e4c7b744c8971a902",
+        "frameSHA256": "9d957c7c8282c31a3c0cb8784e6006768cae2de23980121a2a540dda89d93403",
+        "vOrigin": "top",
+        "atlases": 19,
+        "frames": 530,
+        "trimmed": 445,
+        "pivots": 320,
+        "geometrySHA256": "f3a3706fb0b3cfb1c8ff31a5065482239137560645c855e949941ff372fd7880"
+      },
+      {
+        "version": "4.3.0",
+        "parserSHA256": "477cc36dfa2cd59ab573a014c353e4b9cc9a8fe5fd0b37edaf04bd7e8de0e550",
+        "frameSHA256": "fc6b4e0f2250e04d675925f6f9622d00cbe213e8fe45602d0472d29b7fa12fed",
+        "vOrigin": "bottom",
+        "atlases": 19,
+        "frames": 530,
+        "trimmed": 445,
+        "pivots": 320,
+        "geometrySHA256": "f3a3706fb0b3cfb1c8ff31a5065482239137560645c855e949941ff372fd7880"
+      }
+    ]
+  }
+}
