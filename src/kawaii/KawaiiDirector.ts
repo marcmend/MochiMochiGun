@@ -8,7 +8,7 @@ import { KawaiiBubble, type BubbleKind, type SpriteFrame } from './KawaiiBubble'
 import type { PresetId } from './KawaiiFilter';
 import { loadKawaiiAssets, type KawaiiAssets } from './kawaiiAssets';
 import { askMediaPermission, hasMediaConsent } from './permission';
-import { cameraGranted, camPref, setCamPref } from './primeCamera';
+import { cameraGranted, camPref, micGranted, micPref, setCamPref, setMicPref } from './primeCamera';
 
 /**
  * Chef d'orchestre du chat vocal et de la Kawaii Cam.
@@ -75,6 +75,7 @@ export class KawaiiDirector {
   camOn = false;
   micOn = false;
   private micStream: MediaStream | null = null;
+  private micAutoTried = false;
   private assets: KawaiiAssets | null = null;
   readonly bubble = new KawaiiBubble(() => this.assets);
   private camBtn: HTMLButtonElement;
@@ -127,6 +128,9 @@ export class KawaiiDirector {
         }
       });
     }
+    // Voix : allumée d'office en ligne si le micro est déjà autorisé et que le joueur ne l'a pas coupé
+    // (sa voix part avec sa tête kawaii ; l'icône micro à côté de la caméra la coupe)
+    window.addEventListener('mmg-cam-primed', () => (this.micAutoTried = false));
     const loop = () => {
       try {
         this.update();
@@ -179,14 +183,21 @@ export class KawaiiDirector {
     this.refreshButtons();
   }
 
-  async toggleMic() {
+  /** auto : allumage d'office (silencieux en cas d'échec, ne touche pas au choix du joueur). */
+  async toggleMic(auto = false) {
     if (this.busy) return;
     if (this.micOn) {
       this.stopMic();
+      setMicPref('off');
       return;
     }
-    if (!(await this.ensureSecure())) return;
-    if (!(await askMediaPermission('mic'))) return;
+    if (!auto) setMicPref('on');
+    if (auto) {
+      if (!window.isSecureContext || typeof navigator.mediaDevices?.getUserMedia !== 'function') return;
+    } else {
+      if (!(await this.ensureSecure())) return;
+      if (!(await askMediaPermission('mic'))) return;
+    }
     this.busy = true;
     this.refreshButtons();
     try {
@@ -197,7 +208,7 @@ export class KawaiiDirector {
       this.micOn = true;
       this.mesh.setAudioTrack(this.micStream.getAudioTracks()[0] ?? null);
     } catch (e) {
-      this.toast('マイクが使えない', `Micro indisponible ou refusé (${(e as Error).name ?? 'erreur'}).`);
+      if (!auto) this.toast('マイクが使えない', `Micro indisponible ou refusé (${(e as Error).name ?? 'erreur'}).`);
     }
     this.busy = false;
     this.refreshButtons();
@@ -284,6 +295,12 @@ export class KawaiiDirector {
     }
     const preview = lobby && !!this.lobbyLayout?.preview;
     if (this.camOn && camIsTarget) this.liveUntil = now + SEND_TAIL_MS;
+    if (online && showControls && !this.micOn && !this.busy && !this.micAutoTried && hasMediaConsent() && micPref() !== 'off') {
+      this.micAutoTried = true;
+      void micGranted().then((g) => {
+        if (g && !this.micOn && micPref() !== 'off') void this.toggleMic(true);
+      });
+    }
     const live = this.camOn && online && !!battle && this.liveUntil > now;
     this.mesh.setVideoTrack(live ? this.cam.track : null);
 
@@ -490,7 +507,7 @@ export class KawaiiDirector {
     const W = this.game.scale.width;
     const lay: MediaLayout = this.lobbyLayout && this.game.scene.isActive('Lobby')
       ? this.lobbyLayout
-      : { cam: [W - 81, 140], mic: [W - 81, 222], size: 60 };
+      : { cam: [W - 81, 140], mic: [W - 153, 140], size: 60 };
     const put = (b: HTMLButtonElement, [x, y]: [number, number], visible: boolean) => {
       b.classList.toggle('kc-show', visible);
       if (!visible) return;
@@ -563,7 +580,7 @@ export class KawaiiDirector {
     el.className = 'kc-nudge';
     el.innerHTML = `
       <div class="kc-nudge-jp">📷 カメラON?</div>
-      <div class="kc-nudge-fr">Active ta caméra : ta tête kawaii apparaît à chaque fois que tu joues !</div>
+      <div class="kc-nudge-fr">Active ta caméra : ta tête kawaii en jeu !</div>
       <div class="kc-nudge-btns">
         <button type="button" class="kc-nudge-no">あとで</button>
         <button type="button" class="kc-nudge-yes">有効にする · Activer</button>

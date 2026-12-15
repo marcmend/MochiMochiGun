@@ -373,7 +373,7 @@ try {
   await A.wait(1200);
   await A.shot('result');
 } catch (e) {
-  check(false, 'exception', e.message.split('\n')[0]);
+  check(false, 'exception', e.message.split('\n')[0] + ' @ ' + [...(e.stack ?? '').matchAll(/net-smoke\.mjs:(\d+)/g)].map((m) => m[1]).join(','));
 }
 
 // =====================================================================================

@@ -59,3 +59,33 @@ export async function primeCamera(): Promise<boolean> {
   window.dispatchEvent(new CustomEvent('mmg-cam-primed'));
   return true;
 }
+
+const MIC_KEY = 'mmg-mic-pref';
+
+/** Choix du joueur pour la voix : 'off' s'il a coupé le micro (on ne le rallume plus d'office). */
+export function micPref(): 'on' | 'off' | null {
+  try {
+    const v = localStorage.getItem(MIC_KEY);
+    return v === 'on' || v === 'off' ? v : null;
+  } catch {
+    return null;
+  }
+}
+
+export function setMicPref(v: 'on' | 'off') {
+  try {
+    localStorage.setItem(MIC_KEY, v);
+  } catch {
+    /* stockage indisponible */
+  }
+}
+
+/** Micro déjà autorisé par le navigateur (null = inconnu). */
+export async function micGranted(): Promise<boolean | null> {
+  try {
+    const st = await navigator.permissions.query({ name: 'microphone' as PermissionName });
+    return st.state === 'granted';
+  } catch {
+    return null;
+  }
+}

@@ -125,7 +125,10 @@ try {
     ka = await A.k();
     check(ka.tracker === 'mediapipe' && ka.faceFound > 5, 'visage réel détecté par MediaPipe (détourage suivi image par image)', `${ka.faceFound} images avec visage`);
   }
-  await A.page.click('.kc-mic');
+  // Micro déjà autorisé et jamais coupé : la voix s'allume toute seule avec la caméra
+  const autoMic = await A.until(() => window.__mmgKawaii.debug().micOn, null, 4000).then(() => true).catch(() => false);
+  check(autoMic, 'A : micro allumé tout seul (autorisé, jamais coupé)');
+  if (!autoMic) await A.page.click('.kc-mic');
   await A.until(() => window.__mmgKawaii.debug().micOn);
   await A.until(() => window.__mmgNet.room.players[0].cam && window.__mmgNet.room.players[0].mic);
   check(true, 'A : caméra et micro annoncés au salon');
@@ -173,6 +176,13 @@ try {
   W = await A.width();
   await A.tap(...lobbyStart(W)); // 開始!
   await A.until(() => window.__mmg.scene.isActive('Intro'));
+  // A coupe son micro (icône à côté de la caméra) : plus aucun son ne part, même pendant son tour
+  await A.eval(() => window.__mmgKawaii.toggleMic());
+  await A.until(() => !window.__mmgKawaii.debug().micOn);
+  const q0 = (await B.eval(() => window.__mmgKawaii.mesh.inboundBytes())).audio;
+  await A.wait(2000);
+  const quiet = (await B.eval(() => window.__mmgKawaii.mesh.inboundBytes())).audio - q0;
+  check(quiet < 1000, 'micro coupé hors de son tour : rien ne part', `${quiet} o audio reçus par B en 2 s`);
   await B.until(() => window.__mmg.scene.isActive('Intro'));
   await A.wait(800);
   await A.tap(W / 2, 360);
@@ -183,6 +193,13 @@ try {
   const remote = await B.until(() => window.__mmgKawaii.debug().bubble === 'remote', null, 10000).then(() => true).catch(() => false);
   kb = await B.k();
   ka = await A.k();
+  {
+    const a0 = (await B.eval(() => window.__mmgKawaii.mesh.inboundBytes())).audio;
+    await A.wait(2500);
+    const a1 = (await B.eval(() => window.__mmgKawaii.mesh.inboundBytes())).audio;
+    const kaa = await A.k();
+    check(!kaa.micOn && a1 - a0 < 1000, 'micro coupé : rien ne part non plus pendant son tour', `${a1 - a0} o audio reçus par B en 2,5 s`);
+  }
   check(ka.bubble === 'local' && ka.sendingVideo, 'tour de A : sa bulle s\'affiche chez lui et son flux filtré part', `bulle ${ka.bubble}`);
   check(remote, 'tour de A : B affiche la bulle Kawaii Cam de A (vidéo WebRTC)', `vidéo reçue ${kb.peers[0]?.video || '—'}`);
   await B.wait(600);
