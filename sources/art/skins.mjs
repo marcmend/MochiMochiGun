@@ -1,6 +1,6 @@
 import { json, render, saveRaw, blank, get } from './core.mjs'
 import { cats, masks } from './design.mjs'
-import { sprite } from './actors.mjs'
+import { actorFrame } from './characters.mjs'
 import { pngRead } from './core.mjs'
 const ink = (data, i) => data[i] === 1 && data[i + 2] === 3
 const atlasName = (t) => (t === 'uni' ? 'fur' : 'fur_' + t)
@@ -29,7 +29,7 @@ export async function makeSkin(d) {
       let [anim, frame] = name.split('_'),
         i = Number(frame) - 1
       let { x, y, w, h } = f.spriteSourceSize
-      const buf = (await render(256, 256, sprite(d, anim, i, pattern).art, { crisp: true })).data
+      const buf = (await render(256, 256, actorFrame(d, anim, i, pattern).art, { crisp: true })).data
       for (let j = 0; j < h; j++) {
         let src = (x + (y + j) * 256) * 4,
           dst = (f.frame.x + (f.frame.y + j) * raw.w) * 4

@@ -4,6 +4,8 @@
  * Sur Android, on verrouille aussi en paysage. iPhone : l'API n'existe pas pour une page,
  * il faut « Partager → Sur l'écran d'accueil ».
  */
+import { cameraGranted, camPref, mediaSupported, primeCamera } from '../kawaii/primeCamera';
+
 type FsDoc = Document & { webkitFullscreenElement?: Element | null; webkitExitFullscreen?: () => void };
 type FsEl = HTMLElement & { webkitRequestFullscreen?: () => void };
 
@@ -52,7 +54,48 @@ export function setupRotateOverlay(ios: boolean) {
     tip.hidden = !(ios && !standalone);
   };
   btn.addEventListener('click', () => void enterFullscreen().then(refresh));
+  setupCameraPrompt(btn, refresh);
   document.addEventListener('fullscreenchange', refresh);
   document.addEventListener('webkitfullscreenchange', refresh);
   refresh();
+}
+
+/**
+ * Bouton « Active ta caméra » sur l'écran portrait : on demande caméra + micro AVANT le plein
+ * écran (la fenêtre d'autorisation fait sortir du plein écran). Si le tap est encore « frais »
+ * après l'autorisation, on enchaîne directement sur le plein écran, sinon le bouton plein écran
+ * clignote pour le tap suivant.
+ */
+function setupCameraPrompt(fsBtn: HTMLButtonElement, refresh: () => void) {
+  const cam = document.getElementById('rotate-cam') as HTMLButtonElement | null;
+  const note = document.getElementById('rotate-cam-note');
+  if (!cam || !note || !mediaSupported()) return;
+  const say = (txt: string) => {
+    note.textContent = txt;
+    note.hidden = false;
+  };
+  void cameraGranted().then((granted) => {
+    // Déjà autorisée et pas coupée volontairement : rien à demander
+    if (granted && camPref() !== 'off') return;
+    cam.hidden = false;
+  });
+  cam.addEventListener('click', async () => {
+    cam.disabled = true;
+    const ok = await primeCamera();
+    cam.hidden = true;
+    if (!ok) {
+      say('Caméra non autorisée : ton chat réagira à ta place (tu pourras l\'activer en jeu).');
+      return;
+    }
+    say('✓ カメラOK ! Caméra prête.');
+    const ua = (navigator as Navigator & { userActivation?: { isActive: boolean } }).userActivation;
+    if (canFullscreen() && !isFullscreen() && ua?.isActive) {
+      if (await enterFullscreen()) return refresh();
+    }
+    if (canFullscreen() && !isFullscreen()) {
+      fsBtn.classList.add('fs-next');
+      say('✓ カメラOK ! Maintenant : plein écran, puis tourne ton téléphone.');
+    }
+    refresh();
+  });
 }

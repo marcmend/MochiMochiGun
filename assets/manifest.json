@@ -2676,22 +2676,22 @@
       "path": "cats/bengal/bengal.animations.json",
       "type": "json",
       "phase": 1,
-      "bytes": 4832,
-      "sha256": "74294f84f819624f3e0ed97a90f4603756ae7b3827870c73c79f390b37d36478"
+      "bytes": 5157,
+      "sha256": "a9497a7526ef65e83f0eeb7bbcb7fe1762018bea54c44336f5af99cf25152524"
     },
     {
       "path": "cats/bengal/bengal.json",
       "type": "json",
       "phase": 1,
-      "bytes": 32544,
-      "sha256": "389dca43e37632dcdaba75dfcf87ab2597289fd78e092c9044a4a4719b35cf36"
+      "bytes": 34964,
+      "sha256": "6f1d1ee963c592fa6057680052c09584d657f80e4e63ca538a532dd0e395a22d"
     },
     {
       "path": "cats/bengal/bengal.meta.json",
       "type": "json",
       "phase": 1,
-      "bytes": 14823,
-      "sha256": "df4432a20cfe4e85f24680563082a0e1ebccb37c3db9b42936c9a352faba60bc"
+      "bytes": 17099,
+      "sha256": "13e0ce01c050ea5885947c7c7a849ceab9bf98fc04255e01b42bf4975a27d08c"
     },
     {
       "path": "cats/bengal/bengal.png",
@@ -2702,8 +2702,8 @@
       "json": "cats/bengal/bengal.json",
       "meta": "cats/bengal/bengal.meta.json",
       "animations": "cats/bengal/bengal.animations.json",
-      "bytes": 255082,
-      "sha256": "9840545bfd2e03d8870b28f6e323f210d0f95f2d90e416f03ecab670d8a1ab47"
+      "bytes": 272609,
+      "sha256": "97bc8fabc607204d0f3c74352fe286e0ecc1f04f4d207b69a8d24da02a3b3b0e"
     },
     {
       "path": "cats/bengal/customization.json",
@@ -2716,8 +2716,8 @@
       "path": "cats/bengal/details.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32545,
-      "sha256": "19a69205a3e2890004dd51aee59d00028b5f19ad5814b1a7669e2f1fe13a7798"
+      "bytes": 34965,
+      "sha256": "6b537d43372742f78effc29389e8ac32275b4a808316ae172228560a88743885"
     },
     {
       "path": "cats/bengal/details.png",
@@ -2726,15 +2726,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/bengal/details.json",
-      "bytes": 201695,
-      "sha256": "2461f0fe1768de953e78fe28070aa6b04b7b9715bc87213d3ef576753cbf8653"
+      "bytes": 216371,
+      "sha256": "59114955c2fd350f746f622b1936749301db731a2198b9159235701719c75cbd"
     },
     {
       "path": "cats/bengal/fur.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32541,
-      "sha256": "4268776e24dec8ee97b9387050945bbef1673157b2e485347a498db2113d9415"
+      "bytes": 34961,
+      "sha256": "fb11b7be24bab695ed4b6bc66471c68dd66a1b14d69fa155d2d8862137a1d51d"
     },
     {
       "path": "cats/bengal/fur.png",
@@ -2743,15 +2743,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/bengal/fur.json",
-      "bytes": 124476,
-      "sha256": "a8024781d7f3701d65ee2055ff819110c9fcb3ecb97d5960d8bb78e6784bda1c"
+      "bytes": 131651,
+      "sha256": "2942aafa1cf5ac2364badc0ca987fc8b3edd4af5ea422f03cd9d809ca0f4b2bf"
     },
     {
       "path": "cats/bengal/fur_calico.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32548,
-      "sha256": "3999d028f47f01cbee7996a2701468b3dc19305483d6c20d6d3e762fdfba88a1"
+      "bytes": 34968,
+      "sha256": "49232bf52316cccd7f1f31bac6a54de661ea16c3a515045694dcf18635cd5c81"
     },
     {
       "path": "cats/bengal/fur_calico.png",
@@ -2760,15 +2760,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/bengal/fur_calico.json",
-      "bytes": 146124,
-      "sha256": "e03e4218b4d2f6ba8810047ddca34b9d7e50e38ea08412d4f0719f223a7ae162"
+      "bytes": 154451,
+      "sha256": "58183a4b6fb790bd416ba1add98a4e3d48c22ff8d249a02792d8947938c6d628"
     },
     {
       "path": "cats/bengal/fur_colorpoint.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32552,
-      "sha256": "26c1afe435ecc41d2e56edcd9e5e24698dfeb1feae7a2f1633a6fa474f4f44d0"
+      "bytes": 34972,
+      "sha256": "3dd21f19189dd770b89482622e4686ed9f38ac6fdcd54cbbf66adf198428ece4"
     },
     {
       "path": "cats/bengal/fur_colorpoint.png",
@@ -2777,15 +2777,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/bengal/fur_colorpoint.json",
-      "bytes": 131115,
-      "sha256": "b27cd54c6fd0c620135b65519c29c999ee6ad7d1dfad5731c53d0b66fb965292"
+      "bytes": 138750,
+      "sha256": "405cc444f458223c2e3a2a1b916aa725a38c7555ad42ea96276124db27756071"
     },
     {
       "path": "cats/bengal/fur_tigre.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32547,
-      "sha256": "2bca17942e89675a6598319d43ec7c245ecaadcd0bc44f151d4adc0cfc80c35c"
+      "bytes": 34967,
+      "sha256": "27352d8f8289250b53554b88ed7b796668c2e88d67bf73e669963ded1f445ee3"
     },
     {
       "path": "cats/bengal/fur_tigre.png",
@@ -2794,15 +2794,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/bengal/fur_tigre.json",
-      "bytes": 140110,
-      "sha256": "5df076a73c3e765a6311a2f83c386c824c748e1b272b414eeb080500b498e520"
+      "bytes": 148214,
+      "sha256": "130dbccad1da6dd26725207d18f2bb37a3766f69a975646b66ffafba004c0f56"
     },
     {
       "path": "cats/bengal/fur_tuxedo.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32548,
-      "sha256": "e5881031bf92e5ddd4a9e5c56ab5f978d08cf337b10a1a9612959c3ca1b1a78b"
+      "bytes": 34968,
+      "sha256": "418dd3aa0ec7d24befaba3e53441177e19841c1e649d10b041ca49cfb7324f5a"
     },
     {
       "path": "cats/bengal/fur_tuxedo.png",
@@ -2811,8 +2811,8 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/bengal/fur_tuxedo.json",
-      "bytes": 130362,
-      "sha256": "2830eaccf16804e0c1445b1e3eb96de2764358add869858ccd536bbd6bc7c8fe"
+      "bytes": 138029,
+      "sha256": "58949ff69d1ada6fe8a7796442c185591a5c7098f71751bac74c51d5a3fded77"
     },
     {
       "path": "cats/bengal/icon.png",
@@ -3008,22 +3008,22 @@
       "path": "cats/british-shorthair/british-shorthair.animations.json",
       "type": "json",
       "phase": 4,
-      "bytes": 4854,
-      "sha256": "ec384a03fb22e4ad76c59b5b45b904da33d68644268d0c892bcc864aa80f4906"
+      "bytes": 5179,
+      "sha256": "30a22d1badf1956597563af1d518a6cd7fcf59ee6a68b9eab9ddac2380c6b9db"
     },
     {
       "path": "cats/british-shorthair/british-shorthair.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32541,
-      "sha256": "26310e74aa400348c7dc62f8938ff8dc8bfb7308a3590d421ba5f0f7eda2f86c"
+      "bytes": 34971,
+      "sha256": "a54656e36c56b8c230a88d4782e83985eb2c698d665d2490b6c41417c688ae1a"
     },
     {
       "path": "cats/british-shorthair/british-shorthair.meta.json",
       "type": "json",
       "phase": 4,
-      "bytes": 14767,
-      "sha256": "d908e160aabdcc2a7329a619baffe115fd63d29f7cd7723d3bebb003c66cd3b9"
+      "bytes": 17120,
+      "sha256": "b23f1820a91e50b0427fd8d62e84afbc92575a7323ad17fb052f060753488f7a"
     },
     {
       "path": "cats/british-shorthair/british-shorthair.png",
@@ -3034,8 +3034,8 @@
       "json": "cats/british-shorthair/british-shorthair.json",
       "meta": "cats/british-shorthair/british-shorthair.meta.json",
       "animations": "cats/british-shorthair/british-shorthair.animations.json",
-      "bytes": 230611,
-      "sha256": "d1d7e2fb59546464c986f6b61f553a2092f0028795f19aaaac0cac2d98297d79"
+      "bytes": 251224,
+      "sha256": "d4221a7b5bce0b482d7d8c8b24474cbf852395c36010d16f552db8641199bece"
     },
     {
       "path": "cats/british-shorthair/customization.json",
@@ -3048,8 +3048,8 @@
       "path": "cats/british-shorthair/details.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32531,
-      "sha256": "914c439f2063ecc364db571d17fbc85471fc560b9bc2cf008eed877a6c21ff81"
+      "bytes": 34961,
+      "sha256": "ae8dde2e4c204b1bf31e339c0dccca7ceef742d676c52fcb5fd5101f5e90bc08"
     },
     {
       "path": "cats/british-shorthair/details.png",
@@ -3058,15 +3058,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/british-shorthair/details.json",
-      "bytes": 196500,
-      "sha256": "d56558cac0eaa9b3da5faf6e26b20fd8b7b348b0d04d77003491a3af0915a02d"
+      "bytes": 214820,
+      "sha256": "f0684c74dcd2bddd67cffd79366b17268f73bf263f3d577d03714d11ff4874a9"
     },
     {
       "path": "cats/british-shorthair/fur.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32527,
-      "sha256": "42597fc0b5cc954d78e5166b4ed07267a554fad3885cd9a67c8d4613bcf18df5"
+      "bytes": 34957,
+      "sha256": "82b450417120f7e8468771532d31c462c605065eae90e80e2c0050d109c76514"
     },
     {
       "path": "cats/british-shorthair/fur.png",
@@ -3075,15 +3075,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/british-shorthair/fur.json",
-      "bytes": 131276,
-      "sha256": "36b3453370044d116cf88c750f5899c667d793bf08a28f2be3dfff22e27f3676"
+      "bytes": 140772,
+      "sha256": "e344f2cc35c1bfab07ed1c4d789266e1a8838cb0b8bd241f09a85dab8f8e108f"
     },
     {
       "path": "cats/british-shorthair/fur_calico.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32534,
-      "sha256": "6bbb1feaaa144a1c0f8e90db6aaffa48d32bf44a2e34f141bb269c1253043629"
+      "bytes": 34964,
+      "sha256": "c4edc9587e0099e70493bc8c63cb7879c8b4c03e9097143ee5e962b261593da3"
     },
     {
       "path": "cats/british-shorthair/fur_calico.png",
@@ -3092,15 +3092,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/british-shorthair/fur_calico.json",
-      "bytes": 152217,
-      "sha256": "6563719723957627020f89bf2ed091758419f5feeb05ca7a5c0a423c68821acf"
+      "bytes": 163067,
+      "sha256": "5cfe400d0e338136239f1d59e82dfe6ce66f8b62c8251ccaf07c3fe8bb71bdf9"
     },
     {
       "path": "cats/british-shorthair/fur_colorpoint.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32538,
-      "sha256": "9fdafbeca796a1eaa51b6ba12c90417e8f6e2797734d0d243233b75a347cf86f"
+      "bytes": 34968,
+      "sha256": "ee2f1ab2ec9919857d1cd6e3b3517c99bb2c2f0fe4445a63891539f840c1492c"
     },
     {
       "path": "cats/british-shorthair/fur_colorpoint.png",
@@ -3109,15 +3109,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/british-shorthair/fur_colorpoint.json",
-      "bytes": 147828,
-      "sha256": "9cf247b4a979f89ac4027ad3e07439700beb8770095c031a2036d873419b2c28"
+      "bytes": 158307,
+      "sha256": "74cdce5a57234eff95cb89959cc9ca80f33d8f90bc0e9b252f7e159bd208c0b0"
     },
     {
       "path": "cats/british-shorthair/fur_tigre.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32533,
-      "sha256": "fba6a3e534094ee4897726b64c6c0e80ea3d6336893a5b9e332bcd64381a8a4d"
+      "bytes": 34963,
+      "sha256": "df8a42cda952f669ec9822e0c95a3ada31c7c795778340393cd7d45c4971fae1"
     },
     {
       "path": "cats/british-shorthair/fur_tigre.png",
@@ -3126,15 +3126,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/british-shorthair/fur_tigre.json",
-      "bytes": 153678,
-      "sha256": "6be418efe143878bdcf80ce453cfb438d7da80d4609810badefc30e857bbe105"
+      "bytes": 164536,
+      "sha256": "064a3b4f7b782119ee4e10bf309712660b7c6ad2fd42690c57eb0841855d64aa"
     },
     {
       "path": "cats/british-shorthair/fur_tuxedo.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32534,
-      "sha256": "3ffbf0f8cef43dfd0ec0bac4e2b33b64f0631d5ed06f24eea5d421335cbf8757"
+      "bytes": 34964,
+      "sha256": "bdbf766f1217a43100e7688202ee67bdae37d2225362f63ccc08012b8a3d9047"
     },
     {
       "path": "cats/british-shorthair/fur_tuxedo.png",
@@ -3143,8 +3143,8 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/british-shorthair/fur_tuxedo.json",
-      "bytes": 134894,
-      "sha256": "8dde6daf294929888a67f0c472f2f4da5ad2e9e4bb103ec665d158166341af2a"
+      "bytes": 144810,
+      "sha256": "73bc0f7edf01421888e2b8d3aba72da5d1b42a0fccb3d82d92bd86a3a9784b66"
     },
     {
       "path": "cats/british-shorthair/icon.png",
@@ -3347,8 +3347,8 @@
       "path": "cats/maine-coon/details.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32533,
-      "sha256": "bebed047b7982140286c8405a8c1c1c178a2564921b31965369dd8546de4bbcc"
+      "bytes": 34961,
+      "sha256": "dd16e245abba79a0454b2f04a9716e9063d8413d9db6cf5cfd9f43f514eb0d2d"
     },
     {
       "path": "cats/maine-coon/details.png",
@@ -3357,15 +3357,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/maine-coon/details.json",
-      "bytes": 221709,
-      "sha256": "650b0aef1488439afe5bf81ef5142c7de261c4ef6ac33c64e971b339bf6c1991"
+      "bytes": 240643,
+      "sha256": "efd3ed4dc80ee5ca9bb86e2531649d2a01774179f291a8701b3e9e40a7ab17e6"
     },
     {
       "path": "cats/maine-coon/fur.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32529,
-      "sha256": "4f346612972a8c8be9cae928562dc86e63d1afe28c36fe1814f6f3d59e618a5a"
+      "bytes": 34957,
+      "sha256": "2f9677d5fdae7998342df7d4a3e7937c96d4df274fee6b02352fa59745a13b24"
     },
     {
       "path": "cats/maine-coon/fur.png",
@@ -3374,15 +3374,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/maine-coon/fur.json",
-      "bytes": 156271,
-      "sha256": "c5f7fdb135128ea7c9fe5f533d041739baabcf876bf2d3235c05baa9d8d21617"
+      "bytes": 167125,
+      "sha256": "052c0ba359ed7529292e59746c7ae99be529168d22bc6f2335cd9955b4c0875f"
     },
     {
       "path": "cats/maine-coon/fur_calico.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32536,
-      "sha256": "53a41c3612eae8f398abcc5a61b27dbff5d0b39a469aa459ddb041e016491ca5"
+      "bytes": 34964,
+      "sha256": "21a311384021b183ecbd4e6828dc1ba4bd808e66effd8554b2a0ce529ef3556c"
     },
     {
       "path": "cats/maine-coon/fur_calico.png",
@@ -3391,15 +3391,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/maine-coon/fur_calico.json",
-      "bytes": 174525,
-      "sha256": "a3aa6acebc18fe8948fcec4151346c40022ecd67d37226e2846086f45e639099"
+      "bytes": 186588,
+      "sha256": "17599b560596d0ada6a8059ea78efe5f08e60d0e9151d33d8e1ab6f04c221080"
     },
     {
       "path": "cats/maine-coon/fur_colorpoint.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32540,
-      "sha256": "bef886c61aaca51f5a72264c260235f9f1f6a2b874a27644f09ac09a05dc15d1"
+      "bytes": 34968,
+      "sha256": "ae06056cfaedd570e7dea03799b7078688be5da59fd7e2fc7ac1cf44491f7c7b"
     },
     {
       "path": "cats/maine-coon/fur_colorpoint.png",
@@ -3408,15 +3408,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/maine-coon/fur_colorpoint.json",
-      "bytes": 166247,
-      "sha256": "8857e654af1ec2dcee449365d7cf72856ee0ab6b2b9ddeb14ca5641be9a15adb"
+      "bytes": 177577,
+      "sha256": "3492ee6c280477263f98f5f1078f1e5a202d90487053126f96d25526ae570627"
     },
     {
       "path": "cats/maine-coon/fur_tigre.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32535,
-      "sha256": "5cea03186db25cdba58ddf233dbc95a95264b93f159bac26909cd2a0724b7276"
+      "bytes": 34963,
+      "sha256": "083516e8617ad5e29b396bd1cdc681af309b4c8cfbe075c76118fb04ed51344e"
     },
     {
       "path": "cats/maine-coon/fur_tigre.png",
@@ -3425,15 +3425,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/maine-coon/fur_tigre.json",
-      "bytes": 165400,
-      "sha256": "2daeebe23871694dc685a5df232a8c522c54b497432b94af8187149eecfb1854"
+      "bytes": 176672,
+      "sha256": "1547fb490c1fa1b33ecf1d688a185028ef8901f62316227d3693786b8252237b"
     },
     {
       "path": "cats/maine-coon/fur_tuxedo.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32536,
-      "sha256": "43728942505fb05dd4a1ddae0e122113064d0e71b3f541e9ed1dc260d63ed07e"
+      "bytes": 34964,
+      "sha256": "3737a50506eaca8b482a36fbdba55aacc138d9a532437bc0a1df082184cf00fe"
     },
     {
       "path": "cats/maine-coon/fur_tuxedo.png",
@@ -3442,8 +3442,8 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/maine-coon/fur_tuxedo.json",
-      "bytes": 158387,
-      "sha256": "31fc81b205c07238b1472911cfc0507a061b62d7d804d7fffcae858a2c52d2ce"
+      "bytes": 169310,
+      "sha256": "fa8d61957b60bcc240d2f6e72e2d671c607f2d9c18412a71a049af3edb435ad8"
     },
     {
       "path": "cats/maine-coon/icon.png",
@@ -3458,22 +3458,22 @@
       "path": "cats/maine-coon/maine-coon.animations.json",
       "type": "json",
       "phase": 1,
-      "bytes": 4840,
-      "sha256": "ebf08bf754c3440b6d582d13c8919e8c913e0b016d763dff97dcb839401e2341"
+      "bytes": 5165,
+      "sha256": "2b015cabaa92551617118f914e3b04afc831908458fc61d3538ebbb01e09d340"
     },
     {
       "path": "cats/maine-coon/maine-coon.json",
       "type": "json",
       "phase": 1,
-      "bytes": 32536,
-      "sha256": "4a1028819fbd584ad47a4ef9aa88986d7ccb1354b136fc457e0b050a5b93679a"
+      "bytes": 34964,
+      "sha256": "7718c6d2d3aa1291bdf164cd75acaed6dcb98df41b37b63c9d83798e758c921f"
     },
     {
       "path": "cats/maine-coon/maine-coon.meta.json",
       "type": "json",
       "phase": 1,
-      "bytes": 14829,
-      "sha256": "67cc9ddb02b40d184a33de1c4597732a8e1f6846c5961e00c8dcf5d520326206"
+      "bytes": 17124,
+      "sha256": "802bab3687cf6c83e8086d95d5c7e25893e309cc8ee2acb2abd1435da175f683"
     },
     {
       "path": "cats/maine-coon/maine-coon.png",
@@ -3484,8 +3484,8 @@
       "json": "cats/maine-coon/maine-coon.json",
       "meta": "cats/maine-coon/maine-coon.meta.json",
       "animations": "cats/maine-coon/maine-coon.animations.json",
-      "bytes": 266616,
-      "sha256": "866e35bc4156d19d1d124b55af889a8460a8192d831b842b5778fa9ad566693c"
+      "bytes": 288996,
+      "sha256": "b81e1005234a45d7623ff94366f2512713e38fb5c77e471e654bd789e2094bc1"
     },
     {
       "path": "cats/maine-coon/name_jp.png",
@@ -3679,8 +3679,8 @@
       "path": "cats/oriental/details.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32537,
-      "sha256": "fb1ffa3887a016ad25b8d390c0b80b874a650e637ff12588febb21fc0744ad08"
+      "bytes": 34961,
+      "sha256": "5702f43466b2640101f7005bc7ba3475f2be47cc42c2b11faf9b436da208d05b"
     },
     {
       "path": "cats/oriental/details.png",
@@ -3689,15 +3689,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/oriental/details.json",
-      "bytes": 253882,
-      "sha256": "62d2ccc3ad114349d614a7ed44ad6d9d0509c7163e40e985acf3bd3620da65ea"
+      "bytes": 275420,
+      "sha256": "35b66df56268a715820d2f3bf1caaf991fc8d7390971cdb0c1373c155f0b8fba"
     },
     {
       "path": "cats/oriental/fur.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32533,
-      "sha256": "212c47ee6adf6b782863c4b020400c9aca0d3ddc145c51cb0a2383de61e88939"
+      "bytes": 34957,
+      "sha256": "6de82a7595c035618e7e41a4baec885589e388ee7301eb7da137257bc9982ed2"
     },
     {
       "path": "cats/oriental/fur.png",
@@ -3706,15 +3706,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/oriental/fur.json",
-      "bytes": 149263,
-      "sha256": "dc30e0eb978a24cc4a98a7aad46bb6f1542221077cd6de34a3d98eace9628016"
+      "bytes": 160066,
+      "sha256": "db0d73ee8ba231018fe3505d3f3d13df2f16a69fca745dda0512bdc2b8d569c0"
     },
     {
       "path": "cats/oriental/fur_calico.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32540,
-      "sha256": "cf74063e67399fab56f270c53d7f69285a655511fab8ba4f97e0625dce49ec48"
+      "bytes": 34964,
+      "sha256": "d0ca99e3206458ca2bcf4de9eefd184e172d8e7d26cb74f0f56d02b6a8ec784e"
     },
     {
       "path": "cats/oriental/fur_calico.png",
@@ -3723,15 +3723,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/oriental/fur_calico.json",
-      "bytes": 166990,
-      "sha256": "8bc07b0fa7b500527019156c1c061bcba6458f0460b22a63ac3df29cda8a3580"
+      "bytes": 179559,
+      "sha256": "91b78e136d77a1c5deb08f001d23f2bde73f0f7e73203787b48afd79faa4e052"
     },
     {
       "path": "cats/oriental/fur_colorpoint.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32544,
-      "sha256": "faf32c0ed4b53d1ef4803e24a01bc754cf64e9d17edc7e05caf0ca48d35874f8"
+      "bytes": 34968,
+      "sha256": "8f58d56a9993dbd8d81f63116d1dfff7801c026596e6e92439fd5d45f7811167"
     },
     {
       "path": "cats/oriental/fur_colorpoint.png",
@@ -3740,15 +3740,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/oriental/fur_colorpoint.json",
-      "bytes": 156873,
-      "sha256": "25c45eed8d6234b93d21504b0bc64c9cf708858384b2bacaffa5e263ab51bff1"
+      "bytes": 168308,
+      "sha256": "765a199777cc60cb05ec46dbb8664f9c6f3459dffc8f2900671a09d056f26de8"
     },
     {
       "path": "cats/oriental/fur_tigre.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32539,
-      "sha256": "674482800a1b699a4cd0b9405d6b8fa80f7464a77b069b332a7bd96f4733dbdf"
+      "bytes": 34963,
+      "sha256": "cd2245194d1ca6222670a3f04d2063665607789ec07efdff58c4dc397cc913fd"
     },
     {
       "path": "cats/oriental/fur_tigre.png",
@@ -3757,15 +3757,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/oriental/fur_tigre.json",
-      "bytes": 166631,
-      "sha256": "d38970ac3ce5d287c07a2bcf2968499b63f17ab2e6ccaac08bb962fdf16a0530"
+      "bytes": 178955,
+      "sha256": "dd867e8559b92f0969f393eb9990310b55c21e80c0b70109f7da6bdbce2e806a"
     },
     {
       "path": "cats/oriental/fur_tuxedo.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32540,
-      "sha256": "ba459f4ba401fd07491ca4db9d0fa38256c5191963cf600af5c680ee3a4ab964"
+      "bytes": 34964,
+      "sha256": "ab194b825da56572baa53ebe5ceee37360672db0e364aee8e5c07e63effd09cc"
     },
     {
       "path": "cats/oriental/fur_tuxedo.png",
@@ -3774,8 +3774,8 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/oriental/fur_tuxedo.json",
-      "bytes": 156728,
-      "sha256": "40498cda10087715ddebfa466d64c6a6030ba69a812be14e14365ca0c345aaec"
+      "bytes": 168141,
+      "sha256": "074b5a979eeab3dbc24574ff576205a7373dc0e2a892b878c03bab564dd8a196"
     },
     {
       "path": "cats/oriental/icon.png",
@@ -3799,22 +3799,22 @@
       "path": "cats/oriental/oriental.animations.json",
       "type": "json",
       "phase": 1,
-      "bytes": 4836,
-      "sha256": "cb08fd2eab21d60ed7df982b4cf6cbb21aea44ad6b12b9a4641fd637ed026205"
+      "bytes": 5161,
+      "sha256": "e0130760ef90f7ea5e97712c2712a83a1c4765d1b2e42c30ce913f01eb01a0d1"
     },
     {
       "path": "cats/oriental/oriental.json",
       "type": "json",
       "phase": 1,
-      "bytes": 32538,
-      "sha256": "4fb11f2b8af0a6d23fc262ccd52b1bff3f9bc883f701d1b0238283ce603e18b4"
+      "bytes": 34962,
+      "sha256": "d8b1cfe2a359d333c332a9f82a427c6d7b2ac13ecb017615b292293787c9a093"
     },
     {
       "path": "cats/oriental/oriental.meta.json",
       "type": "json",
       "phase": 1,
-      "bytes": 14868,
-      "sha256": "5dee05bdafd3a4581da364bf755aeb6c2f0d1d2cfe52c5f0a0fe196ec3f8f83a"
+      "bytes": 17176,
+      "sha256": "e96258258ec249389f8e75d1ed351fb404982fbf6ac9e3683d7f6065f14127bf"
     },
     {
       "path": "cats/oriental/oriental.png",
@@ -3825,8 +3825,8 @@
       "json": "cats/oriental/oriental.json",
       "meta": "cats/oriental/oriental.meta.json",
       "animations": "cats/oriental/oriental.animations.json",
-      "bytes": 279975,
-      "sha256": "6f4da64376f1af04fb868239db58e3df79c8a65c945ee10455ea24681bd6258d"
+      "bytes": 304146,
+      "sha256": "65636ba246e4f42256ebd3084387b6b64ecada4219fd56c9196ac549260b3b3e"
     },
     {
       "path": "cats/oriental/portrait_angry.png",
@@ -4011,8 +4011,8 @@
       "path": "cats/persian/details.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32537,
-      "sha256": "9c7a749cb236e38cda1c72cb3d77652f815c7d0e75642884400c199ad705953a"
+      "bytes": 34961,
+      "sha256": "b573cb9b8eb99cebebdaa783a0ab864517692f7ba9091a888b40ff4cc4500ffd"
     },
     {
       "path": "cats/persian/details.png",
@@ -4021,15 +4021,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/persian/details.json",
-      "bytes": 210868,
-      "sha256": "912776fffbffb323deceeea8487b83bb2b3baaaaecfdfb842e5fcb14438ca47b"
+      "bytes": 233115,
+      "sha256": "2f7e8463154bad8a2d703bc6b832d42ff5c5d8ee71f9b835d9b998d7a63a954a"
     },
     {
       "path": "cats/persian/fur.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32533,
-      "sha256": "6056c4582b213e123735952561e0195aca8efb1db5db0b7adf5f2549b60a106b"
+      "bytes": 34957,
+      "sha256": "d570f7a5e8a876accd9732b0ab054f4f43439d864d1c7ad9a83fbcb3c15354f7"
     },
     {
       "path": "cats/persian/fur.png",
@@ -4038,15 +4038,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/persian/fur.json",
-      "bytes": 120965,
-      "sha256": "464230a3cebffc48854730a57b8f50eb27dae96822303f4da8dbb20df53714c2"
+      "bytes": 129966,
+      "sha256": "7cf62c188b9f925ec5bef450511179882f9d6a39df968822f80be92ee0008c2b"
     },
     {
       "path": "cats/persian/fur_calico.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32540,
-      "sha256": "50179f44f3be13500017159af8929b3114d8b33a7613d1df136178e143444a84"
+      "bytes": 34964,
+      "sha256": "6d90f4cc810abc75f2abc8c7ab2b60d93ef8adfac72c2b2adb5b509e79d318de"
     },
     {
       "path": "cats/persian/fur_calico.png",
@@ -4055,15 +4055,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/persian/fur_calico.json",
-      "bytes": 137829,
-      "sha256": "930d0d394969845d6cb2778817052040e57c28f97fc80d6536a4a5068cba39d8"
+      "bytes": 148323,
+      "sha256": "ce0c1403ac68cfa394b3065307a824c240f79e139884dff7d0eadabff2318b63"
     },
     {
       "path": "cats/persian/fur_colorpoint.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32544,
-      "sha256": "065951afd740d9740f4127a6dbb44eac0d07ca892b9da95a9087defe700221a4"
+      "bytes": 34968,
+      "sha256": "9472d52034be6267f79998872c79aa47b636be51628aeaaa000a9129cb6b1c4d"
     },
     {
       "path": "cats/persian/fur_colorpoint.png",
@@ -4072,15 +4072,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/persian/fur_colorpoint.json",
-      "bytes": 132930,
-      "sha256": "9fe15848e55b979c8ba9a308faf65e5633ca0d4a605e6627189a7fd7475e281d"
+      "bytes": 142859,
+      "sha256": "ff8f959db8f7553c13908bbcb6a630e610a6f67796155f884a28efe8281048ca"
     },
     {
       "path": "cats/persian/fur_tigre.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32539,
-      "sha256": "d36b514106ec7a165767388443136352e7bb6065aa2cf34094135a8dcc4b55bd"
+      "bytes": 34963,
+      "sha256": "44b948700ea3fece0327d6b8d521cc289635695488b88ff82a4ecb90fc759ee3"
     },
     {
       "path": "cats/persian/fur_tigre.png",
@@ -4089,15 +4089,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/persian/fur_tigre.json",
-      "bytes": 134609,
-      "sha256": "c31db6118219f82050465c8a4c1c7b30379372a21f9e2674e5d03f72f3483389"
+      "bytes": 144805,
+      "sha256": "d1d242f9a445e56b262a6dcf283fc6766b52b0075091853f4624659c9a5f4afb"
     },
     {
       "path": "cats/persian/fur_tuxedo.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32540,
-      "sha256": "03fc75f86cf4770f33e66b0fda6bc5291d30d744e7e00678eb47a08012f404af"
+      "bytes": 34964,
+      "sha256": "25acf0d28271a9e6edbbfc10c15b6a464d3571e0def4956f5ee6beb87f389d4f"
     },
     {
       "path": "cats/persian/fur_tuxedo.png",
@@ -4106,8 +4106,8 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/persian/fur_tuxedo.json",
-      "bytes": 121216,
-      "sha256": "7c8d3a679190271ddec8816a3a78599274e1c729739f42c370db132d73fa6831"
+      "bytes": 130193,
+      "sha256": "31d2d921c4cc3072b3d9edd95e6bb10feaa5f013724c65c61aa20cff5e53129f"
     },
     {
       "path": "cats/persian/icon.png",
@@ -4131,22 +4131,22 @@
       "path": "cats/persian/persian.animations.json",
       "type": "json",
       "phase": 4,
-      "bytes": 4834,
-      "sha256": "121fa72a5c465a110d4486f143fce43561638fe14b2f9e69ee307601feabbf6c"
+      "bytes": 5159,
+      "sha256": "a011d3d8f96bd38b57aa8a4556393c8eec8535b5d7d6a74ec3b8f06b5c3465e7"
     },
     {
       "path": "cats/persian/persian.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32537,
-      "sha256": "1e05ab555e78a26e77ac658e377527901112aae2b6dbeef013334ca81288818f"
+      "bytes": 34961,
+      "sha256": "511737d47aca77f15c5d10ade17ad984fbd59e29a9b6f9399d86ba6ea5dc313a"
     },
     {
       "path": "cats/persian/persian.meta.json",
       "type": "json",
       "phase": 4,
-      "bytes": 14813,
-      "sha256": "36a2718d18332b9fc96252fdc55d712f37e603395440b599dcb8ac7417e6e2c8"
+      "bytes": 17142,
+      "sha256": "937edf760509ab52772c940b11cbb1c685d4434992198e0c979fb0f6a5fcc6f4"
     },
     {
       "path": "cats/persian/persian.png",
@@ -4157,8 +4157,8 @@
       "json": "cats/persian/persian.json",
       "meta": "cats/persian/persian.meta.json",
       "animations": "cats/persian/persian.animations.json",
-      "bytes": 236514,
-      "sha256": "78be9de13d15424feacbf3d1f77a68176e7a714e8b0fb2f7a74dc22bad13ec18"
+      "bytes": 260717,
+      "sha256": "0b37f5962a54b89e61cad7c9d7517bb5140a45d124358ea4daf4d7fb4a8dfa52"
     },
     {
       "path": "cats/persian/portrait_angry.png",
@@ -4343,8 +4343,8 @@
       "path": "cats/ragdoll/details.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32534,
-      "sha256": "1b265759093b5d249a2a210b2a5ff2664268568c8633736e091bbc30f367de11"
+      "bytes": 34954,
+      "sha256": "cacb6df36a5214a365e109c868e49d5a7a16d3f55eabc030ce1f28b5e953e290"
     },
     {
       "path": "cats/ragdoll/details.png",
@@ -4353,15 +4353,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/ragdoll/details.json",
-      "bytes": 179358,
-      "sha256": "4d554c8ad6278b7e9f858b8c2b3fd0b5d3ec20dea322e247095c85fb34329533"
+      "bytes": 196705,
+      "sha256": "ead509e5a0f38375958d9ebe9d116131136b4072610177086fa44a6fa74863cc"
     },
     {
       "path": "cats/ragdoll/fur.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32530,
-      "sha256": "b4b717210ca475b3a171d39769adea8c4c146ae94f0b05b08dfde4cbba42b694"
+      "bytes": 34950,
+      "sha256": "8d569ad7fd3c074309ef468833481c489d47c97db4eec0a32add65a24e85b4e3"
     },
     {
       "path": "cats/ragdoll/fur.png",
@@ -4370,15 +4370,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/ragdoll/fur.json",
-      "bytes": 133644,
-      "sha256": "1bb99474c12a0cf6a6088f2d32e3a6587fec305774e1e8d892451b272be0f203"
+      "bytes": 144676,
+      "sha256": "859e39cbe4882b59d5922c5a92f01dcf986ca7f07ff348f0cf07b6766f97a2f4"
     },
     {
       "path": "cats/ragdoll/fur_calico.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32537,
-      "sha256": "dbcef06e2c1a868308f52892e3b34cc003ca85c51cc9b675d9d153dd79f5263c"
+      "bytes": 34957,
+      "sha256": "8853b8833704a065e378b5c5454689b04891141b5ddbcf042d8c1eecc057661e"
     },
     {
       "path": "cats/ragdoll/fur_calico.png",
@@ -4387,15 +4387,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/ragdoll/fur_calico.json",
-      "bytes": 153560,
-      "sha256": "2b0dd160b1ef269d42ac7d2aa9ec8365a60fe7a4c56d4f7897b94fe0e7e80dd8"
+      "bytes": 166598,
+      "sha256": "70ca924810eccccba553eb2f6275e88a9c1b2ad0c5a14d25b6cf344462a5fbe1"
     },
     {
       "path": "cats/ragdoll/fur_colorpoint.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32541,
-      "sha256": "1bc773b4872f88898e3dbe29fb271c6928024938ab6218dbf3bcc01752ce1063"
+      "bytes": 34961,
+      "sha256": "b8409fe0cdf2b40e95da72c23c7a394c0dfd3a254ae75c0b2c6b1d21a6b4d62a"
     },
     {
       "path": "cats/ragdoll/fur_colorpoint.png",
@@ -4404,15 +4404,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/ragdoll/fur_colorpoint.json",
-      "bytes": 143131,
-      "sha256": "a53a9748fe9115ff4161be06ef13a9df822ebcee48a4ed5f70ba0200fba99c32"
+      "bytes": 155076,
+      "sha256": "c10dc101d008e23826e730eb70f764d9d3387d2e7855eaa65818c2c929a0a9dd"
     },
     {
       "path": "cats/ragdoll/fur_tigre.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32536,
-      "sha256": "7010bfa83f28ad83d6e99d31cc6a7fb099ffc3226f2a0649cc20010320a15a7e"
+      "bytes": 34956,
+      "sha256": "bef0a1604791ed3d2086c0d035f0b2650859bd3307058a1872da76795a2f4434"
     },
     {
       "path": "cats/ragdoll/fur_tigre.png",
@@ -4421,15 +4421,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/ragdoll/fur_tigre.json",
-      "bytes": 146726,
-      "sha256": "3874996488ba44e9f2fda03de3f4c832fa65a8ae6c7e789a1084d0ad85d47252"
+      "bytes": 159055,
+      "sha256": "649e70c6eaa0ee5c913e8d518f24bd866e9af714ebad3b561e9a55018f59cd63"
     },
     {
       "path": "cats/ragdoll/fur_tuxedo.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32537,
-      "sha256": "dcb3e78cad5bc683e6b13f0e099239ba785ad582ecf7c8162d20981ff67cad52"
+      "bytes": 34957,
+      "sha256": "2f04bf2a443bd06c7f9e5abc9740029c698ab7839a784bda20926ffe773feb7a"
     },
     {
       "path": "cats/ragdoll/fur_tuxedo.png",
@@ -4438,8 +4438,8 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/ragdoll/fur_tuxedo.json",
-      "bytes": 136163,
-      "sha256": "b88e6729dd466e0062172d181ec0e3add959b68dd380305db89a8347604d68a3"
+      "bytes": 147621,
+      "sha256": "8454ca676c8d793e2d4a6580adc024435899dfafe967c37998080cbb63d317d1"
     },
     {
       "path": "cats/ragdoll/icon.png",
@@ -4517,22 +4517,22 @@
       "path": "cats/ragdoll/ragdoll.animations.json",
       "type": "json",
       "phase": 4,
-      "bytes": 4834,
-      "sha256": "d4bc59a7926ce3a4f17d92f6af8196beb2711b78b7bc37b54387ab3a314a007d"
+      "bytes": 5159,
+      "sha256": "e72fccf909de4d88e0f145f528ed19b31b5edc2da6a110ec8dd178ad0991b49f"
     },
     {
       "path": "cats/ragdoll/ragdoll.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32534,
-      "sha256": "f85b5576a3eb53613a33c99ab234cbfdad81dcde476b8f4e25b46e4b2ce9e700"
+      "bytes": 34954,
+      "sha256": "4f8b5d4754bd304600571473c9445f05f45e73d424cef4d83358661a94283289"
     },
     {
       "path": "cats/ragdoll/ragdoll.meta.json",
       "type": "json",
       "phase": 4,
-      "bytes": 14615,
-      "sha256": "b0b2c7147a2f93a2d5c8c7b12140e8e481fb71e93de933723a7cd6e0c506983e"
+      "bytes": 16882,
+      "sha256": "2c5c2524e10f0c6e67e657882a67d375a516c8d4014f06fefd6bf255aaac34e6"
     },
     {
       "path": "cats/ragdoll/ragdoll.png",
@@ -4543,8 +4543,8 @@
       "json": "cats/ragdoll/ragdoll.json",
       "meta": "cats/ragdoll/ragdoll.meta.json",
       "animations": "cats/ragdoll/ragdoll.animations.json",
-      "bytes": 225115,
-      "sha256": "70208aeb07fcd3bf397d1aeacb4a0fe5d72d2c82f7ed90fb66be83c8a8059e03"
+      "bytes": 246991,
+      "sha256": "46beb0f56663b459747d5c940d874343c651cbb45e7e484f98be2c24b4b20f3f"
     },
     {
       "path": "cats/ragdoll/reaction_cry.animations.json",
@@ -4675,8 +4675,8 @@
       "path": "cats/siamese/details.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32535,
-      "sha256": "f80a36c92ea36120bcfacf6989a98d189e207ed60665128c8215b999c6c40ff4"
+      "bytes": 34964,
+      "sha256": "9a9173ec84d89b9c76d90848aee21406eed4c6c3affff8363adcd084ad731a7b"
     },
     {
       "path": "cats/siamese/details.png",
@@ -4685,15 +4685,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/siamese/details.json",
-      "bytes": 184464,
-      "sha256": "d0443e0f4d80b94f515958490b50e7ae36a32d5259b52146e49ac096dfade05f"
+      "bytes": 198895,
+      "sha256": "b2df4f5cecc1e820dbe2bb82b3974a396fe7b84b272cdbafad5069d110ec8002"
     },
     {
       "path": "cats/siamese/fur.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32531,
-      "sha256": "1ab10b83194431adf78837e9f0e43693474e7f8e9cfd1f2c1356e2436439d3ff"
+      "bytes": 34960,
+      "sha256": "3df582a278bfc5f0f92918901606616078a84f9f314b74122d9b3abbe9bf516f"
     },
     {
       "path": "cats/siamese/fur.png",
@@ -4702,15 +4702,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/siamese/fur.json",
-      "bytes": 116625,
-      "sha256": "37a329cba76405c5b97fbd019c42e4d167bf3cf96cc27c738489f3b221554cd0"
+      "bytes": 122958,
+      "sha256": "c84c62604aefaa0ed9ba8319fead9e6a3e2d3d824225e89356b33a70fd3cbfbc"
     },
     {
       "path": "cats/siamese/fur_calico.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32538,
-      "sha256": "d4cb40ebaf1b91390592d583691888a3387ce520cf06bc0a63f98ab217e11532"
+      "bytes": 34967,
+      "sha256": "1cc83b3166b7f1bacb5fbcdd986da10997ef5a67c69cb9b72d26f1e433a085a3"
     },
     {
       "path": "cats/siamese/fur_calico.png",
@@ -4719,15 +4719,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/siamese/fur_calico.json",
-      "bytes": 135971,
-      "sha256": "17a48966a14c1a461c389d6a8c4efcf5738af589c2a5d8531cec10750b0a0b01"
+      "bytes": 143671,
+      "sha256": "88c5d5c0863ea1ee475ce83c126acff6e55009a1de9c743783af53a79a46a203"
     },
     {
       "path": "cats/siamese/fur_colorpoint.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32542,
-      "sha256": "f6185f08b55a76cf630cd6169206e1a5c57920032553b33c5f100c4a8114d040"
+      "bytes": 34971,
+      "sha256": "e3d2b5d50090a1e3e230be9beec5d02af4a1fe2c42cd48fee4718b999093e725"
     },
     {
       "path": "cats/siamese/fur_colorpoint.png",
@@ -4736,15 +4736,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/siamese/fur_colorpoint.json",
-      "bytes": 128161,
-      "sha256": "b76a88f6d898b543352430173c232bce62d036921b43c20b46b0375abf5be446"
+      "bytes": 135365,
+      "sha256": "953f85f56ef53fd9a87c66f4364f5c0a43c61d55ba866715472bb78516f3ad8e"
     },
     {
       "path": "cats/siamese/fur_tigre.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32537,
-      "sha256": "9dc20713045deb89ed9079151aed93a43ef86bd1d255b1718cb0ef8659c2c2cf"
+      "bytes": 34966,
+      "sha256": "0c09eb56d8b277b632d50485a126d71c1d933a041835ae615d114e07e5fe949d"
     },
     {
       "path": "cats/siamese/fur_tigre.png",
@@ -4753,15 +4753,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/siamese/fur_tigre.json",
-      "bytes": 133468,
-      "sha256": "be986c215acc263a3ac165d2b4cde616a9841b779e527e884ae087d675f7991c"
+      "bytes": 141117,
+      "sha256": "db45f3b043a89bea3bc65ce1dd6733a0012edea3494fbabd41f31cbfc929b3c7"
     },
     {
       "path": "cats/siamese/fur_tuxedo.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32538,
-      "sha256": "d8bb33601a81fdd3829dca82ae923d1f555119348f3266a6899ffea9f5eece38"
+      "bytes": 34967,
+      "sha256": "62cc94c6cf45f32a528a785b9d9386f2cd82e0012657525d632e917ec038d820"
     },
     {
       "path": "cats/siamese/fur_tuxedo.png",
@@ -4770,8 +4770,8 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/siamese/fur_tuxedo.json",
-      "bytes": 122404,
-      "sha256": "9c24ec186fb1e143e65f5323fffe29c7459b6910bea59909c37e3c23e67dc1fe"
+      "bytes": 129257,
+      "sha256": "9a64d8c42661efebd2c22900e7bd5378f1f78aa3d9c14841270a7df288e29581"
     },
     {
       "path": "cats/siamese/icon.png",
@@ -4949,22 +4949,22 @@
       "path": "cats/siamese/siamese.animations.json",
       "type": "json",
       "phase": 1,
-      "bytes": 4834,
-      "sha256": "3998f1e2ba2c802ccefbc41a6805a7ed24677fd9dbd59075ca411f86aceaac6b"
+      "bytes": 5159,
+      "sha256": "f38afdbdae9f44326b92806da048364b9cb16159bc8debfdf162e2db0b7f592b"
     },
     {
       "path": "cats/siamese/siamese.json",
       "type": "json",
       "phase": 1,
-      "bytes": 32535,
-      "sha256": "b8290d7673f5f0c0d53204450ee31c12bcf038323b73f46ef63f50c981d99172"
+      "bytes": 34964,
+      "sha256": "660a8efefc9472f0583cca41b5ae8049fa944c270548ed5bb1011d0fed43e6dd"
     },
     {
       "path": "cats/siamese/siamese.meta.json",
       "type": "json",
       "phase": 1,
-      "bytes": 14832,
-      "sha256": "fc88d55338fa41ccdef7113fe95486151e0357ef44ba22b21e5333c87bb78ef3"
+      "bytes": 17092,
+      "sha256": "c2dbefd9acbb5d7f7e73f58642001e88a0988e8dc915f0d5f0e89f28fcc8547f"
     },
     {
       "path": "cats/siamese/siamese.png",
@@ -4975,8 +4975,8 @@
       "json": "cats/siamese/siamese.json",
       "meta": "cats/siamese/siamese.meta.json",
       "animations": "cats/siamese/siamese.animations.json",
-      "bytes": 215238,
-      "sha256": "7d87204b0d39a07a7df537f010b235682f780bcf33f87873a6f14e24880bf37a"
+      "bytes": 231651,
+      "sha256": "b2481ceea87f66cee131d0bcaa5653dd229df301c0d92a9be0a6baf7b2a63102"
     },
     {
       "path": "cats/sphynx/art_full.png",
@@ -5007,8 +5007,8 @@
       "path": "cats/sphynx/details.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32530,
-      "sha256": "5e7af30eb811919ca79a42863ce103892aa807af170a022cb8b9321b050b5b75"
+      "bytes": 34954,
+      "sha256": "a2fc349a8e2c45c54ce4df2dbb36d75a812d59d16ff9aa1c20c96776e15c621a"
     },
     {
       "path": "cats/sphynx/details.png",
@@ -5017,15 +5017,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/sphynx/details.json",
-      "bytes": 221639,
-      "sha256": "c957a3a1b4d3828521930925060c06d00e0850b7db33a1e5da54714c9cb8ef17"
+      "bytes": 240229,
+      "sha256": "0efc9cf84e648341f6c72207b0c81b3344e72edba2e2c596a411735f5418fa23"
     },
     {
       "path": "cats/sphynx/fur.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32526,
-      "sha256": "0ad104ad443c7ba21be4c58960d58c0957f8f58d15656cf9cf9c53440c6088bb"
+      "bytes": 34950,
+      "sha256": "eb2bca5f7e708936dc7e21dc80f88baf67af14d1e48132f632df43da257575da"
     },
     {
       "path": "cats/sphynx/fur.png",
@@ -5034,15 +5034,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/sphynx/fur.json",
-      "bytes": 134419,
-      "sha256": "6711aca0ba5896c77aca4e21b864aaf9bbc8c75c6d5e7f8cbc264ce8787ea854"
+      "bytes": 142106,
+      "sha256": "e5fc26d4434fbe0dfa32efd1795b6da4a5a5d117f132de7fb3d62febbdc1e6dc"
     },
     {
       "path": "cats/sphynx/fur_calico.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32533,
-      "sha256": "c14c12f531ce5e574b4b942a7f57c47d149ede08383606e7b829715cff0d097e"
+      "bytes": 34957,
+      "sha256": "8ec7b59248b4b879af47bc209eacec37dd44a26b77e129b4612246e009c2fe75"
     },
     {
       "path": "cats/sphynx/fur_calico.png",
@@ -5051,15 +5051,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/sphynx/fur_calico.json",
-      "bytes": 148038,
-      "sha256": "ba4b80aaf13159aca2be9a3f6801614c468d1ad6e26e8dcf2cc8e9d859ff2588"
+      "bytes": 156676,
+      "sha256": "d94ba5b05791bc6403290e836126ff6f1852b3ca37b82fa97a3e3434a3c4c803"
     },
     {
       "path": "cats/sphynx/fur_colorpoint.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32537,
-      "sha256": "59d8e0ee35e06955b77b5bd40db38749cff02b98002f7b27dc8e55338d068a4c"
+      "bytes": 34961,
+      "sha256": "a21e80c273619151d763123c1e9c302caf37311f4073a0731b30d690f35389a0"
     },
     {
       "path": "cats/sphynx/fur_colorpoint.png",
@@ -5068,15 +5068,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/sphynx/fur_colorpoint.json",
-      "bytes": 138426,
-      "sha256": "6f3985d60edb3c645c7dc924323fb1fc276406b8af16be3cd04879ca7711bf25"
+      "bytes": 146538,
+      "sha256": "c3d3749e11eae6978d7904368c3427b212f47ddd47d40a1488859e3f564ffa35"
     },
     {
       "path": "cats/sphynx/fur_tigre.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32532,
-      "sha256": "d43376671cd8c02825043a53eb8f27266cff664b814930a31a8f19d606968f4d"
+      "bytes": 34956,
+      "sha256": "913203c51cda640a3a108f60acdf282943e5263b03ea178602fab36a74c61e3a"
     },
     {
       "path": "cats/sphynx/fur_tigre.png",
@@ -5085,15 +5085,15 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/sphynx/fur_tigre.json",
-      "bytes": 150879,
-      "sha256": "1adbe1309e06eaa0920707fd55479cfdb5bce3326c1c26c526680f3ff4788b7a"
+      "bytes": 159678,
+      "sha256": "8c62eb56d93f0d0a133b6dd090755441ff8100a6c3d3356131b76e6b90632084"
     },
     {
       "path": "cats/sphynx/fur_tuxedo.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32533,
-      "sha256": "4742b14e99480477d77d52749f90435067c9b6e6ff63e497c7252af2f03c2197"
+      "bytes": 34957,
+      "sha256": "32bf2d689fbf8cbb02c442b35e36ba137569a333aabfdf5d48b81b3a4e6d054a"
     },
     {
       "path": "cats/sphynx/fur_tuxedo.png",
@@ -5102,8 +5102,8 @@
       "width": 2048,
       "height": 2048,
       "json": "cats/sphynx/fur_tuxedo.json",
-      "bytes": 142003,
-      "sha256": "171a3ba541cdaf968d1e604b85702d366c7ce3d72d28395c87126b1f72159a36"
+      "bytes": 150478,
+      "sha256": "18c6b98e490938639afdd4f9a1030fbf2c23a9e3838aa56a9b1bc05bd59079e9"
     },
     {
       "path": "cats/sphynx/icon.png",
@@ -5281,22 +5281,22 @@
       "path": "cats/sphynx/sphynx.animations.json",
       "type": "json",
       "phase": 4,
-      "bytes": 4832,
-      "sha256": "e914609cb0962333dd060a10cce55d44512c4bed42216587ffdfdc3436983ef3"
+      "bytes": 5157,
+      "sha256": "c90cd6df447d667ce417879d0926e113639c88bb05893caea4307f6ce9176f6f"
     },
     {
       "path": "cats/sphynx/sphynx.json",
       "type": "json",
       "phase": 4,
-      "bytes": 32529,
-      "sha256": "b7f6f01dc3146f1f1e49dfde4f64c301a0145c1676c1ab54ae53d66336745df2"
+      "bytes": 34953,
+      "sha256": "95d8b507c2d40225eee4e4a951efb3b40ce8d1fcddf5f8e246cb8fcbb7f5693f"
     },
     {
       "path": "cats/sphynx/sphynx.meta.json",
       "type": "json",
       "phase": 4,
-      "bytes": 14767,
-      "sha256": "f70cb324f462cce78e85d94bdb8071349b6fcc6469d03c87d002352273271a3a"
+      "bytes": 17038,
+      "sha256": "0572907ef6c95a0d04dc5577b18e4353ed901570e42d59fca284d89d8075233f"
     },
     {
       "path": "cats/sphynx/sphynx.png",
@@ -5307,8 +5307,8 @@
       "json": "cats/sphynx/sphynx.json",
       "meta": "cats/sphynx/sphynx.meta.json",
       "animations": "cats/sphynx/sphynx.animations.json",
-      "bytes": 246218,
-      "sha256": "a45d7785ae2a8c09f1ea8363052e98aacfa2fc247b33befd2732485c02d42506"
+      "bytes": 266257,
+      "sha256": "c2d6624f4e96ed15f7e209cb1c4671d36d4fc5abb612a6df7a5889bf0683b0c5"
     },
     {
       "path": "fonts/LICENSES/dela-gothic-one.txt",
@@ -7570,6 +7570,33 @@
       "sha256": "7a473fc4895cf6d1f99a60c347aeca0f143598e5f1272b0ac50cdd7206534e39"
     },
     {
+      "path": "ui/hud/btn-aim_disabled.png",
+      "type": "image",
+      "phase": 1,
+      "width": 180,
+      "height": 180,
+      "bytes": 3662,
+      "sha256": "57ffd2c899dba53d3be307720b2ad480bf278264e19db2ae5c870b10b79c2be3"
+    },
+    {
+      "path": "ui/hud/btn-aim_normal.png",
+      "type": "image",
+      "phase": 1,
+      "width": 180,
+      "height": 180,
+      "bytes": 3894,
+      "sha256": "256e62016adafd9a0e996ad400bb6d5ff066886a3f1fa81d2237165b882b5429"
+    },
+    {
+      "path": "ui/hud/btn-aim_pressed.png",
+      "type": "image",
+      "phase": 1,
+      "width": 180,
+      "height": 180,
+      "bytes": 3654,
+      "sha256": "236484aef4cc51196e3995d3615da7d89928a96e19594fda077990fedb9d89fd"
+    },
+    {
       "path": "ui/hud/btn-camera-off_disabled.png",
       "type": "image",
       "phase": 1,
@@ -7649,6 +7676,249 @@
       "height": 224,
       "bytes": 3127,
       "sha256": "3aa85221e3224f1b1e9450c29a7ae714c1889ded88915fe8ffb802b32da4f41f"
+    },
+    {
+      "path": "ui/hud/btn-melee-bengal_disabled.png",
+      "type": "image",
+      "phase": 1,
+      "width": 180,
+      "height": 180,
+      "bytes": 3540,
+      "sha256": "7d97bf64bbce375093b46b51b6b3b34c6dc2f78cdabafbc6f3318bf383509e9d"
+    },
+    {
+      "path": "ui/hud/btn-melee-bengal_normal.png",
+      "type": "image",
+      "phase": 1,
+      "width": 180,
+      "height": 180,
+      "bytes": 3797,
+      "sha256": "51d3cc0c6a533d9cc764afd8f8c93ddaba9c6e06cdb1762ad9941a88138d9049"
+    },
+    {
+      "path": "ui/hud/btn-melee-bengal_pressed.png",
+      "type": "image",
+      "phase": 1,
+      "width": 180,
+      "height": 180,
+      "bytes": 3545,
+      "sha256": "c08b2a87501a0d2aafae5320be09949f7c3b355f9aa3c0611ae16ffd776302c6"
+    },
+    {
+      "path": "ui/hud/btn-melee-british-shorthair_disabled.png",
+      "type": "image",
+      "phase": 4,
+      "width": 180,
+      "height": 180,
+      "bytes": 3714,
+      "sha256": "d7bde224a3867fe8138fea1b26a93ac0b2443db9d719006d9736c51cb95dd529"
+    },
+    {
+      "path": "ui/hud/btn-melee-british-shorthair_normal.png",
+      "type": "image",
+      "phase": 4,
+      "width": 180,
+      "height": 180,
+      "bytes": 3987,
+      "sha256": "cd715774066c4f683ccf19ed1c8c28a4d336cec8e4008444a601487476aec0f7"
+    },
+    {
+      "path": "ui/hud/btn-melee-british-shorthair_pressed.png",
+      "type": "image",
+      "phase": 4,
+      "width": 180,
+      "height": 180,
+      "bytes": 3764,
+      "sha256": "0f6a863568210d1a12f3559ffe39f3c76e89772aec3b0e96687f4e63b6a27998"
+    },
+    {
+      "path": "ui/hud/btn-melee-maine-coon_disabled.png",
+      "type": "image",
+      "phase": 1,
+      "width": 180,
+      "height": 180,
+      "bytes": 4847,
+      "sha256": "4303c269327d2dee274940e62896a87ea2feea502d3d810cab61f8058cd4ef44"
+    },
+    {
+      "path": "ui/hud/btn-melee-maine-coon_normal.png",
+      "type": "image",
+      "phase": 1,
+      "width": 180,
+      "height": 180,
+      "bytes": 5096,
+      "sha256": "e422a3fda4a12ef53aa4393b83d673118e0e29aed75556c3ce0eac37a8f89079"
+    },
+    {
+      "path": "ui/hud/btn-melee-maine-coon_pressed.png",
+      "type": "image",
+      "phase": 1,
+      "width": 180,
+      "height": 180,
+      "bytes": 4838,
+      "sha256": "66494fe96d30a61a49be8bfd303048b58be4f2cefd08e7b1c6fd645feb9f9386"
+    },
+    {
+      "path": "ui/hud/btn-melee-oriental_disabled.png",
+      "type": "image",
+      "phase": 1,
+      "width": 180,
+      "height": 180,
+      "bytes": 3739,
+      "sha256": "bdb7853aa68a8325a3b2dc1e4c57889a78c40195bfb17479b652691c75670a9b"
+    },
+    {
+      "path": "ui/hud/btn-melee-oriental_normal.png",
+      "type": "image",
+      "phase": 1,
+      "width": 180,
+      "height": 180,
+      "bytes": 3934,
+      "sha256": "543190389634ba0c28c1e2acfb6064dedca9834b8870d9c19e8a28ea3908f385"
+    },
+    {
+      "path": "ui/hud/btn-melee-oriental_pressed.png",
+      "type": "image",
+      "phase": 1,
+      "width": 180,
+      "height": 180,
+      "bytes": 3743,
+      "sha256": "f1a9d0119175943a7ade31552642a5821b7b6e307df1adc62ae90f692aaa9147"
+    },
+    {
+      "path": "ui/hud/btn-melee-persian_disabled.png",
+      "type": "image",
+      "phase": 4,
+      "width": 180,
+      "height": 180,
+      "bytes": 3891,
+      "sha256": "3033bd6b5939e948ce79c792574b65a68b2f86bf782f3fa91ec9978ef4e7c0d9"
+    },
+    {
+      "path": "ui/hud/btn-melee-persian_normal.png",
+      "type": "image",
+      "phase": 4,
+      "width": 180,
+      "height": 180,
+      "bytes": 4166,
+      "sha256": "4b3bc0a46e10c1e819fa016e3eee29b175770a4e70de21091e6970f2cbbbca23"
+    },
+    {
+      "path": "ui/hud/btn-melee-persian_pressed.png",
+      "type": "image",
+      "phase": 4,
+      "width": 180,
+      "height": 180,
+      "bytes": 3928,
+      "sha256": "4e2e955ca3e2c640db0928f985848c1b48782c8749cce58a6371e65858138700"
+    },
+    {
+      "path": "ui/hud/btn-melee-ragdoll_disabled.png",
+      "type": "image",
+      "phase": 4,
+      "width": 180,
+      "height": 180,
+      "bytes": 3473,
+      "sha256": "243901a87817bcefdda98a1b41c23f004d3c25bf189cdcac2fcc41fe25ca1fd2"
+    },
+    {
+      "path": "ui/hud/btn-melee-ragdoll_normal.png",
+      "type": "image",
+      "phase": 4,
+      "width": 180,
+      "height": 180,
+      "bytes": 3763,
+      "sha256": "5d8b967b4f97972134d58911ff59486bf6ad669c49646b619faffd8b87c8e145"
+    },
+    {
+      "path": "ui/hud/btn-melee-ragdoll_pressed.png",
+      "type": "image",
+      "phase": 4,
+      "width": 180,
+      "height": 180,
+      "bytes": 3538,
+      "sha256": "8b33a8b5eebce726cc19ea123d4569bbfb10c9267c7c0ecf98fe323ad3c66263"
+    },
+    {
+      "path": "ui/hud/btn-melee-siamese_disabled.png",
+      "type": "image",
+      "phase": 1,
+      "width": 180,
+      "height": 180,
+      "bytes": 3602,
+      "sha256": "7b027ae9f15f546e25cd6ed57786341a6300d32b15f4a76e5c46541d01dca627"
+    },
+    {
+      "path": "ui/hud/btn-melee-siamese_normal.png",
+      "type": "image",
+      "phase": 1,
+      "width": 180,
+      "height": 180,
+      "bytes": 3901,
+      "sha256": "21a5672874a8c2f51ade0ff29602ae1f3db511c3a77d308d819a3dff8470023c"
+    },
+    {
+      "path": "ui/hud/btn-melee-siamese_pressed.png",
+      "type": "image",
+      "phase": 1,
+      "width": 180,
+      "height": 180,
+      "bytes": 3644,
+      "sha256": "6954f6cebb94d49cc9de7d0ab6b120049fcc0d8b85be459616588bb94f2618b2"
+    },
+    {
+      "path": "ui/hud/btn-melee-sphynx_disabled.png",
+      "type": "image",
+      "phase": 4,
+      "width": 180,
+      "height": 180,
+      "bytes": 3573,
+      "sha256": "7b56c1e77887225ae2d28c3bde347fa954b8c76e06290a0d5936a986c3aa7f08"
+    },
+    {
+      "path": "ui/hud/btn-melee-sphynx_normal.png",
+      "type": "image",
+      "phase": 4,
+      "width": 180,
+      "height": 180,
+      "bytes": 3920,
+      "sha256": "7702c0a622efce32430f2dc18b3dca848dc8418cf846be2b0f27abb23fd1f45c"
+    },
+    {
+      "path": "ui/hud/btn-melee-sphynx_pressed.png",
+      "type": "image",
+      "phase": 4,
+      "width": 180,
+      "height": 180,
+      "bytes": 3698,
+      "sha256": "660240eb799336477956618af7e8cc8a978bedb216c2bea777d7913d7f6b0367"
+    },
+    {
+      "path": "ui/hud/btn-move_disabled.png",
+      "type": "image",
+      "phase": 1,
+      "width": 180,
+      "height": 180,
+      "bytes": 3430,
+      "sha256": "f5aeeff25cbdf12e6f30a93776e02fce378a71206a373b7b66fabf6e125add77"
+    },
+    {
+      "path": "ui/hud/btn-move_normal.png",
+      "type": "image",
+      "phase": 1,
+      "width": 180,
+      "height": 180,
+      "bytes": 3627,
+      "sha256": "42eaf492c84160517b355f59807739844ac85f0f6c1e6156c5b3849014e19e3b"
+    },
+    {
+      "path": "ui/hud/btn-move_pressed.png",
+      "type": "image",
+      "phase": 1,
+      "width": 180,
+      "height": 180,
+      "bytes": 3429,
+      "sha256": "1477af98f13ca39d106230a317d6fea27310f6dc4f580ac13866aaf54f1553a8"
     },
     {
       "path": "ui/hud/btn-pause_disabled.png",
@@ -7780,8 +8050,35 @@
       "path": "ui/hud/hud.json",
       "type": "json",
       "phase": 1,
-      "bytes": 959,
-      "sha256": "dcb09d8d9d49b438f0d45cf44b3c07728291a4440a0f29b23ecb9343cb647b24"
+      "bytes": 3242,
+      "sha256": "fb391e9052a587430192bdae0a650743f667d8bae1df7042950f28a845085e6a"
+    },
+    {
+      "path": "ui/hud/joystick-base.png",
+      "type": "image",
+      "phase": 1,
+      "width": 280,
+      "height": 280,
+      "bytes": 9986,
+      "sha256": "ce1faff229974b7986810d87f0cbaf7d249ce7cd84bf8fa1547b8c3001310b0f"
+    },
+    {
+      "path": "ui/hud/joystick-knob_normal.png",
+      "type": "image",
+      "phase": 1,
+      "width": 130,
+      "height": 130,
+      "bytes": 1435,
+      "sha256": "332be4bf480e621fd7a31cfabfd869848cf753293875bcce619db28ee861625a"
+    },
+    {
+      "path": "ui/hud/joystick-knob_pressed.png",
+      "type": "image",
+      "phase": 1,
+      "width": 130,
+      "height": 130,
+      "bytes": 1752,
+      "sha256": "b059c656174f805ddce1ec26ca0fbd570ce2f5d1fea0505a112a0055778574f7"
     },
     {
       "path": "ui/hud/jump_disabled.png",
@@ -11188,6 +11485,15 @@
       "sha256": "dcbc92c3fcf0e029f3911116d22f2afad72383732ac4e1a7a853b32f62c4ca48"
     },
     {
+      "path": "vfx/sfx-text/bashi.png",
+      "type": "image",
+      "phase": 1,
+      "width": 512,
+      "height": 256,
+      "bytes": 4442,
+      "sha256": "466433f88c780377e543615559fbcdee18896e678cc909b11487eb28e3fc8260"
+    },
+    {
       "path": "vfx/sfx-text/becha.png",
       "type": "image",
       "phase": 1,
@@ -11215,6 +11521,24 @@
       "sha256": "1d32055c8bda8489526f2eba687b1a51303ebe7fe00f2a3cd6ebf2bf37336274"
     },
     {
+      "path": "vfx/sfx-text/dosukoi.png",
+      "type": "image",
+      "phase": 1,
+      "width": 512,
+      "height": 256,
+      "bytes": 5098,
+      "sha256": "6f271570dc397a1d8d98bdc84de084f1f888f93c920ab8ecd72329c1d7888e01"
+    },
+    {
+      "path": "vfx/sfx-text/gon.png",
+      "type": "image",
+      "phase": 1,
+      "width": 512,
+      "height": 256,
+      "bytes": 4212,
+      "sha256": "d39e665e400985fca5cf83e98f742a428d935267e6a32d32f12248510f78abc1"
+    },
+    {
       "path": "vfx/sfx-text/gyaa.png",
       "type": "image",
       "phase": 1,
@@ -11224,11 +11548,29 @@
       "sha256": "d16c2c438def6c77cb0632465889d6f423f5c63116844e3751c6641c7ec10e8d"
     },
     {
+      "path": "vfx/sfx-text/gyu.png",
+      "type": "image",
+      "phase": 1,
+      "width": 512,
+      "height": 256,
+      "bytes": 4274,
+      "sha256": "f424cd5141172f136723ddc749fd0ae86b5b69d54ca385f6c10bb48f21ae5a97"
+    },
+    {
       "path": "vfx/sfx-text/index.json",
       "type": "json",
       "phase": 1,
-      "bytes": 253,
-      "sha256": "4ff39da45f5cb7a7e316f18c4389efd115a0be61878fd932210d47fbd5c5df89"
+      "bytes": 492,
+      "sha256": "0333fd3c465d441081ff478df8ae97d042ba8cd2aebb9f23c0ab551bfc924c61"
+    },
+    {
+      "path": "vfx/sfx-text/kira.png",
+      "type": "image",
+      "phase": 1,
+      "width": 512,
+      "height": 256,
+      "bytes": 4287,
+      "sha256": "48dad0e2e705889c17a957e30a28642f81be0641353d1b1334144f610873a7ea"
     },
     {
       "path": "vfx/sfx-text/kiraan.png",
@@ -11249,6 +11591,24 @@
       "sha256": "28638cbd200295698f41acae3cd9171a00d0a043d3b3e465adb37d1960580259"
     },
     {
+      "path": "vfx/sfx-text/pechin.png",
+      "type": "image",
+      "phase": 1,
+      "width": 512,
+      "height": 256,
+      "bytes": 4342,
+      "sha256": "23f61056a9d63935044534af8da76bec020659f6065fd30871bae9441c63b9a7"
+    },
+    {
+      "path": "vfx/sfx-text/poi.png",
+      "type": "image",
+      "phase": 1,
+      "width": 512,
+      "height": 256,
+      "bytes": 4393,
+      "sha256": "c06b7a872bbda3b76c1a4f8eabff229e7be9442ab91539a391a6a6b138124cf2"
+    },
+    {
       "path": "vfx/sfx-text/pon.png",
       "type": "image",
       "phase": 1,
@@ -11256,6 +11616,15 @@
       "height": 256,
       "bytes": 3194,
       "sha256": "7e54ee39579123dd706887f13ec237ac128b98a2d9a4b19b1a78aa70f54a9b63"
+    },
+    {
+      "path": "vfx/sfx-text/shakiin.png",
+      "type": "image",
+      "phase": 1,
+      "width": 512,
+      "height": 256,
+      "bytes": 5565,
+      "sha256": "04365132b4cd04d877db324346b9bfb854f3d89809af384a0b5e05c6660d6841"
     },
     {
       "path": "vfx/sfx-text/zudon.png",
@@ -11352,11 +11721,28 @@
       "sha256": "203e089a47507673b6f56601c798a530204e880bce7c7f6ecfa4da2e55e34b43"
     },
     {
+      "path": "vfx/vfx-07.json",
+      "type": "json",
+      "phase": 1,
+      "bytes": 21834,
+      "sha256": "2079f73a090517363a38633aba0eed80c4146193fc3bfb97eab4d6d918f07e01"
+    },
+    {
+      "path": "vfx/vfx-07.png",
+      "type": "atlas",
+      "phase": 1,
+      "width": 2048,
+      "height": 1192,
+      "json": "vfx/vfx-07.json",
+      "bytes": 143821,
+      "sha256": "942aa249037725dd120a600d599fafc0129113d97d810b10957dc6d9fdd7556b"
+    },
+    {
       "path": "vfx/vfx.animations.json",
       "type": "json",
       "phase": 1,
-      "bytes": 11735,
-      "sha256": "e2395c39e3c085080594cbf6dc96dd8f0588a5cf9a24e2083808db45ecced460"
+      "bytes": 16456,
+      "sha256": "d8404e7b6c22a97ca8dd1b5cef1f1a428903abb02ae281d2008b360a7aeab576"
     },
     {
       "path": "vfx/vfx.json",

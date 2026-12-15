@@ -24,6 +24,8 @@ const RULES: Rule[] = [
   // Chats
   [/^cats\/([a-z-]+)\/\1\.png$/, (m) => `cat-atlas-${m[1]}`, 'atlas'],
   [/^cats\/([a-z-]+)\/\1\.meta\.json$/, (m) => `cat-meta-${m[1]}`, 'json'],
+  // Animations de la planche (ex. « melee » livrée plus tard) fusionnées dans la méta par artMeta.ts
+  [/^cats\/([a-z-]+)\/\1\.animations\.json$/, (m) => `cat-anims-${m[1]}`, 'json'],
   [/^cats\/([a-z-]+)\/art_full\.png$/, (m) => `cat-art-${m[1]}`, 'image'],
   [/^cats\/([a-z-]+)\/art_hissatsu\.png$/, (m) => `cat-hissatsu-${m[1]}`, 'image'],
   [/^cats\/([a-z-]+)\/icon\.png$/, (m) => `cat-icon-${m[1]}`, 'image'],

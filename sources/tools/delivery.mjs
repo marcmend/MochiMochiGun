@@ -148,7 +148,7 @@ for (const mode of ['prototype', 'complet']) {
       }
     }
     const effects = get(path.join(check, 'assets/vfx/vfx.animations.json'))
-    assert.equal(effects.pages.length, 6)
+    assert.equal(effects.pages.length, 7)
     for (const [id, clip] of Object.entries(effects.animations)) {
       const pages = effects.pages.filter((page) => page.keys.some((k) => clip.frames.includes(k)))
       const load =

@@ -1919,6 +1919,150 @@
         "x": 0.5,
         "y": 0.875
       }
+    },
+    "melee_01": {
+      "frame": {
+        "x": 1188,
+        "y": 1241,
+        "w": 168,
+        "h": 151
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 46,
+        "y": 73,
+        "w": 168,
+        "h": 151
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "melee_02": {
+      "frame": {
+        "x": 1119,
+        "y": 1413,
+        "w": 171,
+        "h": 147
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 48,
+        "y": 77,
+        "w": 171,
+        "h": 147
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "melee_03": {
+      "frame": {
+        "x": 1115,
+        "y": 1686,
+        "w": 202,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 46,
+        "y": 64,
+        "w": 202,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "melee_04": {
+      "frame": {
+        "x": 1113,
+        "y": 1863,
+        "w": 216,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 36,
+        "y": 72,
+        "w": 216,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "melee_05": {
+      "frame": {
+        "x": 1124,
+        "y": 1090,
+        "w": 190,
+        "h": 147
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 31,
+        "y": 77,
+        "w": 190,
+        "h": 147
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      }
+    },
+    "melee_06": {
+      "frame": {
+        "x": 986,
+        "y": 1252,
+        "w": 198,
+        "h": 157
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 38,
+        "y": 67,
+        "w": 198,
+        "h": 157
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.875
+      }
     }
   },
   "meta": {

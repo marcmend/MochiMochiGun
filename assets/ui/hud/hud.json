@@ -85,6 +85,94 @@
     "minHitArea": [
       88,
       88
-    ]
+    ],
+    "states": [
+      "normal",
+      "pressed",
+      "disabled"
+    ],
+    "joystick": {
+      "base": "joystick-base",
+      "knob": "joystick-knob",
+      "states": [
+        "normal",
+        "pressed"
+      ],
+      "baseSize": 220,
+      "knobSize": 96,
+      "radius": 78,
+      "deadZoneX": 20,
+      "xMaxRatio": 0.4,
+      "yMinRatio": 0.26
+    },
+    "move": "btn-move",
+    "aim": "btn-aim",
+    "melee": {
+      "maine-coon": {
+        "button": "btn-melee-maine-coon",
+        "jp": "毛玉ラリアット",
+        "name": "Lariat Pelote",
+        "color": "#EB5327",
+        "animation": "melee",
+        "effect": "melee-maine-coon"
+      },
+      "siamese": {
+        "button": "btn-melee-siamese",
+        "jp": "銃床打ち",
+        "name": "Coup de crosse",
+        "color": "#2176BB",
+        "animation": "melee",
+        "effect": "melee-siamese"
+      },
+      "oriental": {
+        "button": "btn-melee-oriental",
+        "jp": "耳ビンタ",
+        "name": "Gifle d'oreilles",
+        "color": "#149978",
+        "animation": "melee",
+        "effect": "melee-oriental"
+      },
+      "bengal": {
+        "button": "btn-melee-bengal",
+        "jp": "三連爪",
+        "name": "Triple griffe",
+        "color": "#CE3325",
+        "animation": "melee",
+        "effect": "melee-bengal"
+      },
+      "british-shorthair": {
+        "button": "btn-melee-british-shorthair",
+        "jp": "張り手",
+        "name": "Harite",
+        "color": "#3E539E",
+        "animation": "melee",
+        "effect": "melee-british-shorthair"
+      },
+      "persian": {
+        "button": "btn-melee-persian",
+        "jp": "扇子ビンタ",
+        "name": "Gifle à l'éventail",
+        "color": "#D24071",
+        "animation": "melee",
+        "effect": "melee-persian"
+      },
+      "ragdoll": {
+        "button": "btn-melee-ragdoll",
+        "jp": "ぎゅっ投げ",
+        "name": "Câlin-projection",
+        "color": "#9B5CAD",
+        "animation": "melee",
+        "effect": "melee-ragdoll"
+      },
+      "sphynx": {
+        "button": "btn-melee-sphynx",
+        "jp": "アンク突き",
+        "name": "Coup d'Ankh",
+        "color": "#703EC0",
+        "animation": "melee",
+        "effect": "melee-sphynx"
+      }
+    },
+    "miss": "melee-whiff"
   }
 }

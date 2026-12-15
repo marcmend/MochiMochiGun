@@ -83,7 +83,13 @@
         "sleepy_03",
         "sleepy_04",
         "sleepy_05",
-        "sleepy_06"
+        "sleepy_06",
+        "melee_01",
+        "melee_02",
+        "melee_03",
+        "melee_04",
+        "melee_05",
+        "melee_06"
       ]
     }
   ],
@@ -263,6 +269,18 @@
       ],
       "fps": 6,
       "loop": true
+    },
+    "melee": {
+      "frames": [
+        "melee_01",
+        "melee_02",
+        "melee_03",
+        "melee_04",
+        "melee_05",
+        "melee_06"
+      ],
+      "fps": 16,
+      "loop": false
     }
   }
 }

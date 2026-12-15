@@ -7,7 +7,8 @@ import { KawaiiCam } from './KawaiiCam';
 import { KawaiiBubble, type BubbleKind, type SpriteFrame } from './KawaiiBubble';
 import type { PresetId } from './KawaiiFilter';
 import { loadKawaiiAssets, type KawaiiAssets } from './kawaiiAssets';
-import { askMediaPermission } from './permission';
+import { askMediaPermission, hasMediaConsent } from './permission';
+import { cameraGranted, camPref, setCamPref } from './primeCamera';
 
 /**
  * Chef d'orchestre du chat vocal et de la Kawaii Cam.
@@ -112,6 +113,20 @@ export class KawaiiDirector {
     this.talk.className = 'kc-talk';
     document.body.appendChild(this.talk);
     this.refreshButtons();
+    // Caméra autorisée dès l'écran « Tourne ton téléphone » : la Kawaii Cam s'allumera quand elle sert
+    window.addEventListener('mmg-cam-primed', () => {
+      this.camOn = true;
+      this.refreshButtons();
+    });
+    // Partie suivante : on remet la caméra si le joueur l'avait laissée allumée
+    if (hasMediaConsent() && camPref() === 'on') {
+      void cameraGranted().then((g) => {
+        if (g && !this.camOn) {
+          this.camOn = true;
+          this.refreshButtons();
+        }
+      });
+    }
     const loop = () => {
       try {
         this.update();
@@ -138,8 +153,10 @@ export class KawaiiDirector {
 
   async toggleCam() {
     if (this.busy) return;
+    this.hideNudge();
     if (this.camOn) {
       this.camOn = false;
+      setCamPref('off');
       this.cam.stop();
       this.mesh.setVideoTrack(null);
       this.refreshButtons();
@@ -152,6 +169,7 @@ export class KawaiiDirector {
     try {
       await this.cam.start();
       this.camOn = true;
+      setCamPref('on');
       this.camNeededAt = performance.now();
     } catch (e) {
       this.cam.stop();
@@ -222,6 +240,7 @@ export class KawaiiDirector {
 
     const battle = sm.isActive('Battle') ? (sm.getScene('Battle') as unknown as BattleLike) : null;
     const lobby = sm.isActive('Lobby') && online;
+    this.maybeNudge(lobby ? 'lobby' : battle ? 'battle' : '');
     const showControls = online ? lobby || sm.isActive('Intro') || !!battle || sm.isActive('Result') : !!battle;
 
     // ---- temps forts (éjections, gros dégâts) observés sur l'état des chats
@@ -511,6 +530,63 @@ export class KawaiiDirector {
       const p = toCss(W - 30, lay.mic[1] + lay.size / 2 + 14);
       Object.assign(this.talk.style, { right: `${window.innerWidth - p.x}px`, top: `${p.y}px` });
     }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Rappel « active ta caméra » (salon, début de combat) tant qu'elle est éteinte
+  // ---------------------------------------------------------------------------
+  private nudgePlace = '';
+  private nudgeCount = 0;
+  private nudgeEl: HTMLDivElement | null = null;
+  private nudgeTimer = 0;
+
+  private maybeNudge(place: '' | 'lobby' | 'battle') {
+    if (place === this.nudgePlace) return;
+    this.nudgePlace = place;
+    if (!place) return this.hideNudge();
+    // Pas plus de 3 rappels par session, et pas si le joueur a coupé sa caméra volontairement
+    if (this.camOn || this.busy || this.nudgeCount >= 3 || camPref() === 'off') return;
+    if (!window.isSecureContext || typeof navigator.mediaDevices?.getUserMedia !== 'function') return;
+    this.nudgeCount++;
+    window.setTimeout(() => this.showNudge(), place === 'battle' ? 2600 : 900);
+  }
+
+  private showNudge() {
+    if (this.camOn || this.nudgeEl || !this.nudgePlace) return;
+    const el = document.createElement('div');
+    el.className = 'kc-nudge';
+    el.innerHTML = `
+      <div class="kc-nudge-jp">📷 カメラON?</div>
+      <div class="kc-nudge-fr">Active ta caméra : ta tête kawaii apparaît à chaque fois que tu joues !</div>
+      <div class="kc-nudge-btns">
+        <button type="button" class="kc-nudge-no">あとで</button>
+        <button type="button" class="kc-nudge-yes">有効にする · Activer</button>
+      </div>`;
+    el.addEventListener('pointerdown', (e) => e.stopPropagation());
+    el.querySelector('.kc-nudge-no')!.addEventListener('click', () => this.hideNudge());
+    el.querySelector('.kc-nudge-yes')!.addEventListener('click', () => {
+      this.hideNudge();
+      void this.toggleCam();
+    });
+    // Collé au bouton caméra s'il est affiché, sinon en haut au centre
+    const r = this.camBtn.getBoundingClientRect();
+    if (r.width > 0 && this.camBtn.style.display !== 'none') {
+      el.style.top = `${Math.max(8, r.top)}px`;
+      el.style.right = `${Math.max(8, window.innerWidth - r.left + 10)}px`;
+    } else {
+      el.style.top = '12px';
+      el.style.left = '50%';
+      el.style.transform = 'translateX(-50%)';
+    }
+    document.body.appendChild(el);
+    this.nudgeEl = el;
+    this.nudgeTimer = window.setTimeout(() => this.hideNudge(), 9000);
+  }
+
+  private hideNudge() {
+    window.clearTimeout(this.nudgeTimer);
+    this.nudgeEl?.remove();
+    this.nudgeEl = null;
   }
 
   private toast(jp: string, fr: string) {

@@ -14,7 +14,7 @@ export function hasMediaConsent(): boolean {
   }
 }
 
-function saveConsent() {
+export function saveMediaConsent() {
   try {
     localStorage.setItem(CONSENT_KEY, '1');
   } catch {
@@ -59,7 +59,7 @@ export function askMediaPermission(kind: 'cam' | 'mic'): Promise<boolean> {
         </div>
       </div>`;
     const done = (ok: boolean) => {
-      if (ok) saveConsent();
+      if (ok) saveMediaConsent();
       root.remove();
       open = null;
       resolve(ok);

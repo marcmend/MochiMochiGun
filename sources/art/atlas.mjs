@@ -30,7 +30,7 @@ function freeRects(rects, a) {
 }
 export function pack(
   frames,
-  { maxWidth = 2048, maxHeight = 2048, pad = 1, trim = true, rows = false, one = false } = {}
+  { maxWidth = 2048, maxHeight = 2048, pad = 1, trim = true, rows = false, one = false, append = null } = {}
 ) {
   let list = frames.map(({ name, raw, cut }) => {
     const [x, y, w, h] = cut || (trim ? bounds(raw) : [0, 0, raw.w, raw.h]) || []
@@ -39,6 +39,8 @@ export function pack(
     return { name, src: { x, y, w, h }, w: w + 2 * pad, h: h + 2 * pad, sw: raw.w, sh: raw.h }
   })
   if (!rows) list.sort((a, b) => max(b.h, b.w) - max(a.h, a.w) || b.w * b.h - a.w * a.h)
+  // Trier les ajouts séparément pour conserver les rectangles déjà publiés.
+  if (append) list.sort((a,b)=>Number(append(a.name))-Number(append(b.name)))
   let pages = []
   for (const item of list) {
     let best = null,

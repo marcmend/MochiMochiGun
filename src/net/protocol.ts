@@ -93,6 +93,8 @@ export type RtcSignal =
 export type NetInput =
   | { a: 'walk'; d: -1 | 0 | 1 }
   | { a: 'jump' }
+  /** Coup au corps à corps (une fois par tour). */
+  | { a: 'melee' }
   | { a: 'weapon'; id: string }
   | { a: 'skip' }
   | { a: 'aim'; ang: number; pw: number }
@@ -121,6 +123,8 @@ export interface Snap {
   wp: string;
   cats: CatSnap[];
   pr: ProjSnap[];
+  /** Coup au corps à corps déjà donné ce tour (1) : grise le bouton chez le joueur actif. */
+  ml?: number;
 }
 
 export type NetEvent =
@@ -136,6 +140,8 @@ export type NetEvent =
   /** Perte d'un Omamori : éjection, ou K.O. (PV à 0, `ko`), ou départ du joueur (`left`). */
   | { k: 'ring'; i: number; om: number; elim: boolean; left?: boolean; ko?: boolean }
   | { k: 'shoot'; i: number }
+  /** Coup au corps à corps du chat i : animation de durée d (s). */
+  | { k: 'melee'; i: number; d: number }
   | { k: 'over'; ranking: { name: string; catId: string; index: number }[] };
 
 export type GameMsg =

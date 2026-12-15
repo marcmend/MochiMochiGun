@@ -204,7 +204,61 @@ try {
   check(posOk, 'positions des chats synchronisées', JSON.stringify({ A: a.cats, B: b.cats }));
   await B.shot('my-turn');
 
-  // ---------------------------------------------------------------- tour 2 : B joue (commande relayée)
+  // ---------------------------------------------------------------- tour 2 : B se déplace au joystick puis donne un coup au corps à corps
+  const hudBtn = (p, name) => p.eval((n) => {
+    const m = window.__mmg.scene.getScene('Hud').moveUi;
+    const b = n === 'melee' ? [...m.meleeBtns.values()].find((x) => x.img.visible) : m[n];
+    return { x: b.img.x, y: b.img.y };
+  }, name);
+  const mvB = await hudBtn(B, 'moveBtn');
+  await B.tap(mvB.x, mvB.y);
+  await B.wait(250);
+  check(await B.eval(() => window.__mmg.scene.getScene('Hud').mode) === 'move', 'B passe en mode Déplacer (bouton 移動)');
+  const walk0 = await A.eval(() => { const bt = window.__mmg.scene.getScene('Battle'); return { x: bt.cats[1].x, dir: Math.sign(bt.cats[0].x - bt.cats[1].x) || 1 }; });
+  await B.touch('touchStart', 250, 520);
+  for (let i = 1; i <= 5; i++) { await B.touch('touchMove', 250 + walk0.dir * 14 * i, 520); await B.wait(20); }
+  await B.wait(600);
+  await B.touch('touchEnd', 0, 0);
+  await B.wait(400);
+  const walk1 = await A.eval(() => { const c = window.__mmg.scene.getScene('Battle').cats[1]; return { x: c.x, walk: c.walkDir }; });
+  check(Math.abs(walk1.x - walk0.x) > 15 && walk1.walk === 0, 'joystick de B relayé à l\'hôte : son chat marche puis s\'arrête', `${Math.round(walk0.x)} → ${Math.round(walk1.x)}`);
+  // L'hôte place le chat de B contre celui de A, tourné vers lui (coup vers le centre de l'arène)
+  await B.eval(() => {
+    const bt = window.__mmg.scene.getScene('Battle');
+    window.__meleeFx = [];
+    const f = bt.fx.melee; bt.fx.melee = function (...x) { window.__meleeFx.push(x[4]); return f.apply(this, x); };
+    window.__dmgSeen = [];
+  });
+  const pre = await A.eval(() => {
+    const bt = window.__mmg.scene.getScene('Battle'); const foe = bt.cats[0]; const me = bt.cats[1];
+    const side = foe.x < 1280 ? -1 : 1;
+    const x = foe.x + side * 55;
+    const y = bt.terrain.groundBelow(x, foe.y - 150) ?? foe.y;
+    Object.assign(me, { x, y, vx: 0, vy: 0, grounded: true, knocked: false });
+    me.aimAngle = side < 0 ? -0.4 : Math.PI + 0.4;
+    me.kiLeft = me.def.ki;
+    return { hp: foe.hp, x: foe.x };
+  });
+  await B.wait(400);
+  const mlB = await hudBtn(B, 'melee');
+  await B.tap(mlB.x, mlB.y);
+  await A.until(() => window.__mmg.scene.getScene('Battle').meleeUsed, null, 3000).catch(() => undefined);
+  await B.wait(1600);
+  await B.shot('melee');
+  await A.until(() => window.__mmg.scene.getScene('Battle').cats.every((c) => c.settled), null, 8000).catch(() => undefined);
+  await B.wait(400);
+  const post = await A.eval(() => { const bt = window.__mmg.scene.getScene('Battle'); const c = bt.cats[0]; return { hp: c.hp, x: c.x, used: bt.meleeUsed, state: bt.state, cur: bt.cats.indexOf(bt.current) }; });
+  const postB = await B.eval(() => { const bt = window.__mmg.scene.getScene('Battle'); return { hp: bt.cats[0].hp, x: bt.cats[0].x, used: bt.meleeUsed, fx: window.__meleeFx, dmg: window.__dmgSeen }; });
+  check(post.hp === pre.hp - 7 && post.state === 'play' && post.cur === 1 && post.used, 'coup au corps à corps de B appliqué par l\'hôte (Gifle d\'oreilles −7 PV, le tour continue)', JSON.stringify({ pre, post }));
+  check(Math.abs(post.x - pre.x) > 20, 'recul du corps à corps chez l\'hôte', `${Math.round(pre.x)} → ${Math.round(post.x)}`);
+  check(postB.hp === post.hp && Math.abs(postB.x - post.x) < 4 && postB.used, 'B voit les PV, la position après recul et le coup consommé', JSON.stringify(postB));
+  check(postB.fx.includes(true) && postB.dmg.includes(7), 'B voit l\'impact du corps à corps et le chiffre −7 (Fx rejoués)', JSON.stringify({ fx: postB.fx, dmg: postB.dmg }));
+  const abB = await hudBtn(B, 'aimBtn');
+  await B.tap(abB.x, abB.y);
+  await B.wait(250);
+  check(await B.eval(() => window.__mmg.scene.getScene('Hud').mode) === 'aim', 'B revient en mode Viser (bouton 狙う)');
+
+  // ---------------------------------------------------------------- tour 2 : B tire (commande relayée)
   await fireFrom(B);
   await B.wait(500);
   await B.shot('shot');

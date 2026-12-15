@@ -337,7 +337,7 @@ export function drawHead(d, m = 'neutral', opts = {}) {
       flutter * 0.35
     )
   }
-  out += tuftEar(d, 1, -flutter * 0.62) + tuftEar(d, -1, flutter * 0.8)
+  out += tuftEar(d, 1, opts.earAngles?.[1] ?? -flutter * 0.62) + tuftEar(d, -1, opts.earAngles?.[0] ?? flutter * 0.8)
   out += p(face, fur, 5.2) + within(face, markings(d)) + ln(face, 5.2)
   // Mèches de liaison entre le front et l'oreille
   if (j === 7) out += twin(c(-56, -10, 5.4, G, 2.6) + p('M-56 -6L-49 4L-56 17L-63 4Z', '#42E2CF', 2.5))

@@ -13,7 +13,7 @@ export const OUT_MARGIN = 160;
 
 export const GRAVITY = 900; // px/s²
 export const WIND_ACCEL = 9; // px/s² par unité de vent (-10..10)
-export const MAX_STEP_UP = 10; // px franchissables en marchant
+export const MAX_STEP_UP = 14; // px franchissables en marchant
 
 export const TURN_TIME = 30; // s
 export const OMAMORI_PER_PLAYER = 3;

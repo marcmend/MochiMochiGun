@@ -22,7 +22,7 @@ const READY_TIMEOUT_MS = 12000;
 
 const FX_METHODS = new Set([
   'shake', 'explosion', 'onomatopoeia', 'popText', 'muzzle', 'gust', 'beam', 'cone', 'splash', 'ringOutStar', 'stickySplat', 'damage',
-  'rope', 'curse',
+  'rope', 'curse', 'melee',
 ]);
 
 const F_GROUNDED = 1;
@@ -196,6 +196,11 @@ export class NetBattle implements HostSink {
         this.gunOf.set(cat, id);
         setGun(id);
       };
+      const playMelee = cat.playMelee.bind(cat);
+      cat.playMelee = (d: number) => {
+        this.emit({ k: 'melee', i, d: r3(d) });
+        playMelee(d);
+      };
       const playShoot = cat.playShoot.bind(cat);
       cat.playShoot = () => {
         this.emit({ k: 'shoot', i });
@@ -245,6 +250,7 @@ export class NetBattle implements HostSink {
       wp: b.weapon,
       cats,
       pr: b.combat.netProjectiles().map((p): ProjSnap => [p[0], p[1], r1(p[2]), r1(p[3]), r3(p[4])]),
+      ml: b.meleeUsed ? 1 : 0,
     };
     const e = this.events;
     this.events = [];
@@ -270,6 +276,9 @@ export class NetBattle implements HostSink {
           break;
         case 'jump':
           b.jump();
+          break;
+        case 'melee':
+          b.melee();
           break;
         case 'weapon':
           if (typeof i.id === 'string') b.selectWeapon(i.id);
@@ -351,6 +360,7 @@ export class NetBattle implements HostSink {
     b.match.wind = s.w;
     b.match.round = s.rd;
     b.registry.set('wind', s.w);
+    b.meleeUsed = !!s.ml;
     // Pendant mon tour, l'arme affichée est celle que je viens de choisir (sans attendre l'aller-retour)
     if (!(this.isMyTurn() && s.st === 'play')) b.weapon = s.wp;
   }
@@ -521,6 +531,9 @@ export class NetBattle implements HostSink {
       }
       case 'shoot':
         b.cats[e.i]?.playShoot();
+        return;
+      case 'melee':
+        if (Number.isFinite(e.d)) b.cats[e.i]?.playMelee(e.d);
         return;
       case 'ring': {
         const cat = b.cats[e.i];

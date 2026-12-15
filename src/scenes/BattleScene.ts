@@ -20,6 +20,7 @@ import type { NetSetup } from '../net/NetSession';
 import { showNetBanner } from '../net/netUi';
 import { AimVisuals } from '../ui/AimVisuals';
 import { ArenaProps } from '../game/ArenaProps';
+import { MELEE_KI } from '../config/melee';
 
 type State = 'start' | 'judgment' | 'banner' | 'play' | 'resolve' | 'between' | 'over';
 
@@ -66,6 +67,8 @@ export class BattleScene extends Phaser.Scene {
   /** Persan (Hime) : seconde salve due (elle n'a pas bougé avant son premier tir). */
   private extraShotPending = false;
   private extraShotUsed = false;
+  /** Coup au corps à corps déjà donné ce tour (public : synchronisé en ligne pour le HUD). */
+  meleeUsed = false;
 
   constructor() {
     super('Battle');
@@ -247,6 +250,7 @@ export class BattleScene extends Phaser.Scene {
     this.state = 'play';
     cat.startTurn();
     this.wasStuck = cat.stuckTurns > 0;
+    this.meleeUsed = false;
     this.extraShotPending = false;
     this.extraShotUsed = false;
     if (cat.cursedTurns > 0) this.fx.popText(cat.cx, cat.cy - cat.height - 40, '呪い! Contrôles inversés', '#B59CFF');
@@ -291,6 +295,23 @@ export class BattleScene extends Phaser.Scene {
     if (!c || this.state !== 'play' || c.stuckTurns > 0) return;
     if (this.net && !this.net.gate({ a: 'jump' })) return; // [réseau]
     if (c.jump()) playSfx(this, 'jump', { x: c.cx });
+  }
+
+  /** Le chat actif peut-il donner son coup au corps à corps ? (HUD : bouton actif ou grisé) */
+  get canMelee(): boolean {
+    const c = this.current;
+    return !!c && this.state === 'play' && !this.meleeUsed && c.kiLeft >= MELEE_KI && c.stuckTurns === 0
+      && !c.knocked && !c.parachute && !c.dying && !c.riding;
+  }
+
+  /** Coup au corps à corps : une fois par tour, coûte du Ki, ne termine pas le tour. */
+  melee() {
+    const c = this.current;
+    if (!c || !this.canMelee) return;
+    if (this.net && !this.net.gate({ a: 'melee' })) return; // [réseau]
+    this.meleeUsed = true;
+    c.kiLeft = Math.max(0, c.kiLeft - MELEE_KI);
+    this.combat.melee(c);
   }
 
   skipTurn() {
@@ -579,7 +600,8 @@ export class BattleScene extends Phaser.Scene {
       const cat = this.current;
       const w = this.cameras.main.getWorldPoint(p.x, p.y);
       const mine = !this.net || this.net.isMyTurn(); // [réseau] seul le joueur actif vise
-      if (this.state === 'play' && cat && mine && !this.aiming && Math.hypot(w.x - cat.cx, w.y - cat.cy) < AIM_GRAB_RADIUS) {
+      const moving = this.hud?.mode === 'move'; // mode Déplacer : pas de visée ni de tir
+      if (this.state === 'play' && cat && mine && !moving && !this.aiming && Math.hypot(w.x - cat.cx, w.y - cat.cy) < AIM_GRAB_RADIUS) {
         this.aiming = { id: p.id, power: 0 };
         playSfx(this, 'aim');
         cat.walkDir = 0;
@@ -628,6 +650,48 @@ export class BattleScene extends Phaser.Scene {
       }
       if (this.panning && p.id === this.panning.id) this.panning = null;
     });
+    this.setupKeyboard();
+  }
+
+  /** Clavier (ordinateur) : flèches / A-D marcher, Espace / W / ↑ sauter, F corps à corps. */
+  private setupKeyboard() {
+    const kb = this.input.keyboard;
+    if (!kb) return;
+    const held = new Set<string>();
+    let lastDir: -1 | 0 | 1 = 0;
+    const LEFT = new Set(['ArrowLeft', 'KeyA']);
+    const RIGHT = new Set(['ArrowRight', 'KeyD']);
+    const JUMP = new Set(['Space', 'KeyW', 'ArrowUp']);
+    const typing = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement | null;
+      return !!el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable);
+    };
+    const walk = () => {
+      const dir = ((([...held].some((k) => RIGHT.has(k)) ? 1 : 0) - ([...held].some((k) => LEFT.has(k)) ? 1 : 0)) as -1 | 0 | 1);
+      if (dir === lastDir) return;
+      lastDir = dir;
+      this.setWalk(dir);
+    };
+    const onDown = (e: KeyboardEvent) => {
+      if (typing(e)) return;
+      if (LEFT.has(e.code) || RIGHT.has(e.code) || JUMP.has(e.code)) e.preventDefault();
+      if (e.repeat) return;
+      if (LEFT.has(e.code) || RIGHT.has(e.code)) {
+        held.add(e.code);
+        walk();
+      } else if (JUMP.has(e.code)) this.jump();
+      else if (e.code === 'KeyF') this.melee();
+    };
+    const onUp = (e: KeyboardEvent) => {
+      if (!held.delete(e.code)) return;
+      walk();
+    };
+    kb.on('keydown', onDown);
+    kb.on('keyup', onUp);
+    this.events.once('shutdown', () => {
+      kb.off('keydown', onDown);
+      kb.off('keyup', onUp);
+    });
   }
 
   private arenaProps() {
@@ -639,7 +703,7 @@ export class BattleScene extends Phaser.Scene {
   private drawAim() {
     const g = this.aimGfx;
     g.clear();
-    const cat = this.current;
+    const cat = this.hud?.mode === 'move' ? null : this.current;
     if (this.aimVis.draw({
       cat: this.state === 'play' ? cat : null, power: this.aiming?.power ?? null, minPower: MIN_POWER,
       weapon: WEAPONS[this.weapon], wind: this.match.wind, terrain: this.terrain, zoom: this.cameras.main.zoom,

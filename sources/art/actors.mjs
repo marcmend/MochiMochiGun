@@ -39,6 +39,7 @@ import {
 import { knot, bell, omamori, yarn, sleeping, bolt } from './motifs.mjs'
 import { tone, drawHead } from './faces.mjs'
 import { anims } from './design.mjs'
+import { strikePose, strikeLayers } from './striking.mjs'
 const blush = '#FF98AD'
 export function tail(d, t = 0, kind = 'idle') {
   const { idx: j, mark, fur, cream, shade, pattern } = d,
@@ -492,6 +493,7 @@ export function choreography(d, id, i) {
     a.extra = sleeping(50 + 6 * q, -113 + 5 * s + 3 * q, 0.421 + 0.054 * q)
     a.tail = -1 + 0.25 * s + 0.18 * q
   }
+  if (id === 'melee') strikePose(d,a,i)
   if (j === 2) {
     a.squash = min(a.squash, 1.018)
     a.lean *= 0.74
@@ -500,7 +502,7 @@ export function choreography(d, id, i) {
   }
   return a
 }
-export function parts(d, a, id = 'idle') {
+export function parts(d, a, id = 'idle', prop=null) {
   let { idx: j, mark, cream, fur, shade, pattern } = d
   let sx = Math.tan(rad(a.lean)),
     xoff = (y) => -y * sx
@@ -513,28 +515,36 @@ export function parts(d, a, id = 'idle') {
       : [0, 5].includes(j) || pattern === 'tuxedo'
         ? cream
         : fur
+  const attack = id==='melee' ? strikeLayers(d,a,joint,prop,pawTone) : null
   let inside =
     a.charm +
+    (attack?.under || '')+
     tail(d, a.tail, id) +
+    (attack?.propBack || '')+
     bandana(d, a.tail) +
     feet(d, ...a.foot1.slice(0, 2), -1, a.foot1[2] || 0, a.air) +
     feet(d, ...a.foot2.slice(0, 2), 1, a.foot2[2] || 0, a.air)
-  inside += limb(-18 + xoff(-56), -55, ox, oy, j === 4 ? 24 : 18, pawTone, shade, a.back)
+  const farArm = limb(-18 + xoff(-56), -55, ox, oy, j === 4 ? 24 : 18, pawTone, shade, a.back)
+  if (!attack?.both) inside+=farArm
   inside += gr(torso(d), 'skewX(' + -a.lean + ')')
   let head = joint([a.headX, a.headY])
-  let hold = limb(14 + xoff(-57), -57, hx, hy, j === 4 ? 24 : 18, pawTone, shade, a.front)
-  if (!['victory', 'fall', 'respawn', 'taunt'].includes(id)) inside += hold
-  inside += at(drawHead(d, a.mouth, { flutter: a.ear }), ...head, a.hk, a.hangle + a.lean * 0.42)
-  if (['victory', 'fall', 'respawn', 'taunt'].includes(id)) inside += hold
+  let hold = limb(14 + xoff(-57), -57, hx, hy, attack?.frontWidth ?? (j === 4 ? 24 : 18), pawTone, shade, a.front)
+  const sweepBehind=attack?.both && j===6 && a.index===3
+  let inFront=['victory', 'fall', 'respawn', 'taunt','melee'].includes(id) && !sweepBehind
+  if (!inFront) inside += hold
+  if (sweepBehind) inside+=farArm
+  inside += at(drawHead(d, a.mouth, { flutter: a.ear, earAngles:a.earAngles }), ...head, a.hk, a.hangle + a.lean * 0.42)
+  if (attack?.both && !sweepBehind) inside+=farArm
+  if (inFront) inside += hold
   if ((id === 'victory' || id === 'fall' || id === 'taunt') && a.back === 'raised')
     inside += at(e(0, 0, 12, 12, pawTone, 4.2) + pad(0, 0, 9.5, j === 7 ? '#E86A90' : blush, -18), ox, oy)
-  return { inside: inside + a.extra, grip: [hx, hy], head }
+  return { inside: inside + (attack?.over || '') + a.extra, grip: attack?.grip ?? [hx, hy], head, prop:attack?.transform }
 }
-export function sprite(spec, id = 'idle', i = 0, pattern = null, fit = 1) {
+export function sprite(spec, id = 'idle', i = 0, pattern = null, fit = 1, toy=null) {
   const d = tone(spec, pattern),
     a = choreography(d, id, i)
   a.size *= fit
-  const { inside, grip, head } = parts(d, a, id)
+  const { inside, grip, head, prop } = parts(d, a, id, toy)
   const px = 128 + a.x,
     py = 224 + a.y,
     kx = tx(a.size * a.squash),
@@ -551,6 +561,7 @@ export function sprite(spec, id = 'idle', i = 0, pattern = null, fit = 1) {
     art: at(rot(inside, a.turn, 0, -85), px, py, kx, 0, ky),
     head: toWorld(...head),
     grip: toWorld(...grip),
+    prop,
     tilt: a.turn + a.hangle + a.lean * 0.42,
     scale: tx(a.size * a.hk)
   }

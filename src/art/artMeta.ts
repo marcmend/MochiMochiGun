@@ -16,6 +16,11 @@ export interface CatArt {
   /** Animations pendant lesquelles le gun est masqué (déjà dessiné, ou chat hors de contrôle). */
   gunHiddenIn: string[];
   animations: Record<string, CatAnim>;
+  /**
+   * Frame d'impact de l'animation « melee » : index (0 = première frame) ou nom de frame.
+   * Lu dans <id>.meta.json, ou dans la section `meta` de <id>.animations.json.
+   */
+  meleeHitFrame?: number | string;
 }
 
 export const CAT_ART: Record<string, CatArt> = {};
@@ -67,6 +72,14 @@ export function applyArtMeta(scene: Phaser.Scene) {
     const atlas = `cat-atlas-${id}`;
     if (!scene.textures.exists(atlas)) continue;
     const meta = json.get(key) as CatArt;
+    // <id>.animations.json : animations livrées après coup (ex. « melee ») absentes du .meta.json
+    const extra = json.get(`cat-anims-${id}`) as { animations?: Record<string, CatAnim>; meta?: { meleeHitFrame?: number | string } } | undefined;
+    if (extra?.animations) {
+      for (const [name, a] of Object.entries(extra.animations)) {
+        if (!meta.animations[name] && a.frames.every((f) => scene.textures.get(atlas).has(f))) meta.animations[name] = a;
+      }
+    }
+    if (meta.meleeHitFrame === undefined && extra?.meta?.meleeHitFrame !== undefined) meta.meleeHitFrame = extra.meta.meleeHitFrame;
     CAT_ART[id] = meta;
 
     for (const [name, a] of Object.entries(meta.animations)) {

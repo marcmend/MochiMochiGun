@@ -48,6 +48,7 @@ import { icon } from './icons.mjs'
 import { roundButton, brush, navy, border, muted } from './common.mjs'
 import { portrait } from './faces.mjs'
 import { cats } from './design.mjs'
+import { makeMovement, hudStrikes } from './melee.mjs'
 const palette = ['red', 'blue', 'green', 'yellow', 'purple', 'pink']
 export function digit(d, x, y, sz = 44, kind = 'furie', fill = WHITE) {
   let comic = kind === 'furie',
@@ -280,6 +281,7 @@ export function aimArrow() {
   return p('M3 9H41V3L60 13L41 23V17H3Z', H, 3, I)
 }
 export async function makeHud() {
+  await makeMovement()
   const root = 'ui/hud/',
     emit = (name, w, h, d) => save(root + name, 2 * w, 2 * h, d, { vb: [0, 0, w, h], crisp: true })
   for (let [i, id] of palette.entries()) {
@@ -363,6 +365,6 @@ export async function makeHud() {
     ki: { offset: [68, 32] },
     power: { start: 'haut', end: 'bas', steps: 18 },
     elastic: { repeatX: 128 },
-    controls: { minHitArea: [88, 88] }
+    controls: hudStrikes()
   })
 }

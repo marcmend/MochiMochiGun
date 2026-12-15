@@ -170,6 +170,30 @@
     "taunt_08": [
       176,
       167
+    ],
+    "melee_01": [
+      92,
+      173
+    ],
+    "melee_02": [
+      92,
+      177
+    ],
+    "melee_03": [
+      92,
+      172
+    ],
+    "melee_04": [
+      92,
+      176
+    ],
+    "melee_05": [
+      92,
+      178
+    ],
+    "melee_06": [
+      92,
+      172
     ]
   },
   "gunHiddenIn": [
@@ -179,8 +203,61 @@
     "respawn",
     "victory",
     "defeat",
-    "sleepy"
+    "sleepy",
+    "melee"
   ],
+  "meleeHitFrame": 3,
+  "meleeHitKey": "melee_03",
+  "meleeProp": {
+    "melee_01": {
+      "id": "bazooka-pelote",
+      "layer": "back",
+      "angle": -127.28,
+      "flipX": false,
+      "scaleX": 0.394,
+      "scaleY": 0.378
+    },
+    "melee_02": {
+      "id": "bazooka-pelote",
+      "layer": "back",
+      "angle": -134.88,
+      "flipX": false,
+      "scaleX": 0.394,
+      "scaleY": 0.351
+    },
+    "melee_03": {
+      "id": "bazooka-pelote",
+      "layer": "back",
+      "angle": -121.76,
+      "flipX": false,
+      "scaleX": 0.394,
+      "scaleY": 0.386
+    },
+    "melee_04": {
+      "id": "bazooka-pelote",
+      "layer": "back",
+      "angle": -116.8,
+      "flipX": false,
+      "scaleX": 0.394,
+      "scaleY": 0.355
+    },
+    "melee_05": {
+      "id": "bazooka-pelote",
+      "layer": "back",
+      "angle": -127.76,
+      "flipX": false,
+      "scaleX": 0.394,
+      "scaleY": 0.339
+    },
+    "melee_06": {
+      "id": "bazooka-pelote",
+      "layer": "back",
+      "angle": -127.68,
+      "flipX": false,
+      "scaleX": 0.394,
+      "scaleY": 0.386
+    }
+  },
   "headTransform": {
     "idle_01": {
       "position": [
@@ -821,6 +898,54 @@
       ],
       "angle": 7.502,
       "scale": 1.08
+    },
+    "melee_01": {
+      "position": [
+        126,
+        123
+      ],
+      "angle": 1.32,
+      "scale": 1.08
+    },
+    "melee_02": {
+      "position": [
+        109,
+        131
+      ],
+      "angle": -11.78,
+      "scale": 1.08
+    },
+    "melee_03": {
+      "position": [
+        142,
+        121
+      ],
+      "angle": -7.06,
+      "scale": 1.08
+    },
+    "melee_04": {
+      "position": [
+        152,
+        130
+      ],
+      "angle": 9.2,
+      "scale": 1.08
+    },
+    "melee_05": {
+      "position": [
+        143,
+        134
+      ],
+      "angle": 9.94,
+      "scale": 1.08
+    },
+    "melee_06": {
+      "position": [
+        136,
+        121
+      ],
+      "angle": 1.42,
+      "scale": 1.08
     }
   },
   "animations": {
@@ -999,6 +1124,18 @@
       ],
       "fps": 6,
       "loop": true
+    },
+    "melee": {
+      "frames": [
+        "melee_01",
+        "melee_02",
+        "melee_03",
+        "melee_04",
+        "melee_05",
+        "melee_06"
+      ],
+      "fps": 16,
+      "loop": false
     }
   }
 }

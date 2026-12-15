@@ -179,6 +179,74 @@
         "hissatsu-flash_03",
         "hissatsu-flash_04"
       ]
+    },
+    {
+      "image": "vfx-07.png",
+      "json": "vfx-07.json",
+      "keys": [
+        "melee-maine-coon_01",
+        "melee-maine-coon_02",
+        "melee-maine-coon_03",
+        "melee-maine-coon_04",
+        "melee-maine-coon_05",
+        "melee-maine-coon_06",
+        "melee-maine-coon_07",
+        "melee-siamese_01",
+        "melee-siamese_02",
+        "melee-siamese_03",
+        "melee-siamese_04",
+        "melee-siamese_05",
+        "melee-siamese_06",
+        "melee-siamese_07",
+        "melee-oriental_01",
+        "melee-oriental_02",
+        "melee-oriental_03",
+        "melee-oriental_04",
+        "melee-oriental_05",
+        "melee-oriental_06",
+        "melee-oriental_07",
+        "melee-bengal_01",
+        "melee-bengal_02",
+        "melee-bengal_03",
+        "melee-bengal_04",
+        "melee-bengal_05",
+        "melee-bengal_06",
+        "melee-bengal_07",
+        "melee-bengal_08",
+        "melee-british-shorthair_01",
+        "melee-british-shorthair_02",
+        "melee-british-shorthair_03",
+        "melee-british-shorthair_04",
+        "melee-british-shorthair_05",
+        "melee-british-shorthair_06",
+        "melee-british-shorthair_07",
+        "melee-persian_01",
+        "melee-persian_02",
+        "melee-persian_03",
+        "melee-persian_04",
+        "melee-persian_05",
+        "melee-persian_06",
+        "melee-persian_07",
+        "melee-ragdoll_01",
+        "melee-ragdoll_02",
+        "melee-ragdoll_03",
+        "melee-ragdoll_04",
+        "melee-ragdoll_05",
+        "melee-ragdoll_06",
+        "melee-ragdoll_07",
+        "melee-sphynx_01",
+        "melee-sphynx_02",
+        "melee-sphynx_03",
+        "melee-sphynx_04",
+        "melee-sphynx_05",
+        "melee-sphynx_06",
+        "melee-sphynx_07",
+        "melee-whiff_01",
+        "melee-whiff_02",
+        "melee-whiff_03",
+        "melee-whiff_04",
+        "melee-whiff_05"
+      ]
     }
   ],
   "animations": {
@@ -541,6 +609,131 @@
         "confetti_01"
       ],
       "fps": 1,
+      "loop": false,
+      "phase": 1
+    },
+    "melee-maine-coon": {
+      "frames": [
+        "melee-maine-coon_01",
+        "melee-maine-coon_02",
+        "melee-maine-coon_03",
+        "melee-maine-coon_04",
+        "melee-maine-coon_05",
+        "melee-maine-coon_06",
+        "melee-maine-coon_07"
+      ],
+      "fps": 20,
+      "loop": false,
+      "phase": 1
+    },
+    "melee-siamese": {
+      "frames": [
+        "melee-siamese_01",
+        "melee-siamese_02",
+        "melee-siamese_03",
+        "melee-siamese_04",
+        "melee-siamese_05",
+        "melee-siamese_06",
+        "melee-siamese_07"
+      ],
+      "fps": 20,
+      "loop": false,
+      "phase": 1
+    },
+    "melee-oriental": {
+      "frames": [
+        "melee-oriental_01",
+        "melee-oriental_02",
+        "melee-oriental_03",
+        "melee-oriental_04",
+        "melee-oriental_05",
+        "melee-oriental_06",
+        "melee-oriental_07"
+      ],
+      "fps": 20,
+      "loop": false,
+      "phase": 1
+    },
+    "melee-bengal": {
+      "frames": [
+        "melee-bengal_01",
+        "melee-bengal_02",
+        "melee-bengal_03",
+        "melee-bengal_04",
+        "melee-bengal_05",
+        "melee-bengal_06",
+        "melee-bengal_07",
+        "melee-bengal_08"
+      ],
+      "fps": 20,
+      "loop": false,
+      "phase": 1
+    },
+    "melee-british-shorthair": {
+      "frames": [
+        "melee-british-shorthair_01",
+        "melee-british-shorthair_02",
+        "melee-british-shorthair_03",
+        "melee-british-shorthair_04",
+        "melee-british-shorthair_05",
+        "melee-british-shorthair_06",
+        "melee-british-shorthair_07"
+      ],
+      "fps": 20,
+      "loop": false,
+      "phase": 4
+    },
+    "melee-persian": {
+      "frames": [
+        "melee-persian_01",
+        "melee-persian_02",
+        "melee-persian_03",
+        "melee-persian_04",
+        "melee-persian_05",
+        "melee-persian_06",
+        "melee-persian_07"
+      ],
+      "fps": 20,
+      "loop": false,
+      "phase": 4
+    },
+    "melee-ragdoll": {
+      "frames": [
+        "melee-ragdoll_01",
+        "melee-ragdoll_02",
+        "melee-ragdoll_03",
+        "melee-ragdoll_04",
+        "melee-ragdoll_05",
+        "melee-ragdoll_06",
+        "melee-ragdoll_07"
+      ],
+      "fps": 20,
+      "loop": false,
+      "phase": 4
+    },
+    "melee-sphynx": {
+      "frames": [
+        "melee-sphynx_01",
+        "melee-sphynx_02",
+        "melee-sphynx_03",
+        "melee-sphynx_04",
+        "melee-sphynx_05",
+        "melee-sphynx_06",
+        "melee-sphynx_07"
+      ],
+      "fps": 20,
+      "loop": false,
+      "phase": 4
+    },
+    "melee-whiff": {
+      "frames": [
+        "melee-whiff_01",
+        "melee-whiff_02",
+        "melee-whiff_03",
+        "melee-whiff_04",
+        "melee-whiff_05"
+      ],
+      "fps": 20,
       "loop": false,
       "phase": 1
     }

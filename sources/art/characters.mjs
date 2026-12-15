@@ -3,7 +3,11 @@ import { anims, cats, portraits, hidden, forPhase } from './design.mjs'
 import { pack, exportPages } from './atlas.mjs'
 import { sprite, fullArt } from './actors.mjs'
 import { portrait } from './faces.mjs'
+import { toy } from './toys.mjs'
 import path from 'node:path'
+export function actorFrame(d,id,i,pattern=null,withProp=true) {
+  return sprite(d,id,i,pattern,1,withProp && id==='melee' ? toy(d.gun):null)
+}
 export async function fullPose(d) {
   let art = fullArt(d)
   let [x, y, w, h] = bounds(await render(1500, 1500, at(art, 750, 1110, 5), { crisp: true }))
@@ -20,14 +24,16 @@ export async function makeActor(d) {
     animations = {},
     heads = {},
     gunAnchor = {},
+    meleeProp = {},
     headTransform = {}
   const pivot = { x: 0.5, y: 0.875 }
   for (const a of anims) {
     let keys = []
     for (let i = 0; i < a.count; i++) {
-      let f = sprite(d, a.id, i),
+      let f = actorFrame(d, a.id, i),
         name = a.id + '_' + nm(i + 1)
-      let raw = await render(256, 256, f.art, { crisp: true })
+      if (f.prop) meleeProp[name] = f.prop
+      let raw = await render(256, 256, f.art, { crisp: true, source: f.prop ? 'cats/'+d.id+'/'+name : undefined })
       let [x, y, w, h] = bounds(raw)
       if (!x || !y || x + w >= 256 || y + h >= 256) throw Error('Pose rognée ' + d.id + ' ' + name)
       if (!['jump-air', 'fall', 'respawn', 'knockback'].includes(a.id) && y + h !== 224)
@@ -40,7 +46,7 @@ export async function makeActor(d) {
     }
     animations[a.id] = { frames: keys, fps: a.fps, loop: a.loop }
   }
-  const pages = pack(frames, { one: true, pad: 2 })
+  const pages = pack(frames, { one: true, pad: 2, append:name=>name.startsWith('melee_') })
   await exportPages(base, frames, pages, { pivot, exact: true, animations })
   const pos = heads.idle_01
   json(base + '.meta.json', {
@@ -51,7 +57,10 @@ export async function makeActor(d) {
     hitbox: { x: 128, y: round(224 - 54 * d.size), r: round(52 * d.size) },
     head: { x: pos[0], y: pos[1] },
     gunAnchor,
-    gunHiddenIn: hidden,
+    gunHiddenIn: [...hidden,'melee'],
+    meleeHitFrame: 3,
+    meleeHitKey: 'melee_03',
+    meleeProp,
     headTransform,
     animations
   })

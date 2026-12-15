@@ -110,3 +110,20 @@
   background: #1B1B2Fe6; color: #FFF8EC; border: 3px solid #F2C14E; border-radius: 14px; padding: 8px 16px;
   font: 700 15px 'M PLUS Rounded 1c', sans-serif; text-align: center; max-width: 80vw;
 }
+
+/* Rappel « active ta caméra » */
+.kc-nudge {
+  position: fixed; z-index: 30; max-width: min(46vw, 330px);
+  background: #FFF8EC; color: #1B1B2F; border: 3px solid #1B1B2F; border-radius: 16px;
+  box-shadow: 0 5px 0 #1B1B2F; padding: 10px 12px; font-family: system-ui, sans-serif;
+  animation: kcNudgeIn .35s cubic-bezier(.2, 1.6, .4, 1);
+}
+.kc-nudge-jp { font-family: 'Dela Gothic One', sans-serif; font-size: 18px; color: #E63B2E; }
+.kc-nudge-fr { font-weight: 700; font-size: 13px; line-height: 1.3; margin: 2px 0 8px; }
+.kc-nudge-btns { display: flex; gap: 8px; justify-content: flex-end; }
+.kc-nudge button {
+  border: 3px solid #1B1B2F; border-radius: 12px; padding: 6px 10px; min-height: 40px;
+  font-weight: 800; font-size: 13px; background: #FFF8EC; color: #1B1B2F;
+}
+.kc-nudge .kc-nudge-yes { background: #E63B2E; color: #FFF8EC; }
+@keyframes kcNudgeIn { from { transform: scale(.6); opacity: 0; } to { opacity: 1; } }

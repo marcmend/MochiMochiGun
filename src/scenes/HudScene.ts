@@ -11,6 +11,7 @@ import { buildWeaponPanel, hasWeaponKit } from '../ui/WeaponPanel';
 import { buildJudgment, hasJudgmentKit } from '../ui/JudgmentScroll';
 import { OffscreenIndicators } from '../ui/OffscreenIndicators';
 import { playSfx } from '../audio/sfx';
+import { MoveControls, type HudMode } from '../ui/MoveControls';
 
 interface Card {
   cat: Cat;
@@ -73,6 +74,9 @@ export class HudScene extends Phaser.Scene {
   private kitKi?: { fill: Phaser.GameObjects.Image };
   private kitHissatsu?: Phaser.GameObjects.Image;
   private turnOrder?: Phaser.GameObjects.Container;
+  /** Mode Viser / Déplacer (joystick, saut, corps à corps) : src/ui/MoveControls.ts. */
+  private moveUi?: MoveControls;
+  private controlsOn = false;
 
   constructor() {
     super('Hud');
@@ -100,6 +104,11 @@ export class HudScene extends Phaser.Scene {
       this.buildWeaponButtons();
     }
     this.buildPause();
+    this.moveUi = new MoveControls(this, this.battle, (m) => {
+      if (m === 'move') this.closePanel();
+      playSfx(this, 'weapon-switch');
+      this.applyControls();
+    });
     this.setControlsVisible(false);
     new OffscreenIndicators(this, this.battle); // pastilles au bord de l'écran pour les chats hors champ
   }
@@ -173,13 +182,8 @@ export class HudScene extends Phaser.Scene {
   }
 
   private buildKitControls() {
+    // Mode Déplacer : jauge de Ki (endurance de déplacement) ; joystick et boutons dans MoveControls
     this.controls = this.add.container(0, 0);
-    const b = [
-      this.kitButton('move-left', 95, 645, 90, () => this.battle.setWalk(-1), () => this.battle.setWalk(0)),
-      this.kitButton('move-right', 194, 645, 90, () => this.battle.setWalk(1), () => this.battle.setWalk(0)),
-      this.kitButton('jump', 293, 645, 90, () => this.battle.jump()),
-    ];
-    b.forEach((o) => this.reg(o));
     // Jauge de Ki (endurance de déplacement)
     const kx = this.lx(479, 'c');
     const track = this.add.image(kx, 630, 'hud-ki-track').setOrigin(0).setScale(0.5);
@@ -192,7 +196,7 @@ export class HudScene extends Phaser.Scene {
       })
       .setOrigin(0.5)
       .setVisible(false);
-    this.controls.add([...b, track, fill, this.kiBar, this.stuckLabel]);
+    this.controls.add([track, fill, this.kiBar, this.stuckLabel]);
   }
 
   private buildKitWeaponButtons() {
@@ -243,6 +247,7 @@ export class HudScene extends Phaser.Scene {
   /** Le doigt est-il sur un élément d'UI ? (le combat ignore alors le geste) */
   isOverUI(p: Phaser.Input.Pointer): boolean {
     if (this.overlay || this.panel) return true;
+    if (this.moveUi?.ownsPointer(p)) return true;
     return this.input.hitTestPointer(p).length > 0;
   }
 
@@ -371,34 +376,14 @@ export class HudScene extends Phaser.Scene {
   }
 
   private buildControls() {
+    // Mode Déplacer : jauge de Ki ; joystick et boutons dans MoveControls
+    const W = this.scale.width;
     const H = this.scale.height;
     this.controls = this.add.container(0, 0);
-    const mk = (x: number, label: string, onDown: () => void, onUp: () => void) => {
-      const c = this.add.container(x, H - 78);
-      const g = this.add.graphics();
-      g.fillStyle(PALETTE.ink, 0.45);
-      g.fillCircle(0, 4, 46);
-      g.fillStyle(PALETTE.washi, 0.85);
-      g.fillCircle(0, 0, 44);
-      g.lineStyle(4, PALETTE.ink, 1);
-      g.strokeCircle(0, 0, 44);
-      const t = this.add.text(0, 0, label, { fontFamily: FONT.title, fontSize: '34px', color: CSS.ink }).setOrigin(0.5);
-      c.add([g, t]);
-      c.setSize(100, 100).setInteractive();
-      c.on('pointerdown', () => { c.setScale(0.92); onDown(); });
-      c.on('pointerup', () => { c.setScale(1); onUp(); });
-      c.on('pointerout', () => { c.setScale(1); onUp(); });
-      this.controls.add(c);
-      this.reg(c);
-    };
-    mk(SAFE_X + 48, '◀', () => this.battle.setWalk(-1), () => this.battle.setWalk(0));
-    mk(SAFE_X + 160, '▶', () => this.battle.setWalk(1), () => this.battle.setWalk(0));
-    mk(SAFE_X + 272, '⤒', () => this.battle.jump(), () => undefined);
-
     this.kiBar = this.add.graphics();
     this.controls.add(this.kiBar);
     this.stuckLabel = this.add
-      .text(SAFE_X + 160, H - 150, '餅で動けない！ Collé par le mochi', {
+      .text(W / 2, H - 120, '餅で動けない！ Collé par le mochi', {
         fontFamily: FONT.ui, fontSize: '17px', color: CSS.washi, fontStyle: 'bold', stroke: CSS.ink, strokeThickness: 5,
       })
       .setOrigin(0.5)
@@ -455,10 +440,24 @@ export class HudScene extends Phaser.Scene {
     this.reg(b);
   }
 
+  /** Mode des commandes tactiles du joueur actif (le combat ne vise pas en mode Déplacer). */
+  get mode(): HudMode {
+    return this.controlsOn && this.moveUi ? this.moveUi.mode : 'aim';
+  }
+
   private setControlsVisible(v: boolean) {
-    this.controls.setVisible(v);
-    this.weaponBtn.setVisible(v);
-    this.sakuraBtn.setVisible(v);
+    this.controlsOn = v;
+    if (v) this.moveUi?.show();
+    else this.moveUi?.hide();
+    this.applyControls();
+  }
+
+  /** Viser : arme + Hissatsu (+ bouton Déplacer) ; Déplacer : jauge de Ki (+ joystick, saut, corps à corps). */
+  private applyControls() {
+    const move = this.mode === 'move';
+    this.controls.setVisible(this.controlsOn && move);
+    this.weaponBtn.setVisible(this.controlsOn && !move);
+    this.sakuraBtn.setVisible(this.controlsOn && !move);
   }
 
   // ---------------------------------------------------------------------------
@@ -483,6 +482,7 @@ export class HudScene extends Phaser.Scene {
       if (this.textures.exists(key) && c.portrait.texture.key !== key) c.portrait.setTexture(key);
     }
 
+    this.moveUi?.update();
     if (this.kit) return this.refreshKit(cur);
 
     // Vent
@@ -512,8 +512,8 @@ export class HudScene extends Phaser.Scene {
     // Ki + Sakura
     if (cur && playing) {
       const H = this.scale.height;
-      const kx = SAFE_X + 340;
-      const ratio = cur.kiLeft / cur.def.ki;
+      const kx = W / 2 - 90;
+      const ratio = Phaser.Math.Clamp(cur.kiLeft / cur.def.ki, 0, 1);
       this.kiBar.clear();
       this.kiBar.fillStyle(PALETTE.ink, 0.6);
       this.kiBar.fillRoundedRect(kx, H - 92, 180, 26, 10);

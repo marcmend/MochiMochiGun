@@ -206,7 +206,8 @@ export const anims = [
   ['taunt', 8, 12],
   ['victory', 10, 12, 1],
   ['defeat', 6, 10, 1],
-  ['sleepy', 6, 6, 1]
+  ['sleepy', 6, 6, 1],
+  ['melee', 6, 16]
 ].map(([id, count, fps, lp = 0]) => ({ id, count, fps, loop: !!lp }))
 export const hidden = ['knockback', 'fall', 'stuck', 'respawn', 'victory', 'defeat', 'sleepy']
 export const portraits = ['neutral', 'happy', 'hurt', 'angry', 'panic', 'ko']

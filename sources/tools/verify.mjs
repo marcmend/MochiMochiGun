@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { sha, budget, walk } from './manifest.mjs'
 import { OUT, SRC, json, read, get, blank, place, pngRead, bounds, nm, min, max, cap } from '../art/core.mjs'
 import { cats, anims, arenas, hidden, portraits } from '../art/design.mjs'
-import { effectList } from '../art/effects.mjs'
+import { effectList, typographs } from '../art/effects.mjs'
 import { glyphs } from '../art/icons.mjs'
 import { inventory } from '../art/ui/ui.mjs'
 import { terrains, checkTerrain } from '../art/terrain.mjs'
@@ -235,7 +235,7 @@ export async function verify({ complete = false, cam = false, online = false, re
     assert.deepEqual(meta.origin, [128, 224])
     assert.deepEqual(meta.frameSize, [256, 256])
     assert(meta.hitbox.r > 0 && meta.head.x > 0 && meta.head.y > 0, cat.id)
-    assert.equal(Object.keys(frames).length, 80, cat.id)
+    assert.equal(Object.keys(frames).length, anims.reduce((n,a)=>n+a.count,0), cat.id)
     for (let item of anims) {
       let { id, count, fps, loop } = item,
         anim = meta.animations[id]
@@ -303,7 +303,7 @@ export async function verify({ complete = false, cam = false, online = false, re
       assert.deepEqual(f.sourceSize, { w, h: h || w }, key)
     }
   }
-  assert.equal(Object.keys(get('vfx/sfx-text/index.json')).length, 9)
+  assert.deepEqual(get('vfx/sfx-text/index.json'),Object.fromEntries(typographs.map(([id,text])=>[text,id+'.png'])))
   result.checks.push(
     'Ancrages des pattes et des têtes, ligne des pieds y = 224 hors poses aériennes',
     'Guns, projectiles, compte et dimensions des effets'

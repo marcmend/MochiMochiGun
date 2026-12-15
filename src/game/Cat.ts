@@ -20,6 +20,14 @@ export interface PlayerInfo {
 }
 
 /** Un chat en jeu. Position (x, y) = point au sol, entre les pattes. */
+/** Hauteur de rebord (px) que le chat peut agripper en sautant contre un mur (au moins ~55 % de sa taille). */
+const LEDGE_GRAB = 34;
+const LEDGE_GRAB_BODY = 0.56;
+/** Élan horizontal minimal d'un saut (px/s), aussi vitesse visée par le contrôle en l'air. */
+const JUMP_VX_MIN = 190;
+/** Accélération du contrôle en l'air (px/s²). */
+const AIR_ACCEL = 520;
+
 export class Cat {
   x: number;
   y: number;
@@ -64,6 +72,9 @@ export class Cat {
   /** Planche animée livrée par l'agent artistique (sinon : image fixe placeholder). */
   private art: CatArt | undefined;
   private shootT = 0;
+  /** Coup au corps à corps en cours (s restantes / durée totale) : animation « melee » + élan vers l'avant. */
+  private meleeT = 0;
+  private meleeDur = 0;
   /** Animation ponctuelle en cours (tir, provocation…), prioritaire sur l'attente. */
   private emoteAnim: string | null = null;
 
@@ -166,6 +177,27 @@ export class Cat {
     this.shootT = 0.3;
   }
 
+  /**
+   * Coup au corps à corps : animation « melee » de la planche si livrée (sinon « shoot ») et petit élan
+   * vers l'avant. `duration` en secondes (rejoué tel quel chez les autres joueurs en ligne).
+   */
+  playMelee(duration: number) {
+    this.meleeDur = Math.max(0.1, duration);
+    this.meleeT = this.meleeDur;
+    this.emoteAnim = null;
+  }
+
+  /** Durée de l'animation de corps à corps et instant de l'impact (s), d'après la planche livrée. */
+  meleeTiming(): { duration: number; hitAt: number } {
+    const a = this.art?.animations.melee;
+    if (!a || !a.frames.length || !a.fps) return { duration: 0.34, hitAt: 0.13 };
+    const duration = a.frames.length / a.fps;
+    const hf = this.art?.meleeHitFrame;
+    let idx = typeof hf === 'number' ? hf : typeof hf === 'string' ? a.frames.indexOf(hf) : -1;
+    if (idx < 0 || idx >= a.frames.length) idx = Math.floor(a.frames.length / 2);
+    return { duration, hitAt: idx / a.fps };
+  }
+
   /** Animation ponctuelle (ex. « taunt » après une éjection), si le chat est libre. */
   emote(name: string) {
     if (!this.art?.animations[name] || this.knocked || !this.grounded || this.parachute) return;
@@ -266,7 +298,8 @@ export class Cat {
     if (this.jumpsLeft <= 0 || this.kiLeft < 12) return false;
     if (!this.grounded && !this.def.doubleJump) return false;
     this.vy = -this.def.jumpPower * (this.grounded ? 1 : 0.85);
-    this.vx = this.facing * this.def.walkSpeed * 1.2;
+    // Élan horizontal franc (avant : walkSpeed×1,2 ≈ 60 px de portée, trop court pour franchir un obstacle)
+    this.vx = this.facing * Math.max(JUMP_VX_MIN, this.def.walkSpeed * 2.1);
     this.grounded = false;
     this.jumpsLeft--;
     this.kiLeft -= 12;
@@ -354,6 +387,12 @@ export class Cat {
     // Plané : oreilles géantes de l'Oriental, ou parachute Omamori
     if (this.parachute && this.vy > 260) this.vy = 260;
     if (this.def.glide && !this.knocked && this.vy > 110) this.vy = 110;
+    // Contrôle en l'air : le joueur oriente son saut (pas quand il est projeté)
+    if (!this.knocked && !this.parachute && this.walkDir !== 0 && this.stuckTurns === 0) {
+      const target = this.walkDir * Math.max(JUMP_VX_MIN, this.def.walkSpeed * 2.1);
+      this.vx += Phaser.Math.Clamp(target - this.vx, -AIR_ACCEL * dt, AIR_ACCEL * dt);
+      this.facing = this.walkDir;
+    }
     // Freinage de l'air quand projeté
     if (this.knocked) {
       this.vx *= Math.pow(0.6, dt);
@@ -370,8 +409,23 @@ export class Cat {
 
       // Mur
       if (terrain.isSolid(nx, ny - h * 0.5)) {
-        this.vx = this.knocked ? -this.vx * 0.35 : 0;
-        nx = this.x;
+        // Rebord : en saut (pas projeté), on s'agrippe et on se hisse si le haut du mur est proche
+        let climbed = false;
+        if (!this.knocked && !this.parachute) {
+          const grab = Math.max(LEDGE_GRAB, h * LEDGE_GRAB_BODY);
+          for (let k = 4; k <= grab; k += 2) {
+            if (!terrain.isSolid(nx, ny - k) && !terrain.isSolid(nx, ny - k - h * 0.5) && !terrain.isSolid(nx, ny - k - h + 4)) {
+              ny -= k;
+              this.vy = Math.min(this.vy, -60);
+              climbed = true;
+              break;
+            }
+          }
+        }
+        if (!climbed) {
+          this.vx = this.knocked ? -this.vx * 0.35 : 0;
+          nx = this.x;
+        }
       }
       // Plafond
       if (this.vy < 0 && terrain.isSolid(nx, ny - h)) {
@@ -383,6 +437,24 @@ export class Cat {
         let up = 0;
         while (up <= 18 && terrain.isSolid(nx, ny - up)) up++;
         if (up > 18) {
+          // Pieds contre la face d'un mur (le haut du corps est déjà au-dessus) : on s'agrippe au rebord s'il est
+          // à portée, sinon on glisse le long du mur au lieu de rester figé en l'air.
+          if (!this.knocked && !this.parachute) {
+            const grab = Math.max(LEDGE_GRAB, h * LEDGE_GRAB_BODY);
+            let k = up;
+            while (k <= grab && terrain.isSolid(nx, ny - k)) k++;
+            if (k <= grab && !terrain.isSolid(nx, ny - k - h * 0.5) && !terrain.isSolid(nx, ny - k - h + 4)) {
+              this.x = nx;
+              this.y = ny - k + 1;
+              this.land();
+              return;
+            }
+          }
+          if (!terrain.isSolid(this.x, ny)) {
+            this.vx = this.knocked ? -this.vx * 0.35 : 0;
+            this.y = ny;
+            continue;
+          }
           this.vx = 0;
           this.vy = 0;
           break;
@@ -433,6 +505,7 @@ export class Cat {
     if (this.parachute) return 'respawn';
     if (this.knocked) return 'knockback';
     if (this.stuckTurns > 0) return 'stuck';
+    if (this.meleeT > 0) return this.art?.animations.melee ? 'melee' : 'shoot';
     if (this.shootT > 0) return 'shoot';
     if (!this.grounded) return 'jump-air';
     if (walking) return 'walk';
@@ -445,6 +518,11 @@ export class Cat {
     const c = this.container;
     c.setPosition(this.x, this.y);
     this.shootT = Math.max(0, this.shootT - 1 / 60);
+    this.meleeT = Math.max(0, this.meleeT - 1 / 60);
+    // Élan du corps à corps : le corps (et le gun) avance puis revient
+    const lunge = this.meleeT > 0 && !this.knocked && !this.dying
+      ? Math.sin((1 - this.meleeT / this.meleeDur) * Math.PI) * 22 * this.facing
+      : 0;
 
     // Rotation pendant la projection (les planches animées ont déjà leur culbute)
     if (this.knocked && !this.art) c.rotation += this.spin * 0.016;
@@ -482,7 +560,8 @@ export class Cat {
     }
 
     // Gun attaché à la patte, orienté par la visée
-    this.gun.setPosition(anchorX, anchorY);
+    this.body.x = lunge;
+    this.gun.setPosition(anchorX + lunge, anchorY);
     this.gun.setRotation(this.aimAngle);
     this.gun.setFlipY(aimLeft);
     this.gun.setVisible(!gunHidden);

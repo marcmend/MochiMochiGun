@@ -5,6 +5,7 @@ import type { Cat } from './Cat';
 import type { Terrain } from './Terrain';
 import type { Fx } from './Fx';
 import { evalTrickShot, TRICKSHOT, type TrickResult } from '../config/trickshots';
+import { meleeOf, type MeleeDef } from '../config/melee';
 import { attachFlyLoop, playFireSfx, playImpactSfx, playSfx, setRollLoop, stopFlyLoop } from '../audio/sfx';
 
 /** Recul de base (px/s) avant multiplicateurs. */
@@ -154,6 +155,80 @@ export class Combat {
       this.scene.time.delayedCall((shots - 1) * delay + 280, () => {
         this.pending--;
         if (cat.alive) this.royalPush(cat, def);
+      });
+    }
+  }
+
+  /**
+   * Coup au corps à corps du chat (hôte uniquement : le résultat est diffusé par l'état et les Fx).
+   * L'impact tombe sur la frame d'impact de l'animation « melee » (ou ~0,13 s avec l'animation de repli).
+   */
+  melee(cat: Cat) {
+    const d = meleeOf(cat.def.id);
+    const dir = cat.facing;
+    const { duration, hitAt } = cat.meleeTiming();
+    cat.playMelee(duration);
+    this.lockUntil = Math.max(this.lockUntil, this.time + duration + 0.1);
+    this.pending++;
+    this.scene.time.delayedCall(hitAt * 1000, () => {
+      this.pending--;
+      this.meleeStrike(cat, d, dir, 0, null);
+    });
+  }
+
+  /** Premier adversaire devant le chat, à portée (petite tolérance verticale). */
+  private meleeTarget(cat: Cat, d: MeleeDef, dir: number): Cat | null {
+    let best: Cat | null = null;
+    let bestD = Infinity;
+    for (const c of this.cats()) {
+      if (c === cat || !c.alive || c.dying || c.riding) continue;
+      const ahead = (c.x - cat.x) * dir;
+      const dy = Math.abs(c.cy - cat.cy);
+      if (ahead < -12 || ahead > d.reach + c.hitRadius * 0.5 || dy > 40 + c.height * 0.25) continue;
+      if (ahead < bestD) {
+        bestD = ahead;
+        best = c;
+      }
+    }
+    return best;
+  }
+
+  private meleeStrike(cat: Cat, d: MeleeDef, dir: number, n: number, locked: Cat | null) {
+    if (!cat.alive || cat.dying || cat.riding) return;
+    const hits = d.hits ?? 1;
+    // Coups enchaînés : on garde la même cible tant qu'elle reste à portée
+    let t = locked;
+    if (t && (!t.alive || t.dying || Math.abs(t.x - cat.x) > d.reach + 80 || Math.abs(t.cy - cat.cy) > 120)) t = null;
+    if (!t && n === 0) t = this.meleeTarget(cat, d, dir);
+    if (!t) {
+      this.fx.melee(cat.cx + dir * d.reach * 0.6, cat.cy, dir, cat.def.id, false, n);
+      playSfx(this.scene, 'impact-plume', { x: cat.cx, volume: 0.45 });
+    } else {
+      const hx = t.cx - dir * t.hitRadius * 0.4;
+      const hy = t.cy;
+      // Recul calculé avec les PV d'avant le coup (comme les armes)
+      const km = t.knockMul();
+      const removed = this.hurt(t, d.damage, null);
+      const mag = (BASE_KNOCK * d.knock * km) / t.def.weight;
+      if (d.throwBehind) {
+        // Câlin-projection : la cible est soulevée et lancée derrière l'attaquante, par-dessus l'épaule
+        t.vx = 0;
+        t.vy = 0;
+        t.x = cat.x + dir * Math.min(Math.abs(t.x - cat.x), 30);
+        t.knock(-dir * d.kx * mag, -d.ky * mag);
+      } else {
+        t.knock(dir * d.kx * mag, -d.ky * mag);
+      }
+      this.fx.melee(hx, hy, dir, cat.def.id, true, n);
+      playSfx(this.scene, d.sfx, { x: hx });
+      this.events.onHit(cat, t, removed);
+      this.flushDamage();
+    }
+    if (n + 1 < hits) {
+      this.pending++;
+      this.scene.time.delayedCall(d.hitGap ?? 120, () => {
+        this.pending--;
+        this.meleeStrike(cat, d, dir, n + 1, t);
       });
     }
   }

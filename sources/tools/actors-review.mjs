@@ -1,5 +1,6 @@
 import { cats, anims } from '../art/design.mjs'
-import { fullArt, sprite } from '../art/actors.mjs'
+import { fullArt } from '../art/actors.mjs'
+import { actorFrame as sprite } from '../art/characters.mjs'
 import { render, save, at, bounds, rect, ln, label, TITLE, I, B, mix, WHITE } from '../art/core.mjs'
 import path from 'node:path'
 let s = ''
@@ -26,7 +27,7 @@ for (let j of [0, 1, 2, 3]) {
     x++
   }
 }
-await save('../.cache/art/movement', 1888, 472, s, { vb: [0, 0, 4096, 1024], crisp: false })
+await save('../.cache/art/movement', anims.length*118, 472, s, { vb: [0, 0, anims.length*256, 1024], crisp: false })
 if (process.argv.includes('--full'))
   for (let d of cats) {
     let bad = {},

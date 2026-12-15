@@ -1,0 +1,1255 @@
+{
+  "frames": {
+    "melee-maine-coon_01": {
+      "frame": {
+        "x": 769,
+        "y": 779,
+        "w": 75,
+        "h": 83
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 91,
+        "y": 86,
+        "w": 75,
+        "h": 83
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-maine-coon_02": {
+      "frame": {
+        "x": 332,
+        "y": 917,
+        "w": 136,
+        "h": 142
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 57,
+        "y": 55,
+        "w": 136,
+        "h": 142
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-maine-coon_03": {
+      "frame": {
+        "x": 1462,
+        "y": 585,
+        "w": 178,
+        "h": 165
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 39,
+        "y": 48,
+        "w": 178,
+        "h": 165
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-maine-coon_04": {
+      "frame": {
+        "x": 1385,
+        "y": 371,
+        "w": 195,
+        "h": 191
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 35,
+        "y": 36,
+        "w": 195,
+        "h": 191
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-maine-coon_05": {
+      "frame": {
+        "x": 1172,
+        "y": 215,
+        "w": 209,
+        "h": 207
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 27,
+        "y": 27,
+        "w": 209,
+        "h": 207
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-maine-coon_06": {
+      "frame": {
+        "x": 719,
+        "y": 2,
+        "w": 227,
+        "h": 218
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 21,
+        "y": 21,
+        "w": 227,
+        "h": 218
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-maine-coon_07": {
+      "frame": {
+        "x": 2,
+        "y": 235,
+        "w": 230,
+        "h": 211
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 13,
+        "y": 33,
+        "w": 230,
+        "h": 211
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-siamese_01": {
+      "frame": {
+        "x": 517,
+        "y": 773,
+        "w": 158,
+        "h": 155
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 49,
+        "y": 53,
+        "w": 158,
+        "h": 155
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-siamese_02": {
+      "frame": {
+        "x": 2,
+        "y": 2,
+        "w": 236,
+        "h": 229
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 10,
+        "y": 17,
+        "w": 236,
+        "h": 229
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-siamese_03": {
+      "frame": {
+        "x": 1172,
+        "y": 2,
+        "w": 216,
+        "h": 209
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 20,
+        "y": 27,
+        "w": 216,
+        "h": 209
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-siamese_04": {
+      "frame": {
+        "x": 961,
+        "y": 607,
+        "w": 177,
+        "h": 170
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 45,
+        "y": 49,
+        "w": 177,
+        "h": 170
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-siamese_05": {
+      "frame": {
+        "x": 704,
+        "y": 224,
+        "w": 194,
+        "h": 187
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 36,
+        "y": 40,
+        "w": 194,
+        "h": 187
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-siamese_06": {
+      "frame": {
+        "x": 1830,
+        "y": 2,
+        "w": 203,
+        "h": 195
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 30,
+        "y": 36,
+        "w": 203,
+        "h": 195
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-siamese_07": {
+      "frame": {
+        "x": 950,
+        "y": 2,
+        "w": 218,
+        "h": 211
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 22,
+        "y": 28,
+        "w": 218,
+        "h": 211
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-oriental_01": {
+      "frame": {
+        "x": 1759,
+        "y": 729,
+        "w": 100,
+        "h": 86
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 78,
+        "y": 85,
+        "w": 100,
+        "h": 86
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-oriental_02": {
+      "frame": {
+        "x": 1279,
+        "y": 566,
+        "w": 179,
+        "h": 77
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 34,
+        "y": 89,
+        "w": 179,
+        "h": 77
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-oriental_03": {
+      "frame": {
+        "x": 1392,
+        "y": 133,
+        "w": 213,
+        "h": 117
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 23,
+        "y": 69,
+        "w": 213,
+        "h": 117
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-oriental_04": {
+      "frame": {
+        "x": 1612,
+        "y": 2,
+        "w": 214,
+        "h": 141
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 30,
+        "y": 57,
+        "w": 214,
+        "h": 141
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-oriental_05": {
+      "frame": {
+        "x": 1589,
+        "y": 286,
+        "w": 196,
+        "h": 137
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 48,
+        "y": 59,
+        "w": 196,
+        "h": 137
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-oriental_06": {
+      "frame": {
+        "x": 2,
+        "y": 936,
+        "w": 160,
+        "h": 143
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 83,
+        "y": 48,
+        "w": 160,
+        "h": 143
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-oriental_07": {
+      "frame": {
+        "x": 1930,
+        "y": 726,
+        "w": 102,
+        "h": 161
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 127,
+        "y": 34,
+        "w": 102,
+        "h": 161
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-bengal_01": {
+      "frame": {
+        "x": 679,
+        "y": 773,
+        "w": 86,
+        "h": 112
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 63,
+        "y": 54,
+        "w": 86,
+        "h": 112
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-bengal_02": {
+      "frame": {
+        "x": 1930,
+        "y": 543,
+        "w": 115,
+        "h": 179
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 24,
+        "w": 115,
+        "h": 179
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-bengal_03": {
+      "frame": {
+        "x": 659,
+        "y": 415,
+        "w": 134,
+        "h": 188
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 19,
+        "w": 134,
+        "h": 188
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-bengal_04": {
+      "frame": {
+        "x": 1778,
+        "y": 543,
+        "w": 148,
+        "h": 182
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 27,
+        "w": 148,
+        "h": 182
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-bengal_05": {
+      "frame": {
+        "x": 797,
+        "y": 596,
+        "w": 160,
+        "h": 179
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 34,
+        "w": 160,
+        "h": 179
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-bengal_06": {
+      "frame": {
+        "x": 1094,
+        "y": 426,
+        "w": 181,
+        "h": 177
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 41,
+        "w": 181,
+        "h": 177
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-bengal_07": {
+      "frame": {
+        "x": 2,
+        "y": 761,
+        "w": 160,
+        "h": 171
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 70,
+        "y": 49,
+        "w": 160,
+        "h": 171
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-bengal_08": {
+      "frame": {
+        "x": 188,
+        "y": 659,
+        "w": 156,
+        "h": 173
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 70,
+        "y": 55,
+        "w": 156,
+        "h": 173
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-british-shorthair_01": {
+      "frame": {
+        "x": 981,
+        "y": 492,
+        "w": 108,
+        "h": 79
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 74,
+        "y": 81,
+        "w": 108,
+        "h": 79
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-british-shorthair_02": {
+      "frame": {
+        "x": 2,
+        "y": 450,
+        "w": 219,
+        "h": 129
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 19,
+        "y": 63,
+        "w": 219,
+        "h": 129
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-british-shorthair_03": {
+      "frame": {
+        "x": 242,
+        "y": 2,
+        "w": 235,
+        "h": 153
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 11,
+        "y": 56,
+        "w": 235,
+        "h": 153
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-british-shorthair_04": {
+      "frame": {
+        "x": 242,
+        "y": 159,
+        "w": 232,
+        "h": 161
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 12,
+        "y": 51,
+        "w": 232,
+        "h": 161
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-british-shorthair_05": {
+      "frame": {
+        "x": 478,
+        "y": 189,
+        "w": 222,
+        "h": 166
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 17,
+        "y": 57,
+        "w": 222,
+        "h": 166
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-british-shorthair_06": {
+      "frame": {
+        "x": 236,
+        "y": 324,
+        "w": 221,
+        "h": 175
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 20,
+        "y": 59,
+        "w": 221,
+        "h": 175
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-british-shorthair_07": {
+      "frame": {
+        "x": 481,
+        "y": 2,
+        "w": 234,
+        "h": 183
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 13,
+        "y": 62,
+        "w": 234,
+        "h": 183
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-persian_01": {
+      "frame": {
+        "x": 2,
+        "y": 1083,
+        "w": 84,
+        "h": 106
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 86,
+        "y": 75,
+        "w": 84,
+        "h": 106
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-persian_02": {
+      "frame": {
+        "x": 797,
+        "y": 492,
+        "w": 180,
+        "h": 100
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 42,
+        "y": 70,
+        "w": 180,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-persian_03": {
+      "frame": {
+        "x": 1392,
+        "y": 2,
+        "w": 216,
+        "h": 127
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 26,
+        "y": 51,
+        "w": 216,
+        "h": 127
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-persian_04": {
+      "frame": {
+        "x": 902,
+        "y": 352,
+        "w": 188,
+        "h": 136
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 41,
+        "y": 47,
+        "w": 188,
+        "h": 136
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-persian_05": {
+      "frame": {
+        "x": 593,
+        "y": 623,
+        "w": 174,
+        "h": 146
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 40,
+        "y": 51,
+        "w": 174,
+        "h": 146
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-persian_06": {
+      "frame": {
+        "x": 225,
+        "y": 503,
+        "w": 184,
+        "h": 152
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 34,
+        "y": 63,
+        "w": 184,
+        "h": 152
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-persian_07": {
+      "frame": {
+        "x": 1584,
+        "y": 427,
+        "w": 190,
+        "h": 154
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 34,
+        "y": 80,
+        "w": 190,
+        "h": 154
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-ragdoll_01": {
+      "frame": {
+        "x": 1644,
+        "y": 698,
+        "w": 111,
+        "h": 80
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 74,
+        "y": 93,
+        "w": 111,
+        "h": 80
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-ragdoll_02": {
+      "frame": {
+        "x": 461,
+        "y": 499,
+        "w": 188,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 37,
+        "y": 73,
+        "w": 188,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-ragdoll_03": {
+      "frame": {
+        "x": 1609,
+        "y": 147,
+        "w": 203,
+        "h": 135
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 33,
+        "y": 61,
+        "w": 203,
+        "h": 135
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-ragdoll_04": {
+      "frame": {
+        "x": 413,
+        "y": 623,
+        "w": 176,
+        "h": 137
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 49,
+        "y": 55,
+        "w": 176,
+        "h": 137
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-ragdoll_05": {
+      "frame": {
+        "x": 348,
+        "y": 764,
+        "w": 165,
+        "h": 149
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 43,
+        "y": 48,
+        "w": 165,
+        "h": 149
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-ragdoll_06": {
+      "frame": {
+        "x": 1142,
+        "y": 647,
+        "w": 177,
+        "h": 131
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 36,
+        "y": 39,
+        "w": 177,
+        "h": 131
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-ragdoll_07": {
+      "frame": {
+        "x": 461,
+        "y": 359,
+        "w": 194,
+        "h": 136
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 30,
+        "y": 32,
+        "w": 194,
+        "h": 136
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-sphynx_01": {
+      "frame": {
+        "x": 1279,
+        "y": 426,
+        "w": 96,
+        "h": 115
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 80,
+        "y": 80,
+        "w": 96,
+        "h": 115
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-sphynx_02": {
+      "frame": {
+        "x": 166,
+        "y": 836,
+        "w": 162,
+        "h": 160
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 47,
+        "y": 56,
+        "w": 162,
+        "h": 160
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-sphynx_03": {
+      "frame": {
+        "x": 2,
+        "y": 583,
+        "w": 182,
+        "h": 174
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 37,
+        "y": 31,
+        "w": 182,
+        "h": 174
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-sphynx_04": {
+      "frame": {
+        "x": 1789,
+        "y": 369,
+        "w": 192,
+        "h": 170
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 33,
+        "y": 21,
+        "w": 192,
+        "h": 170
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-sphynx_05": {
+      "frame": {
+        "x": 1816,
+        "y": 201,
+        "w": 197,
+        "h": 164
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 30,
+        "y": 14,
+        "w": 197,
+        "h": 164
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-sphynx_06": {
+      "frame": {
+        "x": 950,
+        "y": 217,
+        "w": 201,
+        "h": 131
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 28,
+        "y": 28,
+        "w": 201,
+        "h": 131
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-sphynx_07": {
+      "frame": {
+        "x": 1385,
+        "y": 254,
+        "w": 200,
+        "h": 113
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 28,
+        "y": 28,
+        "w": 200,
+        "h": 113
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-whiff_01": {
+      "frame": {
+        "x": 348,
+        "y": 659,
+        "w": 56,
+        "h": 59
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 77,
+        "y": 95,
+        "w": 56,
+        "h": 59
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-whiff_02": {
+      "frame": {
+        "x": 1323,
+        "y": 647,
+        "w": 106,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 74,
+        "y": 71,
+        "w": 106,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-whiff_03": {
+      "frame": {
+        "x": 166,
+        "y": 1000,
+        "w": 139,
+        "h": 133
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 72,
+        "y": 62,
+        "w": 139,
+        "h": 133
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-whiff_04": {
+      "frame": {
+        "x": 1644,
+        "y": 585,
+        "w": 120,
+        "h": 109
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 89,
+        "y": 78,
+        "w": 120,
+        "h": 109
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    },
+    "melee-whiff_05": {
+      "frame": {
+        "x": 797,
+        "y": 415,
+        "w": 79,
+        "h": 71
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 120,
+        "y": 96,
+        "w": 79,
+        "h": 71
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      }
+    }
+  },
+  "meta": {
+    "app": "Moshi Moshi Gun",
+    "version": "1.0",
+    "format": "RGBA8888",
+    "image": "vfx-07.png",
+    "size": {
+      "w": 2048,
+      "h": 1192
+    },
+    "scale": "1"
+  }
+}

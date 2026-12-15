@@ -52,7 +52,8 @@ import {
 import { knot, omamori, yarn } from './motifs.mjs'
 import { feather } from './toys.mjs'
 import { exportPages, pack } from './atlas.mjs'
-import { phase } from './design.mjs'
+import { phase, cats } from './design.mjs'
+import { contactFx } from './impacts.mjs'
 import path from 'node:path'
 const aqua = '#9DF6FA',
   mint = '#55F8B5',
@@ -68,7 +69,15 @@ export const typographs = [
   ['byuun', 'ビューン', mint],
   ['nyaa', 'ニャー', P],
   ['pon', 'ポン', H],
-  ['becha', 'ベチャ', WHITE]
+  ['becha', 'ベチャ', WHITE],
+  ['bashi', 'バシッ!', '#FFAD55'],
+  ['dosukoi', 'ドスコイ!', H],
+  ['shakiin', 'シャキーン!', '#FFDF57'],
+  ['pechin', 'ペチン!', mint],
+  ['gyu', 'ギュッ!', P],
+  ['poi', 'ポイッ!', '#FFB7DD'],
+  ['gon', 'ゴンッ!', aqua],
+  ['kira', 'キラッ!', G]
 ]
 export function impactText(text, w, h, color, face = JP) {
   let sh = sticker(text, 0, 0, h * 0.64, color, face, w * 0.856, 10, I, WHITE, -12)
@@ -299,6 +308,7 @@ function arcAura(z, rank) {
   return op(s, 0.74 + 0.06 * rank)
 }
 export function fxArt(id, i, n) {
+  if (id.startsWith('melee-')) return contactFx[id.slice(6)](i)
   const z = i / max(1, n - 1),
     t = i / n,
     amp = sin(t * PI),
@@ -468,7 +478,9 @@ export const effectList = [
   ['crate-bento-open', 6, 160, 15],
   ['crate-bento-parachute', 1, 160, 1],
   ['respawn-halo', 6, 256, 14],
-  ['confetti', 1, 32, 1]
+  ['confetti', 1, 32, 1],
+  ...cats.map(d=>['melee-'+d.id, d.idx===3 ? 8:7, 256,20,false,null,d.phase]),
+  ['melee-whiff',5,256,20]
 ]
 export async function makeEffects() {
   let frames = [],
@@ -481,7 +493,8 @@ export async function makeEffects() {
       let key = id + '_' + nm(i + 1)
       let art = fxArt(id, i, count),
         flat = w !== h || w === 1680
-      let raw = await render(w, h, art, { vb: flat ? [0, 0, w, h] : [-100, -100, 200, 200], crisp: true })
+      let raw = await render(w, h, art, { vb: flat ? [0, 0, w, h] : [-100, -100, 200, 200], crisp: true,
+        source:id.startsWith('melee-')?'vfx/melee/'+key:undefined })
       let bound = bounds(raw)
       if (!bound) throw Error('Effet invisible ' + key)
       if (!flat && (bound[0] === 0 || bound[1] === 0 || bound[0] + bound[2] >= w || bound[1] + bound[3] >= h))
@@ -494,11 +507,13 @@ export async function makeEffects() {
   // Séparer le combat courant, le ralenti et le Hissatsu pour libérer les grandes textures.
   // Les deux premières pages restent utilisables sans charger les quatre pages plein écran.
   const impact = [],
+    melee = [],
     common = [],
     slow = [],
     special = []
   for (const frame of frames) {
-    if (/^(explosion-|muzzle-)/.test(frame.name)) impact.push(frame)
+    if (frame.name.startsWith('melee-')) melee.push(frame)
+    else if (/^(explosion-|muzzle-)/.test(frame.name)) impact.push(frame)
     else if (frame.name.startsWith('hissatsu-flash_')) special.push(frame)
     else if (frame.raw.w === 1680) slow.push(frame)
     else common.push(frame)
@@ -507,7 +522,8 @@ export async function makeEffects() {
     ...pack(impact, { maxWidth: 2040, one: true, pad: 2 }),
     ...pack(common, { maxWidth: 1560, one: true, pad: 2 }),
     ...pack(slow, { maxWidth: 1684, rows: true, pad: 2 }),
-    ...pack(special, { maxWidth: 1684, rows: true, pad: 2 })
+    ...pack(special, { maxWidth: 1684, rows: true, pad: 2 }),
+    ...pack(melee, {one:true,pad:2})
   ]
   const pages = await exportPages('vfx/vfx', frames, layout, { animations })
   console.log(
