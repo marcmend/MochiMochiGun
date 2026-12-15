@@ -33,23 +33,11 @@
       88,
       88
     ],
-    "move-left": [
-      50,
-      600,
-      90,
-      90
-    ],
-    "move-right": [
-      149,
-      600,
-      90,
-      90
-    ],
-    "jump": [
-      248,
-      600,
-      90,
-      90
+    "move": [
+      53,
+      543,
+      118,
+      118
     ],
     "weapons": [
       1017,
@@ -109,15 +97,18 @@
         70
       ]
     },
-    "ki": {
+    "move": {
       "rect": [
-        479,
-        630,
-        330,
-        54
-      ]
+        53,
+        543,
+        118,
+        118
+      ],
+      "file": "ui/hud/btn-move_normal.png",
+      "anchor": "left"
     }
   },
   "players": 2,
-  "aiming": true
+  "aiming": true,
+  "mode": "aim"
 }

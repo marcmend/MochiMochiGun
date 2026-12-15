@@ -1,8 +1,10 @@
 'use strict'
 const $ = (id) => document.getElementById(id)
 const labels = {
-  'move-left': 'Gauche',
-  'move-right': 'Droite',
+  move: 'Déplacer',
+  aim: 'Viser',
+  melee: 'Mêlée',
+  joystick: 'Joystick',
   jump: 'Saut',
   pause: 'Pause',
   'camera-on': 'Caméra',

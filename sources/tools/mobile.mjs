@@ -15,7 +15,9 @@ const fonts = styles.replace(
 )
 const src = (k) => 'data:image/png;base64,' + read(k).toString('base64')
 const versions = [
-  ['', 'Duel en visée'],
+  ['', 'Viser'],
+  ['_move', 'Déplacer'],
+  ['_melee', 'Mêlée'],
   ['_four', '4 joueurs'],
   ['_full', '6 joueurs'],
   ['_impact', 'Impact']

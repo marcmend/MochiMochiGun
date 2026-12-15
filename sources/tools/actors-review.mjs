@@ -27,7 +27,10 @@ for (let j of [0, 1, 2, 3]) {
     x++
   }
 }
-await save('../.cache/art/movement', anims.length*118, 472, s, { vb: [0, 0, anims.length*256, 1024], crisp: false })
+await save('../.cache/art/movement', anims.length * 118, 472, s, {
+  vb: [0, 0, anims.length * 256, 1024],
+  crisp: false
+})
 if (process.argv.includes('--full'))
   for (let d of cats) {
     let bad = {},

@@ -479,8 +479,8 @@ export const effectList = [
   ['crate-bento-parachute', 1, 160, 1],
   ['respawn-halo', 6, 256, 14],
   ['confetti', 1, 32, 1],
-  ...cats.map(d=>['melee-'+d.id, d.idx===3 ? 8:7, 256,20,false,null,d.phase]),
-  ['melee-whiff',5,256,20]
+  ...cats.map((d) => ['melee-' + d.id, d.idx === 3 ? 8 : 7, 256, 20, false, null, d.phase]),
+  ['melee-whiff', 5, 256, 20]
 ]
 export async function makeEffects() {
   let frames = [],
@@ -493,8 +493,11 @@ export async function makeEffects() {
       let key = id + '_' + nm(i + 1)
       let art = fxArt(id, i, count),
         flat = w !== h || w === 1680
-      let raw = await render(w, h, art, { vb: flat ? [0, 0, w, h] : [-100, -100, 200, 200], crisp: true,
-        source:id.startsWith('melee-')?'vfx/melee/'+key:undefined })
+      let raw = await render(w, h, art, {
+        vb: flat ? [0, 0, w, h] : [-100, -100, 200, 200],
+        crisp: true,
+        source: id.startsWith('melee-') ? 'vfx/melee/' + key : undefined
+      })
       let bound = bounds(raw)
       if (!bound) throw Error('Effet invisible ' + key)
       if (!flat && (bound[0] === 0 || bound[1] === 0 || bound[0] + bound[2] >= w || bound[1] + bound[3] >= h))
@@ -523,7 +526,7 @@ export async function makeEffects() {
     ...pack(common, { maxWidth: 1560, one: true, pad: 2 }),
     ...pack(slow, { maxWidth: 1684, rows: true, pad: 2 }),
     ...pack(special, { maxWidth: 1684, rows: true, pad: 2 }),
-    ...pack(melee, {one:true,pad:2})
+    ...pack(melee, { one: true, pad: 2 })
   ]
   const pages = await exportPages('vfx/vfx', frames, layout, { animations })
   console.log(

@@ -44,6 +44,8 @@ const r = async (image, w, h, name) =>
 await r(mock('12-hud'), 667, 375, 'hud-667')
 await r(full('12-hud-full'), 812, 375, 'hud-812')
 await r(full('12-hud'), 844, 390, 'hud-844')
+await r(full('12-hud-move'), 844, 390, 'hud-move-844')
+await r(full('12-hud-melee'), 844, 390, 'hud-melee-844')
 await r(full('12-hud-four'), 1680, 720, 'hud-21-9')
 await sheet(
   arenas.map((a) => path.join(CACHE, a.id + '-3d.png')),
@@ -171,11 +173,11 @@ async function guide() {
     s += icon(id, 763 + 80 * n, 831, 58, I)
   }
   for (let [i, f] of [
-    'move-left_normal',
-    'move-right_normal',
+    'btn-move_normal',
+    'btn-aim_normal',
     'jump_normal',
     'btn-weapon_normal',
-    'hissatsu_3',
+    'btn-melee-maine-coon_normal',
     'hissatsu_5'
   ].entries()) {
     s += embedded(i === 3 ? 'ui/icons/gun_bazooka-pelote.png' : 'ui/hud/' + f + '.png', 729 + 132 * i, 904, 102)

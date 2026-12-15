@@ -236,7 +236,7 @@ const unpack = (text, start, end) => {
 {
   const [bundle, interactive] = checkOffline('test-hud.html', 2)
   const hud = JSON.parse(bundle.slice('const payload='.length, bundle.lastIndexOf(';')))
-  const samples = ['', '_four', '_full', '_impact']
+  const samples = ['', '_move', '_melee', '_four', '_full', '_impact']
   assert.equal(hud.views.length, samples.length)
   for (let [n, key] of samples.entries()) {
     const layout = get('ui/screens/hud/layout' + key + '.json'),

@@ -68,7 +68,26 @@ export class Fx {
     this.shake(Math.min(0.02, r / 3000), 200 + r * 2);
   }
 
+  /** Clé de texture de l'onomatopée dessinée (vfx/sfx-text), si livrée. */
+  private onoTexture(text: string): string | null {
+    const index = this.scene.cache.json.get('ono-index') as Record<string, string> | undefined;
+    if (!index) return null;
+    const bare = text.replace(/[!！]+$/, '');
+    const file = index[text] ?? index[`${bare}!`] ?? index[bare];
+    const key = file ? `ono-${file.replace(/\.png$/, '')}` : null;
+    return key && this.scene.textures.exists(key) ? key : null;
+  }
+
   onomatopoeia(x: number, y: number, text: string, size = 44, color = '#F2C14E') {
+    const tex = this.onoTexture(text);
+    if (tex) {
+      const img = this.scene.add.image(x, y, tex).setDepth(45).setAngle(-8 + Math.random() * 16);
+      const s = (size * 1.9) / img.height; // l'image (≈2:1) est un peu plus grande que le texte qu'elle remplace
+      img.setScale(s * 0.3);
+      this.scene.tweens.add({ targets: img, scale: s, duration: 140, ease: 'Back.easeOut' });
+      this.scene.tweens.add({ targets: img, y: y - 40, alpha: 0, delay: 500, duration: 400, onComplete: () => img.destroy() });
+      return;
+    }
     const t = this.scene.add
       .text(x, y, text, {
         fontFamily: FONT.title,
@@ -241,7 +260,8 @@ export class Fx {
     const s = this.scene;
     const d = meleeOf(catId);
     if (!hit) {
-      // Coup dans le vide : arc de mouvement + « スカッ »
+      // Coup dans le vide : animation livrée, sinon arc de mouvement + « スカッ »
+      if (this.vfx('melee-whiff', x, y, 150, { depth: 42, flipX: dir < 0 })) return;
       const g = s.add.graphics().setDepth(42).setPosition(x - dir * 30, y);
       g.lineStyle(8, 0xffffff, 0.85);
       g.beginPath();
@@ -251,7 +271,9 @@ export class Fx {
       if (n === 0) this.onomatopoeia(x, y - 40, 'スカッ', 30, '#E8E8E8');
       return;
     }
-    if (!this.vfx(`melee-${catId}`, x, y, 170, { depth: 42, flipX: dir < 0 })) {
+    // L'animation livrée contient déjà son onomatopée dessinée : on n'en rajoute pas
+    const drawn = this.vfx(`melee-${catId}`, x, y, 170, { depth: 42, flipX: dir < 0 });
+    if (!drawn) {
       const star = s.add.star(x, y, 8, 12, 40, 0xffffff).setDepth(42).setStrokeStyle(5, PALETTE.ink);
       s.tweens.add({ targets: star, scale: 1.9, alpha: 0, angle: 40 * dir, duration: 220, onComplete: () => star.destroy() });
       // Traits de vitesse dans le sens du coup
@@ -283,7 +305,7 @@ export class Fx {
         });
       }
       this.vfx('sparkle-trail', x, y, 140, { depth: 43 });
-    } else if (d.extra === 'curse-flash') {
+    } else if (d.extra === 'curse-flash' && !drawn) {
       const ring = s.add.circle(x, y, 30, 0xb59cff, 0.55).setDepth(41).setStrokeStyle(6, 0x5b3fa8);
       s.tweens.add({ targets: ring, scale: 3.2, alpha: 0, duration: 420, ease: 'Cubic.easeOut', onComplete: () => ring.destroy() });
       const ankh = s.add.text(x, y - 10, '☥', { fontFamily: FONT.title, fontSize: '64px', color: '#B59CFF', stroke: '#1B1B2F', strokeThickness: 8 })
@@ -300,7 +322,7 @@ export class Fx {
         s.tweens.add({ targets: f, x: x + Math.cos(a) * 80, y: y + Math.sin(a) * 70, alpha: 0, duration: 500, onComplete: () => f.destroy() });
       }
     }
-    if (n === 0) this.onomatopoeia(x + dir * 50, y - 105, d.ono, 44, d.color);
+    if (n === 0 && !drawn) this.onomatopoeia(x + dir * 50, y - 105, d.ono, 44, d.color);
     this.shake(n === 0 ? 0.008 : 0.004, 140);
   }
 

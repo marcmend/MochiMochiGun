@@ -51,7 +51,12 @@ export async function inspectSkins() {
       }
       getCell(layer, i + 1)
     }
-    checks.push({ cat: d.id, patterns: masks.length, framesPerPattern: Object.keys(get(root + '.json').frames).length, verifiedOpaquePixels: n })
+    checks.push({
+      cat: d.id,
+      patterns: masks.length,
+      framesPerPattern: Object.keys(get(root + '.json').frames).length,
+      verifiedOpaquePixels: n
+    })
   }
   await saveRaw(path.join(SRC, 'previews', 'pelages.png'), sheet)
   await preview(path.join(SRC, 'previews', 'pelages.png'), 742, 'coats')

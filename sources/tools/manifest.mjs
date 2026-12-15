@@ -33,7 +33,7 @@ export function phaseOf(f, catg) {
   if (group === 'kawaii-cam') return 2
   if (group === 'audio') return 4
   if (group === 'ui' && sub === 'hud' && id.startsWith('btn-melee-'))
-    return cats.find(d=>id.startsWith('btn-melee-'+d.id+'_')).phase
+    return cats.find((d) => id.startsWith('btn-melee-' + d.id + '_')).phase
   if ((group === 'guns' && kind) || (group === 'ui' && sub === 'icons' && kind.startsWith('gun_')))
     return catg[id.replace(/^gun_/, '')]?.phase || 1
   if (group === 'projectiles') return Object.values(catg).find((g) => g.id === id)?.phase || 1

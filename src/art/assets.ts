@@ -50,6 +50,9 @@ const RULES: Rule[] = [
   // VFX : atlas multi-pages (vfx.png, vfx-02.png… chacune avec son .json) + vfx.animations.json → anims `vfx:<nom>`
   [/^vfx\/(vfx(?:-\d+)?)\.png$/, (m) => m[1], 'atlas'],
   [/^vfx\/vfx\.animations\.json$/, () => 'anims-vfx', 'json'],
+  // Onomatopées dessinées : vfx/sfx-text/<nom>.png + index.json (texte JP → fichier)
+  [/^vfx\/sfx-text\/([a-z0-9-]+)\.png$/, (m) => `ono-${m[1]}`, 'image'],
+  [/^vfx\/sfx-text\/index\.json$/, () => 'ono-index', 'json'],
   [/^arenas\/([a-z-]+)\/crater_edge\.png$/, (m) => `crater-edge-${m[1]}`, 'image'],
   [/^arenas\/([a-z-]+)\/debris_(\d+)\.png$/, (m) => `debris-${m[1]}-${m[2]}`, 'image'],
   [/^arenas\/([a-z-]+)\/thumb\.png$/, (m) => `arena-thumb-${m[1]}`, 'image'],

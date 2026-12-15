@@ -57,7 +57,8 @@ const motion = [
   'Provocation',
   'Victoire',
   'Défaite',
-  'Sommeil'
+  'Sommeil',
+  'Mêlée'
 ]
 const expressions = ['neutral', 'happy', 'hurt', 'angry', 'panic', 'ko']
 const state = {
@@ -182,7 +183,7 @@ export function characters() {
     const bar = $('#cat-bar')
     if (state.tab === 'full') {
       $('#animate').onclick = () => $('[data-k="anim"]').click()
-      bar.innerHTML = `<span>${d.jp}　<strong>${d.name}</strong></span><span class="small">16 animations · 80 images · 6 expressions</span>`
+      bar.innerHTML = `<span>${d.jp}　<strong>${d.name}</strong></span><span class="small">${D.anims.length} animations · ${Object.keys(d.rig.headTransform).length} images · 6 expressions</span>`
     }
     if (state.tab === 'hissatsu') bar.innerHTML = `<strong>${d.ultJP}</strong><span>${d.ultName}</span>`
     if (state.tab === 'anim') {
@@ -332,7 +333,7 @@ export function characters() {
         c.drawImage(bank[cap], -hat.anchor[0], -hat.anchor[1])
         c.restore()
       }
-      if (paw && gun) {
+      if (paw && gun && !d.rig.gunHiddenIn.includes(state.action)) {
         c.save()
         c.translate(...paw)
         c.rotate((state.angle * Math.PI) / 180)
@@ -364,8 +365,19 @@ export function characters() {
       }
       c.restore()
       tx($('#key'), key)
-      tx($('#timing'), a.fps + ' i/s · ' + (a.loop ? 'Boucle' : 'Reprise auto'))
-      tx($('#anchor'), paw ? 'Patte (' + paw.join(', ') + ')' : 'Jouet masqué')
+      const prop = d.rig.meleeProp?.[key]
+      const fixed = !!prop || !paw
+      $('#gun').disabled = fixed
+      $('#aim').disabled = fixed
+      tx($('#deg'), fixed ? '—' : state.angle + '°')
+      tx(
+        $('#timing'),
+        a.fps + ' i/s · ' + (key === d.rig.meleeHitKey ? 'Impact' : a.loop ? 'Boucle' : 'Reprise auto')
+      )
+      tx(
+        $('#anchor'),
+        paw ? (prop?.layer === 'back' ? 'Dos' : 'Patte') + ' (' + paw.join(', ') + ')' : 'Jouet masqué'
+      )
     }
     f(move.get())
   }

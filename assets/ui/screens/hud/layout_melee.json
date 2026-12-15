@@ -1,0 +1,176 @@
+{
+  "screen": 12,
+  "name": "Lariat Pelote · coup utilisé",
+  "phase": 1,
+  "mockup": "mockups/12-hud-melee.png",
+  "canvas": [
+    1280,
+    720
+  ],
+  "pixelRatio": 2,
+  "safe": [
+    48,
+    24,
+    1184,
+    672
+  ],
+  "actions": {
+    "pause": [
+      1142,
+      25,
+      88,
+      88
+    ],
+    "camera-on": [
+      1142,
+      119,
+      88,
+      88
+    ],
+    "joystick": [
+      95,
+      435,
+      220,
+      220
+    ],
+    "aim": [
+      1118,
+      340,
+      100,
+      100
+    ],
+    "jump": [
+      1063,
+      491,
+      158,
+      158
+    ]
+  },
+  "slots": {
+    "player-1": {
+      "rect": [
+        48,
+        25,
+        220,
+        72
+      ],
+      "color": "#E63A2E",
+      "cat": "maine-coon"
+    },
+    "player-2": {
+      "rect": [
+        272,
+        25,
+        220,
+        72
+      ],
+      "color": "#2F80ED",
+      "cat": "oriental"
+    },
+    "timer": {
+      "rect": [
+        642,
+        24,
+        84,
+        84
+      ]
+    },
+    "wind": {
+      "rect": [
+        535,
+        27,
+        105,
+        73
+      ]
+    },
+    "turn-order": {
+      "rect": [
+        876,
+        31,
+        112,
+        70
+      ]
+    },
+    "ki": {
+      "rect": [
+        479,
+        630,
+        330,
+        54
+      ]
+    },
+    "base": {
+      "rect": [
+        95,
+        435,
+        220,
+        220
+      ],
+      "file": "ui/hud/joystick-base.png",
+      "anchor": "left",
+      "alpha": 0.55
+    },
+    "knob": {
+      "rect": [
+        157,
+        497,
+        96,
+        96
+      ],
+      "file": "ui/hud/joystick-knob_normal.png",
+      "anchor": "left",
+      "alpha": 0.75
+    },
+    "melee": {
+      "rect": [
+        880,
+        505,
+        130,
+        130
+      ],
+      "file": "ui/hud/btn-melee-maine-coon_disabled.png",
+      "cat": "maine-coon",
+      "jp": "毛玉ラリアット",
+      "fr": "Lariat Pelote",
+      "enabled": false,
+      "anchor": "right"
+    },
+    "jump": {
+      "rect": [
+        1063,
+        491,
+        158,
+        158
+      ],
+      "file": "ui/hud/jump_normal.png",
+      "anchor": "right"
+    },
+    "aim": {
+      "rect": [
+        1118,
+        340,
+        100,
+        100
+      ],
+      "file": "ui/hud/btn-aim_normal.png",
+      "anchor": "right"
+    }
+  },
+  "players": 2,
+  "aiming": false,
+  "mode": "move",
+  "meleeUsed": true,
+  "joystick": {
+    "floating": true,
+    "radius": 78,
+    "deadZoneX": 20,
+    "xMaxRatio": 0.4,
+    "yMinRatio": 0.26,
+    "rest": [
+      205,
+      545
+    ]
+  },
+  "fighterFrame": "melee_03",
+  "effect": "melee-maine-coon_03"
+}

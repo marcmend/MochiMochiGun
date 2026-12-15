@@ -40,7 +40,7 @@ export function pack(
   })
   if (!rows) list.sort((a, b) => max(b.h, b.w) - max(a.h, a.w) || b.w * b.h - a.w * a.h)
   // Trier les ajouts séparément pour conserver les rectangles déjà publiés.
-  if (append) list.sort((a,b)=>Number(append(a.name))-Number(append(b.name)))
+  if (append) list.sort((a, b) => Number(append(a.name)) - Number(append(b.name)))
   let pages = []
   for (const item of list) {
     let best = null,

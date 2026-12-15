@@ -98,7 +98,7 @@ header img {
 #list {
   margin: 14px auto 9px;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 10px;
 }
 .card {
@@ -117,7 +117,7 @@ header img {
 }
 .card b {
   display: block;
-  font-size: 0.98rem;
+  font-size: clamp(12px,1.9vw,16px);
   padding: 10px 1px;
 }
 .card:first-child {

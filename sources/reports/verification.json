@@ -1,23 +1,23 @@
 {
   "version": "1.0",
-  "files": 1343,
+  "files": 1390,
   "phases": {
     "1": {
-      "files": 576,
-      "bytes": 10892910,
-      "pngCount": 425,
-      "pngBytes": 9549342,
-      "runtimePngBytes": 5651869,
-      "referencePngBytes": 3897473,
-      "references": 27
+      "files": 611,
+      "bytes": 11884813,
+      "pngCount": 457,
+      "pngBytes": 10457485,
+      "runtimePngBytes": 5995161,
+      "referencePngBytes": 4462324,
+      "references": 29
     },
     "2": {
       "files": 121,
-      "bytes": 2598842,
+      "bytes": 2603870,
       "pngCount": 71,
-      "pngBytes": 2548294,
+      "pngBytes": 2553322,
       "runtimePngBytes": 1828205,
-      "referencePngBytes": 720089,
+      "referencePngBytes": 725117,
       "references": 4
     },
     "3": {
@@ -30,66 +30,66 @@
       "references": 9
     },
     "4": {
-      "files": 596,
-      "bytes": 28613517,
-      "pngCount": 256,
-      "pngBytes": 12216568,
-      "runtimePngBytes": 10772429,
-      "referencePngBytes": 1444139,
+      "files": 608,
+      "bytes": 29422403,
+      "pngCount": 268,
+      "pngBytes": 12888888,
+      "runtimePngBytes": 11442000,
+      "referencePngBytes": 1446888,
       "references": 11
     }
   },
-  "atlases": 128,
-  "frames": 4966,
-  "animationClips": 249,
+  "atlases": 129,
+  "frames": 5364,
+  "animationClips": 266,
   "actors": [
     {
       "id": "maine-coon",
-      "frames": 80,
-      "gunAnchors": 38,
-      "headTransforms": 80
+      "frames": 86,
+      "gunAnchors": 44,
+      "headTransforms": 86
     },
     {
       "id": "siamese",
-      "frames": 80,
-      "gunAnchors": 38,
-      "headTransforms": 80
+      "frames": 86,
+      "gunAnchors": 44,
+      "headTransforms": 86
     },
     {
       "id": "oriental",
-      "frames": 80,
-      "gunAnchors": 38,
-      "headTransforms": 80
+      "frames": 86,
+      "gunAnchors": 44,
+      "headTransforms": 86
     },
     {
       "id": "bengal",
-      "frames": 80,
-      "gunAnchors": 38,
-      "headTransforms": 80
+      "frames": 86,
+      "gunAnchors": 44,
+      "headTransforms": 86
     },
     {
       "id": "british-shorthair",
-      "frames": 80,
-      "gunAnchors": 38,
-      "headTransforms": 80
+      "frames": 86,
+      "gunAnchors": 44,
+      "headTransforms": 86
     },
     {
       "id": "persian",
-      "frames": 80,
-      "gunAnchors": 38,
-      "headTransforms": 80
+      "frames": 86,
+      "gunAnchors": 44,
+      "headTransforms": 86
     },
     {
       "id": "ragdoll",
-      "frames": 80,
-      "gunAnchors": 38,
-      "headTransforms": 80
+      "frames": 86,
+      "gunAnchors": 44,
+      "headTransforms": 86
     },
     {
       "id": "sphynx",
-      "frames": 80,
-      "gunAnchors": 38,
-      "headTransforms": 80
+      "frames": 86,
+      "gunAnchors": 44,
+      "headTransforms": 86
     }
   ],
   "models": [
@@ -215,8 +215,8 @@
       24,
       25
     ],
-    "mockups": 51,
-    "actions": 190,
+    "mockups": 53,
+    "actions": 191,
     "enlargedTargets": 106,
     "minimumTouchAt640x360": 44,
     "hudMinimumTouchAt640x360": 44,
@@ -225,10 +225,11 @@
       "pixels": 4838400,
       "mismatches": 0
     },
-    "extended21x9": 49,
+    "extended21x9": 51,
     "physicalDeviceTest": false
   },
   "checks": [
+    "Déplacer, joystick, poses et impacts de mêlée, ancres, boutons, légendes japonaises",
     "Catalogue et empreintes des OGG et MP3 rapprochés du rapport de décodage FFmpeg",
     "Moshi, Jugements, onomatopées, habillage, panneaux, états de boutons et glyphes japonais",
     "Inventaire complet, empreintes SHA-256, décodage intégral des PNG RGBA 8 bits",
@@ -247,30 +248,30 @@
   "fonts": [
     {
       "file": "fonts/dela-gothic-one.woff2",
-      "glyphs": 400,
-      "japaneseVerified": 251,
+      "glyphs": 435,
+      "japaneseVerified": 286,
       "latinFallback": []
     },
     {
       "file": "fonts/m-plus-rounded-1c-bold.woff2",
-      "glyphs": 399,
-      "japaneseVerified": 251,
+      "glyphs": 434,
+      "japaneseVerified": 286,
       "latinFallback": [
         " "
       ]
     },
     {
       "file": "fonts/m-plus-rounded-1c-regular.woff2",
-      "glyphs": 399,
-      "japaneseVerified": 251,
+      "glyphs": 434,
+      "japaneseVerified": 286,
       "latinFallback": [
         " "
       ]
     },
     {
       "file": "fonts/yuji-syuku.woff2",
-      "glyphs": 397,
-      "japaneseVerified": 251,
+      "glyphs": 432,
+      "japaneseVerified": 286,
       "latinFallback": [
         "Ō",
         "ō",
@@ -278,6 +279,21 @@
       ]
     }
   ],
+  "movement": {
+    "hudImages": 33,
+    "baseAlpha": 153,
+    "actors": 8,
+    "poses": 48,
+    "anchors": 48,
+    "impactFrame": 3,
+    "impactIndexBase": 1,
+    "poseFps": 16,
+    "vfxPage": "vfx-07.png",
+    "fxClips": 9,
+    "fxFrames": 62,
+    "fxFps": 20,
+    "onomatopoeia": 8
+  },
   "audio": {
     "sampleRate": 48000,
     "groups": {
@@ -305,50 +321,50 @@
     {
       "cat": "maine-coon",
       "patterns": 5,
-      "framesPerPattern": 80,
-      "verifiedOpaquePixels": 9055335
+      "framesPerPattern": 86,
+      "verifiedOpaquePixels": 9757790
     },
     {
       "cat": "siamese",
       "patterns": 5,
-      "framesPerPattern": 80,
-      "verifiedOpaquePixels": 5906880
+      "framesPerPattern": 86,
+      "verifiedOpaquePixels": 6396570
     },
     {
       "cat": "oriental",
       "patterns": 5,
-      "framesPerPattern": 80,
-      "verifiedOpaquePixels": 7483515
+      "framesPerPattern": 86,
+      "verifiedOpaquePixels": 8054210
     },
     {
       "cat": "bengal",
       "patterns": 5,
-      "framesPerPattern": 80,
-      "verifiedOpaquePixels": 6317995
+      "framesPerPattern": 86,
+      "verifiedOpaquePixels": 6836015
     },
     {
       "cat": "british-shorthair",
       "patterns": 5,
-      "framesPerPattern": 80,
-      "verifiedOpaquePixels": 8612065
+      "framesPerPattern": 86,
+      "verifiedOpaquePixels": 9308975
     },
     {
       "cat": "persian",
       "patterns": 5,
-      "framesPerPattern": 80,
-      "verifiedOpaquePixels": 7728860
+      "framesPerPattern": 86,
+      "verifiedOpaquePixels": 8363985
     },
     {
       "cat": "ragdoll",
       "patterns": 5,
-      "framesPerPattern": 80,
-      "verifiedOpaquePixels": 7169835
+      "framesPerPattern": 86,
+      "verifiedOpaquePixels": 7772425
     },
     {
       "cat": "sphynx",
       "patterns": 5,
-      "framesPerPattern": 80,
-      "verifiedOpaquePixels": 5930855
+      "framesPerPattern": 86,
+      "verifiedOpaquePixels": 6478320
     }
   ],
   "accessories": {
