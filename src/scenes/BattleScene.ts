@@ -22,6 +22,8 @@ import { AimVisuals } from '../ui/AimVisuals';
 import { ArenaProps } from '../game/ArenaProps';
 import { MELEE_KI } from '../config/melee';
 import { ARENA_POOLS } from '../art/artMeta';
+import { ArenaLook } from '../game/ArenaLook';
+import { arenaLook } from '../config/arenaLook';
 
 type State = 'start' | 'judgment' | 'banner' | 'play' | 'resolve' | 'between' | 'over';
 
@@ -99,6 +101,7 @@ export class BattleScene extends Phaser.Scene {
 
     this.drawSea();
     this.terrain = new Terrain(this, this.setup.arenaId);
+    new ArenaLook(this, this.setup.arenaId, this.terrain); // ombre portée du terrain, liseré des cratères (lisibilité)
     this.arenaProps(); // props animés, météo et débris de l'arène livrée (src/game/ArenaProps.ts)
     this.fx = new Fx(this);
     if (this.net?.isHost) this.fx = this.net.wrapFx(this.fx); // [réseau] effets rejoués chez les autres
@@ -108,7 +111,7 @@ export class BattleScene extends Phaser.Scene {
     this.setup.players.forEach((p, i) => {
       const [sx, sy] = spawns[i % spawns.length];
       const gy = this.terrain.groundBelow(sx, sy - 120) ?? sy;
-      const cat = new Cat(this, catById(p.catId), { index: i, name: p.name, color: PLAYER_COLORS[i], colorCss: PLAYER_CSS[i] }, sx, gy);
+      const cat = new Cat(this, catById(p.catId), { index: i, name: p.name, color: PLAYER_COLORS[i], colorCss: PLAYER_CSS[i] }, sx, gy, arenaLook(this.setup.arenaId).cats);
       cat.grounded = true;
       cat.facing = sx < WORLD_W / 2 ? 1 : -1;
       cat.aimAngle = cat.facing > 0 ? -0.6 : Math.PI + 0.6;

@@ -8,6 +8,10 @@ import {
 import { CAT_FRAME, GUN_META } from '../art/placeholders';
 import { CAT_ART, type CatArt } from '../art/artMeta';
 import type { Terrain } from './Terrain';
+import type { ArenaLook } from '../config/arenaLook';
+
+/** Directions du contour « autocollant » (copies teintées du corps et du gun, décalées). */
+const OUTLINE_DIRS = Array.from({ length: 6 }, (_, i) => [Math.cos((i * Math.PI) / 3 + Math.PI / 6), Math.sin((i * Math.PI) / 3 + Math.PI / 6)] as const);
 
 /** Mort « à la Mario » : durée de la pause figée (s) et vitesse du petit saut (px/s). */
 const DEATH_FREEZE = 0.45;
@@ -67,6 +71,12 @@ export class Cat {
   private marker: Phaser.GameObjects.Triangle | Phaser.GameObjects.Image;
   private chute: Phaser.GameObjects.Image;
   private mochi: Phaser.GameObjects.Ellipse;
+  /** Lisibilité sur le décor (src/config/arenaLook.ts) : contour clair et ombre au sol. */
+  private outlineBody: Phaser.GameObjects.Sprite[] = [];
+  private outlineGun: Phaser.GameObjects.Image[] = [];
+  private outlineW = 0;
+  private groundShadow: Phaser.GameObjects.Ellipse | null = null;
+  private groundShadowAlpha = 0;
   private gunId: string;
   private t = Math.random() * 10;
   private spin = 0;
@@ -85,6 +95,7 @@ export class Cat {
     readonly player: PlayerInfo,
     x: number,
     y: number,
+    look?: ArenaLook['cats'],
   ) {
     this.x = x;
     this.y = y;
@@ -118,9 +129,44 @@ export class Cat {
     this.mochi = scene.add.ellipse(0, -def.height * 0.3, def.height * 1.1, def.height * 0.7, 0xfff5f8, 0.85)
       .setStrokeStyle(4, PALETTE.ink).setVisible(false);
 
+    // Contour « autocollant » : copies du corps et du gun en aplat clair, décalées tout autour,
+    // dessinées derrière (même atlas : un seul lot de rendu, pas de filtre ni de framebuffer)
+    const under: Phaser.GameObjects.GameObject[] = [];
+    if (look && look.groundShadow > 0) {
+      this.groundShadowAlpha = look.groundShadow;
+      this.groundShadow = scene.add.ellipse(0, 2, def.height * 0.95, def.height * 0.22, PALETTE.ink, look.groundShadow);
+      under.push(this.groundShadow);
+    }
+    if (look && look.outline > 0) {
+      this.outlineW = look.outline;
+      const fill = <T extends Phaser.GameObjects.Sprite | Phaser.GameObjects.Image>(o: T): T =>
+        o.setTint(look.outlineColor).setTintMode(Phaser.TintModes.FILL).setAlpha(look.outlineAlpha) as T;
+      for (let i = 0; i < OUTLINE_DIRS.length; i++) {
+        this.outlineBody.push(fill(scene.add.sprite(0, 0, this.body.texture.key, this.body.frame.name).setOrigin(this.body.originX, this.body.originY)));
+        this.outlineGun.push(fill(scene.add.image(0, 0, this.gun.texture.key).setOrigin(this.gun.originX, this.gun.originY)));
+      }
+      under.push(...this.outlineGun, ...this.outlineBody);
+    }
+
     this.container = scene.add
-      .container(x, y, [this.chute, this.body, this.gun, this.mochi, this.marker])
+      .container(x, y, [this.chute, ...under, this.body, this.gun, this.mochi, this.marker])
       .setDepth(20);
+  }
+
+  /** Recopie la pose du corps et du gun sur leur contour. */
+  private syncOutline() {
+    const b = this.body;
+    const g = this.gun;
+    const w = this.outlineW;
+    OUTLINE_DIRS.forEach(([dx, dy], i) => {
+      const ob = this.outlineBody[i];
+      if (ob.frame !== b.frame) ob.setFrame(b.frame.name);
+      ob.setPosition(b.x + dx * w, b.y + dy * w).setScale(b.scaleX, b.scaleY).setFlip(b.flipX, b.flipY).setVisible(b.visible);
+      const og = this.outlineGun[i];
+      if (og.texture !== g.texture) og.setTexture(g.texture.key);
+      og.setOrigin(g.originX, g.originY).setPosition(g.x + dx * w, g.y + dy * w).setScale(g.scaleX, g.scaleY)
+        .setRotation(g.rotation).setFlipY(g.flipY).setVisible(g.visible);
+    });
   }
 
   get height() {
@@ -571,6 +617,13 @@ export class Cat {
     if (this.dying && !this.art) this.body.setFlipY(this.deathT >= DEATH_FREEZE);
     else if (!this.art) this.body.setFlipY(false);
 
+    if (this.outlineW > 0) this.syncOutline();
+    if (this.groundShadow) {
+      // Ombre au sol seulement posé (en l'air, elle tomberait à côté du sol réel)
+      const on = this.grounded && !this.knocked && !this.dying && !this.parachute && this.body.visible;
+      const a = this.groundShadow.fillAlpha + ((on ? this.groundShadowAlpha : 0) - this.groundShadow.fillAlpha) * 0.3;
+      this.groundShadow.setFillStyle(PALETTE.ink, a).setVisible(a > 0.01).setPosition(lunge, 2);
+    }
     this.chute.setVisible(this.parachute && !this.art); // la planche « respawn » a son parachute
     this.chute.setRotation(Math.sin(this.t * 3) * 0.15);
     this.marker.y = -this.def.height - 34 + Math.sin(this.t * 6) * 5;

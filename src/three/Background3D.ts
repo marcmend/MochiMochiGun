@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader, type GLTF } from 'three/addons/loaders/GLTFLoader.js';
+import { arenaLook } from '../config/arenaLook';
 
 /**
  * Décor 3D d'arrière-plan (Three.js), dans un canvas placé DERRIÈRE le canvas Phaser (transparent).
@@ -52,10 +53,19 @@ export class Background3D {
   private gradient = toonGradient();
   private arena: RealArena | null = null;
   private view = { x: 0.5, y: 0.5 };
+  /**
+   * Traitement « arrière-plan » du combat (src/config/arenaLook.ts) : uniforms partagés par tous les
+   * matériaux du décor livré (look) et de Moshi (lookMoshi). x = saturation, y = contraste,
+   * z = luminosité, w = voile ; lookStrength glisse de 0 (menus) à 1 (combat).
+   */
+  private look = { uLook: { value: new THREE.Vector4(1, 1, 1, 0) }, uHazeColor: { value: new THREE.Color() } };
+  private lookMoshi = { uLook: { value: new THREE.Vector4(1, 1, 1, 0) }, uHazeColor: { value: new THREE.Color() } };
+  private lookStrength = 0;
+  private basePixelRatio = Math.min(window.devicePixelRatio, 1.5);
 
   constructor(container: HTMLElement) {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'low-power' });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    this.renderer.setPixelRatio(this.basePixelRatio);
     this.renderer.setSize(window.innerWidth, window.innerHeight);
     container.appendChild(this.renderer.domElement);
 
@@ -82,6 +92,50 @@ export class Background3D {
     this.mode = mode;
     this.moshi.visible = mode === 'battle';
     if (this.arena) this.arena.moshiRoot.visible = mode === 'battle';
+    this.applyResolution();
+  }
+
+  /** En combat, le décor est rendu à résolution réduite (flou doux d'arrière-plan, moins de pixels). */
+  private applyResolution() {
+    const k = this.mode === 'battle' ? arenaLook(this.arenaId).bg.resolution : 1;
+    const pr = this.basePixelRatio * k;
+    if (Math.abs(this.renderer.getPixelRatio() - pr) > 1e-3) this.renderer.setPixelRatio(pr);
+  }
+
+  /** Met à jour les uniforms du traitement d'arrière-plan (interpolé entre menus et combat). */
+  private updateLook(dt: number) {
+    const target = this.mode === 'battle' ? 1 : 0;
+    this.lookStrength += (target - this.lookStrength) * (1 - Math.pow(0.002, dt));
+    if (Math.abs(target - this.lookStrength) < 1e-3) this.lookStrength = target;
+    const bg = arenaLook(this.arenaId).bg;
+    const set = (u: typeof this.look, k: number) => {
+      const m = (v: number) => 1 + (v - 1) * k;
+      u.uLook.value.set(m(bg.saturation), m(bg.contrast), m(bg.brightness), bg.haze * k);
+      u.uHazeColor.value.setHex(bg.hazeColor, THREE.LinearSRGBColorSpace); // valeurs sRGB telles quelles (appliqué après la conversion)
+    };
+    set(this.look, this.lookStrength);
+    set(this.lookMoshi, this.lookStrength * bg.moshi);
+  }
+
+  /** Ajoute le traitement d'arrière-plan à la fin du shader du matériau (aucune passe supplémentaire). */
+  private patchLook(mat: THREE.Material, u: typeof this.look) {
+    mat.onBeforeCompile = (shader) => {
+      shader.uniforms.uLook = u.uLook;
+      shader.uniforms.uHazeColor = u.uHazeColor;
+      shader.fragmentShader = 'uniform vec4 uLook;\nuniform vec3 uHazeColor;\n' + shader.fragmentShader.replace(
+        '#include <dithering_fragment>',
+        `{
+          vec3 c = gl_FragColor.rgb;
+          c = mix(vec3(dot(c, vec3(0.299, 0.587, 0.114))), c, uLook.x);
+          c = (c - 0.5) * uLook.y + 0.5;
+          c = mix(c * uLook.z, uHazeColor, uLook.w);
+          gl_FragColor.rgb = clamp(c, 0.0, 1.0);
+        }
+        #include <dithering_fragment>`,
+      );
+    };
+    mat.customProgramCacheKey = () => 'mmg-look';
+    mat.needsUpdate = true;
   }
 
   /**
@@ -126,6 +180,7 @@ export class Background3D {
       this.disposeArena();
       this.buildArena(cfg, world, moshi, sky, far);
       this.arenaId = id;
+      this.applyResolution();
     } catch (e) {
       console.info('[bg3d] décor livré indisponible, placeholder conservé :', e);
     } finally {
@@ -184,6 +239,22 @@ export class Background3D {
     mixers.push(moshiMixer);
     const actions: Record<string, THREE.AnimationAction> = {};
     for (const clip of moshi.animations) actions[clip.name] = moshiMixer.clipAction(clip);
+
+    // Traitement d'arrière-plan du combat : tout le décor, et Moshi plus légèrement
+    const moshiMats = new Set<THREE.Material>();
+    moshi.scene.traverse((o) => {
+      const mat = (o as THREE.Mesh).material;
+      for (const m of Array.isArray(mat) ? mat : mat ? [mat] : []) moshiMats.add(m);
+    });
+    const patched = new Set<THREE.Material>();
+    scene.traverse((o) => {
+      const mat = (o as THREE.Mesh).material;
+      for (const m of Array.isArray(mat) ? mat : mat ? [mat] : []) {
+        if (patched.has(m)) continue;
+        patched.add(m);
+        this.patchLook(m, moshiMats.has(m) ? this.lookMoshi : this.look);
+      }
+    });
 
     this.arena = { scene, cam, cfg, sky, far, mixers, moshiRoot: moshi.scene, moshi: actions, current: null, idleT: 0 };
     moshi.scene.visible = this.mode === 'battle';
@@ -255,6 +326,7 @@ export class Background3D {
     a.far.position.set(cam.position.x * 0.75, cam.position.y * 0.8, a.far.position.z);
 
     for (const m of a.mixers) m.update(dt);
+    this.updateLook(dt);
     this.renderer.render(a.scene, cam);
   }
 
