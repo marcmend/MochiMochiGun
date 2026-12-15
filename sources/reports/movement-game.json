@@ -1,0 +1,324 @@
+{
+  "browser": "Chrome",
+  "physicalDevice": false,
+  "input": "Touch",
+  "viewport": [
+    844,
+    390
+  ],
+  "deviceScaleFactor": 2,
+  "manifestSHA256": "3b490edac0d1cf414a378002b90c8aecded33d0a125a97671158501e9103cb9a",
+  "hudTextures": 33,
+  "clips": 17,
+  "cases": [
+    {
+      "test": "maine-coon",
+      "actor": "maine-coon",
+      "joystick": [
+        0,
+        -1,
+        1,
+        0
+      ],
+      "poses": [
+        "melee_01",
+        "melee_02",
+        "melee_03",
+        "melee_04",
+        "melee_05",
+        "melee_06"
+      ],
+      "separatePropVisible": false,
+      "effect": "melee-maine-coon",
+      "effectFrames": 7,
+      "scheduledMs": 187.5,
+      "expectedMs": 125,
+      "firstEffectOn": "melee_03",
+      "targetHpDelta": 12,
+      "meleeDisabled": true,
+      "returnMode": "aim"
+    },
+    {
+      "test": "siamese",
+      "actor": "siamese",
+      "joystick": [
+        0,
+        -1,
+        1,
+        0
+      ],
+      "poses": [
+        "melee_01",
+        "melee_02",
+        "melee_03",
+        "melee_04",
+        "melee_05",
+        "melee_06"
+      ],
+      "separatePropVisible": false,
+      "effect": "melee-siamese",
+      "effectFrames": 7,
+      "scheduledMs": 187.5,
+      "expectedMs": 125,
+      "firstEffectOn": "melee_03",
+      "targetHpDelta": 10,
+      "meleeDisabled": true,
+      "returnMode": "aim"
+    },
+    {
+      "test": "oriental",
+      "actor": "oriental",
+      "joystick": [
+        0,
+        -1,
+        1,
+        0
+      ],
+      "poses": [
+        "melee_01",
+        "melee_02",
+        "melee_03",
+        "melee_04",
+        "melee_05",
+        "melee_06"
+      ],
+      "separatePropVisible": false,
+      "effect": "melee-oriental",
+      "effectFrames": 7,
+      "scheduledMs": 187.5,
+      "expectedMs": 125,
+      "firstEffectOn": "melee_03",
+      "targetHpDelta": 7,
+      "meleeDisabled": true,
+      "returnMode": "aim"
+    },
+    {
+      "test": "bengal",
+      "actor": "bengal",
+      "joystick": [
+        0,
+        -1,
+        1,
+        0
+      ],
+      "poses": [
+        "melee_01",
+        "melee_02",
+        "melee_03",
+        "melee_04",
+        "melee_05",
+        "melee_06"
+      ],
+      "separatePropVisible": false,
+      "effect": "melee-bengal",
+      "effectFrames": 8,
+      "scheduledMs": 187.5,
+      "expectedMs": 125,
+      "firstEffectOn": "melee_03",
+      "targetHpDelta": 15,
+      "meleeDisabled": true,
+      "returnMode": "aim"
+    },
+    {
+      "test": "british-shorthair",
+      "actor": "british-shorthair",
+      "joystick": [
+        0,
+        -1,
+        1,
+        0
+      ],
+      "poses": [
+        "melee_01",
+        "melee_02",
+        "melee_03",
+        "melee_04",
+        "melee_05",
+        "melee_06"
+      ],
+      "separatePropVisible": false,
+      "effect": "melee-british-shorthair",
+      "effectFrames": 7,
+      "scheduledMs": 187.5,
+      "expectedMs": 125,
+      "firstEffectOn": "melee_03",
+      "targetHpDelta": 10,
+      "meleeDisabled": true,
+      "returnMode": "aim"
+    },
+    {
+      "test": "persian",
+      "actor": "persian",
+      "joystick": [
+        0,
+        -1,
+        1,
+        0
+      ],
+      "poses": [
+        "melee_01",
+        "melee_02",
+        "melee_03",
+        "melee_04",
+        "melee_05",
+        "melee_06"
+      ],
+      "separatePropVisible": false,
+      "effect": "melee-persian",
+      "effectFrames": 7,
+      "scheduledMs": 187.5,
+      "expectedMs": 125,
+      "firstEffectOn": "melee_03",
+      "targetHpDelta": 9,
+      "meleeDisabled": true,
+      "returnMode": "aim"
+    },
+    {
+      "test": "ragdoll",
+      "actor": "ragdoll",
+      "joystick": [
+        0,
+        -1,
+        1,
+        0
+      ],
+      "poses": [
+        "melee_01",
+        "melee_02",
+        "melee_03",
+        "melee_04",
+        "melee_05",
+        "melee_06"
+      ],
+      "separatePropVisible": false,
+      "effect": "melee-ragdoll",
+      "effectFrames": 7,
+      "scheduledMs": 187.5,
+      "expectedMs": 125,
+      "firstEffectOn": "melee_03",
+      "targetHpDelta": 10,
+      "meleeDisabled": true,
+      "returnMode": "aim"
+    },
+    {
+      "test": "sphynx",
+      "actor": "sphynx",
+      "joystick": [
+        0,
+        -1,
+        1,
+        0
+      ],
+      "poses": [
+        "melee_01",
+        "melee_02",
+        "melee_03",
+        "melee_04",
+        "melee_05",
+        "melee_06"
+      ],
+      "separatePropVisible": false,
+      "effect": "melee-sphynx",
+      "effectFrames": 7,
+      "scheduledMs": 187.5,
+      "expectedMs": 125,
+      "firstEffectOn": "melee_03",
+      "targetHpDelta": 9,
+      "meleeDisabled": true,
+      "returnMode": "aim"
+    },
+    {
+      "test": "siamese-miss",
+      "actor": "siamese",
+      "joystick": [
+        0,
+        -1,
+        1,
+        0
+      ],
+      "poses": [
+        "melee_01",
+        "melee_02",
+        "melee_03",
+        "melee_04",
+        "melee_05",
+        "melee_06"
+      ],
+      "separatePropVisible": false,
+      "effect": "melee-whiff",
+      "effectFrames": 5,
+      "scheduledMs": 187.5,
+      "expectedMs": 125,
+      "firstEffectOn": "melee_03",
+      "targetHpDelta": 0,
+      "meleeDisabled": true,
+      "returnMode": "aim"
+    },
+    {
+      "test": "bengal-jump",
+      "actor": "bengal",
+      "joystick": [
+        0,
+        -1,
+        1,
+        0
+      ],
+      "poses": [
+        "melee_01",
+        "melee_02",
+        "melee_03",
+        "melee_04",
+        "melee_05",
+        "melee_06"
+      ],
+      "separatePropVisible": false,
+      "effect": "melee-bengal",
+      "effectFrames": 8,
+      "scheduledMs": 187.5,
+      "expectedMs": 125,
+      "firstEffectOn": "melee_03",
+      "targetHpDelta": 15,
+      "meleeDisabled": true,
+      "returnMode": "aim",
+      "simultaneousJump": true
+    },
+    {
+      "test": "british-shorthair-left",
+      "actor": "british-shorthair",
+      "joystick": [
+        0,
+        -1,
+        1,
+        0
+      ],
+      "poses": [
+        "melee_01",
+        "melee_02",
+        "melee_03",
+        "melee_04",
+        "melee_05",
+        "melee_06"
+      ],
+      "separatePropVisible": false,
+      "effect": "melee-british-shorthair",
+      "effectFrames": 7,
+      "scheduledMs": 187.5,
+      "expectedMs": 125,
+      "firstEffectOn": "melee_03",
+      "targetHpDelta": 10,
+      "meleeDisabled": true,
+      "returnMode": "aim",
+      "textFlipped": true
+    }
+  ],
+  "screenshots": {
+    "hud-deplacer-844.png": "3d494988a3d403940e149cdccd73173981b686ab346fe609f0cd5fa020ac4617",
+    "deplacement-melee-1x.png": "3fa2ca2dfe2fddbf19b26d9691d9eab556262c268ac34602bc596605f928d7ff",
+    "hud-deplacer-1688.png": "040bce8c632e171726e16dad05c19f54c912c70de80cf9934ed98c234ff508e4",
+    "deplacement-melee.png": "eee4c664804f1035b18bb4222b61106c1b57b7dd9f838371865c1c2e9b559fc3"
+  },
+  "notes": [
+    "Le jeu inverse aussi le lettrage de Kuma quand il frappe à gauche.",
+    "Le jeu lit le numéro de pose comme un indice partant de zéro. Voir DEPLACEMENT.md."
+  ]
+}

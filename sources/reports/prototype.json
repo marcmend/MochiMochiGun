@@ -1,44 +1,44 @@
 {
   "version": "1.0",
-  "files": 576,
+  "files": 611,
   "phases": {
     "1": {
-      "files": 576,
-      "bytes": 10798200,
-      "pngCount": 425,
-      "pngBytes": 9480330,
-      "runtimePngBytes": 5582857,
-      "referencePngBytes": 3897473,
-      "references": 27
+      "files": 611,
+      "bytes": 11709279,
+      "pngCount": 457,
+      "pngBytes": 10320525,
+      "runtimePngBytes": 5858201,
+      "referencePngBytes": 4462324,
+      "references": 29
     }
   },
-  "atlases": 19,
-  "frames": 530,
-  "animationClips": 113,
+  "atlases": 20,
+  "frames": 588,
+  "animationClips": 122,
   "actors": [
     {
       "id": "maine-coon",
-      "frames": 80,
-      "gunAnchors": 38,
-      "headTransforms": 80
+      "frames": 86,
+      "gunAnchors": 44,
+      "headTransforms": 86
     },
     {
       "id": "siamese",
-      "frames": 80,
-      "gunAnchors": 38,
-      "headTransforms": 80
+      "frames": 86,
+      "gunAnchors": 44,
+      "headTransforms": 86
     },
     {
       "id": "oriental",
-      "frames": 80,
-      "gunAnchors": 38,
-      "headTransforms": 80
+      "frames": 86,
+      "gunAnchors": 44,
+      "headTransforms": 86
     },
     {
       "id": "bengal",
-      "frames": 80,
-      "gunAnchors": 38,
-      "headTransforms": 80
+      "frames": 86,
+      "gunAnchors": 44,
+      "headTransforms": 86
     }
   ],
   "models": [
@@ -101,8 +101,8 @@
       20,
       22
     ],
-    "mockups": 27,
-    "actions": 74,
+    "mockups": 29,
+    "actions": 77,
     "enlargedTargets": 28,
     "minimumTouchAt640x360": 44,
     "hudMinimumTouchAt640x360": 44,
@@ -114,6 +114,7 @@
     "physicalDeviceTest": false
   },
   "checks": [
+    "Déplacer, joystick, poses et impacts de mêlée, ancres, boutons, légendes japonaises",
     "Moshi, Jugements, onomatopées, habillage, panneaux, états de boutons et glyphes japonais",
     "Inventaire complet, empreintes SHA-256, décodage intégral des PNG RGBA 8 bits",
     "Atlas JSON Hash, limites 2048 px, rectangles disjoints et frames non vides",
@@ -128,30 +129,30 @@
   "fonts": [
     {
       "file": "fonts/dela-gothic-one.woff2",
-      "glyphs": 400,
-      "japaneseVerified": 251,
+      "glyphs": 435,
+      "japaneseVerified": 286,
       "latinFallback": []
     },
     {
       "file": "fonts/m-plus-rounded-1c-bold.woff2",
-      "glyphs": 399,
-      "japaneseVerified": 251,
+      "glyphs": 434,
+      "japaneseVerified": 286,
       "latinFallback": [
         " "
       ]
     },
     {
       "file": "fonts/m-plus-rounded-1c-regular.woff2",
-      "glyphs": 399,
-      "japaneseVerified": 251,
+      "glyphs": 434,
+      "japaneseVerified": 286,
       "latinFallback": [
         " "
       ]
     },
     {
       "file": "fonts/yuji-syuku.woff2",
-      "glyphs": 397,
-      "japaneseVerified": 251,
+      "glyphs": 432,
+      "japaneseVerified": 286,
       "latinFallback": [
         "Ō",
         "ō",
@@ -159,5 +160,20 @@
       ]
     }
   ],
+  "movement": {
+    "hudImages": 21,
+    "baseAlpha": 153,
+    "actors": 4,
+    "poses": 24,
+    "anchors": 24,
+    "impactFrame": 3,
+    "impactIndexBase": 1,
+    "poseFps": 16,
+    "vfxPage": "vfx-07.png",
+    "fxClips": 5,
+    "fxFrames": 34,
+    "fxFps": 20,
+    "onomatopoeia": 8
+  },
   "runtimeBudgetOK": true
 }

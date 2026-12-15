@@ -1,28 +1,28 @@
 {
   "archive": "moshi-moshi-gun-complet.zip",
-  "sha256": "29e5ff7f96000e8f2f76e5ede8445b9aa100de8dbcf5dce4a2f94c275c147ba8",
-  "bytes": 95396012,
-  "manifestSHA256": "2c2928207eb438f6eef46c6d191eeec8595fcdb39cdd3967badf50f6afa10141",
-  "assets": 1343,
-  "sources": 357,
-  "verifiedAfterExtraction": 1701,
+  "sha256": "bafa3bcc0db748ee0e71886e4d727919b39a4c116c12f188646b077cc7ca30f7",
+  "bytes": 122379716,
+  "manifestSHA256": "3b490edac0d1cf414a378002b90c8aecded33d0a125a97671158501e9103cb9a",
+  "assets": 1390,
+  "sources": 540,
+  "verifiedAfterExtraction": 1931,
   "phases": {
     "1": {
-      "files": 576,
-      "bytes": 10892910,
-      "pngCount": 425,
-      "pngBytes": 9549342,
-      "runtimePngBytes": 5651869,
-      "referencePngBytes": 3897473,
-      "references": 27
+      "files": 611,
+      "bytes": 11884813,
+      "pngCount": 457,
+      "pngBytes": 10457485,
+      "runtimePngBytes": 5995161,
+      "referencePngBytes": 4462324,
+      "references": 29
     },
     "2": {
       "files": 121,
-      "bytes": 2598842,
+      "bytes": 2603870,
       "pngCount": 71,
-      "pngBytes": 2548294,
+      "pngBytes": 2553322,
       "runtimePngBytes": 1828205,
-      "referencePngBytes": 720089,
+      "referencePngBytes": 725117,
       "references": 4
     },
     "3": {
@@ -35,12 +35,12 @@
       "references": 9
     },
     "4": {
-      "files": 596,
-      "bytes": 28613517,
-      "pngCount": 256,
-      "pngBytes": 12216568,
-      "runtimePngBytes": 10772429,
-      "referencePngBytes": 1444139,
+      "files": 608,
+      "bytes": 29422403,
+      "pngCount": 268,
+      "pngBytes": 12888888,
+      "runtimePngBytes": 11442000,
+      "referencePngBytes": 1446888,
       "references": 11
     }
   }

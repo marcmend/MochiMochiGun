@@ -5,9 +5,11 @@ import { execFileSync, spawn } from 'node:child_process'
 import { once } from 'node:events'
 import { SRC, CACHE, OUT, render, get, write, json, cap } from '../art/core.mjs'
 import { sha } from '../tools/manifest.mjs'
-import { frame } from './sequence.mjs'
-
-const spec = get(path.join(SRC, 'motion', 'entree.json'))
+const technique = process.argv.includes('--melee')
+const sequence = await import(technique ? './melee.mjs' : './sequence.mjs')
+const { frame } = sequence
+const spec = technique ? sequence.spec : get(path.join(SRC, 'motion', 'entree.json'))
+const film = technique ? 'melee' : 'entree'
 const {
   fps,
   frames,
@@ -16,7 +18,7 @@ const {
 const sampleRate = 48000,
   unit = sampleRate / fps,
   total = frames * unit
-const dest = path.join(SRC, 'previews', 'entree.mp4')
+const dest = path.join(SRC, 'previews', film + '.mp4')
 fs.mkdirSync(CACHE, { recursive: true })
 const tmp = fs.mkdtempSync(path.join(CACHE, 'motion-'))
 const output = path.join(tmp, 'sequence.mp4'),
@@ -36,29 +38,44 @@ function mixAudio() {
   const bed = track('score/battle-shrine')
   const mix = new Float32Array(total * 2)
   // La musique s'efface au moment du cri, du gong et de l'entrée des joueurs.
-  const gains = [
-    [0, 0.22],
-    [25, 0.34],
-    [49, 0.33],
-    [59, 0.21],
-    [116, 0.26],
-    [135, 0.39],
-    [180, 0.27],
-    [219, 0.37],
-    [266, 0.27],
-    [312, 0.38],
-    [409, 0.34],
-    [451, 0.28],
-    [468, 0.075],
-    [522, 0.08],
-    [553, 0.22],
-    [578, 0.34],
-    [716, 0.37],
-    [751, 0.39],
-    [772, 0.27],
-    [791, 0.13],
-    [800, 0]
-  ]
+  const gains = technique
+    ? [
+        [0, 0.06],
+        [9, 0.31],
+        ...spec.segments.flatMap(({ start }) => [
+          [start + 15, 0.31],
+          [start + 24, 0.185],
+          [start + 46, 0.27],
+          [start + 84, 0.33],
+          [start + 99, 0.18],
+          [start + 132, 0.3],
+          [start + 169, 0.31]
+        ]),
+        [frames, 0]
+      ]
+    : [
+        [0, 0.22],
+        [25, 0.34],
+        [49, 0.33],
+        [59, 0.21],
+        [116, 0.26],
+        [135, 0.39],
+        [180, 0.27],
+        [219, 0.37],
+        [266, 0.27],
+        [312, 0.38],
+        [409, 0.34],
+        [451, 0.28],
+        [468, 0.075],
+        [522, 0.08],
+        [553, 0.22],
+        [578, 0.34],
+        [716, 0.37],
+        [751, 0.39],
+        [772, 0.27],
+        [791, 0.13],
+        [800, 0]
+      ]
   let j = 0
   for (let i = 0; i < total; i++) {
     const f = i / unit
@@ -193,7 +210,7 @@ async function renderFilm() {
   assert(Math.abs(Number(s.duration) - frames / fps) < 0.025)
   ff(['-xerror', '-i', output, '-map', '0', '-f', 'null', '-'])
   const proof = {
-    file: 'previews/entree.mp4',
+    file: 'previews/' + film + '.mp4',
     width,
     height,
     fps,
@@ -209,7 +226,8 @@ async function renderFilm() {
   }
   fs.renameSync(output, dest)
   console.log(proof)
-  json(path.join(SRC, 'reports', 'motion.json'), proof)
+  if (technique) proof.timeline = spec
+  json(path.join(SRC, 'reports', (technique ? 'motion-melee' : 'motion') + '.json'), proof)
 }
 try {
   mixAudio()

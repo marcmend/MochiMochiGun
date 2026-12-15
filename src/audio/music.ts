@@ -7,10 +7,25 @@ import { preloadSfx } from './sfx';
  * Une seule musique de fond en boucle à la fois (fondu) ; les jingles se jouent par-dessus.
  * Si on demande une musique pas encore chargée, elle démarre dès qu'elle est prête.
  */
-export const MUSIC_TRACKS = ['title', 'menu', 'battle-shrine', 'judgment-sting', 'victory', 'sieste-lofi'] as const;
+export const MUSIC_TRACKS = ['title', 'menu', 'battle-lofi-1', 'battle-lofi-2', 'judgment-sting', 'victory', 'sieste-lofi'] as const;
 export type MusicId = (typeof MUSIC_TRACKS)[number];
 
-const LOOPS: MusicId[] = ['title', 'menu', 'battle-shrine', 'sieste-lofi'];
+const LOOPS: MusicId[] = ['title', 'menu', 'battle-lofi-1', 'battle-lofi-2', 'sieste-lofi'];
+
+/** Musiques de combat : uniquement du lofi calme, un thème tiré au sort par match. */
+const BATTLE_TRACKS: MusicId[] = ['battle-lofi-1', 'battle-lofi-2'];
+let battlePick: MusicId | null = null;
+
+/** Nouveau match : tire le thème lofi qui jouera pendant tout le combat. */
+export function newBattleTrack(): MusicId {
+  battlePick = BATTLE_TRACKS[(Math.random() * BATTLE_TRACKS.length) | 0];
+  return battlePick;
+}
+
+/** Thème lofi du match en cours. */
+export function battleTrack(): MusicId {
+  return battlePick ?? newBattleTrack();
+}
 const BASE_VOLUME = 0.55;
 /** Réglage joueur (écran Réglages), conservé dans localStorage. */
 let userVolume = (() => {

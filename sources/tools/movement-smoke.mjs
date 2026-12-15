@@ -42,8 +42,12 @@ page.on('console', (m) => {
   if (m.type() === 'error' || m.type() === 'warning') warnings.push(m.text().slice(0, 200))
 })
 const wait = (ms) => page.waitForTimeout(ms)
+const reverse = process.argv.includes('--left'),
+  dual = process.argv.includes('--jump'),
+  hit = !process.argv.includes('--miss')
+const suffix = (reverse ? '-left' : '') + (dual ? '-jump' : '') + (hit ? '' : '-miss')
 const shot = async (name, dpr = false) =>
-  page.screenshot({ path: path.join(out, name + '.png'), scale: dpr ? 'device' : 'css' })
+  page.screenshot({ path: path.join(out, name + suffix + '.png'), scale: dpr ? 'device' : 'css' })
 const state = () =>
   page.evaluate(() => {
     const g = window.__mmg,
@@ -57,6 +61,8 @@ const state = () =>
       controls: h.moveUi?.visible,
       meleeTexture: h.moveUi?.meleeBtns.get(b.current?.def.id)?.img.texture.key,
       joystickTexture: h.moveUi?.joyKnob.texture.key,
+      jumpTexture: h.moveUi?.jumpBtn.img.texture.key,
+      grounded: b.current?.grounded,
       kiVisible: h.controls?.visible,
       weaponVisible: h.weaponBtn?.visible,
       aimGroup: h.moveUi?.aimGroup.visible,
@@ -173,42 +179,64 @@ async function main() {
   const near = await state()
   await touch('touchMove', [162, H - 175])
   await wait(95)
-  const left=await state()
+  const left = await state()
   await touch('touchMove', [275, H - 175])
   await wait(265)
   const moving = await state()
   await shot('walk-' + runId)
   await shot('walk-' + runId + '@2x', true)
+  let jumping = null
+  if (dual) {
+    await touch('touchStart', [275, H - 175], [W - 138, H - 150])
+    await wait(100)
+    jumping = await state()
+    console.log('Multi-touch', jumping)
+    await shot('jump-' + runId)
+  }
   await touch('touchEnd')
   await wait(125)
-  const hit = !process.argv.includes('--miss')
-  await page.evaluate((hit) => {
-    const b = window.__mmg.scene.getScene('Battle')
-    const [cat, rival] = b.cats
-    if (hit) {
-      const x = cat.x + 62
-      rival.x = x
-      rival.y = b.terrain.groundBelow(x, 480)
-    }
-    const frames = [],
-      effects = [],
-      gunVisible = []
-    window.mmgMoveTrace = { frames, effects, gunVisible }
-    b.events.on('postupdate', () => {
-      if (!b.meleeUsed) return
-      const img = String(cat.body.frame.name)
-      if (img.startsWith('melee_') && img !== frames.at(-1)) {
-        frames.push(img)
-        gunVisible.push(cat.gun.visible)
+  if (dual) {
+    assert.equal(jumping.joy, 1)
+    assert.equal(jumping.grounded, false)
+    assert.equal(jumping.jumpTexture, 'hud-jump_pressed')
+    await page.waitForFunction(() => window.__mmg.scene.getScene('Battle').current.grounded, null, { timeout: 5000 })
+    await wait(130)
+  }
+  await page.evaluate(
+    ({ hit, reverse }) => {
+      const b = window.__mmg.scene.getScene('Battle')
+      const [cat, rival] = b.cats
+      if (hit) {
+        if (reverse) {
+          cat.facing = -1
+          cat.aimAngle = Math.PI + 0.6
+        }
+        const x = cat.x + (reverse ? -62 : 62)
+        rival.x = x
+        rival.y = b.terrain.groundBelow(x, 480)
       }
-      for (const item of b.children.list) {
-        if (!String(item.frame?.name).startsWith('melee-')) continue
-        if (!effects.some((e) => e.vfx === item.frame.name)) effects.push({ vfx: item.frame.name, body: img })
-      }
-    })
-  }, hit)
+      const frames = [],
+        effects = [],
+        gunVisible = []
+      window.mmgMoveTrace = { frames, effects, gunVisible }
+      b.events.on('postupdate', () => {
+        if (!b.meleeUsed) return
+        const img = String(cat.body.frame.name)
+        if (img.startsWith('melee_') && img !== frames.at(-1)) {
+          frames.push(img)
+          gunVisible.push(cat.gun.visible)
+        }
+        for (const item of b.children.list) {
+          if (!String(item.frame?.name).startsWith('melee-')) continue
+          if (!effects.some((e) => e.vfx === item.frame.name))
+            effects.push({ vfx: item.frame.name, body: img, flipX: item.flipX })
+        }
+      })
+    },
+    { hit, reverse }
+  )
   await tap(W - 335, H - 150)
-  await wait(222)
+  await wait(reverse ? 281 : 222)
   await shot('strike-' + runId)
   await wait(480)
   const used = await state()
@@ -219,7 +247,7 @@ async function main() {
   await wait(180)
   const reset = await state()
   console.log('fin', reset)
-  json(path.join(out, runId + (hit ? '' : '-miss') + '.json'), {
+  json(path.join(out, runId + suffix + '.json'), {
     viewport: [844, 390],
     deviceScaleFactor: 2,
     W,
@@ -232,6 +260,7 @@ async function main() {
     near,
     left,
     moving,
+    jumping,
     used,
     reset,
     trace,
@@ -239,14 +268,14 @@ async function main() {
     errors
   })
   assert.equal(near.joy, 0)
-  assert.equal(left.joy,-1)
+  assert.equal(left.joy, -1)
   assert.equal(moving.joy, 1)
   assert(moving.kiVisible && !moving.weaponVisible && moving.moveGroup && !moving.aimGroup)
   assert(!reset.kiVisible && reset.weaponVisible && !reset.moveGroup && reset.aimGroup)
-  assert.equal(moving.joystickTexture,'hud-joystick-knob_pressed')
-  assert.equal(used.joystickTexture,'hud-joystick-knob_normal')
-  assert.equal(rest.meleeTexture,'hud-btn-melee-'+runId+'_normal')
-  assert.equal(used.meleeTexture,'hud-btn-melee-'+runId+'_disabled')
+  assert.equal(moving.joystickTexture, 'hud-joystick-knob_pressed')
+  assert.equal(used.joystickTexture, 'hud-joystick-knob_normal')
+  assert.equal(rest.meleeTexture, 'hud-btn-melee-' + runId + '_normal')
+  assert.equal(used.meleeTexture, 'hud-btn-melee-' + runId + '_disabled')
   assert.equal(used.used, true)
   assert.equal(used.can, false)
   assert(trace.frames.length > 0)
@@ -254,7 +283,7 @@ async function main() {
   if (hit) assert(trace.effects.some((e) => e.vfx.startsWith('melee-' + runId + '_')))
   else {
     assert.equal(used.here[1][3], rest.here[1][3])
-    assert(trace.effects.some(e=>e.vfx.startsWith('melee-whiff_')))
+    assert(trace.effects.some((e) => e.vfx.startsWith('melee-whiff_')))
   }
   assert.equal(reset.mode, 'aim')
   assert.equal(Object.keys(art.textures).length, 33)

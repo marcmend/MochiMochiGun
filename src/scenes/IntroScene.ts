@@ -3,7 +3,7 @@ import { catById } from '../config/cats';
 import { ASSET_SCALE, CSS, FONT, PALETTE, PLAYER_COLORS, PLAYER_CSS } from '../config/constants';
 import { firstTexture, fitArt, hasKanji } from '../ui/widgets';
 import { services, type MatchSetup } from '../services';
-import { playMusic } from '../audio/music';
+import { newBattleTrack, playMusic } from '../audio/music';
 import { brushBanner, hueShift } from '../ui/artKit';
 import { ARENAS } from './ArenaScene';
 
@@ -170,7 +170,7 @@ export class IntroScene extends Phaser.Scene {
   private hajime(next: () => void) {
     const { width: W, height: H } = this.scale;
     services.bg3d?.setMood('announce', 2);
-    playMusic(this, 'battle-shrine');
+    playMusic(this, newBattleTrack());
     if (['rays', 'moshi', 'shout', 'lettering', 'fight'].every((k) => this.textures.exists(`scr-intro-hajime-${k}`))) return this.hajimeKit(next);
     if (this.textures.exists('moshi-hajime')) {
       // Illustration plein écran livrée (Moshi + « 始め! FIGHT! ») : zoom-choc puis tremblement

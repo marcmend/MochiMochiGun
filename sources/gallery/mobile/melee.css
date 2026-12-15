@@ -1,0 +1,368 @@
+:root {
+  color-scheme: dark;
+  --ink: #1b1b2f;
+  --paper: #fff7e4;
+  --red: #e63a2e;
+  --gold: #f2c14e;
+}
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  background: #121225;
+  overflow: hidden;
+  font-family: 'M PLUS Rounded 1c', sans-serif;
+  font-weight: 700;
+  color: var(--paper);
+  touch-action: none;
+  overscroll-behavior: none;
+}
+#probe {
+  position: absolute;
+  visibility: hidden;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+#lab {
+  position: absolute;
+  width: 1280px;
+  height: 720px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(var(--scale, 1));
+  isolation: isolate;
+  background: var(--ink);
+  touch-action: none;
+  --side: 0px;
+}
+#canvas {
+  position: absolute;
+  left: -200px;
+  top: 0;
+  width: 1680px;
+  height: 100%;
+  z-index: -1;
+}
+#roster {
+  margin: 0 calc(-1 * var(--side));
+}
+#brand,
+#walk-controls #slide,
+#move {
+  margin-left: calc(-1 * var(--side));
+}
+#aim,
+#jump,
+#strike {
+  margin-left: var(--side);
+}
+#options {
+  margin-right: calc(-1 * var(--side));
+}
+#loading,
+#upright {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: var(--ink);
+  font:
+    20px 'Dela Gothic One',
+    sans-serif;
+}
+#upright span {
+  color: var(--gold);
+  font: 32px 'Yuji Syuku';
+  margin: 0 0 15px;
+}
+#brand {
+  position: absolute;
+  width: 196px;
+  height: 98px;
+  object-fit: contain;
+  top: 137px;
+  left: 48px;
+}
+button {
+  color: inherit;
+  cursor: pointer;
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  touch-action: none;
+  font: inherit;
+}
+button:focus-visible,
+#pad:focus-visible {
+  outline: 5px solid #3ee6ff;
+  outline-offset: 3px;
+}
+#roster {
+  position: absolute;
+  left: 48px;
+  right: 48px;
+  top: 24px;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 10px;
+}
+.pick {
+  height: 88px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-size: 18px;
+  border-radius: 14px;
+  color: #fff4dd;
+  border: 3px solid transparent;
+  line-height: 1.04;
+  background: #303052;
+  transition: background 0.1s;
+}
+.pick:hover {
+  background: #4c4d71;
+}
+.pick img {
+  width: 63px;
+  height: 63px;
+  object-fit: contain;
+  pointer-events: none;
+}
+.pick[aria-pressed='true'] {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--active);
+  box-shadow: 0 3px var(--active);
+}
+.pick:active {
+  transform: translateY(3px);
+}
+#heading {
+  position: absolute;
+  left: 308px;
+  top: 136px;
+  width: 664px;
+  font: 54px 'Yuji Syuku';
+  text-align: center;
+  line-height: 1;
+}
+#jp {
+  color: #fff2be;
+  -webkit-text-stroke: 9px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0 5px var(--ink);
+}
+h1 {
+  font: 24px 'Dela Gothic One';
+  line-height: 1.3;
+  margin: 10px auto 0;
+  color: var(--ink);
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  padding: 3px 22px 6px;
+  width: fit-content;
+  box-shadow: 0 3px var(--ink);
+}
+#options {
+  display: flex;
+  position: absolute;
+  right: 48px;
+  gap: 8px;
+  top: 131px;
+}
+.tag {
+  height: 88px;
+  width: 150px;
+  font-size: 20px;
+  position: relative;
+  color: var(--ink);
+}
+.tag::before {
+  content: '';
+  position: absolute;
+  inset: 15px 0;
+  background: #fff0cb;
+  border: 4px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 0 5px var(--ink);
+  z-index: -1;
+}
+.tag[aria-pressed='true']::before {
+  background: var(--gold);
+  box-shadow: 0 2px var(--ink);
+}
+.tag:active {
+  transform: translateY(3px);
+}
+#slide,
+#swipe,
+.round span {
+  font-size: 20px;
+  margin: 0;
+  text-align: center;
+  color: #fff7e4;
+  -webkit-text-stroke: 5px var(--ink);
+  paint-order: stroke fill;
+  line-height: 1.25;
+}
+#slide {
+  position: absolute;
+  width: 280px;
+  left: 65px;
+  top: 662px;
+}
+#swipe {
+  position: absolute;
+  top: 615px;
+  left: 280px;
+  right: 280px;
+  font-size: 26px;
+}
+.round,
+#pad {
+  position: absolute;
+  display: block;
+}
+.round img,
+#pad img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+}
+.round span {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  top: calc(100% + 4px);
+  pointer-events: none;
+}
+#pad {
+  left: 95px;
+  top: 435px;
+  width: 220px;
+  height: 220px;
+  cursor: grab;
+}
+#pad #knob {
+  position: absolute;
+  top: 62px;
+  left: 62px;
+  width: 96px;
+  height: 96px;
+}
+#disc {
+  opacity: 0.83;
+}
+#pad.drag {
+  cursor: grabbing;
+}
+#pad.drag #disc {
+  opacity: 0.98;
+}
+#aim {
+  width: 100px;
+  height: 100px;
+  left: 1118px;
+  top: 340px;
+}
+#jump {
+  width: 158px;
+  height: 158px;
+  left: 1063px;
+  top: 491px;
+}
+#move {
+  width: 118px;
+  height: 118px;
+  left: 53px;
+  top: 543px;
+}
+#strike {
+  width: 130px;
+  height: 130px;
+  left: 880px;
+  top: 505px;
+}
+#strike span {
+  top: calc(100% + 11px);
+  font-size: 22px;
+}
+#scrub {
+  position: absolute;
+  left: calc(337px + min(39px, var(--side)));
+  top: 558px;
+  width: 528px;
+  text-align: center;
+}
+#caption {
+  height: 41px;
+  line-height: 41px;
+  color: var(--paper);
+  font-size: 18px;
+}
+#cells {
+  display: flex;
+  align-items: center;
+}
+.pose {
+  height: 88px;
+  width: 88px;
+  border-radius: 15px;
+  position: relative;
+}
+.pose::before {
+  content: '';
+  position: absolute;
+  inset: 0 3px;
+  background: #f7e5cb;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 0 3px var(--ink);
+  z-index: -1;
+}
+.pose[aria-pressed='true']::before,
+.pose:hover::before {
+  background: #ffd16c;
+  border-color: #fff7e0;
+}
+.pose canvas {
+  width: 88px;
+  height: 88px;
+  display: block;
+  pointer-events: none;
+}
+.pose b {
+  position: absolute;
+  left: 2px;
+  top: -3px;
+  background: var(--ink);
+  border-radius: 8px;
+  font-size: 13px;
+  width: 20px;
+  line-height: 21px;
+}
+.pose[data-contact='true'] b {
+  background: #bd2727;
+}
+.pose:active {
+  transform: translateY(3px);
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

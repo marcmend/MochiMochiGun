@@ -44,6 +44,19 @@ const checkHash = (fn, expected) => {
   proof.checksums[path.relative(folder, fn)] = digest
   return digest
 }
+if (fs.existsSync(file('moshi-moshi-gun-deplacement-melee.zip'))) {
+  const patch = report('deplacement-zip')
+  checkHash(file(patch.archive), patch.sha256)
+  assert.equal(patch.manifestSHA256, reproduction.manifestSHA256)
+  assert.equal(patch.verifiedAfterOverlay, master.assets.length)
+  assert.equal(patch.filesAdded + patch.baseFiles, master.assets.length)
+  assert.equal(patch.filesRemoved, 0)
+  proof.verified.patch = {
+    added: patch.filesAdded,
+    updated: patch.filesModified,
+    overlay: patch.verifiedAfterOverlay
+  }
+}
 for (const mode of ['prototype', 'complet']) {
   const full = mode === 'complet',
     summary = report(mode + '-zip')
@@ -250,7 +263,64 @@ const unpack = (text, start, end) => {
   assert.equal(interactive, read(fromSource('gallery/mobile/hud.js')).toString('utf8'))
   proof.verified.mobileViews = hud.views.length
 }
+{
+  const [data, script] = checkOffline('deplacement-melee.html', 2)
+  const lab = JSON.parse(data.slice('const kit='.length, -1))
+  const ctl = get('ui/hud/hud.json').controls
+  assert.deepEqual(lab.hud, ctl)
+  assert.equal(lab.actors.length, 8)
+  const compare = (id, k) =>
+    assert.equal(sha(Buffer.from(lab.sprites[id].split(',')[1], 'base64')), indexes[k].sha256, k)
+  for (const a of lab.actors) {
+    const root = 'cats/' + a.id + '/' + a.id
+    const meta = get(root + '.meta.json')
+    assert.deepEqual(a.clips.melee, meta.animations.melee)
+    for (const key of a.clips.melee.frames) assert.deepEqual(a.hash[key].slice(-2), meta.gunAnchor[key])
+    assert.equal(a.impact, meta.meleeHitFrame)
+    compare('icon-' + a.id, 'cats/' + a.id + '/icon.png')
+    assert.equal(a.jp, ctl.melee[a.id].jp)
+    assert.equal(a.name, ctl.melee[a.id].name)
+  }
+  compare('fx', 'vfx/vfx-07.png')
+  for (let key of Object.keys(lab.sprites).filter((k) => /^(btn-|jump_|joystick-)/.test(k)))
+    compare(key, 'ui/hud/' + key + '.png')
+  assert.equal(script, read(fromSource('gallery/mobile/melee.js')).toString())
+  proof.verified.interactiveMelee = { cats: lab.actors.length, fx: Object.keys(lab.effects).length }
+}
+if (fs.existsSync(fromSource('reports/movement-game.json'))) {
+  const game = report('movement-game')
+  assert.equal(game.manifestSHA256, reproduction.manifestSHA256)
+  for (const [k, v] of Object.entries(game.screenshots)) checkHash(fromSource('previews/' + k), v)
+  assert.equal(game.cases.length, 11)
+  proof.verified.gameSmoke = { scenarios: game.cases.length, physicalDevice: game.physicalDevice, notes: game.notes }
+  checkHash(fromSource('reports/movement-game.json'))
+}
+if (fs.existsSync(fromSource('reports/movement-offline.json'))) {
+  const lab = report('movement-offline')
+  for (const [k, v] of Object.entries(lab.sha256)) checkHash(file(k), v)
+  assert.deepEqual(lab.errors, [])
+  proof.verified.touch = {
+    sizes: lab.viewports.length,
+    taps: lab.viewports.reduce((s, v) => s + v.hudTaps, 0),
+    minCss: Math.min(...lab.viewports.map((v) => v.minCss))
+  }
+  checkHash(fromSource('reports/movement-offline.json'))
+}
+checkHash(fromSource('DEPLACEMENT.md'))
 checkHash(fromSource('previews/entree.mp4'), motion.sha256)
+const reel = report('motion-melee')
+checkHash(fromSource('previews/melee.mp4'), reel.sha256)
+assert.deepEqual([reel.width, reel.height, reel.fps, reel.frames], [1920, 1080, 60, 1600])
+assert.deepEqual(
+  reel.timeline.segments.map((s) => s.name),
+  Object.keys(get('ui/hud/hud.json').controls.melee).map((id) => get('cats/' + id + '/' + id + '.meta.json').name)
+)
+for (const { start, contact, slow, contactSlow } of reel.timeline.segments) {
+  assert.equal(contact - start, 25)
+  assert.equal(contactSlow - slow, 30)
+}
+proof.verified.meleeVideo = { frames: reel.frames, segments: reel.timeline.segments.length, format: reel.format }
+checkHash(fromSource('reports/motion-melee.json'))
 checkHash(fromSource('previews/tournoi.png'))
 checkHash(fromSource('INTEGRATION.md'))
 checkHash(fromSource('reports/verification.json'))

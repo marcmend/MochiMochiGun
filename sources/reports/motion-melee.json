@@ -1,0 +1,336 @@
+{
+  "file": "previews/melee.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 60,
+  "frames": 1600,
+  "duration": 26.666667,
+  "format": "h264",
+  "pixels": "yuv420p",
+  "sound": "aac",
+  "rate": 48000,
+  "channels": 2,
+  "bytes": 16176350,
+  "sha256": "95306dace9d22ace73a70a1f45df126bb0012bb5b3f546ba95051620c2ff9f58",
+  "timeline": {
+    "name": "Moshi Moshi Gun · Les huit coups de mêlée",
+    "size": [
+      1920,
+      1080
+    ],
+    "fps": 60,
+    "bpm": 144,
+    "frames": 1600,
+    "units": "frames",
+    "first": 0,
+    "last": 1599,
+    "segments": [
+      {
+        "name": "Taiga",
+        "action": "Lariat Pelote",
+        "start": 0,
+        "contact": 25,
+        "slow": 70,
+        "contactSlow": 100
+      },
+      {
+        "name": "Kuro-mimi",
+        "action": "Coup de crosse",
+        "start": 200,
+        "contact": 225,
+        "slow": 270,
+        "contactSlow": 300
+      },
+      {
+        "name": "Kōmori",
+        "action": "Gifle d'oreilles",
+        "start": 400,
+        "contact": 425,
+        "slow": 470,
+        "contactSlow": 500
+      },
+      {
+        "name": "Tora",
+        "action": "Triple griffe",
+        "start": 600,
+        "contact": 625,
+        "slow": 670,
+        "contactSlow": 700
+      },
+      {
+        "name": "Kuma",
+        "action": "Harite",
+        "start": 800,
+        "contact": 825,
+        "slow": 870,
+        "contactSlow": 900
+      },
+      {
+        "name": "Hime",
+        "action": "Gifle à l'éventail",
+        "start": 1000,
+        "contact": 1025,
+        "slow": 1070,
+        "contactSlow": 1100
+      },
+      {
+        "name": "Fuwa",
+        "action": "Câlin-projection",
+        "start": 1200,
+        "contact": 1225,
+        "slow": 1270,
+        "contactSlow": 1300
+      },
+      {
+        "name": "Pharaon",
+        "action": "Coup d'Ankh",
+        "start": 1400,
+        "contact": 1425,
+        "slow": 1470,
+        "contactSlow": 1500
+      }
+    ],
+    "sounds": [
+      [
+        "foley/scroll",
+        0,
+        0.18
+      ],
+      [
+        "cats/maine-coon_attack",
+        8,
+        0.39
+      ],
+      [
+        "foley/impact",
+        25,
+        0.58
+      ],
+      [
+        "foley/ui-click",
+        56,
+        0.24
+      ],
+      [
+        "foley/taiko",
+        100,
+        0.43
+      ],
+      [
+        "foley/crate-land",
+        100,
+        0.26
+      ],
+      [
+        "foley/scroll",
+        200,
+        0.18
+      ],
+      [
+        "cats/siamese_attack",
+        208,
+        0.39
+      ],
+      [
+        "foley/impact",
+        225,
+        0.58
+      ],
+      [
+        "foley/ui-click",
+        256,
+        0.24
+      ],
+      [
+        "foley/taiko",
+        300,
+        0.43
+      ],
+      [
+        "foley/kiran",
+        300,
+        0.26
+      ],
+      [
+        "foley/scroll",
+        400,
+        0.18
+      ],
+      [
+        "cats/oriental_attack",
+        408,
+        0.39
+      ],
+      [
+        "foley/impact",
+        425,
+        0.58
+      ],
+      [
+        "foley/ui-click",
+        456,
+        0.24
+      ],
+      [
+        "foley/taiko",
+        500,
+        0.43
+      ],
+      [
+        "foley/jump",
+        500,
+        0.26
+      ],
+      [
+        "foley/scroll",
+        600,
+        0.18
+      ],
+      [
+        "cats/bengal_attack",
+        608,
+        0.39
+      ],
+      [
+        "foley/impact",
+        625,
+        0.58
+      ],
+      [
+        "foley/ui-click",
+        656,
+        0.24
+      ],
+      [
+        "foley/taiko",
+        700,
+        0.43
+      ],
+      [
+        "foley/impact",
+        700,
+        0.28
+      ],
+      [
+        "foley/scroll",
+        800,
+        0.18
+      ],
+      [
+        "cats/british-shorthair_attack",
+        808,
+        0.39
+      ],
+      [
+        "foley/impact",
+        825,
+        0.58
+      ],
+      [
+        "foley/ui-click",
+        856,
+        0.24
+      ],
+      [
+        "foley/taiko",
+        900,
+        0.43
+      ],
+      [
+        "foley/hanko",
+        900,
+        0.26
+      ],
+      [
+        "foley/scroll",
+        1000,
+        0.18
+      ],
+      [
+        "cats/persian_attack",
+        1008,
+        0.39
+      ],
+      [
+        "foley/impact",
+        1025,
+        0.58
+      ],
+      [
+        "foley/ui-click",
+        1056,
+        0.24
+      ],
+      [
+        "foley/taiko",
+        1100,
+        0.43
+      ],
+      [
+        "foley/kiran",
+        1100,
+        0.26
+      ],
+      [
+        "foley/scroll",
+        1200,
+        0.18
+      ],
+      [
+        "cats/ragdoll_attack",
+        1208,
+        0.39
+      ],
+      [
+        "foley/impact",
+        1225,
+        0.58
+      ],
+      [
+        "foley/ui-click",
+        1256,
+        0.24
+      ],
+      [
+        "foley/taiko",
+        1300,
+        0.43
+      ],
+      [
+        "foley/omamori-break",
+        1300,
+        0.26
+      ],
+      [
+        "foley/scroll",
+        1400,
+        0.18
+      ],
+      [
+        "cats/sphynx_attack",
+        1408,
+        0.39
+      ],
+      [
+        "foley/impact",
+        1425,
+        0.58
+      ],
+      [
+        "foley/ui-click",
+        1456,
+        0.24
+      ],
+      [
+        "foley/taiko",
+        1500,
+        0.43
+      ],
+      [
+        "foley/gong",
+        1500,
+        0.26
+      ]
+    ]
+  }
+}

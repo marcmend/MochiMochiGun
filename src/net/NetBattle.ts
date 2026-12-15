@@ -5,7 +5,7 @@ import { JUDGMENTS, type JudgmentDef } from '../config/judgments';
 import { WEAPONS } from '../config/weapons';
 import { projScale } from '../game/Combat';
 import { services } from '../services';
-import { playJingle, playMusic } from '../audio/music';
+import { battleTrack, playJingle, playMusic } from '../audio/music';
 import type { Cat } from '../game/Cat';
 import type { Fx } from '../game/Fx';
 import type { BattleScene } from '../scenes/BattleScene';
@@ -493,7 +493,7 @@ export class NetBattle implements HostSink {
         b.match.wind = e.w;
         b.match.round = e.rd;
         b.registry.set('wind', e.w);
-        if (e.rd !== this.siesteRound) playMusic(b, 'battle-shrine');
+        if (e.rd !== this.siesteRound) playMusic(b, battleTrack());
         if (judgment) {
           playJingle(b, 'judgment-sting');
           b.hud.showJudgment(judgment, () => undefined);

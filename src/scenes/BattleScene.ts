@@ -12,7 +12,7 @@ import { Fx } from '../game/Fx';
 import { Combat } from '../game/Combat';
 import { Match, type TurnInfo } from '../game/Match';
 import type { HudScene } from './HudScene';
-import { playJingle, playMusic } from '../audio/music';
+import { battleTrack, playJingle, playMusic } from '../audio/music';
 import { playHitSfx, playSfx } from '../audio/sfx';
 // [réseau] mode en ligne (hôte autoritaire) — tout le code réseau vit dans src/net/
 import { NetBattle } from '../net/NetBattle';
@@ -87,7 +87,7 @@ export class BattleScene extends Phaser.Scene {
   create() {
     services.bg3d?.setMode('battle');
     void services.bg3d?.loadArena(this.setup.arenaId); // décor 3D de l'arène choisie (sans effet si déjà chargé)
-    playMusic(this, 'battle-shrine');
+    playMusic(this, battleTrack());
     const cam = this.cameras.main;
     cam.fadeIn(250, 255, 255, 255);
     cam.setBounds(-OUT_MARGIN - 200, -700, WORLD_W + OUT_MARGIN * 2 + 400, WORLD_H + 700);
@@ -204,7 +204,7 @@ export class BattleScene extends Phaser.Scene {
     });
     this.registry.set('wind', this.turn.wind);
     // Fin de la sieste de Moshi : retour à la musique de combat
-    if (this.match.round !== this.siesteRound) playMusic(this, 'battle-shrine');
+    if (this.match.round !== this.siesteRound) playMusic(this, battleTrack());
     if (this.turn.judgment) {
       this.state = 'judgment';
       const j = this.turn.judgment;

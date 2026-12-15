@@ -1,0 +1,159 @@
+{
+  "browser": "Chrome 159.0.8154.59",
+  "physicalDevice": false,
+  "offline": true,
+  "viewports": [
+    {
+      "width": 844,
+      "height": 390,
+      "commands": 20,
+      "minCss": 47.66,
+      "views": 6,
+      "hudTaps": 32
+    },
+    {
+      "width": 640,
+      "height": 360,
+      "commands": 20,
+      "minCss": 44,
+      "views": 6,
+      "hudTaps": 32
+    },
+    {
+      "width": 812,
+      "height": 375,
+      "commands": 20,
+      "minCss": 45.83,
+      "views": 6,
+      "hudTaps": 32
+    },
+    {
+      "width": 896,
+      "height": 384,
+      "commands": 20,
+      "minCss": 46.92,
+      "views": 6,
+      "hudTaps": 32
+    }
+  ],
+  "actors": [
+    {
+      "id": "maine-coon",
+      "poses": [
+        "melee_01",
+        "melee_02",
+        "melee_03",
+        "melee_04",
+        "melee_05",
+        "melee_06"
+      ],
+      "impact": "melee-maine-coon",
+      "impactFrames": 7
+    },
+    {
+      "id": "siamese",
+      "poses": [
+        "melee_01",
+        "melee_02",
+        "melee_03",
+        "melee_04",
+        "melee_05",
+        "melee_06"
+      ],
+      "impact": "melee-siamese",
+      "impactFrames": 7
+    },
+    {
+      "id": "oriental",
+      "poses": [
+        "melee_01",
+        "melee_02",
+        "melee_03",
+        "melee_04",
+        "melee_05",
+        "melee_06"
+      ],
+      "impact": "melee-oriental",
+      "impactFrames": 7
+    },
+    {
+      "id": "bengal",
+      "poses": [
+        "melee_01",
+        "melee_02",
+        "melee_03",
+        "melee_04",
+        "melee_05",
+        "melee_06"
+      ],
+      "impact": "melee-bengal",
+      "impactFrames": 8
+    },
+    {
+      "id": "british-shorthair",
+      "poses": [
+        "melee_01",
+        "melee_02",
+        "melee_03",
+        "melee_04",
+        "melee_05",
+        "melee_06"
+      ],
+      "impact": "melee-british-shorthair",
+      "impactFrames": 7
+    },
+    {
+      "id": "persian",
+      "poses": [
+        "melee_01",
+        "melee_02",
+        "melee_03",
+        "melee_04",
+        "melee_05",
+        "melee_06"
+      ],
+      "impact": "melee-persian",
+      "impactFrames": 7
+    },
+    {
+      "id": "ragdoll",
+      "poses": [
+        "melee_01",
+        "melee_02",
+        "melee_03",
+        "melee_04",
+        "melee_05",
+        "melee_06"
+      ],
+      "impact": "melee-ragdoll",
+      "impactFrames": 7
+    },
+    {
+      "id": "sphynx",
+      "poses": [
+        "melee_01",
+        "melee_02",
+        "melee_03",
+        "melee_04",
+        "melee_05",
+        "melee_06"
+      ],
+      "impact": "melee-sphynx",
+      "impactFrames": 7
+    }
+  ],
+  "errors": [],
+  "extra": [
+    "idle",
+    "aim",
+    "jump-air",
+    "walk-left",
+    "walk-right",
+    "melee-whiff",
+    "slow"
+  ],
+  "sha256": {
+    "test-hud.html": "ba24651a5cca1e8d03605144a9d1cf59af6d189d5beb0c89a9c10d4b7638f249",
+    "deplacement-melee.html": "3842384e37b6bbbbb78934c571de84924c62237e1c327eb58477e6d80f55326b"
+  }
+}

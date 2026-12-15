@@ -11,7 +11,7 @@
   },
   "scenarios": {
     "desktop": {
-      "bytes": 420073,
+      "bytes": 430137,
       "rgbaBytes": 67759520,
       "groups": [
         "desktop",
@@ -20,14 +20,14 @@
       ]
     },
     "title": {
-      "bytes": 307092,
+      "bytes": 317156,
       "rgbaBytes": 40072384,
       "groups": [
         "title"
       ]
     },
     "portrait": {
-      "bytes": 453883,
+      "bytes": 463947,
       "rgbaBytes": 54635904,
       "groups": [
         "portrait",
@@ -35,7 +35,7 @@
       ]
     },
     "menu": {
-      "bytes": 871234,
+      "bytes": 900806,
       "rgbaBytes": 76487648,
       "groups": [
         "title",
@@ -44,7 +44,7 @@
       ]
     },
     "selection": {
-      "bytes": 1335400,
+      "bytes": 1364972,
       "rgbaBytes": 132006752,
       "groups": [
         "title",
@@ -57,8 +57,8 @@
       ]
     },
     "duel2d": {
-      "bytes": 3779046,
-      "rgbaBytes": 416493120,
+      "bytes": 4081299,
+      "rgbaBytes": 428658784,
       "groups": [
         "title",
         "shared-backdrop",
@@ -76,8 +76,8 @@
       ]
     },
     "duel3d": {
-      "bytes": 4297925,
-      "rgbaBytes": 397139520,
+      "bytes": 4600178,
+      "rgbaBytes": 409305184,
       "groups": [
         "title",
         "shared-backdrop",
@@ -207,7 +207,7 @@
           "flat",
           "mascot"
         ],
-        "rgbaBytes": 175471584
+        "rgbaBytes": 187637248
       },
       "duel3d": {
         "blocks": [
@@ -217,7 +217,7 @@
           "cards",
           "toy-icons"
         ],
-        "rgbaBytes": 149826528
+        "rgbaBytes": 161992192
       },
       "victory": {
         "blocks": [
@@ -495,7 +495,7 @@
         ]
       },
       "hud": {
-        "rgbaBytes": 61066208,
+        "rgbaBytes": 73231872,
         "files": [
           "fonts/bitmap/furie-digits.png",
           "fonts/bitmap/timer-digits.png",
@@ -510,6 +510,9 @@
           "projectiles/projectiles.png",
           "ui/hud/aim-arrow.png",
           "ui/hud/aim-handle.png",
+          "ui/hud/btn-aim_disabled.png",
+          "ui/hud/btn-aim_normal.png",
+          "ui/hud/btn-aim_pressed.png",
           "ui/hud/btn-camera-off_disabled.png",
           "ui/hud/btn-camera-off_normal.png",
           "ui/hud/btn-camera-off_pressed.png",
@@ -519,6 +522,21 @@
           "ui/hud/btn-hissatsu_disabled.png",
           "ui/hud/btn-hissatsu_normal.png",
           "ui/hud/btn-hissatsu_pressed.png",
+          "ui/hud/btn-melee-bengal_disabled.png",
+          "ui/hud/btn-melee-bengal_normal.png",
+          "ui/hud/btn-melee-bengal_pressed.png",
+          "ui/hud/btn-melee-maine-coon_disabled.png",
+          "ui/hud/btn-melee-maine-coon_normal.png",
+          "ui/hud/btn-melee-maine-coon_pressed.png",
+          "ui/hud/btn-melee-oriental_disabled.png",
+          "ui/hud/btn-melee-oriental_normal.png",
+          "ui/hud/btn-melee-oriental_pressed.png",
+          "ui/hud/btn-melee-siamese_disabled.png",
+          "ui/hud/btn-melee-siamese_normal.png",
+          "ui/hud/btn-melee-siamese_pressed.png",
+          "ui/hud/btn-move_disabled.png",
+          "ui/hud/btn-move_normal.png",
+          "ui/hud/btn-move_pressed.png",
           "ui/hud/btn-pause_disabled.png",
           "ui/hud/btn-pause_normal.png",
           "ui/hud/btn-pause_pressed.png",
@@ -533,6 +551,9 @@
           "ui/hud/hissatsu_3.png",
           "ui/hud/hissatsu_4.png",
           "ui/hud/hissatsu_5.png",
+          "ui/hud/joystick-base.png",
+          "ui/hud/joystick-knob_normal.png",
+          "ui/hud/joystick-knob_pressed.png",
           "ui/hud/jump_disabled.png",
           "ui/hud/jump_normal.png",
           "ui/hud/jump_pressed.png",
@@ -597,15 +618,24 @@
           "ui/screens/weapons/weapon_normal.png",
           "ui/screens/weapons/weapon_ultimate.png",
           "vfx/sfx-text/baan.png",
+          "vfx/sfx-text/bashi.png",
           "vfx/sfx-text/becha.png",
           "vfx/sfx-text/byuun.png",
           "vfx/sfx-text/doon.png",
+          "vfx/sfx-text/dosukoi.png",
+          "vfx/sfx-text/gon.png",
           "vfx/sfx-text/gyaa.png",
+          "vfx/sfx-text/gyu.png",
+          "vfx/sfx-text/kira.png",
           "vfx/sfx-text/kiraan.png",
           "vfx/sfx-text/nyaa.png",
+          "vfx/sfx-text/pechin.png",
+          "vfx/sfx-text/poi.png",
           "vfx/sfx-text/pon.png",
+          "vfx/sfx-text/shakiin.png",
           "vfx/sfx-text/zudon.png",
           "vfx/vfx-02.png",
+          "vfx/vfx-07.png",
           "vfx/vfx.png"
         ]
       },
@@ -812,7 +842,7 @@
       ]
     },
     "title": {
-      "bytes": 307092,
+      "bytes": 317156,
       "rgbaBytes": 40072384,
       "files": [
         "branding/favicon-32.png",
@@ -899,7 +929,7 @@
       ]
     },
     "cat-bengal": {
-      "bytes": 320617,
+      "bytes": 343165,
       "rgbaBytes": 17514496,
       "files": [
         "cats/bengal/bengal.animations.json",
@@ -929,7 +959,7 @@
       ]
     },
     "cat-maine-coon": {
-      "bytes": 329773,
+      "bytes": 357201,
       "rgbaBytes": 17514496,
       "files": [
         "cats/maine-coon/maine-coon.animations.json",
@@ -959,7 +989,7 @@
       ]
     },
     "cat-oriental": {
-      "bytes": 344113,
+      "bytes": 373341,
       "rgbaBytes": 17514496,
       "files": [
         "cats/oriental/oriental.animations.json",
@@ -989,7 +1019,7 @@
       ]
     },
     "cat-siamese": {
-      "bytes": 278241,
+      "bytes": 299668,
       "rgbaBytes": 17514496,
       "files": [
         "cats/siamese/portrait_angry.png",
@@ -1004,8 +1034,8 @@
       ]
     },
     "combat": {
-      "bytes": 889368,
-      "rgbaBytes": 61066208,
+      "bytes": 1105393,
+      "rgbaBytes": 73231872,
       "files": [
         "fonts/bitmap/furie-digits.fnt",
         "fonts/bitmap/furie-digits.png",
@@ -1028,6 +1058,9 @@
         "projectiles/projectiles.png",
         "ui/hud/aim-arrow.png",
         "ui/hud/aim-handle.png",
+        "ui/hud/btn-aim_disabled.png",
+        "ui/hud/btn-aim_normal.png",
+        "ui/hud/btn-aim_pressed.png",
         "ui/hud/btn-camera-off_disabled.png",
         "ui/hud/btn-camera-off_normal.png",
         "ui/hud/btn-camera-off_pressed.png",
@@ -1037,6 +1070,21 @@
         "ui/hud/btn-hissatsu_disabled.png",
         "ui/hud/btn-hissatsu_normal.png",
         "ui/hud/btn-hissatsu_pressed.png",
+        "ui/hud/btn-melee-bengal_disabled.png",
+        "ui/hud/btn-melee-bengal_normal.png",
+        "ui/hud/btn-melee-bengal_pressed.png",
+        "ui/hud/btn-melee-maine-coon_disabled.png",
+        "ui/hud/btn-melee-maine-coon_normal.png",
+        "ui/hud/btn-melee-maine-coon_pressed.png",
+        "ui/hud/btn-melee-oriental_disabled.png",
+        "ui/hud/btn-melee-oriental_normal.png",
+        "ui/hud/btn-melee-oriental_pressed.png",
+        "ui/hud/btn-melee-siamese_disabled.png",
+        "ui/hud/btn-melee-siamese_normal.png",
+        "ui/hud/btn-melee-siamese_pressed.png",
+        "ui/hud/btn-move_disabled.png",
+        "ui/hud/btn-move_normal.png",
+        "ui/hud/btn-move_pressed.png",
         "ui/hud/btn-pause_disabled.png",
         "ui/hud/btn-pause_normal.png",
         "ui/hud/btn-pause_pressed.png",
@@ -1052,6 +1100,9 @@
         "ui/hud/hissatsu_4.png",
         "ui/hud/hissatsu_5.png",
         "ui/hud/hud.json",
+        "ui/hud/joystick-base.png",
+        "ui/hud/joystick-knob_normal.png",
+        "ui/hud/joystick-knob_pressed.png",
         "ui/hud/jump_disabled.png",
         "ui/hud/jump_normal.png",
         "ui/hud/jump_pressed.png",
@@ -1106,6 +1157,8 @@
         "ui/screens/hud/layout.json",
         "ui/screens/hud/layout_four.json",
         "ui/screens/hud/layout_impact.json",
+        "ui/screens/hud/layout_melee.json",
+        "ui/screens/hud/layout_move.json",
         "ui/screens/hud/layout_six.json",
         "ui/screens/hud/turn-banner.png",
         "ui/screens/hud/turn_jp.png",
@@ -1127,24 +1180,34 @@
         "ui/screens/weapons/weapon_ultimate.json",
         "ui/screens/weapons/weapon_ultimate.png",
         "vfx/sfx-text/baan.png",
+        "vfx/sfx-text/bashi.png",
         "vfx/sfx-text/becha.png",
         "vfx/sfx-text/byuun.png",
         "vfx/sfx-text/doon.png",
+        "vfx/sfx-text/dosukoi.png",
+        "vfx/sfx-text/gon.png",
         "vfx/sfx-text/gyaa.png",
+        "vfx/sfx-text/gyu.png",
         "vfx/sfx-text/index.json",
+        "vfx/sfx-text/kira.png",
         "vfx/sfx-text/kiraan.png",
         "vfx/sfx-text/nyaa.png",
+        "vfx/sfx-text/pechin.png",
+        "vfx/sfx-text/poi.png",
         "vfx/sfx-text/pon.png",
+        "vfx/sfx-text/shakiin.png",
         "vfx/sfx-text/zudon.png",
         "vfx/vfx-02.json",
         "vfx/vfx-02.png",
+        "vfx/vfx-07.json",
+        "vfx/vfx-07.png",
         "vfx/vfx.animations.json",
         "vfx/vfx.json",
         "vfx/vfx.png"
       ]
     },
     "menu": {
-      "bytes": 509315,
+      "bytes": 528823,
       "rgbaBytes": 17061664,
       "files": [
         "fonts/m-plus-rounded-1c-regular.woff2",

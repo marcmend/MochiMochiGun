@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1B1B2F">
+<title>Les huit coups · Moshi Moshi Gun</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<div id="probe"></div>
+<main id="lab" aria-label="Aperçu des commandes de Moshi Moshi Gun">
+  <canvas width="3360" height="1440" id="canvas" aria-label="Animation du combattant"></canvas>
+  <div id="roster" role="group" aria-label="Choisir le chat"></div>
+  <img id="brand" alt="Moshi Moshi Gun">
+  <div id="heading"><span lang="ja" id="jp"></span><h1 id="fr"></h1></div>
+  <div id="options">
+    <button id="slow" class="tag" aria-pressed="false">Ralenti</button>
+    <button id="miss" class="tag" aria-pressed="false">Coup à vide</button>
+  </div>
+  <div id="walk-controls">
+    <div id="pad" aria-label="Déplacer le chat" role="slider" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0" tabindex="0">
+      <img id="disc" alt=""><img id="knob" alt="">
+    </div>
+    <p id="slide">Glisse le pouce</p>
+    <button id="aim" class="round"><img alt=""><span>狙う · Viser</span></button>
+    <button id="jump" class="round"><img alt=""><span>跳ぶ · Sauter</span></button>
+    <button id="strike" class="round"><img alt=""><span>Mêlée</span></button>
+    <div id="scrub" aria-label="Les six poses du coup">
+      <div id="caption" aria-live="polite"></div><div id="cells"></div>
+    </div>
+  </div>
+  <div id="aim-controls" hidden>
+    <button id="move" class="round"><img alt=""><span>移動 · Déplacer</span></button>
+    <p id="swipe">Glisse sur le décor pour orienter le jouet.</p>
+  </div>
+</main>
+<div id="upright" hidden><span lang="ja">横向きにしてね</span>Tourne ton téléphone.</div>
+<div id="loading">Ouverture du dojo…</div>
+<script>/*DATA*/</script>
+<script>/*DEMO*/</script>
+</body>
+</html>
