@@ -1,19 +1,20 @@
 {
   "version": "1.0",
-  "files": 611,
+  "files": 619,
   "phases": {
     "1": {
-      "files": 611,
-      "bytes": 11709279,
-      "pngCount": 457,
-      "pngBytes": 10320525,
-      "runtimePngBytes": 5858201,
-      "referencePngBytes": 4462324,
+      "files": 619,
+      "bytes": 8050509,
+      "pngCount": 465,
+      "pngBytes": 6657709,
+      "runtimePngBytes": 3728936,
+      "referencePngBytes": 2928773,
       "references": 29
     }
   },
   "atlases": 20,
   "frames": 588,
+  "indexedPng": 465,
   "animationClips": 122,
   "actors": [
     {
@@ -114,9 +115,10 @@
     "physicalDeviceTest": false
   },
   "checks": [
+    "Huit couleurs de joueur, 32 gabarits et transparences du HUD vérifiés sur le modèle bleu",
     "Déplacer, joystick, poses et impacts de mêlée, ancres, boutons, légendes japonaises",
     "Moshi, Jugements, onomatopées, habillage, panneaux, états de boutons et glyphes japonais",
-    "Inventaire complet, empreintes SHA-256, décodage intégral des PNG RGBA 8 bits",
+    "Inventaire complet, empreintes SHA-256, PNG indexés 8 bits décodés en RGBA",
     "Atlas JSON Hash, limites 2048 px, rectangles disjoints et frames non vides",
     "GLB importés par Three.js, pistes animées, limites de triangles et MOSHI_SPOT",
     "Ancrages des pattes et des têtes, ligne des pieds y = 224 hors poses aériennes",
@@ -129,30 +131,149 @@
   "fonts": [
     {
       "file": "fonts/dela-gothic-one.woff2",
-      "glyphs": 435,
-      "japaneseVerified": 286,
+      "glyphs": 447,
+      "japaneseVerified": 288,
+      "requested": 298,
+      "gameGlyphs": 273,
+      "gameFallback": [
+        "⎋",
+        "▶",
+        "▸",
+        "◀",
+        "☥",
+        "✓",
+        "✕",
+        "✨",
+        "❤",
+        "⤒",
+        "🌸",
+        "🍱",
+        "🎐",
+        "🎤",
+        "🎯",
+        "🐱",
+        "🐾",
+        "👆",
+        "💢",
+        "📷",
+        "🔊",
+        "😴",
+        "😾",
+        "🧧"
+      ],
+      "selectors": [
+        "U+FE0F"
+      ],
       "latinFallback": []
     },
     {
       "file": "fonts/m-plus-rounded-1c-bold.woff2",
-      "glyphs": 434,
-      "japaneseVerified": 286,
+      "glyphs": 450,
+      "japaneseVerified": 288,
+      "requested": 298,
+      "gameGlyphs": 277,
+      "gameFallback": [
+        "⎋",
+        "▸",
+        "☥",
+        "✨",
+        "❤",
+        "⤒",
+        "🌸",
+        "🍱",
+        "🎐",
+        "🎤",
+        "🎯",
+        "🐱",
+        "🐾",
+        "👆",
+        "💢",
+        "📷",
+        "🔊",
+        "😴",
+        "😾",
+        "🧧"
+      ],
+      "selectors": [
+        "U+FE0F"
+      ],
       "latinFallback": [
         " "
       ]
     },
     {
       "file": "fonts/m-plus-rounded-1c-regular.woff2",
-      "glyphs": 434,
-      "japaneseVerified": 286,
+      "glyphs": 450,
+      "japaneseVerified": 288,
+      "requested": 298,
+      "gameGlyphs": 277,
+      "gameFallback": [
+        "⎋",
+        "▸",
+        "☥",
+        "✨",
+        "❤",
+        "⤒",
+        "🌸",
+        "🍱",
+        "🎐",
+        "🎤",
+        "🎯",
+        "🐱",
+        "🐾",
+        "👆",
+        "💢",
+        "📷",
+        "🔊",
+        "😴",
+        "😾",
+        "🧧"
+      ],
+      "selectors": [
+        "U+FE0F"
+      ],
       "latinFallback": [
         " "
       ]
     },
     {
       "file": "fonts/yuji-syuku.woff2",
-      "glyphs": 432,
-      "japaneseVerified": 286,
+      "glyphs": 441,
+      "japaneseVerified": 288,
+      "requested": 298,
+      "gameGlyphs": 270,
+      "gameFallback": [
+        "≈",
+        "≤",
+        "≥",
+        "⎋",
+        "▶",
+        "▸",
+        "◀",
+        "☥",
+        "✓",
+        "✕",
+        "✨",
+        "❤",
+        "⤒",
+        "🌸",
+        "🍱",
+        "🎐",
+        "🎤",
+        "🎯",
+        "🐱",
+        "🐾",
+        "👆",
+        "💢",
+        "📷",
+        "🔊",
+        "😴",
+        "😾",
+        "🧧"
+      ],
+      "selectors": [
+        "U+FE0F"
+      ],
       "latinFallback": [
         "Ō",
         "ō",
@@ -175,5 +296,55 @@
     "fxFps": 20,
     "onomatopoeia": 8
   },
+  "playerColors": [
+    {
+      "name": "red",
+      "hex": "#E63A2E",
+      "contrastWithInk": 4.03,
+      "files": 4
+    },
+    {
+      "name": "blue",
+      "hex": "#2F80ED",
+      "contrastWithInk": 4.36,
+      "files": 4
+    },
+    {
+      "name": "green",
+      "hex": "#27AE60",
+      "contrastWithInk": 5.87,
+      "files": 4
+    },
+    {
+      "name": "yellow",
+      "hex": "#F2C14E",
+      "contrastWithInk": 10.06,
+      "files": 4
+    },
+    {
+      "name": "purple",
+      "hex": "#9B51E0",
+      "contrastWithInk": 3.73,
+      "files": 4
+    },
+    {
+      "name": "pink",
+      "hex": "#FF8FB1",
+      "contrastWithInk": 7.89,
+      "files": 4
+    },
+    {
+      "name": "orange",
+      "hex": "#FF8A3D",
+      "contrastWithInk": 7.2,
+      "files": 4
+    },
+    {
+      "name": "teal",
+      "hex": "#2EC4B6",
+      "contrastWithInk": 7.78,
+      "files": 4
+    }
+  ],
   "runtimeBudgetOK": true
 }

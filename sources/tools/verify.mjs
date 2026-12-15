@@ -7,6 +7,7 @@ import { OUT, SRC, json, read, get, blank, place, pngRead, bounds, nm, min, max,
 import { cats, anims, arenas, hidden, portraits } from '../art/design.mjs'
 import { effectList, typographs } from '../art/effects.mjs'
 import { verifyMovement } from './movement-check.mjs'
+import { verifyColors } from './player-colors.mjs'
 import { glyphs } from '../art/icons.mjs'
 import { inventory } from '../art/ui/ui.mjs'
 import { terrains, checkTerrain } from '../art/terrain.mjs'
@@ -49,6 +50,7 @@ export async function verify({ complete = false, cam = false, online = false, re
     phases: budget(m.assets),
     atlases: 0,
     frames: 0,
+    indexedPng: 0,
     animationClips: 0,
     actors: [],
     models: [],
@@ -61,6 +63,8 @@ export async function verify({ complete = false, cam = false, online = false, re
   const allCats = cats.filter((c) => complete || c.phase === 1)
   result.fonts = verifySets({ need, dim, complete, cam, entries })
   result.movement = await verifyMovement(allCats, dim)
+  result.playerColors = await verifyColors(dim)
+  result.checks.push('Huit couleurs de joueur, 32 gabarits et transparences du HUD vérifiés sur le modèle bleu')
   result.checks.push('Déplacer, joystick, poses et impacts de mêlée, ancres, boutons, légendes japonaises')
   if (complete) {
     result.audio = verifyAudio(need, entries)
@@ -150,7 +154,12 @@ export async function verify({ complete = false, cam = false, online = false, re
     let w = entry.width,
       h = entry.height
     assert.strictEqual(bytes[24], 8, k)
-    assert.strictEqual(bytes[25], 6, k)
+    assert.strictEqual(bytes[25], 3, k)
+    const table = bytes.indexOf('PLTE', 33)
+    assert(table >= 37 && table < bytes.indexOf('IDAT', 33), k + ' · palette manquante')
+    const length = bytes.readUInt32BE(table - 4)
+    assert(length > 0 && length <= 768 && length % 3 === 0, k)
+    result.indexedPng++
     assert(w > 0 && h > 0, k)
     let raw = await pngRead(k)
     assert.equal(raw.data.length, w * h * 4, k)
@@ -225,7 +234,7 @@ export async function verify({ complete = false, cam = false, online = false, re
     }
   }
   result.checks.push(
-    'Inventaire complet, empreintes SHA-256, décodage intégral des PNG RGBA 8 bits',
+    'Inventaire complet, empreintes SHA-256, PNG indexés 8 bits décodés en RGBA',
     'Atlas JSON Hash, limites 2048 px, rectangles disjoints et frames non vides',
     'GLB importés par Three.js, pistes animées, limites de triangles et MOSHI_SPOT'
   )

@@ -3,13 +3,16 @@ import type { RtcIce, ServerMsg } from '../protocol';
 
 /**
  * Chat vocal + flux Kawaii Cam : WebRTC pair-à-pair entre les téléphones d'un salon (maillage
- * complet, 2 à 4 joueurs → au plus 3 connexions par téléphone).
+ * complet, 2 à 8 joueurs → au plus 7 connexions par téléphone).
  *
  * - Signalisation (offre / réponse / candidats ICE) relayée par le serveur de salons (messages `rtc`).
  * - Le son et l'image vont DIRECTEMENT d'un téléphone à l'autre (réseau local visé ; STUN public
  *   pour trouver un chemin si besoin). Rien n'est enregistré, rien ne part ailleurs que vers le salon.
  * - Chaque connexion porte d'emblée un émetteur audio et un émetteur vidéo (transceivers
  *   « sendrecv ») : activer / couper le micro ou la caméra se fait par replaceTrack, sans renégocier.
+ * - Image : seul le joueur actif (ou celui qui réagit) envoie sa Kawaii Cam (KawaiiDirector). Comme il
+ *   l'encode une fois par connexion, au-delà de 3 autres joueurs le débit et la cadence par connexion
+ *   sont plafonnés (VIDEO_CAP_*) ; le son reste libre (léger, Opus).
  * - Initiateur déterministe : le joueur dont l'identifiant est le plus petit envoie l'offre
  *   (pas de collision d'offres). Une connexion en échec est recréée.
  */
@@ -18,6 +21,10 @@ const ICE_SERVERS: RTCIceServer[] = [{ urls: 'stun:stun.l.google.com:19302' }];
 /** Seuil de niveau audio (0..1, RMS des stats WebRTC) au-dessus duquel on considère que le joueur parle. */
 const SPEAK_LEVEL = 0.02;
 const SPEAK_HOLD_MS = 400;
+/** Au-delà de ce nombre de connexions, l'envoi vidéo est plafonné (le téléphone actif encode une fois par connexion). */
+const VIDEO_CAP_PEERS = 3;
+const VIDEO_CAP_BITRATE = 300_000; // bit/s par connexion
+const VIDEO_CAP_FPS = 20;
 
 interface Peer {
   id: string;
@@ -78,7 +85,8 @@ export class RtcMesh {
       }
       if (me < id) void this.offer(id);
     }
-    if (this.peers.size && !this.statsTimer) this.statsTimer = window.setInterval(() => void this.pollLevels(), 250);
+    // Niveaux audio : 250 ms jusqu'à 3 connexions, 400 ms au-delà (getStats sur 7 connexions coûte)
+    if (this.peers.size && !this.statsTimer) this.statsTimer = window.setInterval(() => void this.pollLevels(), this.peers.size > VIDEO_CAP_PEERS ? 400 : 250);
     if (!this.peers.size && this.statsTimer) {
       clearInterval(this.statsTimer);
       this.statsTimer = 0;
@@ -97,7 +105,31 @@ export class RtcMesh {
   setVideoTrack(t: MediaStreamTrack | null) {
     if (t === this.localVideo) return;
     this.localVideo = t;
-    for (const p of this.peers.values()) void p.video?.replaceTrack(t).catch(() => undefined);
+    for (const p of this.peers.values()) {
+      void p.video?.replaceTrack(t).catch(() => undefined);
+      if (t) void this.capVideo(p);
+    }
+  }
+
+  /** 4+ connexions (5 à 8 joueurs) : plafonne débit et cadence de la vidéo envoyée sur cette connexion. */
+  private async capVideo(p: Peer) {
+    const sender = p.video;
+    if (!sender || this.peers.size <= VIDEO_CAP_PEERS) return;
+    try {
+      const params = sender.getParameters();
+      if (!params.encodings?.length) return; // pas encore négociée : rappelé au prochain envoi
+      let changed = false;
+      for (const e of params.encodings) {
+        if (e.maxBitrate !== VIDEO_CAP_BITRATE || e.maxFramerate !== VIDEO_CAP_FPS) {
+          e.maxBitrate = VIDEO_CAP_BITRATE;
+          e.maxFramerate = VIDEO_CAP_FPS;
+          changed = true;
+        }
+      }
+      if (changed) await sender.setParameters(params);
+    } catch {
+      /* navigateur sans setParameters : tant pis, débit par défaut */
+    }
   }
 
   /** Vidéo reçue d'un joueur (élément <video> muet, hors écran), ou null. */

@@ -22,6 +22,25 @@ html, body {
 #bg3d canvas { display: block; width: 100%; height: 100%; }
 #game canvas { display: block; }
 
+/* ---------- Champs de saisie des menus (src/net/netUi.ts, domInput) ---------- */
+.mmg-input {
+  box-sizing: border-box;
+  border: 4px solid #1B1B2F;
+  border-radius: 14px;
+  background: #FFF8EC;
+  color: #1B1B2F;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+  padding: 0 10px;
+  box-shadow: 0 4px 0 #1B1B2F, inset 0 0 0 3px #E9D3A8;
+  caret-color: #E63A2E;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.mmg-input::placeholder { color: #1B1B2F; opacity: 0.38; }
+.mmg-input:focus { border-color: #E63A2E; box-shadow: 0 6px 0 #1B1B2F, inset 0 0 0 3px #F2C14E; }
+
 /* ---------- Overlay portrait ---------- */
 #rotate-overlay {
   display: none;
@@ -44,7 +63,10 @@ html, body {
 .rotate-phone { width: min(56vw, 260px); height: auto; animation: wobble 1.6s ease-in-out infinite; }
 @keyframes wobble { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
 .rotate-title { width: min(78vw, 360px); height: auto; margin-top: 16px; }
-#rotate-overlay .rotate-fr { font-family: 'Dela Gothic One', sans-serif; font-size: 20px; opacity: 1; margin-top: 4px; }
+#rotate-overlay .rotate-fr {
+  font-family: 'Dela Gothic One', sans-serif; font-size: 28px; opacity: 1; margin-top: 6px; color: #F5EBDC;
+  -webkit-text-stroke: 7px #1B1B2F; paint-order: stroke fill; letter-spacing: 0.5px;
+}
 #rotate-fs {
   margin-top: 28px;
   display: flex; flex-direction: column; align-items: center;
@@ -72,11 +94,13 @@ html, body {
 #rotate-cam:active { transform: translateY(4px); box-shadow: 0 2px 0 #1B1B2F; }
 #rotate-cam + #rotate-cam-note + #rotate-fs { margin-top: 14px; }
 @keyframes camPulse { 0%, 100% { box-shadow: 0 6px 0 #1B1B2F, 0 0 0 0 #F2A7C3aa; } 50% { box-shadow: 0 6px 0 #1B1B2F, 0 0 0 10px #F2A7C300; } }
-#rotate-cam-note { margin: 10px 0 0; font-weight: 700; font-size: 15px; text-align: center; background: #FFF8ECdd; border: 3px solid #1B1B2F; border-radius: 12px; padding: 6px 12px; }
+#rotate-cam-note { margin: 10px 0 0; font-weight: 700; font-size: 17px; text-align: center; background: #FFF8ECdd; border: 3px solid #1B1B2F; border-radius: 12px; padding: 6px 12px; }
 #rotate-fs.fs-next { animation: camPulse 1.4s ease-in-out infinite; }
 .fs-jp { font-size: 30px; line-height: 1.1; }
-.fs-fr { font-family: system-ui, sans-serif; font-weight: 700; font-size: 15px; opacity: .9; }
-#rotate-ios { margin-top: 24px; font-size: 15px; line-height: 1.5; background: #FFF8ECdd; border: 3px solid #1B1B2F; border-radius: 14px; padding: 10px 16px; }
+#rotate-fs .fs-jp { font-family: 'M PLUS Rounded 1c', sans-serif; font-weight: 700; -webkit-text-stroke: 1px currentColor; }
+.fs-fr { font-family: 'M PLUS Rounded 1c', sans-serif; font-weight: 700; font-size: 18px; line-height: 1.25; }
+#rotate-fs .fs-fr { font-family: 'Dela Gothic One', sans-serif; font-weight: 400; font-size: 20px; }
+#rotate-ios { margin-top: 24px; font-size: 17px; font-weight: 700; line-height: 1.45; background: #FFF8EC; border: 3px solid #1B1B2F; border-radius: 14px; padding: 10px 16px; }
 .rotate-jp { font-family: 'Dela Gothic One', sans-serif; font-size: 32px; margin-top: 24px; }
 .rotate-fr { font-size: 18px; margin-top: 8px; opacity: .7; }
 @keyframes roll {

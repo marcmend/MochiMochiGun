@@ -40,14 +40,28 @@ export class TitleScene extends Phaser.Scene {
     this.tweens.add({ targets: moshi, y: moshi.y - 10, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     const logo = fitArt(this.add.image(W * 0.3, H * 0.37, 'logo'), 620);
     this.tweens.add({ targets: logo, scale: logo.scale * 1.03, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-    fitArt(this.add.image(W * 0.3, H * 0.8, 'scr-title-start-ink'), 560);
-    const jp = this.textures.exists('scr-title-start_jp')
-      ? fitArt(this.add.image(W * 0.3, H * 0.77, 'scr-title-start_jp'), 360)
-      : this.add.text(W * 0.3, H * 0.77, 'タッチしてスタート', { fontFamily: FONT.title, fontSize: '30px', color: CSS.washi }).setOrigin(0.5);
-    const fr = this.add
-      .text(W * 0.3, H * 0.84, 'Touche pour commencer', { fontFamily: FONT.title, fontSize: '22px', color: CSS.gold })
-      .setOrigin(0.5);
-    this.tweens.add({ targets: [jp, fr], alpha: 0.4, duration: 700, yoyo: true, repeat: -1 });
+    this.startPrompt(W * 0.3, H * 0.81);
+  }
+
+  /**
+   * « Touche pour commencer » : gros, très contrasté (washi cerné d'encre sur trait d'encre),
+   * qui respire doucement (échelle) sans jamais devenir pâle.
+   */
+  private startPrompt(x: number, y: number) {
+    const c = this.add.container(x, y);
+    const jp = this.add.text(0, -30, 'タッチしてスタート', { fontFamily: FONT.title, fontSize: '34px', color: CSS.gold, stroke: CSS.ink, strokeThickness: 8 }).setOrigin(0.5);
+    const fr = this.add.text(0, 22, 'Touche pour commencer', { fontFamily: FONT.title, fontSize: '46px', color: CSS.washi, stroke: CSS.ink, strokeThickness: 10 }).setOrigin(0.5);
+    const w = Math.max(jp.width, fr.width) + 150;
+    if (this.textures.exists('scr-title-start-ink')) {
+      const ink = this.add.image(0, -2, 'scr-title-start-ink');
+      ink.setDisplaySize(w, 150);
+      c.add(ink);
+    } else {
+      c.add(this.add.rectangle(0, 0, w, 130, 0x1b1b2f, 0.92).setStrokeStyle(4, 0xf2c14e));
+    }
+    c.add([jp, fr]);
+    this.tweens.add({ targets: c, scale: 1.06, duration: 750, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    return c;
   }
 
   /** Écran titre de repli (sans le kit). */
@@ -70,12 +84,6 @@ export class TitleScene extends Phaser.Scene {
         .setOrigin(0.5);
     }
 
-    const touch = this.add
-      .text(W / 2, H - 92, 'タッチしてスタート', { fontFamily: FONT.title, fontSize: '36px', color: CSS.washi, stroke: CSS.ink, strokeThickness: 8 })
-      .setOrigin(0.5);
-    const touchFr = this.add
-      .text(W / 2, H - 52, 'Touche pour commencer', { fontFamily: FONT.ui, fontSize: '20px', color: CSS.washi, fontStyle: 'bold', stroke: CSS.ink, strokeThickness: 5 })
-      .setOrigin(0.5);
-    this.tweens.add({ targets: [touch, touchFr], alpha: 0.35, duration: 700, yoyo: true, repeat: -1 });
+    this.startPrompt(W / 2, H - 80);
   }
 }

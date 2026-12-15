@@ -26,6 +26,76 @@ export function slice(scene: Phaser.Scene, key: string, w: number, h: number): P
     .setScale(0.5);
 }
 
+/**
+ * Échelle typographique et d'espacement des menus, en pixels LOGIQUES du jeu (720 de haut).
+ * Sur un téléphone paysage (~390 px CSS de haut), tout est affiché à ~0,54 : 28 px ≈ 15 px CSS.
+ */
+export const UI = {
+  /** Titre d'écran (japonais décoratif). */
+  title: 68,
+  /** Banderole française sous le titre. */
+  ribbon: 32,
+  /** Libellé principal d'un bouton. */
+  button: 40,
+  /** Surtitre japonais d'un bouton. */
+  buttonJp: 26,
+  /** Texte courant / intitulés. */
+  body: 30,
+  /** Sous-libellés. */
+  sub: 28,
+  /** Plancher : rien de fonctionnel en dessous. */
+  min: 24,
+  /** Hauteur de zone tactile minimale. */
+  hit: 88,
+  /** Hauteur des boutons d'action principaux. */
+  ctaH: 96,
+  /** Espacements. */
+  gap: { s: 12, m: 24, l: 40 },
+  /** Bandeau d'en-tête : titre, banderole, bouton retour. */
+  titleY: 60,
+  ribbonY: 128,
+  /** Ligne des boutons d'action en bas d'écran. */
+  ctaY: 642,
+  /** Encre « atténuée » lisible sur washi (remplace les gris/violets pâles). */
+  inkSoft: '#3D3550',
+  /** Rouge foncé des intitulés sur washi. */
+  red: '#9E1B14',
+} as const;
+
+/**
+ * Style d'un libellé japonais fonctionnel : kana en Dela Gothic One ; s'il y a des kanji
+ * (illisibles en Dela à petite taille), M PLUS Rounded 1c Bold épaissi d'un contour de même couleur.
+ */
+export function jpStyle(size: number, color: string): Phaser.Types.GameObjects.Text.TextStyle {
+  return { fontFamily: FONT.ui, fontStyle: 'bold', fontSize: `${size}px`, color, stroke: color, strokeThickness: Math.max(1, Math.round(size / 24)) };
+}
+
+/** Libellé japonais fonctionnel (voir jpStyle) : kana seuls en Dela Gothic One. */
+export function jpText(scene: Phaser.Scene, x: number, y: number, text: string, size: number, color: string = CSS.ink) {
+  const t = scene.add.text(x, y, text, hasKanji(text) ? jpStyle(size, color) : { fontFamily: FONT.title, fontSize: `${size}px`, color });
+  return t.setOrigin(0.5);
+}
+
+/** Texte français de menu : gras, contraste fort, taille ≥ UI.min. */
+export function uiText(
+  scene: Phaser.Scene, x: number, y: number, text: string,
+  o: { size?: number; color?: string; heavy?: boolean; stroke?: string; strokeW?: number; wrap?: number; align?: string } = {},
+) {
+  const size = Math.max(UI.min, o.size ?? UI.body);
+  const t = scene.add.text(x, y, text, {
+    fontFamily: o.heavy ? FONT.title : FONT.ui,
+    fontStyle: o.heavy ? undefined : 'bold',
+    fontSize: `${size}px`,
+    color: o.color ?? CSS.ink,
+    align: o.align ?? 'center',
+    stroke: o.stroke,
+    strokeThickness: o.stroke ? (o.strokeW ?? Math.round(size / 5)) : 0,
+    wordWrap: o.wrap ? { width: o.wrap, useAdvancedWrap: true } : undefined,
+    lineSpacing: 4,
+  });
+  return t.setOrigin(0.5);
+}
+
 export type ButtonVariant = 'primary' | 'secondary' | 'dark';
 
 export interface ButtonOpts {
@@ -35,6 +105,13 @@ export interface ButtonOpts {
   sub?: string;
   fontSize?: number;
   disabled?: boolean;
+  /**
+   * Bouton de menu bilingue : `jp` en surtitre (≥ 26 px, police épaisse) au-dessus du libellé
+   * principal (le texte, en français, 40 px par défaut). Sans `jp`, rendu historique (HUD).
+   */
+  jp?: string;
+  /** Icône (clé `icon-<nom>`) posée à gauche du libellé. */
+  icon?: string;
 }
 
 const FILL: Record<ButtonVariant, number> = {
@@ -54,6 +131,9 @@ export class Button extends Phaser.GameObjects.Container {
   private skins: Partial<Record<'normal' | 'pressed' | 'disabled', Phaser.GameObjects.NineSlice>> = {};
   private label: Phaser.GameObjects.Text;
   private subLabel?: Phaser.GameObjects.Text;
+  private iconParts: Phaser.GameObjects.GameObject[] = [];
+  private labelY = 0;
+  private subY = 20;
   private disabled: boolean;
   readonly w: number;
   readonly h: number;
@@ -71,15 +151,34 @@ export class Button extends Phaser.GameObjects.Container {
     this.h = opts.h ?? 76;
     this.disabled = !!opts.disabled;
     this.bg = scene.add.graphics();
-    this.label = scene.add
-      .text(0, opts.sub ? -9 : 0, text, {
-        // Les kanji denses deviennent des pâtés en Dela Gothic : police pinceau dans ce cas
-        fontFamily: hasKanji(text) ? FONT.brush : FONT.title,
-        fontSize: `${opts.fontSize ?? 26}px`,
-        color: TEXT[opts.variant ?? 'primary'],
-        align: 'center',
-      })
-      .setOrigin(0.5);
+    const color = TEXT[opts.variant ?? 'primary'];
+    if (opts.jp !== undefined) {
+      // Menu : libellé français en gros, japonais en surtitre ; les deux en police épaisse.
+      // jp === '' : libellé français seul, centré.
+      const fs = opts.fontSize ?? UI.button;
+      this.label = scene.add.text(0, 0, text, { fontFamily: FONT.title, fontSize: `${fs}px`, color, align: 'center' }).setOrigin(0.5);
+      if (opts.jp) {
+        this.subLabel = scene.add
+          .text(0, 0, opts.jp, hasKanji(opts.jp) ? jpStyle(UI.buttonJp, color) : { fontFamily: FONT.title, fontSize: `${UI.buttonJp}px`, color }).setOrigin(0.5).setAlpha(0.92);
+        // Deux lignes serrées : surtitre japonais en haut, libellé français centré un peu plus bas
+        this.subY = -this.h * 0.23;
+        this.labelY = this.h * 0.15;
+      } else {
+        this.labelY = -2;
+      }
+    } else {
+      this.label = scene.add
+        .text(0, opts.sub ? -9 : 0, text, {
+          // Les kanji denses deviennent des pâtés en Dela Gothic : police pinceau dans ce cas
+          fontFamily: hasKanji(text) ? FONT.brush : FONT.title,
+          fontSize: `${opts.fontSize ?? 26}px`,
+          color,
+          align: 'center',
+        })
+        .setOrigin(0.5);
+      this.labelY = opts.sub ? -9 : 0;
+      this.subY = 20;
+    }
     this.add([this.bg]);
     const kit = (opts.variant ?? 'primary') === 'primary' ? 'primary' : 'secondary';
     for (const state of ['normal', 'pressed', 'disabled'] as const) {
@@ -90,12 +189,36 @@ export class Button extends Phaser.GameObjects.Container {
       }
     }
     this.add(this.label);
-    if (opts.sub) {
+    if (opts.jp !== undefined) {
+      if (this.subLabel) this.add(this.subLabel);
+    }
+    else if (opts.sub) {
       this.subLabel = scene.add
         .text(0, 20, opts.sub, { fontFamily: FONT.ui, fontSize: '15px', color: TEXT[opts.variant ?? 'primary'], fontStyle: 'bold' })
         .setOrigin(0.5)
         .setAlpha(0.85);
       this.add(this.subLabel);
+    }
+    if (opts.icon) {
+      // Icône à gauche dans une pastille ; les libellés se recentrent dans la place restante
+      const d = Math.min(this.h * 0.62, 60);
+      const ix = -this.w / 2 + 22 + d / 2;
+      // Icônes livrées en trait d'encre : toujours sur une pastille claire (washi / or)
+      const disc = scene.add.circle(ix, 0, d / 2, (opts.variant ?? 'primary') === 'primary' ? PALETTE.washi : PALETTE.gold, 1);
+      if ((opts.variant ?? 'primary') !== 'primary') disc.setStrokeStyle(3, PALETTE.ink);
+      this.add(disc);
+      if (scene.textures.exists(`icon-${opts.icon}`)) {
+        const ic = fitArt(scene.add.image(ix, 0, `icon-${opts.icon}`), d * 0.62);
+        this.add(ic);
+        this.iconParts = [disc, ic];
+      } else this.iconParts = [disc];
+      const shift = (d + 22) / 2;
+      this.label.x = shift;
+      if (this.subLabel) this.subLabel.x = shift;
+      const room = this.w - d - 56;
+      for (const t of [this.label, this.subLabel]) if (t && t.width > room) t.setScale(room / t.width);
+    } else if (opts.jp !== undefined) {
+      for (const t of [this.label, this.subLabel]) if (t && t.width > this.w - 40) t.setScale((this.w - 40) / t.width);
     }
     this.draw(false);
     this.setSize(this.w, this.h);
@@ -133,10 +256,13 @@ export class Button extends Phaser.GameObjects.Container {
       for (const [k, sk] of Object.entries(this.skins)) sk.setVisible(k === (this.skins[state] ? state : 'normal'));
       // Le bouton livré s'enfonce de ~4 px logiques quand on appuie
       const dy = pressed ? 3 : -2;
-      this.label.y = (this.subLabel ? -9 : 0) + dy;
-      if (this.subLabel) this.subLabel.y = 20 + dy;
-      this.label.setColor(this.disabled ? '#6b6470' : TEXT[v === 'primary' ? 'primary' : 'secondary']);
-      this.subLabel?.setColor(this.disabled ? '#6b6470' : TEXT[v === 'primary' ? 'primary' : 'secondary']);
+      this.label.y = this.labelY + dy;
+      if (this.subLabel) this.subLabel.y = this.subY + dy;
+      for (const o of this.iconParts) (o as Phaser.GameObjects.Image).y = dy;
+      const tc = this.disabled ? '#6b6470' : TEXT[v === 'primary' ? 'primary' : 'secondary'];
+      this.label.setColor(tc);
+      this.subLabel?.setColor(tc);
+      if (this.subLabel?.style.strokeThickness) this.subLabel.setStroke(tc, this.subLabel.style.strokeThickness);
       this.setAlpha(1);
       return;
     }
@@ -149,8 +275,9 @@ export class Button extends Phaser.GameObjects.Container {
     // liseré doré intérieur façon laque
     g.lineStyle(2, v === 'secondary' ? 0xb08a4a : PALETTE.gold, 0.8);
     g.strokeRoundedRect(-w / 2 + 6, -h / 2 + 6 + (pressed ? 4 : 0), w - 12, h - 12, 11);
-    this.label.y = (this.subLabel ? -9 : 0) + (pressed ? 4 : 0);
-    if (this.subLabel) this.subLabel.y = 20 + (pressed ? 4 : 0);
+    this.label.y = this.labelY + (pressed ? 4 : 0);
+    if (this.subLabel) this.subLabel.y = this.subY + (pressed ? 4 : 0);
+    for (const o of this.iconParts) (o as Phaser.GameObjects.Image).y = pressed ? 4 : 0;
     this.setAlpha(this.disabled ? 0.6 : 1);
   }
 }

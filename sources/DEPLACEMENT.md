@@ -1,5 +1,7 @@
 # 移動と近接攻撃 · Déplacement et mêlée
 
+> Cette fiche documente l’édition de 1 390 ressources. La [mise à jour des couleurs, polices et PNG](OPTIMISATION.md) lui succède. Appliquer les archives dans cet ordre sur une ancienne copie. Le kit complet actuel inclut déjà les deux mises à jour.
+
 [Essayer les huit coups hors ligne](livraisons/deplacement-melee.html) · [Voir la planche](previews/deplacement-melee.png) · [Taille réelle](previews/deplacement-melee-1x.png) · [Test tactile](livraisons/test-hud.html)
 
 Dans l’aperçu, choisir un chat, glisser le pouce à gauche et toucher **Mêlée**. Le bouton **Ralenti** permet de suivre le geste. Les six vignettes arrêtent le mouvement sur une pose. **Coup à vide** remplace l’effet propre au chat par l’arc de vent. L’aperçu permet de répéter les coups sans consommer de Ki. Dans le jeu, la mêlée coûte 40 Ki et se déclenche une fois par tour.

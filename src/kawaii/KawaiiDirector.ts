@@ -516,15 +516,21 @@ export class KawaiiDirector {
     const sig = talking.map((p) => p.id).join(',');
     if (this.talk.dataset.sig !== sig) {
       this.talk.dataset.sig = sig;
-      this.talk.replaceChildren(
-        ...talking.map((p) => {
-          const c = document.createElement('div');
-          c.className = 'kc-chip';
-          c.style.setProperty('--c', PLAYER_CSS[p.seat] ?? '#F2C14E');
-          c.textContent = `🔊 ${p.name}`;
-          return c;
-        }),
-      );
+      // Jusqu'à 7 autres joueurs : 3 étiquettes au plus, puis « +N » (la colonne reste courte)
+      const chips = talking.slice(0, 3).map((p) => {
+        const c = document.createElement('div');
+        c.className = 'kc-chip';
+        c.style.setProperty('--c', PLAYER_CSS[p.seat % PLAYER_CSS.length] ?? '#F2C14E');
+        c.textContent = `🔊 ${p.name}`;
+        return c;
+      });
+      if (talking.length > 3) {
+        const more = document.createElement('div');
+        more.className = 'kc-chip';
+        more.textContent = `🔊 +${talking.length - 3}`;
+        chips.push(more);
+      }
+      this.talk.replaceChildren(...chips);
     }
     if (talking.length) {
       const p = toCss(W - 30, lay.mic[1] + lay.size / 2 + 14);
@@ -568,9 +574,14 @@ export class KawaiiDirector {
       this.hideNudge();
       void this.toggleCam();
     });
-    // Collé au bouton caméra s'il est affiché, sinon en haut au centre
+    // Salon : en bas au centre (la liste des joueurs occupe le haut). Combat : collé au bouton caméra.
     const r = this.camBtn.getBoundingClientRect();
-    if (r.width > 0 && this.camBtn.style.display !== 'none') {
+    if (this.nudgePlace === 'lobby') {
+      el.classList.add('kc-nudge-wide');
+      el.style.bottom = '8px';
+      el.style.left = '50%';
+      el.style.transform = 'translateX(-50%)';
+    } else if (r.width > 0 && this.camBtn.style.display !== 'none') {
       el.style.top = `${Math.max(8, r.top)}px`;
       el.style.right = `${Math.max(8, window.innerWidth - r.left + 10)}px`;
     } else {

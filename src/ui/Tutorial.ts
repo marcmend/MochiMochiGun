@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { CSS, FONT, PALETTE } from '../config/constants';
-import { Button } from './widgets';
-import { brushBanner, fitRect, lanterns, nightBackground, roundIconButton } from './artKit';
+import { Button, UI } from './widgets';
+import { brushBanner, fitRect, lanterns, nightBackground, screenHeader } from './artKit';
 
 /**
  * Pages du tutoriel (maquettes 24-tutorial-0N). La page « Furie » livrée (figure_02) n'est pas
@@ -46,13 +46,11 @@ export function openTutorial(scene: Phaser.Scene, onClose?: () => void) {
   const bg = nightBackground(scene).setInteractive();
   root.add(bg);
   root.add(lanterns(scene, [[ox + 1190, -10, 0.9]]));
-  root.add(roundIconButton(scene, ox + 84, 62, 'back', close));
-  if (scene.textures.exists('scr-tutorial-title_jp')) root.add(scene.add.image(W / 2, 58, 'scr-tutorial-title_jp').setScale(0.42));
-  root.add(brushBanner(scene, W / 2, 106, 'Comment jouer', { fontSize: 24, angle: -2 }));
-  // Rouleau : corps + baguettes (maquette : 60..1220 × 158..584)
-  root.add(scene.add.image(W / 2, 371, 'ui-scroll_body').setDisplaySize(1120, 420));
-  if (scene.textures.exists('ui-scroll_top')) root.add(scene.add.image(W / 2, 158, 'ui-scroll_top').setDisplaySize(1160, 30));
-  if (scene.textures.exists('ui-scroll_bottom')) root.add(scene.add.image(W / 2, 584, 'ui-scroll_bottom').setDisplaySize(1160, 30));
+  // Rouleau : corps + baguettes, sous l'en-tête commun
+  root.add(scene.add.image(W / 2, 372, 'ui-scroll_body').setDisplaySize(1140, 396));
+  if (scene.textures.exists('ui-scroll_top')) root.add(scene.add.image(W / 2, 174, 'ui-scroll_top').setDisplaySize(1180, 30));
+  if (scene.textures.exists('ui-scroll_bottom')) root.add(scene.add.image(W / 2, 570, 'ui-scroll_bottom').setDisplaySize(1180, 30));
+  root.add(screenHeader(scene, { jp: '遊び方', fr: 'Comment jouer', jpImage: 'scr-tutorial-title_jp', back: close }));
 
   const page = scene.add.container(0, 0);
   const foot = scene.add.container(0, 0);
@@ -63,38 +61,40 @@ export function openTutorial(scene: Phaser.Scene, onClose?: () => void) {
     page.removeAll(true);
     foot.removeAll(true);
     const p = PAGES[idx];
-    const fig = fitRect(scene.add.image(ox + 118 + 240, 195 + 172, p.figure), 480, 345);
-    const title = brushBanner(scene, ox + 885, 238, p.title, { color: PALETTE.ink, fontSize: 32, angle: -2, padX: 90 });
+    const fig = fitRect(scene.add.image(ox + 105 + 230, 372, p.figure), 460, 330);
+    const title = brushBanner(scene, ox + 875, 236, p.title, { color: PALETTE.ink, fontSize: 36, angle: -2, padX: 70 });
     const lines = scene.add
-      .text(ox + 885, 370, p.lines.join('\n'), { fontFamily: FONT.ui, fontSize: '26px', color: CSS.ink, fontStyle: 'bold', align: 'center', lineSpacing: 18 })
+      .text(ox + 875, 362, p.lines.join('\n'), { fontFamily: FONT.ui, fontSize: '30px', color: CSS.ink, fontStyle: 'bold', align: 'center', lineSpacing: 10 })
       .setOrigin(0.5);
+    if (lines.width > 560) lines.setScale(560 / lines.width);
     const div = scene.add.graphics();
-    div.lineStyle(3, 0xd9a066, 1).lineBetween(ox + 655, 458, ox + 1125, 456);
+    div.lineStyle(3, 0xd9a066, 1).lineBetween(ox + 615, 460, ox + 1135, 458);
     const tip = scene.add
-      .text(ox + 900, 500, p.tip, { fontFamily: FONT.ui, fontSize: '21px', color: '#9B1B30', fontStyle: 'bold' })
+      .text(ox + 890, 506, p.tip, { fontFamily: FONT.ui, fontSize: '28px', color: '#8E1527', fontStyle: 'bold', align: 'center', wordWrap: { width: 500 } })
       .setOrigin(0.5);
-    const tri = scene.add.triangle(tip.x - tip.width / 2 - 22, 500, 0, 9, 14, 0, 14, 18, 0x9b1b30);
+    const tri = scene.add.triangle(tip.x - tip.width / 2 - 24, 506, 0, 10, 16, 0, 16, 20, 0x8e1527);
     page.add([fig, title, lines, div, tip, tri]);
     page.setAlpha(0);
     scene.tweens.add({ targets: page, alpha: 1, duration: 180 });
 
     // Pied : page / précédent, progression (sakura = page courante), suivant / c'est parti
+    const fy = UI.ctaY;
     if (idx === 0) {
-      foot.add(brushBanner(scene, ox + 195, 646, `${idx + 1} / ${PAGES.length}`, { color: PALETTE.ink, textColor: CSS.gold, fontSize: 30, padX: 40 }));
+      foot.add(brushBanner(scene, ox + 200, fy, `${idx + 1} / ${PAGES.length}`, { color: PALETTE.ink, textColor: CSS.gold, fontSize: 34, padX: 40 }));
     } else {
-      foot.add(new Button(scene, ox + 208, 646, '◀  Précédent', () => show(idx - 1), { w: 275, h: 75, variant: 'secondary', fontSize: 24 }));
+      foot.add(new Button(scene, ox + 200, fy, 'Précédent', () => show(idx - 1), { w: 300, h: UI.ctaH, variant: 'secondary', jp: '前へ', icon: 'back' }));
     }
-    const px0 = W / 2 - ((PAGES.length - 1) * 52) / 2;
+    const px0 = W / 2 - ((PAGES.length - 1) * 56) / 2;
     const bar = scene.add.graphics();
-    bar.lineStyle(5, 0xfff8ec, 1).lineBetween(px0, 646, px0 + (PAGES.length - 1) * 52, 646);
+    bar.lineStyle(5, 0xfff8ec, 1).lineBetween(px0, fy, px0 + (PAGES.length - 1) * 56, fy);
     foot.add(bar);
     PAGES.forEach((_, k) => {
-      const x = px0 + k * 52;
-      if (k === idx && scene.textures.exists('icon-sakura')) foot.add(fitRect(scene.add.image(x, 646, 'icon-sakura'), 46, 46));
-      else foot.add(scene.add.circle(x, 646, k === idx ? 18 : 13, k < idx ? 0xf2c14e : 0xfff8ec).setStrokeStyle(4, PALETTE.ink));
+      const x = px0 + k * 56;
+      if (k === idx && scene.textures.exists('icon-sakura')) foot.add(fitRect(scene.add.image(x, fy, 'icon-sakura'), 50, 50));
+      else foot.add(scene.add.circle(x, fy, k === idx ? 20 : 14, k < idx ? 0xf2c14e : 0xfff8ec).setStrokeStyle(4, PALETTE.ink));
     });
     const last = idx === PAGES.length - 1;
-    foot.add(new Button(scene, ox + 1066, 646, last ? 'C’est parti !' : '▶  Suivant', () => (last ? close() : show(idx + 1)), { w: 285, h: 75, fontSize: 26 }));
+    foot.add(new Button(scene, ox + 1070, fy, last ? 'C’est parti !' : 'Suivant', () => (last ? close() : show(idx + 1)), { w: 320, h: UI.ctaH, jp: last ? '始め！' : '次へ', icon: last ? 'check' : 'play' }));
   };
   show(0);
   return root;

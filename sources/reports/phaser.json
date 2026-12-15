@@ -1,6 +1,6 @@
 {
   "complet": {
-    "manifestSHA256": "3b490edac0d1cf414a378002b90c8aecded33d0a125a97671158501e9103cb9a",
+    "manifestSHA256": "926e55ebbffe1564a202dad0e0883ff0de2c78cc4105c1ae81316d34fd92d9b2",
     "parsers": [
       {
         "version": "3.90.0",
@@ -27,7 +27,7 @@
     ]
   },
   "prototype": {
-    "manifestSHA256": "8713c9d46c9193f486053fbf8af223743d63f9118c615e745bbf556927b39589",
+    "manifestSHA256": "8ba0e16fa96ca4b89420058da2b1818fa9d64b52c31aa7448d107503e33524d1",
     "parsers": [
       {
         "version": "3.90.0",

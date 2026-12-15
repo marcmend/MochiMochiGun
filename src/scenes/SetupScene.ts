@@ -1,11 +1,12 @@
 import Phaser from 'phaser';
 import { CATS, type CatDef } from '../config/cats';
 import { WEAPONS } from '../config/weapons';
-import { ASSET_SCALE, CSS, FONT, PALETTE, PLAYER_COLORS, PLAYER_CSS } from '../config/constants';
+import { ASSET_SCALE, CSS, FONT, MAX_PLAYERS, PALETTE, PLAYER_COLORS, PLAYER_CSS } from '../config/constants';
+import { playSfx } from '../audio/sfx';
 import type { MatchSetup, SetupPlayer } from '../services';
 import { playMusic } from '../audio/music';
-import { bilingualTitle, Button, fitArt, hasKanji, washiPanel } from '../ui/widgets';
-import { brushBanner, fitRect, hueShift, lanterns, nightBackground, roundIconButton } from '../ui/artKit';
+import { bilingualTitle, Button, fitArt, hasKanji, UI, uiText, washiPanel } from '../ui/widgets';
+import { brushBanner, fitRect, hueShift, lanterns, nightBackground, roundIconButton, screenHeader } from '../ui/artKit';
 import { playableArenas } from './ArenaScene';
 
 /** Cases de poids livrées (weight_1..4) d'après l'étiquette du chat. */
@@ -50,51 +51,49 @@ export class SetupScene extends Phaser.Scene {
   // ---------------------------------------------------------------- nombre de joueurs
   private stepCount() {
     this.clear();
-    const { width: W, height: H } = this.scale;
+    const { width: W } = this.scale;
     const ox = this.ox;
-    if (!this.kit) {
-      const panel = washiPanel(this, W / 2, H / 2, 640, 440);
-      const [a, b] = bilingualTitle(this, W / 2, H / 2 - 150, '何人で遊ぶ？', 'Combien de joueurs ?', 46);
-      this.layer.add([panel, a, b]);
-      [2, 3, 4].forEach((n, i) => {
-        this.layer.add(
-          new Button(this, W / 2 - 170 + i * 170, H / 2 + 10, `${n}`, () => this.pickCount(n), { w: 140, h: 120, fontSize: 64, sub: 'joueurs' }),
-        );
-      });
-      this.layer.add(new Button(this, W / 2, H / 2 + 150, '戻る', () => this.scene.start('Menu'), { w: 200, h: 60, sub: 'Retour', variant: 'secondary', fontSize: 22 }));
-      return;
-    }
     this.layer.add(nightBackground(this));
-    this.layer.add(lanterns(this, [[ox + 75, -20, 1], [ox + 190, -40, 0.6], [W - ox - 75, -20, 1], [W - ox - 190, -40, 0.6]]));
-    this.layer.add(this.add.text(W / 2, 92, '何人で遊ぶ？', {
-      fontFamily: FONT.brush, fontSize: '64px', color: CSS.washi, stroke: CSS.ink, strokeThickness: 10,
-    }).setOrigin(0.5));
-    this.layer.add(brushBanner(this, W / 2, 160, 'Combien de joueurs ?', { fontSize: 24 }));
-    [2, 3, 4].forEach((n, i) => {
-      const x = W / 2 + (i - 1) * 250;
-      const y = 375;
+    this.layer.add(lanterns(this, [[W - ox - 60, -30, 0.8], [W - ox - 170, -50, 0.55]]));
+    this.layer.add(screenHeader(this, { jp: '何人で遊ぶ？', fr: 'Combien de joueurs ?', back: () => this.scene.start('Menu') }));
+    // 2 à MAX_PLAYERS joueurs : une rangée de grandes cartes (chiffre, « joueurs », pastilles de couleur)
+    const counts = Array.from({ length: MAX_PLAYERS - 1 }, (_, i) => i + 2);
+    const gap = 16;
+    const cw = Math.min(170, (1200 - gap * (counts.length - 1)) / counts.length);
+    const ch = 250;
+    const y = 372;
+    counts.forEach((n, i) => {
+      const x = W / 2 + (i - (counts.length - 1) / 2) * (cw + gap);
       const card = this.add.container(x, y);
-      const frame = this.add.image(0, 0, 'scr-pass-play-portrait-frame').setDisplaySize(210, 210);
-      const num = this.add.text(0, -38, `${n}`, { fontFamily: FONT.title, fontSize: '84px', color: CSS.ink, stroke: CSS.washi, strokeThickness: 6 }).setOrigin(0.5);
-      const sub = this.add.text(0, 32, 'joueurs', { fontFamily: FONT.title, fontSize: '22px', color: CSS.ink }).setOrigin(0.5);
-      card.add([frame, num, sub]);
-      // Petites têtes de chats : un par joueur
+      const g = this.add.graphics();
+      const draw = (p: boolean) => {
+        g.clear();
+        g.fillStyle(PALETTE.ink, 1).fillRoundedRect(-cw / 2, -ch / 2 + 8, cw, ch, 20);
+        g.fillStyle(p ? PALETTE.gold : PALETTE.washi, 1).fillRoundedRect(-cw / 2, -ch / 2 + (p ? 5 : 0), cw, ch, 20);
+        g.lineStyle(5, PALETTE.ink, 1).strokeRoundedRect(-cw / 2, -ch / 2 + (p ? 5 : 0), cw, ch, 20);
+      };
+      draw(false);
+      const num = this.add.text(0, -54, `${n}`, { fontFamily: FONT.title, fontSize: '96px', color: CSS.ink }).setOrigin(0.5);
+      const sub = uiText(this, 0, 22, 'joueurs', { size: UI.sub, heavy: true });
+      card.add([g, num, sub]);
+      // Pastilles aux couleurs des joueurs (2 rangées de 4 au plus)
+      const per = 4;
       for (let k = 0; k < n; k++) {
-        const key = `cat-icon-${CATS[k % CATS.length].id}`;
-        if (!this.textures.exists(key)) break;
-        card.add(fitArt(this.add.image((k - (n - 1) / 2) * 44, 74, key), 48));
+        const row = Math.floor(k / per);
+        const inRow = Math.min(per, n - row * per);
+        const dx = ((k % per) - (inRow - 1) / 2) * 32;
+        card.add(this.add.circle(dx, 70 + row * 32, 12, PLAYER_COLORS[k % PLAYER_COLORS.length]).setStrokeStyle(3, PALETTE.ink));
       }
-      card.setSize(210, 210).setInteractive({ useHandCursor: true });
-      card.on('pointerdown', () => frame.setTexture('scr-pass-play-portrait-active').setDisplaySize(210, 210));
-      card.on('pointerout', () => frame.setTexture('scr-pass-play-portrait-frame').setDisplaySize(210, 210));
-      card.on('pointerup', () => this.pickCount(n));
-      this.tweens.add({ targets: card, y: y - 6, duration: 1400 + i * 200, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+      card.setSize(cw, ch).setInteractive({ useHandCursor: true });
+      card.on('pointerdown', () => draw(true));
+      card.on('pointerout', () => draw(false));
+      card.on('pointerup', () => {
+        playSfx(this, 'ui-click');
+        this.pickCount(n);
+      });
       this.layer.add(card);
     });
-    this.layer.add(roundIconButton(this, ox + 84, 62, 'back', () => this.scene.start('Menu')));
-    this.layer.add(this.add.text(W / 2, 600, 'Un seul téléphone : chacun joue à son tour', {
-      fontFamily: FONT.ui, fontSize: '20px', color: CSS.washi, fontStyle: 'bold',
-    }).setOrigin(0.5).setAlpha(0.85));
+    this.layer.add(uiText(this, W / 2, 560, 'Un seul téléphone : chacun joue à son tour', { size: UI.sub, color: CSS.washi, stroke: CSS.ink, strokeW: 6 }));
   }
 
   private pickCount(n: number) {
@@ -110,7 +109,7 @@ export class SetupScene extends Phaser.Scene {
   private stepPick(sel?: CatDef) {
     this.clear();
     const idx = this.players.length;
-    this.selected = sel ?? CATS.find((c) => this.taken(c) < 0) ?? CATS[idx % CATS.length];
+    this.selected = sel ?? CATS.find((c) => this.taken(c) < 0) ?? CATS[idx % CATS.length]; // doublons permis
     if (!this.kit) return this.stepPickFallback(idx);
 
     const ox = this.ox;
@@ -118,73 +117,67 @@ export class SetupScene extends Phaser.Scene {
     // Panneau de gauche (rayons de soleil à la couleur du joueur) ; la diagonale tombe sur la maquette
     if (this.textures.exists('scr-pass-play-sash')) {
       const sash = this.add.image(ox - 215, 0, 'scr-pass-play-sash').setOrigin(0, 0).setScale(ASSET_SCALE);
-      if (idx > 0) hueShift(sash, PLAYER_COLORS[0], PLAYER_COLORS[idx]);
+      const pc = PLAYER_COLORS[idx % PLAYER_COLORS.length];
+      if (idx > 0) hueShift(sash, PLAYER_COLORS[0], pc);
       // Écran plus large que la maquette : on comble le bord gauche
-      if (ox - 215 > 0) this.layer.add(this.add.rectangle(0, 0, ox - 215 + 2, 720, PLAYER_COLORS[idx]).setOrigin(0));
+      if (ox - 215 > 0) this.layer.add(this.add.rectangle(0, 0, ox - 215 + 2, 720, pc).setOrigin(0));
       this.layer.add(sash);
     }
     this.detail = this.add.container(0, 0);
     this.layer.add(this.detail);
 
-    this.layer.add(brushBanner(this, ox + 310, 60, 'Neko Senshi', { color: PALETTE.ink, fontSize: 24, angle: -2 }));
-    this.layer.add(roundIconButton(this, ox + 84, 62, 'back', () => (idx === 0 ? this.stepCount() : this.undoLast())));
+    this.layer.add(brushBanner(this, ox + 320, 64, 'Neko Senshi', { color: PALETTE.ink, fontSize: 28, angle: -2, padX: 50 }));
+    this.layer.add(roundIconButton(this, ox + 84, 66, 'back', () => (idx === 0 ? this.stepCount() : this.undoLast()), 92));
 
     const tx = ox + 895;
-    if (this.textures.exists('scr-pass-play-title_jp')) this.layer.add(this.add.image(tx, 55, 'scr-pass-play-title_jp').setScale(0.42));
-    else this.layer.add(this.add.text(tx, 55, '戦士選択', { fontFamily: FONT.brush, fontSize: '52px', color: CSS.washi, stroke: CSS.ink, strokeThickness: 8 }).setOrigin(0.5));
-    this.layer.add(brushBanner(this, tx, 98, `Joueur ${idx + 1}, choisis ton chat`, { fontSize: 22, color: PLAYER_COLORS[idx] }));
+    const pc = PLAYER_COLORS[idx % PLAYER_COLORS.length];
+    if (this.textures.exists('scr-pass-play-title_jp')) this.layer.add(fitRect(this.add.image(tx, 48, 'scr-pass-play-title_jp'), 330, 72));
+    else this.layer.add(this.add.text(tx, 48, '戦士選択', { fontFamily: FONT.brush, fontSize: '56px', color: CSS.washi, stroke: CSS.ink, strokeThickness: 12 }).setOrigin(0.5));
+    this.layer.add(brushBanner(this, tx, 104, `Joueur ${idx + 1} / ${this.count} : choisis ton chat`, { fontSize: 28, color: pc, padX: 36 }));
 
     // Portraits : 4 cases de la maquette ; au-delà de 4 chats, deux rangées de cases réduites
     // (la fiche descend d'autant, cf. renderDetail).
     const compact = CATS.length > 4;
     CATS.forEach((c, i) => {
       const x = compact ? ox + 894.5 + ((i % 4) - 1.5) * 124 : ox + 597 + (i % 4) * 153 + 68;
-      const y = compact ? 178 + Math.floor(i / 4) * 114 : 154 + Math.floor(i / 4) * 150 + 68;
+      const y = compact ? 192 + Math.floor(i / 4) * 112 : 154 + Math.floor(i / 4) * 150 + 68;
       const card = this.portrait(c, x, y, idx);
       if (compact) card.setScale(0.8);
       this.layer.add(card);
     });
 
     // Bouton Valider (rect de la maquette : 686,590 437×80)
-    this.layer.add(new Button(this, ox + 686 + 218, 630, '✓  Valider', () => this.confirm(), { w: 437, h: 80, fontSize: 32 }));
+    this.layer.add(new Button(this, ox + 895, UI.ctaY, 'Valider', () => this.confirm(), { w: 437, h: UI.ctaH, jp: '決定', icon: 'check' }));
     this.renderDetail();
   }
 
   private portrait(c: CatDef, x: number, y: number, playerIdx: number) {
     const card = this.add.container(x, y);
-    const takenBy = this.taken(c);
     const sel = this.selected.id === c.id;
+    const pc = PLAYER_COLORS[playerIdx % PLAYER_COLORS.length];
     const frame = this.add.image(0, 0, sel ? 'scr-pass-play-portrait-active' : 'scr-pass-play-portrait-frame').setDisplaySize(136, 136);
     card.add(frame);
     if (sel && playerIdx > 0) {
       // Liseré à la couleur du joueur par-dessus le cadre actif (rouge = joueur 1)
       const g = this.add.graphics();
-      g.lineStyle(7, PLAYER_COLORS[playerIdx], 1).strokeRoundedRect(-60, -60, 120, 120, 14);
+      g.lineStyle(7, pc, 1).strokeRoundedRect(-60, -60, 120, 120, 14);
       card.add(g);
     }
     const head = this.textures.exists(`cat-icon-${c.id}`)
       ? fitArt(this.add.image(0, 2, `cat-icon-${c.id}`), 112)
       : this.add.image(0, 40, `cat-${c.id}`).setScale(ASSET_SCALE * 0.8).setOrigin(0.5, 224 / 256);
     card.add(head);
-    if (takenBy >= 0) {
-      const g = this.add.graphics();
-      g.fillStyle(PALETTE.ink, 0.62).fillRoundedRect(-58, -58, 116, 116, 12);
-      const pc = PLAYER_COLORS[takenBy % PLAYER_COLORS.length];
-      if (this.textures.exists('ui-hanko-stamp_round')) {
-        // Cachet hanko (ui/common/hanko-stamp_round) à la couleur du joueur qui l'a pris
-        const stamp = this.add.image(0, 0, 'ui-hanko-stamp_round').setScale(0.22).setAngle(-12);
-        hueShift(stamp, 0xe63a2e, pc);
-        const t = this.add.text(0, 0, `J${takenBy + 1}`, { fontFamily: FONT.title, fontSize: '40px', color: Phaser.Display.Color.IntegerToColor(pc).rgba, stroke: CSS.washi, strokeThickness: 6 }).setOrigin(0.5).setAngle(-12);
-        card.add([g, stamp, t]);
-        return card;
-      }
-      const t = this.add.text(0, 0, `J${takenBy + 1}`, { fontFamily: FONT.title, fontSize: '46px', color: CSS.washi, stroke: CSS.ink, strokeThickness: 8 }).setOrigin(0.5);
-      card.add([g, t]);
-      return card;
-    }
+    // Joueurs précédents qui ont déjà ce chat (doublons permis) : pastilles numérotées en bas
+    const by = this.players.map((p, i) => (p.catId === c.id ? i : -1)).filter((i) => i >= 0);
+    by.slice(0, 3).forEach((pi, k, arr) => {
+      const dx = (k - (arr.length - 1) / 2) * 40;
+      card.add(this.add.circle(dx, 50, 20, PLAYER_COLORS[pi % PLAYER_COLORS.length]).setStrokeStyle(4, PALETTE.ink));
+      card.add(this.add.text(dx, 50, `${pi + 1}`, { fontFamily: FONT.title, fontSize: '26px', color: CSS.washi, stroke: CSS.ink, strokeThickness: 5 }).setOrigin(0.5));
+    });
+    if (by.length > 3) card.add(this.add.text(62, 50, `+${by.length - 3}`, { fontFamily: FONT.title, fontSize: '26px', color: CSS.washi, stroke: CSS.ink, strokeThickness: 6 }).setOrigin(0.5));
     if (sel && this.textures.exists('scr-pass-play-selected')) {
-      const check = this.add.image(54, 54, 'scr-pass-play-selected').setScale(ASSET_SCALE);
-      if (playerIdx > 0) hueShift(check, PLAYER_COLORS[0], PLAYER_COLORS[playerIdx]);
+      const check = this.add.image(54, -48, 'scr-pass-play-selected').setScale(ASSET_SCALE);
+      if (playerIdx > 0) hueShift(check, PLAYER_COLORS[0], pc);
       card.add(check);
     }
     card.setSize(136, 136).setInteractive({ useHandCursor: true });
@@ -212,42 +205,42 @@ export class SetupScene extends Phaser.Scene {
     d.add(name);
     d.add(brushBanner(this, ox + 300, 640, c.name, { color: PALETTE.ink, textColor: CSS.gold, fontSize: 34, angle: -3, padX: 80 }));
 
-    // Fiche : poids, signature, hissatsu
-    // Plus de 4 chats : les portraits prennent deux rangées, la fiche est plus basse et plus serrée
-    const compact = CATS.length > 4;
+    // Fiche : poids, signature, hissatsu, passif — encre sur washi, ≥ 26 px
     const px = ox + 892;
-    d.add(compact ? washiPanel(this, px, 462, 616, 196) : washiPanel(this, px, 434, 616, 244));
-    const muted = '#6B5A8A';
-    const rowFont = { fontFamily: FONT.title, fontSize: '22px', color: CSS.ink };
-    const wy = compact ? 390 : 348;
-    d.add(this.add.text(ox + 620, wy, 'Poids', { fontFamily: FONT.ui, fontSize: '22px', color: muted, fontStyle: 'bold' }).setOrigin(0, 0.5));
+    d.add(washiPanel(this, px, 474, 616, 228));
+    const valFont = { fontFamily: FONT.title, fontSize: '28px', color: CSS.ink };
+    const labFont = (color: string) => ({ fontFamily: FONT.ui, fontSize: '26px', color, fontStyle: 'bold' });
+    const wy = 392;
+    d.add(this.add.text(ox + 612, wy, 'Poids', labFont(UI.inkSoft)).setOrigin(0, 0.5));
     const steps = WEIGHT_STEPS[c.weightLabel] ?? 2;
-    if (this.textures.exists(`scr-pass-play-weight_${steps}`)) d.add(this.add.image(ox + 855, wy - 1, `scr-pass-play-weight_${steps}`).setScale(ASSET_SCALE));
-    d.add(this.add.text(ox + 1154, wy, c.weightLabel, rowFont).setOrigin(1, 0.5));
-    const g = this.add.graphics();
-    g.lineStyle(2, 0xc0874f, 1).lineBetween(ox + 616, wy + 23, ox + 1168, wy + 23);
-    d.add(g);
+    if (this.textures.exists(`scr-pass-play-weight_${steps}`)) d.add(this.add.image(ox + 840, wy - 1, `scr-pass-play-weight_${steps}`).setScale(ASSET_SCALE));
+    d.add(this.add.text(ox + 1172, wy, c.weightLabel, valFont).setOrigin(1, 0.5));
 
     const rows: Array<[string, string, string, string]> = [
-      [c.signature, 'Signature', muted, WEAPONS[c.signature]?.name ?? c.signature],
-      [c.ultimate, 'Hissatsu', '#9E1B14', WEAPONS[c.ultimate]?.name ?? c.ultimate],
+      [c.signature, 'Signature', UI.inkSoft, WEAPONS[c.signature]?.name ?? c.signature],
+      [c.ultimate, 'Hissatsu', UI.red, WEAPONS[c.ultimate]?.name ?? c.ultimate],
     ];
     rows.forEach(([wid, label, color, wname], i) => {
-      const y = compact ? 448 + i * 62 : 416 + i * 84;
-      const fs = compact ? 54 : 68; // taille du cadre d'icône
+      const y = 440 + i * 48;
+      const fs = 44; // taille du cadre d'icône
       const frame = this.add.graphics();
-      frame.fillStyle(PALETTE.ink, 1).fillRoundedRect(ox + 609, y - fs / 2, fs, fs, 10);
-      frame.fillStyle(i === 0 ? 0xfbe1dc : 0xfff1c8, 1).fillRoundedRect(ox + 612, y - fs / 2 + 3, fs - 6, fs - 6, 8);
+      frame.fillStyle(PALETTE.ink, 1).fillRoundedRect(ox + 606, y - fs / 2, fs, fs, 9);
+      frame.fillStyle(i === 0 ? 0xfbe1dc : 0xfff1c8, 1).fillRoundedRect(ox + 609, y - fs / 2 + 3, fs - 6, fs - 6, 7);
       d.add(frame);
       const key = this.textures.exists(`gun-icon-${wid}`) ? `gun-icon-${wid}` : this.textures.exists(`gun-${wid}`) ? `gun-${wid}` : null;
-      if (key) d.add(fitArt(this.add.image(ox + 609 + fs / 2, y, key), fs - 10));
-      d.add(this.add.text(ox + (compact ? 678 : 695), y, label, { fontFamily: FONT.ui, fontSize: '21px', color, fontStyle: 'bold' }).setOrigin(0, 0.5));
-      const wt = this.add.text(ox + 1154, y, wname, { ...rowFont, fontSize: '24px' }).setOrigin(1, 0.5);
+      if (key) d.add(fitArt(this.add.image(ox + 606 + fs / 2, y, key), fs - 8));
+      d.add(this.add.text(ox + 662, y, label, labFont(color)).setOrigin(0, 0.5));
+      const wt = this.add.text(ox + 1172, y, wname, valFont).setOrigin(1, 0.5);
       if (wt.width > 350) wt.setScale(350 / wt.width); // noms longs (Lance-grenades Croquettes)
       d.add(wt);
     });
+    const g = this.add.graphics();
+    g.lineStyle(2, 0xc0874f, 1).lineBetween(ox + 606, 514, ox + 1178, 514);
+    d.add(g);
     if (c.passive) {
-      d.add(this.add.text(px, 575 - 12, `✨ ${c.passive}`, { fontFamily: FONT.ui, fontSize: '15px', color: CSS.washi, fontStyle: 'bold' }).setOrigin(0.5).setAlpha(0.9));
+      const t = uiText(this, px, 550, c.passive, { size: UI.min, color: CSS.ink, wrap: 570 });
+      if (t.height > 64) t.setScale(64 / t.height);
+      d.add(t);
     }
   }
 
@@ -278,7 +271,7 @@ export class SetupScene extends Phaser.Scene {
     this.clear();
     const { width: W, height: H } = this.scale;
     if (!this.kit || !this.textures.exists('scr-pass-play-phone')) {
-      const bg = this.add.rectangle(W / 2, H / 2, W, H, PLAYER_COLORS[next], 0.92).setInteractive();
+      const bg = this.add.rectangle(W / 2, H / 2, W, H, PLAYER_COLORS[next % PLAYER_COLORS.length], 0.92).setInteractive();
       const [a, b] = bilingualTitle(this, W / 2, H / 2 - 60, '次の人へ！', `Passe le téléphone au Joueur ${next + 1}`, 64, CSS.washi);
       const hint = this.add
         .text(W / 2, H / 2 + 80, 'Touche pour continuer', { fontFamily: FONT.ui, fontSize: '22px', color: CSS.washi, fontStyle: 'bold' })
@@ -297,12 +290,12 @@ export class SetupScene extends Phaser.Scene {
     this.layer.add(moon);
     this.layer.add(lanterns(this, [[ox + 76, -25, 1], [ox + 192, -60, 0.55], [W - ox - 76, -25, 1], [W - ox - 192, -60, 0.55]]));
 
-    if (this.textures.exists('scr-pass-play-pass_jp')) this.layer.add(this.add.image(W / 2, 96, 'scr-pass-play-pass_jp').setScale(0.68));
-    else this.layer.add(this.add.text(W / 2, 100, '交代', { fontFamily: FONT.brush, fontSize: '80px', color: CSS.washi, stroke: CSS.ink, strokeThickness: 10 }).setOrigin(0.5));
-    this.layer.add(brushBanner(this, W / 2, 166, `Passe le téléphone au joueur ${next + 1}`, { fontSize: 24, color: PLAYER_COLORS[next] }));
+    if (this.textures.exists('scr-pass-play-pass_jp')) this.layer.add(this.add.image(W / 2, 84, 'scr-pass-play-pass_jp').setScale(0.6));
+    else this.layer.add(this.add.text(W / 2, 84, '交代', { fontFamily: FONT.brush, fontSize: '80px', color: CSS.washi, stroke: CSS.ink, strokeThickness: 12 }).setOrigin(0.5));
+    this.layer.add(brushBanner(this, W / 2, 158, `Passe le téléphone au joueur ${next + 1}`, { fontSize: UI.ribbon, color: PLAYER_COLORS[next % PLAYER_COLORS.length], padX: 50 }));
 
     // Téléphone couché, « J2 » peint dessus, tenu par deux pattes
-    const phone = this.add.container(W / 2, 372);
+    const phone = this.add.container(W / 2, 356);
     const ph = this.add.image(0, 0, 'scr-pass-play-phone').setAngle(-90).setScale(ASSET_SCALE * 1.02);
     phone.add(ph);
     if (this.textures.exists('scr-pass-play-paint')) phone.add(this.add.image(0, -20, 'scr-pass-play-paint').setScale(ASSET_SCALE));
@@ -320,22 +313,22 @@ export class SetupScene extends Phaser.Scene {
       arrows.fillStyle(color, 1);
       arrows.fillTriangle(x - dir * 18, y - 26, x - dir * 18, y + 26, x + dir * 20, y);
     };
-    tri(ox + 268, 382, 1, PALETTE.washi);
-    tri(ox + 318, 382, 1, 0xfde08a);
-    tri(W - ox - 268, 382, -1, PALETTE.washi);
-    tri(W - ox - 318, 382, -1, 0xfde08a);
+    tri(ox + 268, 366, 1, PALETTE.washi);
+    tri(ox + 318, 366, 1, 0xfde08a);
+    tri(W - ox - 268, 366, -1, PALETTE.washi);
+    tri(W - ox - 318, 366, -1, 0xfde08a);
     this.layer.add(arrows);
     this.tweens.add({ targets: arrows, alpha: 0.45, duration: 500, yoyo: true, repeat: -1 });
 
-    this.layer.add(new Button(this, ox + 432 + 208, 558 + 40, '▶  C’est à moi !', () => this.stepPick(), { w: 416, h: 79, fontSize: 30 }));
+    this.layer.add(new Button(this, W / 2, UI.ctaY - 8, `C’est à moi, joueur ${next + 1} !`, () => this.stepPick(), { w: 620, h: UI.ctaH, jp: 'はい！', icon: 'play' }));
   }
 
   // ---------------------------------------------------------------- repli sans kit
   private stepPickFallback(idx: number) {
-    const { width: W, height: H } = this.scale;
+    const { width: W } = this.scale;
     const head = this.add
       .text(W / 2, 40, `Joueur ${idx + 1}, choisis ton chat !`, {
-        fontFamily: FONT.title, fontSize: '34px', color: PLAYER_CSS[idx], stroke: CSS.ink, strokeThickness: 8,
+        fontFamily: FONT.title, fontSize: '40px', color: PLAYER_CSS[idx % PLAYER_CSS.length], stroke: CSS.ink, strokeThickness: 8,
       })
       .setOrigin(0.5);
     this.layer.add(head);
@@ -348,11 +341,11 @@ export class SetupScene extends Phaser.Scene {
       const g = this.add.graphics();
       const sel = this.selected.id === c.id;
       g.fillStyle(PALETTE.ink, 1).fillRoundedRect(-95, -94, 190, 200, 18);
-      g.fillStyle(sel ? PLAYER_COLORS[idx] : PALETTE.washi, 1).fillRoundedRect(-95, -100, 190, 200, 18);
+      g.fillStyle(sel ? PLAYER_COLORS[idx % PLAYER_COLORS.length] : PALETTE.washi, 1).fillRoundedRect(-95, -100, 190, 200, 18);
       g.lineStyle(sel ? 6 : 4, sel ? PALETTE.gold : PALETTE.ink, 1).strokeRoundedRect(-95, -100, 190, 200, 18);
       const img = this.add.image(0, 30, `cat-${c.id}`).setScale(ASSET_SCALE * 1.05).setOrigin(0.5, 224 / 256);
       const name = this.add
-        .text(0, 52, `${c.nameJp}  ${c.name}`, { fontFamily: FONT.title, fontSize: '19px', color: CSS.ink, stroke: CSS.washi, strokeThickness: 4 })
+        .text(0, 52, c.name, { fontFamily: FONT.title, fontSize: '26px', color: CSS.ink, stroke: CSS.washi, strokeThickness: 4 })
         .setOrigin(0.5);
       card.add([g, img, name]);
       card.setSize(190, 200).setInteractive({ useHandCursor: true });
@@ -362,7 +355,7 @@ export class SetupScene extends Phaser.Scene {
       this.layer.add(card);
     });
     this.layer.add(
-      new Button(this, W - 240 - (W - 1280) / 2, H - 70, '決定!', () => this.confirm(), { w: 300, h: 80, sub: 'Valider', fontSize: 34 }),
+      new Button(this, W - 240 - (W - 1280) / 2, UI.ctaY, 'Valider', () => this.confirm(), { w: 320, h: UI.ctaH, jp: '決定' }),
     );
   }
 }

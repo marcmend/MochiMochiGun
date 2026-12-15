@@ -66,32 +66,71 @@ export function verifySets({ need, dim, complete, cam, entries }) {
     const overlays = get('kawaii-cam/overlays.json')
     for (let ids of Object.values(get('kawaii-cam/presets.json').recipes))
       for (let id of ids) assert(overlays[id], id)
-    for (let id of ['rose', 'or', 'bleu', 'rouge']) dim('kawaii-cam/bg-burst-' + id + '.png', 1024)
+    for (let id of ['rose', 'or', 'bleu', 'rouge', 'orange', 'teal']) {
+      const file = 'bg-burst-' + id + '.png'
+      dim('kawaii-cam/' + file, 1024)
+      assert.equal(get('kawaii-cam/frames.json').backgrounds[id], file)
+    }
     dim('kawaii-cam/moshi-seal.png', 256)
     assert(need('kawaii-cam/nameplate.png').margins)
     need('kawaii-cam/permission.png')
   }
   const subset = fs.readFileSync(path.join(SRC, 'fonts/glyphes.txt'), 'utf8').trimEnd()
-  const requested = Array.from(new Set(Array.from(subset).filter((c) => /[　-ヿ㐀-鿿！？]/.test(c))))
+  const game = [...new Set(read(path.join(SRC, 'fonts/jeu.txt')).toString('utf8').trim())]
+  const requested = [...new Set(subset)]
+  const japanese = requested.filter((c) => /[　-ヿ㐀-鿿！？]/.test(c))
+  assert.deepEqual(
+    game.filter((c) => !subset.includes(c)),
+    [],
+    'Liste incomplète dans glyphes.txt'
+  )
+  const sources = {
+    'dela-gothic-one': 'DelaGothicOne-Regular',
+    'm-plus-rounded-1c-bold': 'MPLUSRounded1c-Bold',
+    'm-plus-rounded-1c-regular': 'MPLUSRounded1c-Regular',
+    'yuji-syuku': 'YujiSyuku-Regular'
+  }
   const fonts = []
   for (let a of entries.values()) {
     if (a.type !== 'font') continue
     const face = fontkit.create(read(a.path))
-    const misses = requested.filter((c) => !face.hasGlyphForCodePoint(c.codePointAt(0)))
-    assert.deepEqual(misses, [], a.path)
-    assert(face.characterSet.length < 700, a.path)
-    const missingLatin = [...subset].filter((c) => !face.hasGlyphForCodePoint(c.codePointAt(0)))
-    assert(
-      missingLatin.every((c) => 'Ōō '.includes(c)),
-      a.path + ' ' + missingLatin.join('')
+    const original = sources[path.basename(a.path, '.woff2')]
+    const source = fontkit.create(read(path.join(SRC, 'fonts', original + '.ttf')))
+    const missing = (font, c) => !font.hasGlyphForCodePoint(c.codePointAt(0))
+    const misses = requested.filter((c) => missing(face, c))
+    assert.deepEqual(
+      misses,
+      requested.filter((c) => missing(source, c)),
+      a.path + ' · écart entre la source et le WOFF2'
     )
+    assert.deepEqual(
+      japanese.filter((c) => missing(face, c)),
+      [],
+      a.path
+    )
+    for (const c of game) {
+      if (missing(face, c) || c === '\ufe0f') continue
+      const glyph = face.glyphForCodePoint(c.codePointAt(0))
+      assert(glyph.id && glyph.path.commands.length, a.path + ' · glyphe vide ' + c)
+      const originalGlyph = source.glyphForCodePoint(c.codePointAt(0))
+      assert.equal(glyph.advanceWidth, originalGlyph.advanceWidth, a.path + ' · chasse modifiée ' + c)
+      assert(glyph.path.toSVG() === originalGlyph.path.toSVG(), a.path + ' · tracé modifié ' + c)
+    }
+    assert(face.characterSet.length < 700, a.path)
+    const missingLatin = misses.filter((c) => !game.includes(c))
+    const gameFallback = game.filter((c) => c !== '\ufe0f' && missing(face, c))
     fonts.push({
       file: a.path,
       glyphs: face.characterSet.length,
-      japaneseVerified: requested.length,
+      japaneseVerified: japanese.length,
+      requested: game.length,
+      gameGlyphs: game.filter((c) => c !== '\ufe0f' && !missing(face, c)).length,
+      gameFallback,
+      selectors: game.filter((c) => c === '\ufe0f').map(() => 'U+FE0F'),
       latinFallback: missingLatin
     })
   }
+  assert.equal(fonts.length, Object.keys(sources).length)
   return fonts
 }
 

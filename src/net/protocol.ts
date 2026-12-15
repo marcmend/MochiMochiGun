@@ -9,7 +9,7 @@
  */
 
 export const NET_DEFAULT_PORT = 2567;
-export const ROOM_MAX_PLAYERS = 4;
+export const ROOM_MAX_PLAYERS = 8;
 export const ROOM_MIN_PLAYERS = 2;
 export const NAME_MAX = 12;
 

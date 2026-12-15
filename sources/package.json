@@ -5,10 +5,11 @@
   "description": "Atelier de dessin, animation et export des ressources de Moshi Moshi Gun",
   "scripts": {
     "build": "node build.mjs",
+    "png8": "node tools/png8.mjs",
     "verify": "node tools/verify.mjs --full",
     "rebuild-check": "node tools/rebuild-check.mjs",
     "review": "node tools/actors-review.mjs --full && node tools/edge-review.mjs",
-    "previews": "node tools/scenes-review.mjs && node tools/presentation.mjs && node tools/poster.mjs && node tools/movement-board.mjs",
+    "previews": "node tools/scenes-review.mjs && node tools/presentation.mjs && node tools/poster.mjs && node tools/movement-board.mjs && node tools/color-board.mjs",
     "motion": "node motion/render.mjs && node motion/render.mjs --melee",
     "motion:melee": "node motion/render.mjs --melee",
     "blender": "blender -b --factory-startup --disable-autoexec --python-exit-code 1 --python tools/blender.py",
@@ -19,6 +20,7 @@
     "release": "npm run build && npm run verify && npm run rebuild-check && npm run review && npm run previews && npm run motion && npm run prototype && npm run gallery && npm run package && npm run delivery-check"
   },
   "dependencies": {
+    "@napi-rs/image": "1.16.1",
     "fontkit": "2.0.4",
     "rolldown": "1.4.0",
     "sharp": "0.34.5",

@@ -1,11 +1,11 @@
 import Phaser from 'phaser';
 import QRCode from 'qrcode';
 import { CATS } from '../config/cats';
-import { ASSET_SCALE, CSS, FONT, PALETTE, PLAYER_COLORS, PLAYER_CSS } from '../config/constants';
+import { ASSET_SCALE, CSS, FONT, PALETTE, PLAYER_COLORS } from '../config/constants';
 import { playMusic } from '../audio/music';
 import { services } from '../services';
-import { Button, bilingualTitle, fitArt, slice, washiPanel } from '../ui/widgets';
-import { brushBanner } from '../ui/artKit';
+import { Button, fitArt, jpText, slice, UI, uiText, washiPanel } from '../ui/widgets';
+import { screenHeader } from '../ui/artKit';
 import { loadProfile, net, saveProfile, serverUrl } from '../net/NetSession';
 import { NAME_MAX, ROOM_MAX_PLAYERS, ROOM_MIN_PLAYERS, type RoomInfo, type ServerMsg } from '../net/protocol';
 import { domInput } from '../net/netUi';
@@ -89,9 +89,10 @@ export class LobbyScene extends Phaser.Scene {
   private async connectThen(data: LobbyData) {
     this.clear();
     const { width: W, height: H } = this.scale;
-    this.layer.add(washiPanel(this, W / 2, H / 2, 600, 260));
-    const [a, b] = bilingualTitle(this, W / 2, H / 2 - 40, '接続中…', 'Connexion au serveur de salons', 44);
-    this.layer.add([a, b]);
+    this.layer.add(washiPanel(this, W / 2, H / 2, 640, 240));
+    const a = jpText(this, W / 2, H / 2 - 40, '接続中…', 56);
+    this.layer.add([a, uiText(this, W / 2, H / 2 + 36, 'Connexion au serveur de salons', { size: UI.body })]);
+    this.tweens.add({ targets: a, alpha: 0.6, duration: 600, yoyo: true, repeat: -1 });
     try {
       await net.connect();
     } catch {
@@ -121,29 +122,34 @@ export class LobbyScene extends Phaser.Scene {
   /** Écran d'entrée : nom du joueur, code du salon (si on rejoint sans lien), puis Créer / Rejoindre. */
   private stepEntry(data: LobbyData) {
     this.clear();
-    const { width: W, height: H } = this.scale;
+    const { width: W } = this.scale;
     const join = data.mode === 'join';
     const needCode = join && !data.code;
-    this.layer.add(washiPanel(this, W / 2, H / 2, 700, needCode ? 560 : 440));
-    const top = H / 2 - (needCode ? 215 : 155);
-    const [a, b] = join
-      ? bilingualTitle(this, W / 2, top, '参加する', data.code ? `Rejoindre le salon ${data.code}` : 'Rejoindre un salon', 46)
-      : bilingualTitle(this, W / 2, top, '部屋を作る', 'Créer un salon', 46);
-    this.layer.add([a, b]);
+    this.layer.add(screenHeader(this, join
+      ? { jp: '参加する', fr: data.code ? `Rejoindre le salon ${data.code}` : 'Rejoindre un salon', back: () => this.quit() }
+      : { jp: '部屋を作る', fr: 'Créer un salon', back: () => this.quit() }));
 
-    let y = top + 105;
-    this.layer.add(this.add.text(W / 2 - 280, y, '名前 · Ton nom', { fontFamily: FONT.ui, fontSize: '20px', color: CSS.ink, fontStyle: 'bold' }).setOrigin(0, 0.5));
-    const name = domInput(this, W / 2 + 70, y, 360, 64, { value: this.profile.name, maxLength: NAME_MAX, placeholder: 'Ton pseudo', id: 'mmg-entry-name', label: '名前 · Ton nom' });
+    // Panneau washi : un intitulé à gauche, le champ à droite (88 px de haut : bonne cible tactile)
+    const rows = needCode ? 2 : 1;
+    const pitch = 116;
+    const cy = 340;
+    this.layer.add(washiPanel(this, W / 2, cy, 800, 80 + rows * pitch));
+    let y = cy - ((rows - 1) * pitch) / 2;
+    const label = (yy: number, jp: string, fr: string) => {
+      this.layer.add(jpText(this, W / 2 - 250, yy - 20, jp, 26, UI.red));
+      this.layer.add(uiText(this, W / 2 - 250, yy + 18, fr, { size: UI.body }));
+    };
+    label(y, '名前', 'Ton nom');
+    const name = domInput(this, W / 2 + 110, y, 460, 88, { value: this.profile.name, maxLength: NAME_MAX, placeholder: 'Ton pseudo', id: 'mmg-entry-name', label: '名前 · Ton nom' });
     name.classList.add('mmg-net');
     let code: HTMLInputElement | null = null;
     if (needCode) {
-      y += 100;
-      this.layer.add(this.add.text(W / 2 - 280, y, 'コード · Code', { fontFamily: FONT.ui, fontSize: '20px', color: CSS.ink, fontStyle: 'bold' }).setOrigin(0, 0.5));
-      code = domInput(this, W / 2 + 70, y, 360, 80, { maxLength: 4, upper: true, placeholder: 'ABCD', id: 'mmg-room-code', label: 'コード · Code du salon (4 lettres)' });
+      y += pitch;
+      label(y, 'コード', 'Code');
+      code = domInput(this, W / 2 + 110, y, 460, 88, { maxLength: 4, upper: true, placeholder: 'ABCD', id: 'mmg-room-code', label: 'コード · Code du salon (4 lettres)' });
       code.classList.add('mmg-net');
     }
-    y += 70;
-    this.layer.add(this.add.text(W / 2, y, 'Tu choisiras ton chat dans le salon.', { fontFamily: FONT.ui, fontSize: '16px', color: CSS.ink, fontStyle: 'bold' }).setOrigin(0.5).setAlpha(0.7));
+    this.layer.add(uiText(this, W / 2, cy + (80 + rows * pitch) / 2 + 40, 'Tu choisiras ton chat dans le salon.', { size: UI.sub, color: CSS.washi, stroke: CSS.ink, strokeW: 6 }));
 
     const go = () => {
       const n = name.value.trim().slice(0, NAME_MAX);
@@ -162,9 +168,7 @@ export class LobbyScene extends Phaser.Scene {
       else go();
     });
     code?.addEventListener('keydown', (e) => e.key === 'Enter' && go());
-    const by = H / 2 + (needCode ? 210 : 150);
-    this.layer.add(new Button(this, W / 2 + 130, by, join ? '参加!' : '作る!', go, { w: 280, h: 80, sub: join ? 'Rejoindre' : 'Créer le salon', fontSize: 28 }));
-    this.layer.add(new Button(this, W / 2 - 170, by, '戻る', () => this.quit(), { w: 200, h: 80, sub: 'Retour', variant: 'secondary', fontSize: 24 }));
+    this.layer.add(new Button(this, W / 2, UI.ctaY, join ? 'Rejoindre' : 'Créer le salon', go, { w: 460, h: UI.ctaH, jp: join ? '参加！' : '作る！', icon: join ? 'play' : 'users' }));
   }
 
 
@@ -174,49 +178,47 @@ export class LobbyScene extends Phaser.Scene {
   // ---------------------------------------------------------------------------
 
   private renderRoom(room: RoomInfo) {
-    const { width: W, height: H } = this.scale;
-    const lx = W / 2 - 330;
-    const rx = W / 2 + 290;
+    const { width: W } = this.scale;
+    const ox = (W - 1280) / 2;
+    // Trois colonnes : invitation (code + QR) | places (2 colonnes, jusqu'à ROOM_MAX_PLAYERS) | moi (nom + chat)
+    const ax = ox + 165;
+    const bx = ox + 610;
+    const cx = ox + 1085;
+    const top = 166;
+    const ph = 420;
+    const pcy = top + ph / 2;
     // Partie fixe (une seule fois par salon)
     if (this.qrFor !== room.code) {
       this.clear();
       this.qrFor = room.code;
-      this.layer.add(washiPanel(this, lx, H / 2, 520, 640));
-      if (this.textures.exists('scr-lobby-title_jp')) {
-        // Titre calligraphié 集合 + bandeau « Salon » (maquette 06-lobby)
-        this.layer.add(fitArt(this.add.image(lx, 72, 'scr-lobby-title_jp'), 250));
-        this.layer.add(brushBanner(this, lx, 118, 'Salon — invite tes amis', { fontSize: 18, angle: -2, padX: 36 }));
-      } else {
-        const [a, b] = bilingualTitle(this, lx, 70, 'オンライン対戦', 'Salon en ligne — invite tes amis', 40);
-        this.layer.add([a, b]);
-      }
+      this.layer.add(screenHeader(this, { jp: '集合', fr: 'Salon : invite tes amis', jpImage: 'scr-lobby-title_jp', back: () => this.quit(), backLabel: 'Quitter' }));
+      this.layer.add(washiPanel(this, ax, pcy, 300, ph));
+      this.layer.add(washiPanel(this, bx, pcy, 560, ph));
+      this.layer.add(washiPanel(this, cx, pcy, 360, ph));
+
       // Code du salon sur son sceau (room/code-seal, 9-slice), sinon texte seul
-      const seal = slice(this, 'scr-room-code-seal', 330, 96);
-      if (seal) this.layer.add(seal.setPosition(lx, 186));
+      const seal = slice(this, 'scr-room-code-seal', 264, 92);
+      if (seal) this.layer.add(seal.setPosition(ax, top + 54));
       const code = this.add
-        .text(lx, seal ? 184 : 168, room.code, seal
-          ? { fontFamily: FONT.title, fontSize: '58px', color: CSS.washi, stroke: CSS.ink, strokeThickness: 4 }
-          : { fontFamily: FONT.title, fontSize: '72px', color: CSS.vermilion, stroke: CSS.ink, strokeThickness: 10 })
+        .text(ax, top + 52, room.code, seal
+          ? { fontFamily: FONT.title, fontSize: '56px', color: CSS.washi, stroke: CSS.ink, strokeThickness: 6 }
+          : { fontFamily: FONT.title, fontSize: '64px', color: CSS.vermilion, stroke: CSS.ink, strokeThickness: 10 })
         .setOrigin(0.5)
         .setName('room-code');
       this.layer.add(code);
       const url = inviteUrl(room.code, room.lan);
-      const hint = this.add
-        .text(lx, 640, `Scanne le QR code ou tape le code\n${url}`, {
-          fontFamily: FONT.ui, fontSize: '14px', color: CSS.ink, fontStyle: 'bold', align: 'center', wordWrap: { width: 480, useAdvancedWrap: true },
-        })
-        .setOrigin(0.5);
-      this.layer.add(hint);
-      this.makeQr(url, lx, 418);
-      // [média] boutons Kawaii Cam / micro à droite du QR code, aperçu de sa Kawaii Cam à gauche
-      kawaii()?.setLobbyLayout({ cam: [lx + 207, 360], mic: [lx + 207, 462], size: 62, preview: [lx - 207, 410, 100] });
+      this.layer.add(uiText(this, ax, top + 316, 'Scanne le QR code\nou tape le code', { size: UI.min, color: CSS.ink }));
+      const link = uiText(this, ax, top + 370, new URL(url).host, { size: UI.min, color: UI.inkSoft, wrap: 272 }); // adresse à taper (le QR porte le lien complet)
+      if (link.height > 60) link.setScale(60 / link.height);
+      this.layer.add(link);
+      this.makeQr(url, ax, top + 186);
+      // [média] boutons Kawaii Cam / micro en haut à droite (le rappel « caméra » s'ouvre à leur gauche)
+      kawaii()?.setLobbyLayout({ cam: [ox + 1110, 62], mic: [ox + 1200, 62], size: 72, preview: [ox + 1000, 70, 96] });
 
-      this.layer.add(washiPanel(this, rx, H / 2, 620, 640));
-      this.layer.add(this.add.text(rx, 74, 'プレイヤー · Joueurs', { fontFamily: FONT.title, fontSize: '28px', color: CSS.ink }).setOrigin(0.5));
-
-      // Mon nom
-      this.layer.add(this.add.text(rx - 280, 392, '名前 · Ton nom', { fontFamily: FONT.ui, fontSize: '17px', color: CSS.ink, fontStyle: 'bold' }).setOrigin(0, 0.5));
-      const input = domInput(this, rx + 90, 392, 300, 50, {
+      // Moi : nom et chat
+      this.layer.add(jpText(this, cx - 160, top + 34, '名前', 24, UI.red).setOrigin(0, 0.5));
+      this.layer.add(uiText(this, cx - 100, top + 34, 'Ton nom', { size: UI.sub }).setOrigin(0, 0.5));
+      const input = domInput(this, cx, top + 90, 320, 72, {
         value: this.profile.name,
         maxLength: NAME_MAX,
         id: 'mmg-name',
@@ -228,12 +230,11 @@ export class LobbyScene extends Phaser.Scene {
         onEnter: (v) => this.setProfile(v.trim() || this.profile.name, this.profile.catId),
       });
       input.classList.add('mmg-net');
-      this.layer.add(this.add.text(rx - 280, 438, 'あなたの猫 · Ton chat', { fontFamily: FONT.ui, fontSize: '17px', color: CSS.ink, fontStyle: 'bold' }).setOrigin(0, 0.5));
+      this.layer.add(jpText(this, cx - 160, top + 154, '猫', 24, UI.red).setOrigin(0, 0.5));
 
-      this.layer.add(new Button(this, rx - 160, H - 58, '戻る', () => this.quit(), { w: 220, h: 72, sub: 'Quitter le salon', variant: 'secondary', fontSize: 24 }));
       this.startBtn = null;
       if (room.hostId === net.you) {
-        this.startBtn = new Button(this, rx + 140, H - 58, '開始!', () => net.start(), { w: 280, h: 72, sub: 'Lancer la partie', fontSize: 30 });
+        this.startBtn = new Button(this, cx, UI.ctaY, 'Lancer la partie', () => net.start(), { w: 360, h: UI.ctaH, jp: '開始！', icon: 'play' });
         this.layer.add(this.startBtn);
       }
     }
@@ -242,78 +243,36 @@ export class LobbyScene extends Phaser.Scene {
     this.dyn.removeAll(true);
     this.talkDots.clear();
     const me = room.players.find((p) => p.id === net.you);
-    room.players.forEach((p, i) => {
-      const y = 128 + i * 62;
-      const row = this.add.container(rx - 280, y);
-      const g = this.add.graphics();
-      g.fillStyle(p.id === net.you ? 0xfff3d6 : PALETTE.washi, 1);
-      g.fillRoundedRect(0, -28, 560, 56, 12);
-      g.lineStyle(3, PALETTE.ink, 1);
-      g.strokeRoundedRect(0, -28, 560, 56, 12);
-      const dot = this.add.circle(30, 0, 20, PLAYER_COLORS[p.seat]).setStrokeStyle(3, PALETTE.ink);
-      const n = this.add.text(30, 0, `${p.seat + 1}`, { fontFamily: FONT.title, fontSize: '20px', color: CSS.washi }).setOrigin(0.5);
-      const cat = CATS.find((c) => c.id === p.catId) ?? CATS[0];
-      const img = this.textures.exists(`cat-icon-${cat.id}`)
-        ? fitArt(this.add.image(84, 0, `cat-icon-${cat.id}`), 52) // tête livrée (cats/<id>/icon)
-        : this.add.image(84, 26, `cat-${cat.id}`).setScale(ASSET_SCALE * 0.5).setOrigin(0.5, 224 / 256);
-      const name = this.add.text(120, -12, p.name, { fontFamily: FONT.title, fontSize: '20px', color: PLAYER_CSS[p.seat], stroke: CSS.ink, strokeThickness: 4 }).setOrigin(0, 0.5);
-      const sub = this.add.text(120, 14, `${cat.nameJp} ${cat.name}`, { fontFamily: FONT.ui, fontSize: '14px', color: CSS.ink, fontStyle: 'bold' }).setOrigin(0, 0.5);
-      const tags = [p.id === room.hostId ? 'ホスト · hôte' : '', p.id === net.you ? '(toi)' : ''].filter(Boolean).join('  ');
-      const media = [p.cam ? '📷 Cam' : '', p.mic ? '🎤 Micro' : ''].filter(Boolean).join('  ');
-      const tag = this.add.text(548, media ? -11 : 0, tags, { fontFamily: FONT.ui, fontSize: '15px', color: CSS.vermilion, fontStyle: 'bold' }).setOrigin(1, 0.5);
-      // [média] statut Kawaii Cam / micro du joueur
-      const mediaTag = this.add.text(548, 13, media, { fontFamily: FONT.ui, fontSize: '13px', color: CSS.ink, fontStyle: 'bold' }).setOrigin(1, 0.5);
-      this.talkDots.set(p.id, dot);
-      row.add([g, dot, n, img, name, sub, tag, mediaTag]);
-      this.dyn.add(row);
-    });
-    for (let i = room.players.length; i < ROOM_MAX_PLAYERS; i++) {
-      this.dyn.add(
-        this.add.text(rx, 128 + i * 62, '— place libre · en attente d\'un joueur —', { fontFamily: FONT.ui, fontSize: '15px', color: '#8a7f70', fontStyle: 'bold' }).setOrigin(0.5),
-      );
+    const myCat = CATS.find((c) => c.id === (me?.catId ?? this.profile.catId)) ?? CATS[0];
+    this.dyn.add(uiText(this, cx - 128, top + 154, `Ton chat : ${myCat.name}`, { size: UI.sub }).setOrigin(0, 0.5));
+    this.dyn.add(this.add.text(bx, top + 34, `Joueurs  ${room.players.length} / ${ROOM_MAX_PLAYERS}`, { fontFamily: FONT.title, fontSize: '30px', color: CSS.ink }).setOrigin(0.5));
+
+    // Places : 2 colonnes
+    const rowsN = Math.ceil(ROOM_MAX_PLAYERS / 2);
+    const sw = 262;
+    const sh = Math.min(78, (ph - 96) / rowsN - 8);
+    const pitchY = sh + 8;
+    for (let i = 0; i < ROOM_MAX_PLAYERS; i++) {
+      const p = room.players[i];
+      const x = bx + ((i % 2) - 0.5) * (sw + 12);
+      const y = top + 84 + sh / 2 + Math.floor(i / 2) * pitchY;
+      this.dyn.add(p ? this.seat(p, room, x, y, sw, sh) : this.emptySeat(i, x, y, sw, sh));
     }
 
-    // Choix du chat
-    // Plus de 4 chats : une seule rangée de petites cases (nom court), pour tenir dans le panneau
-    const compact = CATS.length > 4;
+    // Choix du chat : grille de 4 colonnes
     CATS.forEach((c, i) => {
-      const x = compact ? rx + (i - (CATS.length - 1) / 2) * 72 : rx - 225 + i * 150;
-      const y = compact ? 506 : 520;
-      const sel = (me?.catId ?? this.profile.catId) === c.id;
+      const x = cx + ((i % 4) - 1.5) * 82;
+      const y = top + 214 + Math.floor(i / 4) * 84;
+      const sel = myCat.id === c.id;
       const card = this.add.container(x, y);
-      if (compact && this.textures.exists('scr-selection-portrait-frame') && this.textures.exists(`cat-icon-${c.id}`)) {
-        card.add(this.add.image(0, 0, sel ? 'scr-selection-portrait-active' : 'scr-selection-portrait-frame').setDisplaySize(68, 68));
-        card.add(fitArt(this.add.image(0, -1, `cat-icon-${c.id}`), 52));
-        card.add(this.add.text(0, 46, c.name, { fontFamily: FONT.ui, fontSize: '12px', color: CSS.ink, fontStyle: 'bold', stroke: CSS.washi, strokeThickness: 3 }).setOrigin(0.5));
-        if (sel && this.textures.exists('scr-selection-selected')) card.add(this.add.image(26, 24, 'scr-selection-selected').setScale(0.28));
-        card.setSize(70, 96).setInteractive({ useHandCursor: true });
-        card.on('pointerup', () => this.setProfile(this.profile.name, c.id));
-        this.dyn.add(card);
-        return;
-      }
-      if (compact) card.setScale(0.5);
-      if (this.textures.exists('scr-selection-portrait-frame') && this.textures.exists(`cat-icon-${c.id}`)) {
-        // Cadres de la maquette 07-selection : portrait-frame / portrait-active + coche, tête du chat
-        card.add(this.add.image(0, -6, sel ? 'scr-selection-portrait-active' : 'scr-selection-portrait-frame').setDisplaySize(104, 104));
-        card.add(fitArt(this.add.image(0, -8, `cat-icon-${c.id}`), 80));
-        card.add(this.add.text(0, 56, `${c.nameJp} ${c.name}`, { fontFamily: FONT.ui, fontSize: '13px', color: CSS.ink, fontStyle: 'bold', stroke: CSS.washi, strokeThickness: 3 }).setOrigin(0.5));
-        if (sel && this.textures.exists('scr-selection-selected')) card.add(this.add.image(42, 34, 'scr-selection-selected').setScale(0.4));
-        card.setSize(132, 124).setInteractive({ useHandCursor: true });
-        card.on('pointerup', () => this.setProfile(this.profile.name, c.id));
-        this.dyn.add(card);
-        return;
-      }
-      const g = this.add.graphics();
-      g.fillStyle(PALETTE.ink, 1);
-      g.fillRoundedRect(-66, -56 + 4, 132, 112, 14);
-      g.fillStyle(sel ? PLAYER_COLORS[me?.seat ?? 0] : PALETTE.washi, 1);
-      g.fillRoundedRect(-66, -56, 132, 112, 14);
-      g.lineStyle(sel ? 5 : 3, sel ? PALETTE.gold : PALETTE.ink, 1);
-      g.strokeRoundedRect(-66, -56, 132, 112, 14);
-      const img = this.add.image(0, 22, `cat-${c.id}`).setScale(ASSET_SCALE * 0.7).setOrigin(0.5, 224 / 256);
-      const t = this.add.text(0, 40, `${c.nameJp} ${c.name}`, { fontFamily: FONT.ui, fontSize: '13px', color: CSS.ink, fontStyle: 'bold', stroke: CSS.washi, strokeThickness: 3 }).setOrigin(0.5);
-      card.add([g, img, t]);
-      card.setSize(132, 112).setInteractive({ useHandCursor: true });
+      const kit = this.textures.exists('scr-selection-portrait-frame');
+      if (kit) card.add(this.add.image(0, 0, sel ? 'scr-selection-portrait-active' : 'scr-selection-portrait-frame').setDisplaySize(78, 78));
+      else card.add(this.add.rectangle(0, 0, 74, 74, sel ? PALETTE.gold : PALETTE.washi).setStrokeStyle(sel ? 5 : 3, PALETTE.ink));
+      card.add(this.textures.exists(`cat-icon-${c.id}`)
+        ? fitArt(this.add.image(0, -1, `cat-icon-${c.id}`), 60)
+        : this.add.image(0, 28, `cat-${c.id}`).setScale(ASSET_SCALE * 0.4).setOrigin(0.5, 224 / 256));
+      if (sel && this.textures.exists('scr-selection-selected')) card.add(this.add.image(28, -26, 'scr-selection-selected').setScale(0.3));
+      card.setSize(82, 84).setInteractive({ useHandCursor: true });
       card.on('pointerup', () => this.setProfile(this.profile.name, c.id));
       this.dyn.add(card);
     });
@@ -321,9 +280,66 @@ export class LobbyScene extends Phaser.Scene {
     const host = room.hostId === net.you;
     if (this.startBtn) this.startBtn.setDisabled(room.players.length < ROOM_MIN_PLAYERS);
     const status = host
-      ? room.players.length < ROOM_MIN_PLAYERS ? 'Il faut au moins 2 joueurs' : `${room.players.length} joueurs prêts : lance quand tu veux !`
-      : "ホストを待っています… En attente du lancement par l'hôte";
-    this.dyn.add(this.add.text(rx, 600, status, { fontFamily: FONT.ui, fontSize: '16px', color: CSS.ink, fontStyle: 'bold' }).setOrigin(0.5));
+      ? room.players.length < ROOM_MIN_PLAYERS ? `Il faut au moins ${ROOM_MIN_PLAYERS} joueurs` : `${room.players.length} joueurs prêts : lance quand tu veux !`
+      : "En attente du lancement par l'hôte";
+    const st = uiText(this, host ? bx : W / 2, UI.ctaY, status, { size: UI.sub, color: CSS.washi, stroke: CSS.ink, strokeW: 7, wrap: host ? 640 : 900 });
+    this.dyn.add(st);
+    if (!host) this.tweens.add({ targets: st, alpha: 0.75, duration: 700, yoyo: true, repeat: -1 });
+  }
+
+  /** Place occupée : bande à la couleur du joueur (numéro), tête du chat, nom ; hôte, caméra, micro. */
+  private seat(p: RoomInfo['players'][number], room: RoomInfo, x: number, y: number, w: number, h: number) {
+    const c = this.add.container(x, y);
+    const mine = p.id === net.you;
+    const color = PLAYER_COLORS[p.seat % PLAYER_COLORS.length];
+    const g = this.add.graphics();
+    g.fillStyle(PALETTE.ink, 1).fillRoundedRect(-w / 2, -h / 2 + 5, w, h, 14);
+    g.fillStyle(mine ? 0xfff3d6 : 0xfffaf0, 1).fillRoundedRect(-w / 2, -h / 2, w, h, 14);
+    g.fillStyle(color, 1);
+    g.fillPoints([
+      new Phaser.Math.Vector2(-w / 2 + 3, -h / 2 + 3), new Phaser.Math.Vector2(-w / 2 + 62, -h / 2 + 3),
+      new Phaser.Math.Vector2(-w / 2 + 46, h / 2 - 3), new Phaser.Math.Vector2(-w / 2 + 3, h / 2 - 3),
+    ], true);
+    g.lineStyle(mine ? 6 : 4, mine ? PALETTE.gold : PALETTE.ink, 1).strokeRoundedRect(-w / 2, -h / 2, w, h, 14);
+    const dot = this.add.circle(-w / 2 + 28, 0, 22, color).setStrokeStyle(3, PALETTE.ink);
+    const n = this.add.text(-w / 2 + 28, 0, `${p.seat + 1}`, { fontFamily: FONT.title, fontSize: '28px', color: CSS.washi, stroke: CSS.ink, strokeThickness: 6 }).setOrigin(0.5);
+    const cat = CATS.find((k) => k.id === p.catId) ?? CATS[0];
+    const head = this.textures.exists(`cat-icon-${cat.id}`)
+      ? fitArt(this.add.image(-w / 2 + 88, 0, `cat-icon-${cat.id}`), h - 16)
+      : this.add.image(-w / 2 + 88, 24, `cat-${cat.id}`).setScale(ASSET_SCALE * 0.5).setOrigin(0.5, 224 / 256);
+    const name = this.add.text(-w / 2 + 122, mine ? -10 : 0, p.name, { fontFamily: FONT.title, fontSize: '26px', color: CSS.ink }).setOrigin(0, 0.5);
+    const room4 = w / 2 - 34 - (-w / 2 + 122);
+    if (name.width > room4) name.setScale(Math.max(0.7, room4 / name.width));
+    if (name.displayWidth > room4) name.setCrop(0, 0, room4 / name.scaleX, name.height);
+    c.add([g, dot, n, head, name]);
+    if (mine) c.add(uiText(this, -w / 2 + 122, 20, 'toi', { size: UI.min, color: UI.red }).setOrigin(0, 0.5));
+    // Pastilles à droite : couronne (hôte), caméra, micro
+    const icons = [p.id === room.hostId ? 'crown' : '', p.cam ? 'camera-on' : '', p.mic ? 'mic-on' : ''].filter(Boolean);
+    icons.forEach((ic, k) => {
+      const iy = (k - (icons.length - 1) / 2) * 24;
+      if (this.textures.exists(`icon-${ic}`)) c.add(fitArt(this.add.image(w / 2 - 20, iy, `icon-${ic}`), 24));
+    });
+    this.talkDots.set(p.id, dot);
+    return c;
+  }
+
+  /** Place libre : cadre en pointillés, numéro et « Libre ». */
+  private emptySeat(i: number, x: number, y: number, w: number, h: number) {
+    const c = this.add.container(x, y);
+    const g = this.add.graphics();
+    g.fillStyle(PALETTE.ink, 0.08).fillRoundedRect(-w / 2, -h / 2, w, h, 14);
+    g.lineStyle(3, PALETTE.ink, 0.45);
+    for (let k = -w / 2 + 14; k < w / 2 - 14; k += 22) {
+      g.lineBetween(k, -h / 2, k + 11, -h / 2);
+      g.lineBetween(k, h / 2, k + 11, h / 2);
+    }
+    g.lineBetween(-w / 2, -h / 2 + 14, -w / 2, h / 2 - 14);
+    g.lineBetween(w / 2, -h / 2 + 14, w / 2, h / 2 - 14);
+    const dot = this.add.circle(-w / 2 + 28, 0, 20, PLAYER_COLORS[i % PLAYER_COLORS.length], 0.45).setStrokeStyle(3, PALETTE.ink, 0.5);
+    const n = this.add.text(-w / 2 + 28, 0, `${i + 1}`, { fontFamily: FONT.title, fontSize: '24px', color: CSS.ink }).setOrigin(0.5).setAlpha(0.7);
+    const t = uiText(this, 20, 0, 'Place libre', { size: UI.min, color: UI.inkSoft }).setAlpha(0.85);
+    c.add([g, dot, n, t]);
+    return c;
   }
 
   /** [média] Indicateur « qui parle » (chat vocal). */
@@ -349,7 +365,7 @@ export class LobbyScene extends Phaser.Scene {
     const add = () => {
       if (!this.sys.isActive() || !this.textures.exists(key)) return;
       const img = this.add.image(x, y, key);
-      img.setScale(300 / img.width);
+      img.setScale(172 / img.width);
       this.layer.add(img);
     };
     if (this.textures.exists(key)) return add();
@@ -368,14 +384,11 @@ export class LobbyScene extends Phaser.Scene {
     this.clear();
     net.leave();
     const { width: W, height: H } = this.scale;
-    this.layer.add(washiPanel(this, W / 2, H / 2, 760, 400));
-    const [a] = bilingualTitle(this, W / 2, H / 2 - 120, jp, '', 46, CSS.vermilion);
-    this.layer.add(a);
-    this.layer.add(
-      this.add.text(W / 2, H / 2 - 20, fr, { fontFamily: FONT.ui, fontSize: '20px', color: CSS.ink, fontStyle: 'bold', align: 'center', wordWrap: { width: 680 } }).setOrigin(0.5),
-    );
-    if (retry) this.layer.add(new Button(this, W / 2 + 130, H / 2 + 110, '再入力', () => this.stepEntry({ mode: 'join' }), { w: 220, h: 72, sub: 'Autre code', fontSize: 24 }));
-    this.layer.add(new Button(this, retry ? W / 2 - 130 : W / 2, H / 2 + 110, 'メニュー', () => this.quit(), { w: 220, h: 72, sub: 'Menu', variant: 'secondary', fontSize: 24 }));
+    this.layer.add(washiPanel(this, W / 2, H / 2, 800, 420));
+    this.layer.add(jpText(this, W / 2, H / 2 - 130, jp, 48, CSS.vermilion));
+    this.layer.add(uiText(this, W / 2, H / 2 - 30, fr, { size: UI.body, wrap: 700 }));
+    if (retry) this.layer.add(new Button(this, W / 2 + 160, H / 2 + 120, 'Autre code', () => this.stepEntry({ mode: 'join' }), { w: 300, h: UI.ctaH, jp: '再入力', icon: 'link' }));
+    this.layer.add(new Button(this, retry ? W / 2 - 160 : W / 2, H / 2 + 120, 'Menu', () => this.quit(), { w: 300, h: UI.ctaH, jp: 'メニュー', variant: 'secondary', icon: 'home' }));
   }
 
   /** Écran système livré (ui/screens/system) pour une erreur de salon ; false si le kit manque. */
@@ -395,7 +408,7 @@ export class LobbyScene extends Phaser.Scene {
   private flash(msg: string) {
     const { width: W, height: H } = this.scale;
     const t = this.add
-      .text(W / 2, H - 140, msg, { fontFamily: FONT.ui, fontSize: '20px', color: CSS.washi, fontStyle: 'bold', backgroundColor: CSS.ink, padding: { x: 14, y: 8 } })
+      .text(W / 2, H - 170, msg, { fontFamily: FONT.ui, fontSize: '30px', color: CSS.washi, fontStyle: 'bold', backgroundColor: CSS.ink, padding: { x: 22, y: 12 } })
       .setOrigin(0.5)
       .setDepth(50);
     this.time.delayedCall(2200, () => t.destroy());

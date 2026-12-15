@@ -3,7 +3,7 @@ import { catById } from '../config/cats';
 import { ASSET_SCALE, CSS, FONT, PALETTE, PLAYER_COLORS, PLAYER_CSS } from '../config/constants';
 import { services, type MatchSetup } from '../services';
 import { playJingle, playMusic } from '../audio/music';
-import { Button, firstTexture, fitArt, hanko, washiPanel } from '../ui/widgets';
+import { Button, UI, firstTexture, fitArt, hanko, uiText, washiPanel } from '../ui/widgets';
 
 interface ResultData {
   setup: MatchSetup;
@@ -41,9 +41,7 @@ export class ResultScene extends Phaser.Scene {
       this.add
         .text(W * 0.3, 70, `${winner.name} gagne !`, { fontFamily: FONT.title, fontSize: '44px', color: PLAYER_CSS[winner.index], stroke: CSS.ink, strokeThickness: 10 })
         .setOrigin(0.5);
-      this.add
-        .text(W * 0.3, H - 70, `${c.nameJp} ${c.name}, champion du tournoi de Moshi`, { fontFamily: FONT.ui, fontSize: '20px', color: CSS.washi, fontStyle: 'bold', stroke: CSS.ink, strokeThickness: 5 })
-        .setOrigin(0.5);
+      uiText(this, W * 0.3, H - 70, `${c.name}, champion de Moshi`, { size: UI.min, color: CSS.washi, stroke: CSS.ink });
 
       // Le tampon de Moshi
       const stamp = hanko(this, W * 0.3 + 150, H * 0.5 - 110, '勝', 80).setScale(4).setAlpha(0).setAngle(-15);
@@ -53,22 +51,41 @@ export class ResultScene extends Phaser.Scene {
       });
     }
 
-    // Classement
+    // Classement (2 à 8 joueurs : les rangées se resserrent, texte jamais sous 24 px)
     const px = W * 0.72;
-    washiPanel(this, px, H / 2 - 20, 440, 460);
-    this.add.text(px, 90, '順位 · Classement', { fontFamily: FONT.title, fontSize: '30px', color: CSS.ink }).setOrigin(0.5);
-    data.ranking.forEach((r, i) => {
-      const y = 160 + i * 84;
-      const c = catById(r.catId);
-      this.add.circle(px - 170, y, 26, PLAYER_COLORS[r.index]).setStrokeStyle(4, PALETTE.ink);
-      this.add.text(px - 170, y, `${i + 1}`, { fontFamily: FONT.title, fontSize: '26px', color: CSS.washi }).setOrigin(0.5);
-      this.add.image(px - 100, y + 26, `cat-${c.id}`).setScale(ASSET_SCALE * 0.6).setOrigin(0.5, 224 / 256);
-      this.add.text(px - 60, y - 14, r.name, { fontFamily: FONT.title, fontSize: '22px', color: CSS.ink });
-      this.add.text(px - 60, y + 14, `${c.nameJp} ${c.name}`, { fontFamily: FONT.ui, fontSize: '16px', color: CSS.ink, fontStyle: 'bold' });
-    });
+    washiPanel(this, px, 318, 460, 470);
+    uiText(this, px, 118, 'Classement', { size: UI.body, heavy: true, color: UI.red });
+    this.rankRows(data, px, 168, 365);
+    this.buttons(data, px);
+  }
 
-    new Button(this, px - 110, H - 70, 'もう一回', () => this.scene.start('Intro', data.setup), { w: 200, h: 70, sub: 'Rejouer', fontSize: 22 });
-    new Button(this, px + 110, H - 70, 'メニュー', () => this.scene.start('Menu'), { w: 200, h: 70, sub: 'Menu', variant: 'secondary', fontSize: 22 });
+  /** Lignes du classement : rang, tête du chat, pseudo à la couleur du joueur, nom japonais du chat. */
+  private rankRows(data: ResultData, px: number, top: number, room: number) {
+    const n = data.ranking.length;
+    const compact = n > 4;
+    const rowH = Math.min(62, room / Math.max(1, n));
+    data.ranking.forEach((r, i) => {
+      const y = top + rowH / 2 + i * rowH;
+      const c = catById(r.catId);
+      const medal = `scr-victory-rank_0${i + 1}`;
+      if (this.textures.exists(medal)) fitArt(this.add.image(px - 190, y, medal), Math.min(48, rowH - 2));
+      else {
+        this.add.circle(px - 190, y, Math.min(22, rowH / 2 - 1), PLAYER_COLORS[r.index % PLAYER_COLORS.length]).setStrokeStyle(3, PALETTE.ink);
+        uiText(this, px - 190, y, `${i + 1}`, { size: UI.min, heavy: true, color: CSS.washi, stroke: CSS.ink, strokeW: 4 });
+      }
+      fitArt(this.add.image(px - 140, y, firstTexture(this, `cat-icon-${c.id}`, `cat-${c.id}`)), Math.min(52, rowH));
+      const name = uiText(this, px - 106, y, r.name, {
+        size: compact ? 26 : UI.body, heavy: true, color: PLAYER_CSS[r.index % PLAYER_CSS.length], stroke: CSS.ink, strokeW: 5,
+      }).setOrigin(0, 0.5);
+      if (name.width > 220) name.setScale(220 / name.width);
+      uiText(this, px + 214, y, c.nameJp, { size: UI.min, color: CSS.ink }).setOrigin(1, 0.5);
+      if (i < n - 1) this.add.rectangle(px, y + rowH / 2, 430, 2, 0xb8865a, 0.6);
+    });
+  }
+
+  private buttons(data: ResultData, px: number) {
+    new Button(this, px - 112, UI.ctaY, 'Rejouer', () => this.scene.start('Intro', data.setup), { jp: 'もう一回', w: 290, h: UI.ctaH });
+    new Button(this, px + 150, UI.ctaY, 'Menu', () => this.scene.start('Menu'), { jp: 'メニュー', w: 210, h: UI.ctaH, variant: 'secondary' });
   }
 
   /** Écran de victoire du kit (mockups/22-victory.png). */
@@ -105,26 +122,12 @@ export class ResultScene extends Phaser.Scene {
         .setOrigin(0.5);
     }
 
-    // Classement sur panneau washi
+    // Classement sur panneau washi (2 à 8 joueurs)
     const px = W * 0.74;
-    washiPanel(this, px, 300, 500, 420);
-    if (this.textures.exists('scr-victory-title_jp')) fitArt(this.add.image(px, 145, 'scr-victory-title_jp'), 200);
-    this.add.text(px, 190, 'Classement', { fontFamily: FONT.title, fontSize: '26px', color: '#9E1B14' }).setOrigin(0.5);
-    const n = data.ranking.length;
-    const rowH = Math.min(62, 260 / Math.max(1, n));
-    data.ranking.forEach((r, i) => {
-      const y = 240 + i * rowH;
-      const c = catById(r.catId);
-      const medal = `scr-victory-rank_0${i + 1}`;
-      if (this.textures.exists(medal)) fitArt(this.add.image(px - 190, y, medal), 48);
-      else this.add.text(px - 190, y, `${i + 1}`, { fontFamily: FONT.title, fontSize: '26px', color: CSS.ink }).setOrigin(0.5);
-      fitArt(this.add.image(px - 120, y, firstTexture(this, `cat-icon-${c.id}`, `cat-${c.id}`)), 52);
-      this.add.text(px - 80, y, r.name, { fontFamily: FONT.title, fontSize: '24px', color: PLAYER_CSS[r.index], stroke: CSS.ink, strokeThickness: 4 }).setOrigin(0, 0.5);
-      this.add.text(px + 210, y, `${c.nameJp}`, { fontFamily: FONT.ui, fontSize: '18px', color: CSS.ink, fontStyle: 'bold' }).setOrigin(1, 0.5);
-      if (i < n - 1) this.add.rectangle(px, y + rowH / 2, 420, 2, 0xb8865a, 0.6);
-    });
-
-    new Button(this, px - 100, H - 112, 'もう一回', () => this.scene.start('Intro', data.setup), { w: 280, h: 80, sub: 'Rejouer', fontSize: 24 });
-    new Button(this, px + 160, H - 112, 'メニュー', () => this.scene.start('Menu'), { w: 190, h: 80, sub: 'Menu', variant: 'secondary', fontSize: 22 });
+    washiPanel(this, px, 338, 500, 480);
+    if (this.textures.exists('scr-victory-title_jp')) fitArt(this.add.image(px, 136, 'scr-victory-title_jp'), 180);
+    uiText(this, px, 184, 'Classement', { size: UI.body, heavy: true, color: UI.red });
+    this.rankRows(data, px, 208, 570 - 208);
+    this.buttons(data, px);
   }
 }

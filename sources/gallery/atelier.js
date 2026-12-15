@@ -3886,7 +3886,7 @@ void main() {
  <div class="grid2" id="people">${l(`person`,`Modèle`,h([0,1,2],[`Milo`,`Yuzu`,`Nami`]),$.person)}${l(`recipe`,`Réaction`,Zu,$.recipe)}</div>
  <div class="grid2" id="pet">${l(`cat`,`Chat`,e.cats.map((e,t)=>[t,e.name]),$.cat)}${l(`expression`,`Réaction`,h([`scream`,`laugh`,`cry`,`shock`],[`Cri`,`Rire`,`Larmes`,`Choc`]),$.expression)}</div>
  <div class="grid2">${l(`frame`,`Cadre`,h([`burst`,`round`,`jagged`,`tv`],[`Explosion`,`Rond`,`Éjection`,`Télévision`]),$.frame)}
- ${l(`background`,`Fond`,h([`rose`,`or`,`rouge`,`bleu`],[`Sakura`,`Or`,`Vermillon`,`Bleu`]),$.background)}</div>
+ ${l(`background`,`Fond`,h([`rose`,`or`,`rouge`,`bleu`,`orange`,`teal`],[`Sakura`,`Or`,`Vermillon`,`Bleu`,`Orange`,`Turquoise`]),$.background)}</div>
  <div class="stack" id="options">
  <div class="row space"><label class="flex small">Teinte<input type="color" id="color" value="${$.color}" aria-label="Couleur des oreilles et des pattes"></label>${u(`points`,`Repères du visage`,$.points)}</div>
  <div class="row space"><b class="small">Accessoires</b><button class="small" id="reset">Rétablir le filtre</button></div>

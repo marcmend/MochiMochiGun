@@ -27,6 +27,7 @@ import {
   rays,
   burst,
   sakura,
+  playerColors,
   pad,
   series,
   save,
@@ -42,7 +43,9 @@ export const bursts = {
   rose: ['#FF75A5', '#FFADBE'],
   or: ['#FFB135', '#FFE26F'],
   rouge: ['#D82A3E', '#FF6448'],
-  bleu: ['#3955BD', '#38B2E4']
+  bleu: ['#3955BD', '#38B2E4'],
+  orange: [playerColors.orange, '#FFBD72'],
+  teal: [playerColors.teal, '#87F4DF']
 }
 export function rayBG(id) {
   let [base, highlight] = bursts[id]

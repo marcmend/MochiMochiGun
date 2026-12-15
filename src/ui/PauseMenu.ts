@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { CSS, FONT, PALETTE } from '../config/constants';
-import { Button, fitArt, washiPanel } from './widgets';
+import { Button, fitArt, UI, uiText, washiPanel } from './widgets';
+import { fitRect } from './artKit';
 import { openSettings } from './Settings';
 
 /**
@@ -35,23 +36,19 @@ export function buildPauseMenu(
   // Moshi boude par-dessus la baguette
   if (scene.textures.exists('moshi-portraits-bored')) o.add(fitArt(scene.add.image(cx, 104, 'moshi-portraits-bored'), 140));
 
-  if (scene.textures.exists('scr-pause-title_jp')) o.add(scene.add.image(cx, 200, 'scr-pause-title_jp').setScale(0.45));
-  else o.add(scene.add.text(cx, 200, '一時停止', { fontFamily: FONT.brush, fontSize: '64px', color: CSS.ink }).setOrigin(0.5));
-  o.add(scene.add.text(cx, 262, 'Pause', { fontFamily: FONT.title, fontSize: '34px', color: '#9E1B14' }).setOrigin(0.5));
+  if (scene.textures.exists('scr-pause-title_jp')) o.add(fitRect(scene.add.image(cx, 196, 'scr-pause-title_jp'), 360, 80));
+  else o.add(scene.add.text(cx, 196, '一時停止', { fontFamily: FONT.brush, fontSize: '64px', color: CSS.washi, stroke: CSS.ink, strokeThickness: 12 }).setOrigin(0.5));
+  o.add(scene.add.text(cx, 252, 'Pause', { fontFamily: FONT.title, fontSize: '40px', color: UI.red }).setOrigin(0.5));
 
-  const withIcon = (btn: Button, icon: string) => {
-    if (scene.textures.exists(`icon-${icon}`)) btn.add(fitArt(scene.add.image(-btn.w / 2 + 44, -2, `icon-${icon}`), 32));
-    return btn;
-  };
-  // Boutons du layout : resume 428,313 424×79 ; settings 428,411 424×77 ; quit 428,508 424×77
-  const resume = new Button(scene, cx, 352, '▶  Reprendre', cb.onResume, { w: 424, h: 79, fontSize: 30 });
-  const settings = withIcon(new Button(scene, cx, 449, 'Réglages', () => {
+  // Trois actions empilées, 96 px de haut : reprendre (principal), réglages, quitter
+  const resume = new Button(scene, cx, 340, 'Reprendre', cb.onResume, { w: 460, h: UI.ctaH, jp: '再開', icon: 'play' });
+  const settings = new Button(scene, cx, 448, 'Réglages', () => {
     o.setVisible(false);
     openSettings(scene, () => o.setVisible(true));
-  }, { w: 424, h: 77, fontSize: 28, variant: 'secondary' }), 'settings');
-  const quit = withIcon(new Button(scene, cx, 546, 'Quitter', () => {
+  }, { w: 460, h: UI.ctaH, jp: '設定', variant: 'secondary', icon: 'settings' });
+  const quit = new Button(scene, cx, 556, 'Quitter', () => {
     confirmQuit(scene, o, cb.onQuit, cb.quitText);
-  }, { w: 424, h: 77, fontSize: 28, variant: 'secondary' }), 'home');
+  }, { w: 460, h: UI.ctaH, jp: 'やめる', variant: 'secondary', icon: 'home' });
   o.add([resume, settings, quit]);
   return o;
 }
@@ -70,15 +67,15 @@ function confirmQuit(scene: Phaser.Scene, pause: Phaser.GameObjects.Container, o
   // Panneau washi 270..1010 × 168..588
   o.add(washiPanel(scene, cx, 378, 740, 420));
   if (scene.textures.exists('moshi-portraits-surprised')) o.add(fitArt(scene.add.image(cx, 200, 'moshi-portraits-surprised'), 210));
-  o.add(scene.add.text(cx, 332, 'Quitter la partie ?', { fontFamily: FONT.title, fontSize: '40px', color: CSS.ink }).setOrigin(0.5));
-  o.add(scene.add.text(cx, 404, text ?? 'La partie en cours sera perdue.', { fontFamily: FONT.ui, fontSize: '26px', color: CSS.ink, fontStyle: 'bold' }).setOrigin(0.5));
-  const stay = new Button(scene, 330 + 150 + (W - 1280) / 2, 512, '←  Rester', () => {
+  o.add(scene.add.text(cx, 326, 'Quitter la partie ?', { fontFamily: FONT.title, fontSize: '46px', color: CSS.ink }).setOrigin(0.5));
+  o.add(uiText(scene, cx, 396, text ?? 'La partie en cours sera perdue.', { size: UI.body, wrap: 660 }));
+  const stay = new Button(scene, cx - 170, 506, 'Rester', () => {
     o.destroy();
     pause.setVisible(true);
-  }, { w: 299, h: 77, fontSize: 28 });
-  const leave = new Button(scene, 658 + 147 + (W - 1280) / 2, 512, 'Quitter', () => {
+  }, { w: 310, h: UI.ctaH, jp: '戻る', icon: 'back' });
+  const leave = new Button(scene, cx + 170, 506, 'Quitter', () => {
     o.destroy();
     onQuit();
-  }, { w: 294, h: 77, fontSize: 28, variant: 'secondary' });
+  }, { w: 310, h: UI.ctaH, jp: 'やめる', variant: 'secondary', icon: 'home' });
   o.add([stay, leave]);
 }

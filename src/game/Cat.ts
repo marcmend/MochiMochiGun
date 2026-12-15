@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { hudColorKey } from '../ui/teamColors';
 import type { CatDef } from '../config/cats';
 import { WEAPONS } from '../config/weapons';
 import {
@@ -106,8 +107,8 @@ export class Cat {
     this.gun = scene.add.image(0, 0, `gun-${this.gunId}`).setScale(this.gunScale());
     this.applyGunOrigin();
     // Marqueur du joueur actif : patte dans un triangle à sa couleur (kit HUD), sinon triangle simple
-    const markerKey = `hud-marker_${['red', 'blue', 'green', 'yellow', 'purple', 'pink'][player.index % 6]}`;
-    this.marker = scene.textures.exists(markerKey)
+    const markerKey = hudColorKey(scene, 'marker', player.index);
+    this.marker = markerKey
       ? scene.add.image(0, -def.height - 34, markerKey).setScale(0.45).setVisible(false)
       : scene.add
         .triangle(0, -def.height - 34, 0, 0, 24, 0, 12, 16, player.color)

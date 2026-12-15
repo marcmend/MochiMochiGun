@@ -1,7 +1,6 @@
 import Phaser from 'phaser';
 import type { Cat } from '../game/Cat';
-
-const COLOR_NAMES = ['red', 'blue', 'green', 'yellow', 'purple', 'pink'];
+import { hudColorKey } from './teamColors';
 
 /**
  * Indicateurs hors-écran (ui/hud/offscreen_<couleur>.png) : quand un chat sort du champ de la
@@ -14,6 +13,8 @@ export class OffscreenIndicators {
   constructor(
     private hud: Phaser.Scene,
     private battle: { cats: Cat[]; cameras: Phaser.Cameras.Scene2D.CameraManager },
+    /** Bas des cartes joueurs (px HUD) : jusqu'à 4 rangées de cartes compactes à 8 joueurs en 16:9. */
+    private cardsBottom = () => 0,
   ) {
     if (!hud.textures.exists('hud-offscreen_red')) return;
     hud.events.on('update', this.update, this);
@@ -26,9 +27,9 @@ export class OffscreenIndicators {
   private make(cat: Cat) {
     const s = this.hud;
     const c = s.add.container(0, 0).setDepth(40);
-    const key = `hud-offscreen_${COLOR_NAMES[cat.player.index % 6]}`;
+    const key = hudColorKey(s, 'offscreen', cat.player.index) ?? 'hud-offscreen_red';
     // Le disque de l'image est centré vers (58, 63) ; la flèche part à droite
-    const ring = s.add.image(0, 0, s.textures.exists(key) ? key : 'hud-offscreen_red').setOrigin(58 / 144, 63 / 128).setScale(0.5);
+    const ring = s.add.image(0, 0, key).setOrigin(58 / 144, 63 / 128).setScale(0.5);
     const headKey = s.textures.exists(`cat-icon-${cat.def.id}`) ? `cat-icon-${cat.def.id}` : `cat-${cat.def.id}`;
     const head = s.add.image(0, 0, headKey);
     head.setScale(40 / Math.max(head.width, head.height));
@@ -55,7 +56,9 @@ export class OffscreenIndicators {
       const sx = (cat.cx - view.x) * cam.zoom;
       const sy = (cat.cy - view.y) * cam.zoom;
       const x = Phaser.Math.Clamp(sx, margin, W - margin);
-      const y = Phaser.Math.Clamp(sy, 130, H - 160); // hors des cartes (haut) et des contrôles (bas)
+      // Hors des cartes (haut, à gauche) et des contrôles (bas)
+      const top = x < 560 ? Math.max(130, this.cardsBottom() + 36) : 130;
+      const y = Phaser.Math.Clamp(sy, top, H - 160);
       c.setVisible(true).setPosition(x, y);
       (c.getData('ring') as Phaser.GameObjects.Image).setRotation(Math.atan2(sy - y, sx - x));
       const pulse = 1 + Math.sin(this.hud.time.now / 180) * 0.05;

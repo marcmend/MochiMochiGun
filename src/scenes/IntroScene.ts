@@ -37,7 +37,10 @@ export class IntroScene extends Phaser.Scene {
     const steps: Array<(next: () => void) => void> = [
       (n) => this.shoji(n),
       (n) => this.moshiWelcome(n),
-      ...this.setup.players.map((_, i) => (n: () => void) => this.fighterCard(i, n)),
+      // Jusqu'à 4 joueurs : un écran par combattant ; au-delà, tous les combattants sur un seul écran
+      ...(this.setup.players.length > 4
+        ? [(n: () => void) => this.fighterLineup(n)]
+        : this.setup.players.map((_, i) => (n: () => void) => this.fighterCard(i, n))),
       (n) => this.arenaCard(n),
       (n) => this.hajime(n),
     ];
@@ -147,6 +150,75 @@ export class IntroScene extends Phaser.Scene {
       this.tweens.add({ targets: card, x: -W, duration: 260, ease: 'Cubic.easeIn', onComplete: () => { card.destroy(); next(); } });
     });
     void PLAYER_CSS;
+  }
+
+  /**
+   * 5 à 8 joueurs : présentation groupée (au lieu de 8 écrans successifs). Les cartes des combattants,
+   * à la couleur de chaque joueur, entrent l'une après l'autre sur 2 rangées, puis tout part ensemble.
+   */
+  private fighterLineup(next: () => void) {
+    const { width: W, height: H } = this.scale;
+    const players = this.setup.players;
+    const n = players.length;
+    const root = this.add.container(0, 0);
+    const night = this.add.rectangle(W / 2, H / 2, W, H, 0x2c2a5c);
+    const waves = this.add.graphics();
+    waves.lineStyle(4, 0x47448a, 0.8);
+    for (let y = H - 120; y < H + 60; y += 44) for (let x = -60 + ((y / 44) % 2) * 44; x < W + 80; x += 88) waves.strokeCircle(x, y + 30, 40);
+    const title = brushBanner(this, W / 2, 46, 'Les combattants', { fontSize: 30, angle: -2 });
+    root.add([night, waves, title]);
+    const cols = Math.ceil(n / 2);
+    const gap = 18;
+    const cw = Math.min(290, (Math.min(W, 1400) - 60 - gap * (cols - 1)) / cols);
+    const ch = 290;
+    players.forEach((p, i) => {
+      const c = catById(p.catId);
+      const row = i < cols ? 0 : 1;
+      const inRow = row === 0 ? cols : n - cols;
+      const col = row === 0 ? i : i - cols;
+      const x = W / 2 + (col - (inRow - 1) / 2) * (cw + gap);
+      const y = row === 0 ? 245 : 245 + ch + 22;
+      const color = PLAYER_COLORS[i % PLAYER_COLORS.length];
+      const card = this.add.container(x, y);
+      const g = this.add.graphics();
+      g.fillStyle(PALETTE.ink, 0.6);
+      g.fillRoundedRect(-cw / 2 + 5, -ch / 2 + 7, cw, ch, 18);
+      g.fillStyle(color, 1);
+      g.fillRoundedRect(-cw / 2, -ch / 2, cw, ch, 18);
+      g.fillStyle(0xffffff, 0.13);
+      for (let k = -4; k < 5; k++) g.fillTriangle(k * 60 - 20, -ch / 2, k * 60 + 10, -ch / 2, k * 60 - 70, ch / 2 - 90);
+      g.fillStyle(PALETTE.ink, 0.85);
+      g.fillRoundedRect(-cw / 2, ch / 2 - 92, cw, 92, { tl: 0, tr: 0, bl: 18, br: 18 });
+      g.lineStyle(5, PALETTE.ink, 1);
+      g.strokeRoundedRect(-cw / 2, -ch / 2, cw, ch, 18);
+      const art = this.add.image(0, -32, firstTexture(this, `cat-art-${c.id}`, `cat-${c.id}`));
+      art.setScale(Math.min((cw - 20) / art.width, 190 / art.height));
+      const num = this.add
+        .text(-cw / 2 + 12, -ch / 2 + 8, `J${i + 1}`, { fontFamily: FONT.title, fontSize: '24px', color: CSS.washi, stroke: CSS.ink, strokeThickness: 6 });
+      const jp = this.add
+        .text(cw / 2 - 12, -ch / 2 + 6, c.nameJp, { fontFamily: hasKanji(c.nameJp) ? FONT.brush : FONT.title, fontSize: '34px', color: CSS.washi, stroke: CSS.ink, strokeThickness: 7 })
+        .setOrigin(1, 0);
+      if (jp.width > cw * 0.62) jp.setScale((cw * 0.62) / jp.width);
+      const name = this.add
+        .text(0, ch / 2 - 66, c.name.toUpperCase(), { fontFamily: FONT.title, fontSize: '24px', color: PLAYER_CSS[i % PLAYER_CSS.length] })
+        .setOrigin(0.5);
+      if (name.width > cw - 16) name.setScale((cw - 16) / name.width);
+      const nick = this.add
+        .text(0, ch / 2 - 28, p.name, { fontFamily: FONT.ui, fontSize: '24px', color: CSS.washi, fontStyle: 'bold' })
+        .setOrigin(0.5);
+      if (nick.width > cw - 16) nick.setScale((cw - 16) / nick.width);
+      card.add([g, art, num, jp, name, nick]);
+      root.add(card);
+      // Entrée en cascade (une carte toutes les 110 ms), petit choc à chaque arrivée
+      card.setScale(1.6).setAlpha(0).setAngle(i % 2 ? 4 : -4);
+      this.tweens.add({
+        targets: card, scale: 1, alpha: 1, angle: 0, delay: 150 + i * 110, duration: 220, ease: 'Back.easeOut',
+        onComplete: () => this.cameras.main.shake(70, 0.003),
+      });
+    });
+    this.time.delayedCall(150 + n * 110 + 1700, () => {
+      this.tweens.add({ targets: root, alpha: 0, duration: 220, onComplete: () => { root.destroy(); next(); } });
+    });
   }
 
   private arenaCard(next: () => void) {

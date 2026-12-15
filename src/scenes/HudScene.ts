@@ -12,6 +12,7 @@ import { buildJudgment, hasJudgmentKit } from '../ui/JudgmentScroll';
 import { OffscreenIndicators } from '../ui/OffscreenIndicators';
 import { playSfx } from '../audio/sfx';
 import { MoveControls, type HudMode } from '../ui/MoveControls';
+import { hudColorKey } from '../ui/teamColors';
 
 interface Card {
   cat: Cat;
@@ -44,8 +45,10 @@ function hpColor(ratio: number): number {
 
 const SAFE_X = 48;
 const SAFE_Y = 16;
-/** Ordre des couleurs joueurs = nom des cartes livrées (ui/hud/player-card_<nom>.png). */
-const COLOR_NAMES = ['red', 'blue', 'green', 'yellow', 'purple', 'pink'];
+/** Échelle des cartes joueurs à partir de 5 joueurs (textes agrandis d'autant pour rester lisibles). */
+const COMPACT_SCALE = 0.66;
+/** Décalage du vent et du chrono quand les cartes compactes occupent 4 colonnes. */
+const WIND_SHIFT = 110;
 
 /** HUD en jeu (scène superposée au combat, non affectée par le zoom de la caméra). */
 export class HudScene extends Phaser.Scene {
@@ -110,7 +113,7 @@ export class HudScene extends Phaser.Scene {
       this.applyControls();
     });
     this.setControlsVisible(false);
-    new OffscreenIndicators(this, this.battle); // pastilles au bord de l'écran pour les chats hors champ
+    new OffscreenIndicators(this, this.battle, () => this.cardsBottom); // pastilles au bord de l'écran pour les chats hors champ
   }
 
   // ---------------------------------------------------------------------------
@@ -138,21 +141,57 @@ export class HudScene extends Phaser.Scene {
     return img;
   }
 
+  /**
+   * Place de la carte i sur n (coin haut gauche, échelle) :
+   * - 2 joueurs : en ligne ; 3-4 joueurs : grille 2×2 (layout_four.json) ;
+   * - 5-8 joueurs : cartes réduites (COMPACT_SCALE), 4 colonnes × 2 rangées si la place à gauche du
+   *   vent le permet (téléphones ≥ 19:9), sinon 2 colonnes × 4 rangées (16:9, tablettes).
+   */
+  private cardSlot(i: number, n: number, w: number, h: number, x0: number, y0: number, gap: number) {
+    if (n <= 4) {
+      const col = n <= 2 ? i : i % 2;
+      const row = n <= 2 ? 0 : Math.floor(i / 2);
+      return { x: x0 + col * (w + gap), y: y0 + row * (h + gap), s: 1 };
+    }
+    const s = COMPACT_SCALE;
+    const cw = w * s + 4;
+    const ch = h * s + 4;
+    const cols = this.fourCols(w) ? 4 : 2;
+    return { x: x0 + (i % cols) * cw, y: y0 + Math.floor(i / cols) * ch, s };
+  }
+
+  /**
+   * 5-8 joueurs sur écran large : 4 colonnes de cartes, le vent et le chrono glissent de WIND_SHIFT px
+   * vers la droite (place libre avant la bande d'ordre de passage).
+   */
+  private fourCols(w = 220) {
+    if (this.battle.cats.length <= 4) return false;
+    // Le koinobori s'étire jusqu'à ~120 px à gauche de son mât quand le vent souffle vers la gauche
+    const room = this.lx(535, 'c') + WIND_SHIFT - 120 - 12 - 48;
+    return room >= (w * COMPACT_SCALE + 4) * 4;
+  }
+
+  private get windShift() {
+    return this.fourCols() ? WIND_SHIFT : 0;
+  }
+
+  /** Bas de la zone des cartes joueurs (px HUD), pour ne rien poser dessous. */
+  cardsBottom = 0;
+
   private buildKitCards() {
     const n = this.battle.cats.length;
+    const compact = n > 4;
     this.battle.cats.forEach((cat, i) => {
-      // 2 joueurs : en ligne ; 3-4 joueurs : grille 2×2 (layout_four.json)
-      const x = 48 + (n <= 2 ? i : i % 2) * 224;
-      const y = 25 + (n <= 2 ? 0 : Math.floor(i / 2)) * 76;
-      const root = this.add.container(x, y);
-      const color = COLOR_NAMES[cat.player.index % COLOR_NAMES.length];
-      const bg = this.add.image(0, 0, `hud-player-card_${color}`).setOrigin(0).setScale(0.5);
+      const slot = this.cardSlot(i, n, 220, 72, 48, 25, 4);
+      const root = this.add.container(slot.x, slot.y).setScale(slot.s);
+      this.cardsBottom = Math.max(this.cardsBottom, slot.y + 72 * slot.s);
+      const bg = this.add.image(0, 0, hudColorKey(this, 'player-card', cat.player.index) ?? 'hud-player-card_red').setOrigin(0).setScale(0.5);
       const portrait = fitArt(this.add.image(35, 34, firstTexture(this, `cat-portrait-${cat.def.id}-neutral`, `cat-icon-${cat.def.id}`, `cat-${cat.def.id}`)), 60);
       const name = this.add
-        .text(77, 16, cat.player.name, { fontFamily: FONT.ui, fontSize: '14px', color: CSS.washi, fontStyle: 'bold', fixedWidth: 80 })
+        .text(77, 16, cat.player.name, { fontFamily: FONT.ui, fontSize: compact ? '19px' : '14px', color: CSS.washi, fontStyle: 'bold', fixedWidth: compact ? 86 : 80 })
         .setOrigin(0, 0.5);
       const hpBar = this.add.graphics();
-      const hpText = this.add.bitmapText(196, 41, 'furie-digits', `${cat.maxHp}`, 22).setOrigin(0.5);
+      const hpText = this.add.bitmapText(196, 41, 'furie-digits', `${cat.maxHp}`, compact ? 25 : 22).setOrigin(0.5);
       const omamori = Array.from({ length: OMAMORI_PER_PLAYER }, (_, k) =>
         this.add.image(164 + k * 18, 20, 'hud-omamori-full').setScale(0.2),
       );
@@ -168,13 +207,13 @@ export class HudScene extends Phaser.Scene {
 
   private buildKitWindAndTimer() {
     // Vent : koinobori sur son mât (pivot = pied du mât), flèche + force
-    const wx = this.lx(535, 'c');
+    const wx = this.lx(535, 'c') + this.windShift;
     this.koi = this.add.image(wx + 8, 27 + 26, 'hud-koinobori_weak').setOrigin(16 / 236, 52 / 148).setScale(0.5);
     const arrow = this.add.image(wx + 40, 27 + 62, 'hud-wind-arrow').setScale(0.3);
     const digits = this.add.bitmapText(wx + 92, 27 + 58, 'furie-digits', '0', 24).setOrigin(0.5);
     this.kitWind = { digits, arrow };
     // Chrono
-    const tx = this.lx(642, 'c') + 42;
+    const tx = this.lx(642, 'c') + 42 + this.windShift;
     const bg = this.add.image(tx, 24 + 42, 'hud-timer').setScale(0.5);
     const tdigits = this.add.bitmapText(tx, 24 + 44, 'timer-digits', '30', 40).setOrigin(0.5).setTint(PALETTE.ink);
     this.kitTimer = { bg, digits: tdigits };
@@ -233,14 +272,23 @@ export class HudScene extends Phaser.Scene {
     const cats = this.battle.cats;
     const cur = this.battle.current;
     const start = cur ? cats.indexOf(cur) : 0;
-    const order = cats.map((_, k) => cats[(start + k) % cats.length]).filter((c) => c.alive).slice(0, 4);
+    // Tous les chats en lice (jusqu'à 8) : au-delà de 4, pastilles plus petites et plus serrées
+    const order = cats.map((_, k) => cats[(start + k) % cats.length]).filter((c) => c.alive);
+    const many = order.length > 4;
+    const small = many ? 38 : 46;
+    // Largeur max de la bande : jusqu'à la colonne des boutons pause / caméra (≈ W - 150)
+    const maxW = this.scale.width - 150 - o.x;
+    const step = Math.min(small - 6, (maxW - 70) / Math.max(1, order.length - 1));
     let x = 0;
     order.forEach((c, k) => {
-      const size = k === 0 ? 70 : 46;
-      const ring = this.add.image(x + size / 2, 35, k === 0 ? 'hud-turn-active' : 'hud-turn').setDisplaySize(size, size);
-      const face = fitArt(this.add.image(x + size / 2, 35, firstTexture(this, `cat-portrait-${c.def.id}-neutral`, `cat-${c.def.id}`)), size * 0.8);
-      o.add([ring, face]);
-      x += size - 6;
+      const size = k === 0 ? 70 : small;
+      const cx = x + size / 2;
+      const ring = this.add.image(cx, 35, k === 0 ? 'hud-turn-active' : 'hud-turn').setDisplaySize(size, size);
+      const face = fitArt(this.add.image(cx, 35, firstTexture(this, `cat-portrait-${c.def.id}-neutral`, `cat-${c.def.id}`)), size * 0.8);
+      // Liseré à la couleur du joueur (8 joueurs : on reconnaît plus vite qui suit)
+      const dot = this.add.circle(cx, 35 + size / 2 - 4, many ? 5 : 6, c.player.color).setStrokeStyle(2, PALETTE.ink);
+      o.addAt([ring, face, dot], 0); // les suivants passent sous le précédent
+      x += k === 0 ? size - 6 : step;
     });
   }
 
@@ -264,7 +312,10 @@ export class HudScene extends Phaser.Scene {
     const cats = this.battle.cats;
     const w = 196;
     cats.forEach((cat, i) => {
-      const root = this.add.container(SAFE_X + i * (w + 10), SAFE_Y);
+      // Placeholder : en ligne jusqu'à 4 joueurs, puis cartes réduites comme le kit
+      const slot = cats.length <= 4 ? { x: SAFE_X + i * (w + 10), y: SAFE_Y, s: 1 } : this.cardSlot(i, cats.length, w, 72, SAFE_X, SAFE_Y, 10);
+      const root = this.add.container(slot.x, slot.y).setScale(slot.s);
+      this.cardsBottom = Math.max(this.cardsBottom, slot.y + 77 * slot.s);
       const bg = this.add.graphics();
       // Portrait expressif livré (portrait_<humeur>.png), sinon le chat en pied
       const portrait = this.textures.exists(`cat-portrait-${cat.def.id}-neutral`)
@@ -292,9 +343,8 @@ export class HudScene extends Phaser.Scene {
 
   private drawCard(c: Card, active: boolean) {
     if (c.bg instanceof Phaser.GameObjects.Image && c.sakura instanceof Phaser.GameObjects.Image) {
-      const color = COLOR_NAMES[c.cat.player.index % COLOR_NAMES.length];
-      const key = `hud-player-card_${color}${active ? '_active' : ''}`;
-      if (c.bg.texture.key !== key && this.textures.exists(key)) c.bg.setTexture(key);
+      const key = hudColorKey(this, 'player-card', c.cat.player.index, active ? '_active' : '');
+      if (key && c.bg.texture.key !== key) c.bg.setTexture(key);
       const ratio = Phaser.Math.Clamp(c.cat.sakura / SAKURA_MAX, 0, 1);
       c.sakura.setCrop(0, 0, c.sakura.width * ratio, c.sakura.height);
       c.sakura.setTint(ratio >= 1 ? PALETTE.gold : 0xffffff);

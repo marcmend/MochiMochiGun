@@ -44,12 +44,20 @@ const checkHash = (fn, expected) => {
   proof.checksums[path.relative(folder, fn)] = digest
   return digest
 }
+const optimization = report('optimisation')
+assert.equal(optimization.manifestSHA256, reproduction.manifestSHA256)
+assert.equal(optimization.assets.after.files, master.assets.length + 1)
+assert.equal(optimization.assets.after.png, verified.indexedPng)
+assert.deepEqual(optimization.fonts, verified.fonts)
+checkHash(fromSource('reports/optimisation.json'))
+checkHash(fromSource('OPTIMISATION.md'))
+for (const name of ['couleurs-joueurs', 'couleurs-arenes']) checkHash(fromSource('previews/' + name + '.png'))
 if (fs.existsSync(file('moshi-moshi-gun-deplacement-melee.zip'))) {
   const patch = report('deplacement-zip')
   checkHash(file(patch.archive), patch.sha256)
-  assert.equal(patch.manifestSHA256, reproduction.manifestSHA256)
-  assert.equal(patch.verifiedAfterOverlay, master.assets.length)
-  assert.equal(patch.filesAdded + patch.baseFiles, master.assets.length)
+  assert.equal(patch.manifestSHA256, optimization.baseManifestSHA256)
+  assert.equal(patch.verifiedAfterOverlay, optimization.assets.before.files - 1)
+  assert.equal(patch.filesAdded + patch.baseFiles, patch.verifiedAfterOverlay)
   assert.equal(patch.filesRemoved, 0)
   proof.verified.patch = {
     added: patch.filesAdded,
@@ -57,6 +65,44 @@ if (fs.existsSync(file('moshi-moshi-gun-deplacement-melee.zip'))) {
     overlay: patch.verifiedAfterOverlay
   }
 }
+if (fs.existsSync(file('moshi-moshi-gun-polices-png8-couleurs.zip'))) {
+  const patch = report('optimisation-zip')
+  checkHash(file(patch.archive), patch.sha256)
+  assert.equal(patch.baseManifestSHA256, optimization.baseManifestSHA256)
+  assert.equal(patch.manifestSHA256, reproduction.manifestSHA256)
+  assert.equal(patch.verifiedAfterOverlay, master.assets.length)
+  assert.equal(patch.filesAdded + patch.baseFiles, master.assets.length)
+  assert.deepEqual(patch.added, optimization.colors.added)
+  assert.equal(patch.filesRemoved, 0)
+  proof.verified.png8 = {
+    added: patch.filesAdded,
+    updated: patch.filesModified,
+    overlay: patch.verifiedAfterOverlay
+  }
+}
+const gameColors = report('couleurs-jeu')
+assert.equal(gameColors.manifestSHA256, reproduction.manifestSHA256)
+assert.equal(gameColors.tests.length, 4)
+assert.equal(gameColors.textures.length, 32)
+assert.equal(gameColors.fonts.length, 4)
+assert.deepEqual(gameColors.errors, [])
+for (const test of gameColors.tests) {
+  assert.deepEqual([test.players, test.rings, test.verifiedTextures], [8, 8, 32])
+  assert.deepEqual(
+    test.turns.map((t) => t.active),
+    [6, 7]
+  )
+  for (const turn of test.turns) assert.deepEqual(turn.fallbacks, [])
+}
+for (const [k, digest] of Object.entries(gameColors.screenshots)) checkHash(fromSource('previews/' + k), digest)
+proof.verified.playerColors = {
+  colors: verified.playerColors.length,
+  arenas: gameColors.tests.length,
+  textures: gameColors.textures.length
+}
+assert.equal(report('demarrage').manifestSHA256, reproduction.manifestSHA256)
+checkHash(fromSource('reports/demarrage.json'))
+checkHash(fromSource('reports/couleurs-jeu.json'))
 for (const mode of ['prototype', 'complet']) {
   const full = mode === 'complet',
     summary = report(mode + '-zip')

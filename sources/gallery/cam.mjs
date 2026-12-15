@@ -76,7 +76,7 @@ export function cam() {
    cfg.cat
  )}${select('expression', 'Réaction', mapOpts(['scream', 'laugh', 'cry', 'shock'], ['Cri', 'Rire', 'Larmes', 'Choc']), cfg.expression)}</div>
  <div class="grid2">${select('frame', 'Cadre', mapOpts(['burst', 'round', 'jagged', 'tv'], ['Explosion', 'Rond', 'Éjection', 'Télévision']), cfg.frame)}
- ${select('background', 'Fond', mapOpts(['rose', 'or', 'rouge', 'bleu'], ['Sakura', 'Or', 'Vermillon', 'Bleu']), cfg.background)}</div>
+ ${select('background', 'Fond', mapOpts(['rose', 'or', 'rouge', 'bleu', 'orange', 'teal'], ['Sakura', 'Or', 'Vermillon', 'Bleu', 'Orange', 'Turquoise']), cfg.background)}</div>
  <div class="stack" id="options">
  <div class="row space"><label class="flex small">Teinte<input type="color" id="color" value="${cfg.color}" aria-label="Couleur des oreilles et des pattes"></label>${check('points', 'Repères du visage', cfg.points)}</div>
  <div class="row space"><b class="small">Accessoires</b><button class="small" id="reset">Rétablir le filtre</button></div>

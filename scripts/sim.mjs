@@ -15,12 +15,15 @@ const tricks = [];
 page.on('console', (m) => { if (m.text().startsWith('[trick]')) tricks.push(m.text()); });
 await page.goto((process.env.MMG_URL ?? 'https://localhost:5173/'));
 await page.waitForFunction(() => window.__mmg?.scene.isActive('Title'));
-// Chats de la partie : MMG_SIM_CATS=british-shorthair,persian,ragdoll,sphynx (défaut : les 4 chats d'origine)
-const simCats = (process.env.MMG_SIM_CATS ?? 'maine-coon,siamese,oriental,bengal').split(',').slice(0, 4);
-await page.evaluate((cats) => window.__mmg.scene.getScene('Title').scene.start('Battle', {
-  players: cats.map((catId, i) => ({ name: ['Aki', 'Ben', 'Chloé', 'Dai'][i], catId })),
-  arenaId: 'shrine-torii',
-}), simCats);
+// Chats de la partie (2 à 8) : MMG_SIM_CATS=british-shorthair,persian,ragdoll,sphynx (défaut : les 4 chats d'origine),
+// ou MMG_SIM_CATS=8 pour les 8 chats. MMG_SIM_ARENA choisit l'arène (défaut shrine-torii).
+const ALL_CATS = ['maine-coon', 'siamese', 'oriental', 'bengal', 'british-shorthair', 'persian', 'ragdoll', 'sphynx'];
+const catsEnv = process.env.MMG_SIM_CATS ?? '4';
+const simCats = /^\d+$/.test(catsEnv) ? ALL_CATS.slice(0, Math.max(2, Math.min(8, Number(catsEnv)))) : catsEnv.split(',').slice(0, 8);
+await page.evaluate(([cats, arenaId]) => window.__mmg.scene.getScene('Title').scene.start('Battle', {
+  players: cats.map((catId, i) => ({ name: ['Aki', 'Ben', 'Chloé', 'Dai', 'Emi', 'Fumi', 'Gin', 'Hana'][i], catId })),
+  arenaId,
+}), [simCats, process.env.MMG_SIM_ARENA ?? 'shrine-torii']);
 await page.waitForTimeout(1200);
 const shots = new Set();
 let n = 0;

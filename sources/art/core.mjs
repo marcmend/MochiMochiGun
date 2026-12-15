@@ -27,7 +27,11 @@ export const I = '#1B1B2F',
   T = '#43304D',
   DARK = '#16172A',
   NAVY = '#25244B'
-export const players = [R, '#2F80ED', '#27AE60', G, '#9B51E0', P]
+export const playerColors = {
+  red: R, blue: '#2F80ED', green: '#27AE60', yellow: G,
+  purple: '#9B51E0', pink: P, orange: '#FF8A3D', teal: '#2EC4B6'
+}
+export const players = Object.values(playerColors)
 export const { sin, cos, min, max, sqrt, abs, floor, ceil, round, PI, atan2, hypot } = Math,
   rad = (a) => (a * PI) / 180,
   tx = (n) => Math.round(n * 1000) / 1000,

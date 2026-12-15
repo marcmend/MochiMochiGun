@@ -18,6 +18,7 @@ import { makeScreens } from './art/ui/screens.mjs'
 import { makeIcons } from './art/icons.mjs'
 import { phase } from './art/design.mjs'
 import { generate, budget } from './tools/manifest.mjs'
+import { makeIndexed } from './tools/png8.mjs'
 const passes = {
   1: [
     makeActors,
@@ -56,4 +57,5 @@ for (let routine of [...new Set([...(phase ? passes[phase] : Object.values(passe
     console.timeEnd(routine.name)
   }
 }
+await makeIndexed()
 console.log(budget(generate().assets))

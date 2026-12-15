@@ -21,7 +21,7 @@ import type { ClientMsg, ErrorCode, LobbyPlayer, RoomInfo, ServerMsg } from '../
 const PORT = Number(process.env.PORT ?? process.env.MMG_PORT ?? 2567);
 const HOST = process.env.MMG_HOST ?? '0.0.0.0';
 // Valeurs reprises de protocol.ts (import de types seulement, pour rester exécutable sans build)
-const ROOM_MAX_PLAYERS = 4;
+const ROOM_MAX_PLAYERS = 8;
 const ROOM_MIN_PLAYERS = 2;
 const NAME_MAX = 12;
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ'; // sans I ni O (confusion avec 1 et 0)
@@ -153,7 +153,7 @@ function handle(ws: WebSocket, c: Conn, msg: ClientMsg) {
       if (room.members.some((m) => m.id === c.id)) return broadcastRoom(room);
       if (room.started) return sendError(ws, 'started', 'La partie a déjà commencé');
       const seat = freeSeat(room);
-      if (seat < 0) return sendError(ws, 'full', 'Salon complet (4 joueurs)');
+      if (seat < 0) return sendError(ws, 'full', `Salon complet (${ROOM_MAX_PLAYERS} joueurs)`);
       leave(ws);
       room.members.push({ id: c.id, ws, name: cleanName(msg.name, `Joueur ${seat + 1}`), catId: cleanCat(msg.catId), seat, cam: false, mic: false });
       c.room = room;

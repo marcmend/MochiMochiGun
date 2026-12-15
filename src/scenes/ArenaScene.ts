@@ -2,8 +2,8 @@ import Phaser from 'phaser';
 import { ASSET_SCALE, CSS, FONT, PALETTE } from '../config/constants';
 import { services, type MatchSetup, type SetupPlayer } from '../services';
 import { playMusic } from '../audio/music';
-import { Button, fitArt } from '../ui/widgets';
-import { brushBanner, fitRect, nightBackground, roundIconButton } from '../ui/artKit';
+import { Button, fitArt, UI } from '../ui/widgets';
+import { fitRect, nightBackground, screenHeader } from '../ui/artKit';
 
 /** Arènes connues, dans l'ordre de la maquette 09-arena.png. */
 export const ARENAS: Array<{ id: string; jp: string; fr: string }> = [
@@ -42,28 +42,23 @@ export class ArenaScene extends Phaser.Scene {
   create() {
     playMusic(this, 'menu');
     const { width: W } = this.scale;
-    const ox = (W - 1280) / 2;
     const playable = playableArenas(this);
     if (!playable.includes(this.selected)) this.selected = playable[0];
 
     nightBackground(this);
     const moon = this.add.graphics();
     moon.lineStyle(6, 0x4a4a8c, 0.7).strokeCircle(W / 2, 400, 470);
-    roundIconButton(this, ox + 84, 62, 'back', () => this.scene.start('Setup'));
-
-    if (this.textures.exists('scr-arena-title_jp')) fitRect(this.add.image(W / 2, 58, 'scr-arena-title_jp'), 260, 72);
-    else this.add.text(W / 2, 58, '舞台選択', { fontFamily: FONT.brush, fontSize: '56px', color: CSS.washi, stroke: CSS.ink, strokeThickness: 8 }).setOrigin(0.5);
-    brushBanner(this, W / 2, 102, 'Choisis l’arène', { fontSize: 22 });
+    screenHeader(this, { jp: '舞台選択', fr: 'Choisis l’arène', jpImage: 'scr-arena-title_jp', back: () => this.scene.start('Setup') });
 
     ARENAS.forEach((a, i) => {
       // Rect de la maquette pour la 1re carte : 97,138 528×210 ; grille 2×2
-      const x = ox + 97 + (i % 2) * 555 + 264;
-      const y = 138 + Math.floor(i / 2) * 220 + 105;
+      const x = W / 2 + ((i % 2) - 0.5) * 540;
+      const y = 272 + Math.floor(i / 2) * 210;
       this.card(a, x, y, playable.includes(a.id));
     });
     this.refresh();
 
-    new Button(this, ox + 451 + 189, 593 + 39, '✓  Valider', () => this.go(), { w: 378, h: 78, fontSize: 32 });
+    new Button(this, W / 2, UI.ctaY, 'Valider', () => this.go(), { w: 437, h: UI.ctaH, jp: '決定', icon: 'check' });
   }
 
   private card(a: { id: string; jp: string; fr: string }, x: number, y: number, open: boolean) {
@@ -97,9 +92,11 @@ export class ArenaScene extends Phaser.Scene {
     const tk = `arena-title-${a.id}`;
     if (this.textures.exists(tk)) root.add(fitRect(this.add.image(-150, -40, tk), 210, 66));
     else root.add(this.add.text(-150, -40, a.jp, { fontFamily: FONT.brush, fontSize: '46px', color: CSS.washi, stroke: CSS.ink, strokeThickness: 8 }).setOrigin(0.5));
-    root.add(this.add.text(-232, 26, a.fr, { fontFamily: FONT.title, fontSize: '22px', color: CSS.washi, stroke: CSS.ink, strokeThickness: 5 }).setOrigin(0, 0.5));
+    const fr = this.add.text(-236, 30, a.fr, { fontFamily: FONT.title, fontSize: '30px', color: CSS.washi, stroke: CSS.ink, strokeThickness: 8 }).setOrigin(0, 0.5);
+    if (fr.width > 300) fr.setScale(300 / fr.width);
+    root.add(fr);
     if (!open) {
-      root.add(this.add.text(-232, 62, 'Bientôt', { fontFamily: FONT.ui, fontSize: '16px', color: CSS.gold, fontStyle: 'bold' }).setOrigin(0, 0.5));
+      root.add(this.add.text(-236, 72, 'Bientôt', { fontFamily: FONT.title, fontSize: '26px', color: CSS.gold, stroke: CSS.ink, strokeThickness: 7 }).setOrigin(0, 0.5));
       if (!kitFrame && this.textures.exists('icon-lock')) root.add(fitArt(this.add.image(222, -62, 'icon-lock'), 40));
     }
 
@@ -125,7 +122,7 @@ export class ArenaScene extends Phaser.Scene {
         c.frame.setTexture(on && this.textures.exists('scr-arena-thumb_active') ? 'scr-arena-thumb_active' : 'scr-arena-thumb_normal').setDisplaySize(540, 218);
       }
       c.check?.setVisible(on);
-      c.root.setScale(on ? 1.02 : 1);
+      c.root.setScale(on ? 0.94 : 0.9);
     }
     // Le décor 3D d'arrière-plan suit la sélection (préchargé pendant l'intro)
     services.bg3d?.loadArena(this.selected);

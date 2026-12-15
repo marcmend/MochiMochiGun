@@ -21,6 +21,7 @@ import { showNetBanner } from '../net/netUi';
 import { AimVisuals } from '../ui/AimVisuals';
 import { ArenaProps } from '../game/ArenaProps';
 import { MELEE_KI } from '../config/melee';
+import { ARENA_POOLS } from '../art/artMeta';
 
 type State = 'start' | 'judgment' | 'banner' | 'play' | 'resolve' | 'between' | 'over';
 
@@ -102,8 +103,8 @@ export class BattleScene extends Phaser.Scene {
     this.fx = new Fx(this);
     if (this.net?.isHost) this.fx = this.net.wrapFx(this.fx); // [réseau] effets rejoués chez les autres
 
-    // Placement des chats sur des points d'apparition mélangés
-    const spawns = Phaser.Utils.Array.Shuffle([...this.terrain.spawns]);
+    // Placement des chats sur des points d'apparition mélangés (complétés au-delà de 6 joueurs)
+    const spawns = this.spawnPoints(this.setup.players.length);
     this.setup.players.forEach((p, i) => {
       const [sx, sy] = spawns[i % spawns.length];
       const gy = this.terrain.groundBelow(sx, sy - 120) ?? sy;
@@ -149,6 +150,58 @@ export class BattleScene extends Phaser.Scene {
       this.scene.stop('Hud');
       this.input.removeAllListeners();
     });
+  }
+
+  /**
+   * n points d'apparition : ceux de l'arène (spawns.json, 6 points) mélangés, puis, s'il y a plus de
+   * joueurs que de points, des points générés sur la surface du terrain : sol plat, place au-dessus
+   * pour le chat, loin de la mer et des bassins, et le plus loin possible des points déjà pris.
+   */
+  private spawnPoints(n: number): Array<[number, number]> {
+    const t = this.terrain;
+    const far = (x: number, y: number, pts: Array<[number, number]>) => Math.min(Infinity, ...pts.map(([px, py]) => Math.hypot(px - x, (py - y) * 1.5)));
+    // Points de l'arène ramenés sur la surface réelle (un point dans la roche remonte à sa surface),
+    // sans doublons : deux points qui retombent au même endroit n'en font qu'un.
+    const chosen: Array<[number, number]> = [];
+    for (const [x, y] of Phaser.Utils.Array.Shuffle([...t.spawns])) {
+      let g = t.groundBelow(x, y - 120) ?? y;
+      while (g > 0 && t.isSolid(x, g - 1)) g--;
+      if (far(x, g, chosen) >= 70) chosen.push([x, g]);
+    }
+    if (n <= chosen.length) return chosen;
+    const pools = ARENA_POOLS[this.setup.arenaId] ?? [];
+    const candidates: Array<[number, number]> = [];
+    for (let x = 120; x <= WORLD_W - 120; x += 16) {
+      // Toutes les surfaces de la colonne (plateformes empilées comprises)
+      let y = 0;
+      while (y < SEA_Y - 70) {
+        const g = t.groundBelow(x, y, SEA_Y - 70 - y);
+        if (g === null) break;
+        const flat = [-22, 22].every((dx) => {
+          const gy = t.groundBelow(x + dx, g - 30, 60);
+          return gy !== null && Math.abs(gy - g) <= 16;
+        });
+        let room = true;
+        for (let k = 8; k <= 124 && room; k += 8) room = !t.isSolid(x, g - k) && !t.isSolid(x - 18, g - k) && !t.isSolid(x + 18, g - k);
+        const wet = pools.some(([x0, y0, x1]) => x > x0 - 40 && x < x1 + 40 && Math.abs(g - y0) < 60);
+        if (flat && room && !wet) candidates.push([x, g]);
+        // Surface suivante : sous l'épaisseur de ce sol
+        let yy = g;
+        while (yy < SEA_Y && t.isSolid(x, yy)) yy++;
+        y = yy + 1;
+      }
+    }
+    while (chosen.length < n && candidates.length) {
+      let best = -1;
+      let bestD = -1;
+      candidates.forEach(([cx, cy], k) => {
+        const d = far(cx, cy, chosen);
+        if (d > bestD) { bestD = d; best = k; }
+      });
+      if (bestD < 70) break; // plus de place : les derniers joueurs partagent un point existant
+      chosen.push(candidates.splice(best, 1)[0]);
+    }
+    return chosen;
   }
 
   private baseZoom() {

@@ -82,6 +82,17 @@ async function phone(label) {
   return api;
 }
 
+
+/** Cartes du menu principal (MenuScene : grille 2×2 de 340×224, calée à droite). */
+const menuCard = (W, col, row) => {
+  const gridR = W - Math.max(48, (W - 1280) / 2 - 40);
+  return [gridR - 704 + 170 + col * 364, 302 + row * 248];
+};
+/** Cases « Ton chat » du salon (LobbyScene.renderRoom : 4 colonnes, colonne de droite). */
+const lobbyCat = (W, i) => [W / 2 + 445 + ((i % 4) - 1.5) * 82, 380 + Math.floor(i / 4) * 84];
+/** Bouton « Lancer la partie » du salon (hôte). */
+const lobbyStart = (W) => [W / 2 + 445, 642];
+
 const wsParam = `ws=${encodeURIComponent(`ws://localhost:${WS_PORT}`)}`;
 const sep = base.includes('?') ? '&' : '?';
 try {
@@ -94,7 +105,7 @@ try {
   await A.tap(W / 2, 400);
   await A.until(() => window.__mmg.scene.isActive('Menu'));
   await A.wait(400);
-  await A.tap(W * 0.64, 336); // オンライン — Créer un salon
+  await A.tap(...menuCard(W, 1, 0)); // オンライン — Créer un salon
   await A.page.waitForSelector('#mmg-entry-name', { state: 'visible' });
   await A.page.fill('#mmg-entry-name', 'Aki');
   await A.page.press('#mmg-entry-name', 'Enter');
@@ -135,7 +146,7 @@ try {
   await B.page.press('#mmg-entry-name', 'Enter');
   await B.until(() => window.__mmgNet?.room?.players?.length === 2);
   await B.wait(300);
-  await B.tap(WB / 2 + 290 - 225 + 2 * 150, 520); // Oriental
+  await B.tap(...lobbyCat(WB, 2)); // Oriental
   await B.page.click('.kc-mic');
   await B.page.waitForSelector('#kc-permission', { state: 'visible' });
   await B.page.click('#kc-enable');
@@ -160,7 +171,7 @@ try {
 
   // ---------------------------------------------------------------- partie : bulle Kawaii Cam de A chez B
   W = await A.width();
-  await A.tap(W / 2 + 290 + 140, 720 - 58); // 開始!
+  await A.tap(...lobbyStart(W)); // 開始!
   await A.until(() => window.__mmg.scene.isActive('Intro'));
   await B.until(() => window.__mmg.scene.isActive('Intro'));
   await A.wait(800);

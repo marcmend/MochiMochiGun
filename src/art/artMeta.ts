@@ -25,6 +25,8 @@ export interface CatArt {
 
 export const CAT_ART: Record<string, CatArt> = {};
 export const ARENA_SPAWNS: Record<string, Array<[number, number]>> = {};
+/** Bassins d'eau décoratifs de l'arène ([x0, y0, x1, y1] dans spawns.json) : pas d'apparition dedans. */
+export const ARENA_POOLS: Record<string, Array<[number, number, number, number]>> = {};
 
 interface GunMetaFile { [spriteName: string]: { grip: [number, number]; muzzle: [number, number]; frameSize: [number, number] } }
 interface GunCatalog { [spriteName: string]: { id: string } }
@@ -115,7 +117,10 @@ export function applyArtMeta(scene: Phaser.Scene) {
   // ---------- Arènes : points d'apparition ----------
   for (const key of json.getKeys()) {
     const m = key.match(/^spawns-(.+)$/);
-    if (m) ARENA_SPAWNS[m[1]] = (json.get(key) as { spawns: Array<[number, number]> }).spawns;
+    if (!m) continue;
+    const meta = json.get(key) as { spawns: Array<[number, number]>; pools?: Array<[number, number, number, number]> };
+    ARENA_SPAWNS[m[1]] = meta.spawns;
+    ARENA_POOLS[m[1]] = meta.pools ?? [];
   }
 
 }

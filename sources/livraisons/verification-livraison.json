@@ -2,39 +2,48 @@
   "version": "1.0",
   "archives": {
     "prototype": {
-      "sha256": "bd04604bdf3602acff1e218116e8567582bfd124087360de471e03414594c3b1",
-      "bytes": 5947967,
-      "files": 583,
-      "assets": 582
+      "sha256": "474816d3c0c1053ca7773210947b3983dc2c0e3686b32385462ee943adbde94b",
+      "bytes": 4220486,
+      "files": 591,
+      "assets": 590
     },
     "complet": {
-      "sha256": "bafa3bcc0db748ee0e71886e4d727919b39a4c116c12f188646b077cc7ca30f7",
-      "bytes": 122379716,
-      "files": 1931,
-      "assets": 1390
+      "sha256": "8936a3ff8a6d44afa7c302df8c19e9a74a3b03da40f281299054c2da27040615",
+      "bytes": 115852224,
+      "files": 1991,
+      "assets": 1400
     }
   },
   "checksums": {
+    "../reports/optimisation.json": "bb1295d37dfc30bcb7c8f9bb60a69e2105090275af15e84734c1304bd05993cc",
+    "../OPTIMISATION.md": "6102bff41219e2b3d2d488390143f057acb446d8905e7d9d90b7de59b5325a6d",
+    "../previews/couleurs-joueurs.png": "a077c8e5e7100dcee521b396ff4d924b24043e415fc65fd8d2f2019b049a82a9",
+    "../previews/couleurs-arenes.png": "ce07569795bb65b2a706c71a75f49832c73e0d9b5a52e1f4eede80dbe9436db3",
     "moshi-moshi-gun-deplacement-melee.zip": "2184962c6443d234635c5b2f829c22f13f856590d996dbf563238a09c646732f",
-    "moshi-moshi-gun-prototype.zip": "bd04604bdf3602acff1e218116e8567582bfd124087360de471e03414594c3b1",
-    "moshi-moshi-gun-complet.zip": "bafa3bcc0db748ee0e71886e4d727919b39a4c116c12f188646b077cc7ca30f7",
-    "atelier-moshi.html": "8df23865ead83c697a8a9e4218a5c49f28650ba8d22a88c609fb638faf1e3f79",
-    "test-hud.html": "ba24651a5cca1e8d03605144a9d1cf59af6d189d5beb0c89a9c10d4b7638f249",
-    "deplacement-melee.html": "3842384e37b6bbbbb78934c571de84924c62237e1c327eb58477e6d80f55326b",
+    "moshi-moshi-gun-polices-png8-couleurs.zip": "ee8a25d91e76b887081de6d425930de8f8e3e18cf53beeac424b759958fd6a1c",
+    "../previews/hud-huit-orange-844.png": "a11457d2dceef723536a4641dda4e4702d2518eb9f3bea5430869c757f09bd2c",
+    "../previews/hud-huit-teal-844.png": "8e9037178440ddf0a9318cb7fe1646004e54e4a2f5ca83def9182e8c88dd21be",
+    "../reports/demarrage.json": "876acfed2029ab11be23e1b3a44f90f9294b8190b3675ec203cd07735a5f7a74",
+    "../reports/couleurs-jeu.json": "926bcf4febcec1962a9188d084fa16a3fccfafab16c6349ec15f53f7e3903593",
+    "moshi-moshi-gun-prototype.zip": "474816d3c0c1053ca7773210947b3983dc2c0e3686b32385462ee943adbde94b",
+    "moshi-moshi-gun-complet.zip": "8936a3ff8a6d44afa7c302df8c19e9a74a3b03da40f281299054c2da27040615",
+    "atelier-moshi.html": "875068baab9d601845ce02d11f8ec0af27c31b093de02d925c959a8375f82f02",
+    "test-hud.html": "17de33844f961595e0deb07628b7eec49d80c05ba3f3a28e602a983f613fef1b",
+    "deplacement-melee.html": "5b516ab854ebb5728126b3a83fb70f129f7d4dc72a7e8ac94d8e9ba2372c2bc1",
     "../previews/hud-deplacer-844.png": "3d494988a3d403940e149cdccd73173981b686ab346fe609f0cd5fa020ac4617",
     "../previews/deplacement-melee-1x.png": "3fa2ca2dfe2fddbf19b26d9691d9eab556262c268ac34602bc596605f928d7ff",
     "../previews/hud-deplacer-1688.png": "040bce8c632e171726e16dad05c19f54c912c70de80cf9934ed98c234ff508e4",
     "../previews/deplacement-melee.png": "eee4c664804f1035b18bb4222b61106c1b57b7dd9f838371865c1c2e9b559fc3",
-    "../reports/movement-game.json": "7f9517262e0b9853b4395eda52ac1400fe3440d1f09dd201270400281cc8f8a8",
-    "../reports/movement-offline.json": "8e6e8f431404826beb930a117df9f3dc7210d09d81af63b6bd4e91f189484da0",
-    "../DEPLACEMENT.md": "b39261a654eced143630c8ad13c2c32ed1fb3b4fdb79a34108d3c47e63cf2cc6",
+    "../reports/movement-game.json": "2af23bad47e78483b6b3d620c77c44cf6ad19863d17dc0560846efefc18ad442",
+    "../reports/movement-offline.json": "4cadd1b8179ee2503c501f286a6efb4e88624cce30b61c28e4e4134b4e47032a",
+    "../DEPLACEMENT.md": "a3e08992343f61ac578bb470e78e36985bee989015d0ff7437a30f823bce8b21",
     "../previews/entree.mp4": "ee6aeeb5136996f7417d51bdcb7ff0086176d6e96056997fddc0d3dc84a3153a",
     "../previews/melee.mp4": "95306dace9d22ace73a70a1f45df126bb0012bb5b3f546ba95051620c2ff9f58",
     "../reports/motion-melee.json": "66686dc11eb5f2a0d14f0929377c2883e74915ce066692a26e2f737b767e261e",
     "../previews/tournoi.png": "eecf8edcff29de03e3fdf972ec64376f464a4b46a9ef192cf03ef4e8a8580a51",
-    "../INTEGRATION.md": "b462c7a616cd142bf8fdea9eb44a227c0c9a2528fbe99eef89876aa3c4b7835c",
-    "../reports/verification.json": "f5442ca79f846c5f2139ff3b429a1e3d0b6a8465051a830943b99c3adbc3bccf",
-    "../../assets/manifest.json": "3b490edac0d1cf414a378002b90c8aecded33d0a125a97671158501e9103cb9a"
+    "../INTEGRATION.md": "58117e7161e29900c5ab5a82d73a9f4968d9119c1c1b115e45a983d4338f3852",
+    "../reports/verification.json": "d0d8e1204a6223fcf8a4fa6ca85b3cb3cdd95e272fd3a56482b9fba673a24e66",
+    "../../assets/manifest.json": "926e55ebbffe1564a202dad0e0883ff0de2c78cc4105c1ae81316d34fd92d9b2"
   },
   "verified": {
     "blender": {
@@ -65,10 +74,20 @@
       "updated": 150,
       "overlay": 1390
     },
-    "guideLinks": 38,
+    "png8": {
+      "added": 10,
+      "updated": 840,
+      "overlay": 1400
+    },
+    "playerColors": {
+      "colors": 8,
+      "arenas": 4,
+      "textures": 32
+    },
+    "guideLinks": 44,
     "atelier": {
-      "assets": 1390,
-      "embedded": 1460,
+      "assets": 1400,
+      "embedded": 1470,
       "mockups": 53
     },
     "mobileViews": 6,

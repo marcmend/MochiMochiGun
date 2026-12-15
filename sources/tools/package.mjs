@@ -13,6 +13,7 @@ function sources() {
   // Liste positive, sans les autres travaux du développeur ni les dépendances installées.
   const items = [
     'INTEGRATION.md',
+    'OPTIMISATION.md',
     'DEPLACEMENT.md',
     'index.html',
     'livraisons/test-hud.html',

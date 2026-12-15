@@ -1,9 +1,10 @@
 # Moshi Moshi Gun · Guide artistique et technique
 
-**Les exports à intégrer sont dans `assets/`.** Le manifeste [manifest.json](../assets/manifest.json) répertorie les 1 390 ressources des quatre phases. Chaque chemin est relatif à `assets/`. Le manifeste ne s’indexe pas lui-même.
+**Les exports à intégrer sont dans `assets/`.** Le manifeste [manifest.json](../assets/manifest.json) répertorie les 1 400 ressources des quatre phases. Chaque chemin est relatif à `assets/`. Le manifeste ne s’indexe pas lui-même.
 
 ## Prise en main
 
+- Comparer les [huit couleurs du HUD](previews/couleurs-joueurs.png) et leur rendu [dans les quatre arènes](previews/couleurs-arenes.png). Le [bilan des exports](OPTIMISATION.md) détaille les polices de secours, les poids et la mise à jour incrémentale.
 - [Ouvrir l’atelier](index.html) pour examiner les poses, calques de pelage, points d’attache, facettes du modèle, scènes, effets, visages illustrés, sons et maquettes. Les flèches du clavier permettent de parcourir les vues. Le volet **Fichiers** recherche par chemin et filtre par phase.
 - [Regarder le duel d’ouverture](previews/entree.mp4) pour voir le rythme proposé du shōji au premier tour. [Le minutage](motion/entree.json) indique les frappes à 60 images/s et les pistes sonores. Ce film de référence utilise la scène 2D et les dessins articulés de l’atelier. L’intégration du jeu reste du côté du développeur.
 - [Essayer le HUD](livraisons/test-hud.html) en paysage. Parcourir les six vues, dont le déplacement au joystick et le contact en mêlée. Toucher les commandes puis ouvrir **Bilan** pour lire les tailles en pixels CSS et repérer celles qui manquent. Cette page autonome fonctionne sans accès à la caméra, au micro ou au réseau.
@@ -17,21 +18,21 @@ La galerie monofichier `livraisons/atelier-moshi.html` est également livrée s�
 
 | Utilisation | Contenu |
 | --- | --- |
-| Prototype local | `moshi-moshi-gun-prototype.zip` contient `assets/` avec 582 ressources, son propre manifeste et les atlas spécifiques aux quatre premiers combattants. |
+| Prototype local | `moshi-moshi-gun-prototype.zip` contient `assets/` avec 590 ressources, son propre manifeste et les atlas spécifiques aux quatre premiers combattants. |
 | Quatre phases | `moshi-moshi-gun-complet.zip` contient `assets/` et `sources/`, y compris les polices originales, les programmes de dessin et les références. |
 | Chargement progressif | [Plan du prototype](reports/chargement-prototype.json) et [plan complet](reports/chargement-complet.json). Chaque groupe répertorie ses chemins une seule fois. |
 
 Les deux archives ont la même racine `assets/`. Décompresser dans des dossiers séparés. Utiliser ensemble la texture, le JSON Hash et les métadonnées d’une même édition. Les pages des effets et les atlas partagés changent entre les deux éditions.
 
-Les 428 PNG du prototype totalisent **5 858 201 octets** avant WebP. Les 29 références de la phase 1 ajoutent 4 462 324 octets, soit 10 320 525 octets avec les maquettes. Pour cette raison les références restent dans le kit complet. Elles portent `usage: "reference"`. Le chemin `mockup` des plans reste informatif dans le prototype. Dans le kit complet, les pages partagées incluent les ajouts de la phase 4. Le total de PNG attribué à la phase 1, hors maquettes, y passe à 5 995 161 octets.
+Les 436 PNG du prototype totalisent **3 728 936 octets** avant WebP. Les 29 références de la phase 1 ajoutent 2 928 773 octets, soit 6 657 709 octets avec les maquettes. Les références restent dans le kit complet. Elles portent `usage: "reference"`. Le chemin `mockup` des plans reste informatif dans le prototype. Dans le kit complet, les pages partagées incluent les ajouts de la phase 4. Le total de PNG attribué à la phase 1, hors maquettes, y passe à 3 822 484 octets.
 
 | Chargement cumulé pour Taiga et Kōmori à Torii | Prototype | Complet |
 | --- | ---: | ---: |
-| Écran titre | 317 156 o | 317 156 o |
-| Menu | 900 806 o | 900 806 o |
-| Sélection locale | 1 364 972 o | 1 364 972 o |
-| Duel avec décors 2D | 4 081 299 o | 4 256 833 o |
-| Duel avec décors 3D | 4 600 178 o | 4 775 712 o |
+| Écran titre | 244 661 o | 244 661 o |
+| Menu | 702 060 o | 702 060 o |
+| Sélection locale | 994 374 o | 994 374 o |
+| Duel avec décors 2D | 2 856 319 o | 2 988 441 o |
+| Duel avec décors 3D | 3 425 433 o | 3 557 555 o |
 
 Ces chiffres additionnent les tailles brutes des chemins sélectionnés, hors code, manifeste, audio, autres combattants, préchargements facultatifs et transport HTTP. La galerie, le film et le dossier `sources/` sont des outils de production. Les garder hors du chargement du jeu.
 
@@ -42,8 +43,8 @@ Dans les deux plans de chargement, `scenarios` indique les transferts cumulés. 
 | Un exemplaire des images décodées | Prototype | Complet |
 | --- | ---: | ---: |
 | Sélection de Taiga et Kōmori | 61,47 Mio | 61,47 Mio |
-| Duel à Torii, fond 2D et Moshi animé | 178,94 Mio | 188,28 Mio |
-| Duel à Torii, fond 3D et Moshi en GLB | 154,49 Mio | 163,82 Mio |
+| Duel à Torii, fond 2D et Moshi animé | 180,08 Mio | 189,42 Mio |
+| Duel à Torii, fond 3D et Moshi en GLB | 155,63 Mio | 164,96 Mio |
 
 Ces estimations comptent quatre octets par pixel à la résolution de livraison, sans compter géométrie 3D, copies CPU ou GPU, niveaux de détail, tampons de rendu et superposition entre deux scènes. La mémoire réelle dépend du moteur et de l’appareil. Après lecture du masque de collision, conserver les données de collision et libérer la texture du masque. Éviter de garder les cinq planches de pelage en mémoire pour un seul chat.
 
@@ -53,7 +54,7 @@ Pour les effets, les pages `vfx.png`, `vfx-02.png` et `vfx-07.png` couvrent le c
 
 Moshi est crème et blanc. Lui seul porte les oreilles pliées du Scottish Fold, sauf pendant son Jugement `oreilles`. Le kimono indigo à vagues seigaiha, le gunbai à coussinet doré, la clochette et l’eboshi de travers constituent ses repères stables. L’[étude de silhouette](art/moshi-concept.png) et sa [consigne ImageGen](art/direction.txt) documentent la recherche. Les dessins exportés sont construits en courbes, pièces articulées et aplats dans `art/`. Les SVG éditables sont dans `art/vectors/`.
 
-Les quatre fontes WOFF2 se chargent avec `fonts/fonts.css`. Utiliser Dela Gothic One pour les titres, Yuji Syuku pour le pinceau japonais et M PLUS Rounded 1c pour les textes français en graisses 400 et 700. Pour **Kōmori**, choisir Dela ou M PLUS, qui contiennent le o à macron. Prévoir Dela en repli pour l’espace fine insécable. Les 286 caractères japonais du répertoire étendu sont vérifiés dans chaque fonte. Conserver les licences OFL de `fonts/LICENSES/`. Les TTF et le texte du sous-ensemble figurent dans `sources/fonts/`.
+Les quatre fontes WOFF2 se chargent avec `fonts/fonts.css`. Utiliser Dela Gothic One pour les titres, Yuji Syuku pour le pinceau japonais et M PLUS Rounded 1c pour les textes français en graisses 400 et 700. Pour **Kōmori**, choisir Dela ou M PLUS, qui contiennent le o à macron. Prévoir Dela en repli pour l’espace fine insécable. Les 288 caractères japonais du répertoire étendu sont vérifiés dans chaque fonte. Prévoir une [police de secours](OPTIMISATION.md) pour `☥` et les pictogrammes absents. Conserver les licences OFL de `fonts/LICENSES/`. Les TTF et le texte du sous-ensemble figurent dans `sources/fonts/`.
 
 `fonts/bitmap/` contient les paires BMFont XML et PNG de `furie-digits` (0 à 9, + et %) et `timer-digits` (0 à 9). Les chiffres de Furie disposent d’un remplissage blanc pour une teinte multiplicative. Les six couleurs des joueurs sont ordonnées dans `ui/hud/hud.json`.
 
@@ -132,6 +133,8 @@ Le plan `layout.json` permet de passer de la visée au déplacement. Les plans `
 
 Pour la visée, la carte, le vent et les barres, `ui/hud/hud.json` fournit les repères internes aux sprites. Le plan du HUD à six joueurs `layout_six.json` réemploie deux races, comme dans le prototype. `layout_full.json` présente six races distinctes. Les exemples `layout_four.json` et `layout_impact.json` couvrent la grille à quatre et la sortie de champ.
 
+Le tableau `colors` suit l’ordre `red`, `blue`, `green`, `yellow`, `purple`, `pink`, `orange`, `teal`. Les captures de la partie à huit montrent les tours du [joueur 7 en orange](previews/hud-huit-orange-844.png) et du [joueur 8 en turquoise](previews/hud-huit-teal-844.png).
+
 Le jeu doit tenir compte de `env(safe-area-inset-*)`. Centrer les commandes sur le noyau 1280 × 720 et révéler du décor de part et d’autre. Si le navigateur réduit la hauteur disponible sous 360 pixels CSS, vérifier le bilan des tailles et prévoir un agrandissement ou un réagencement des cibles. Les essais couvrent les commandes sur Chrome de bureau, le cadrage du duel dans Safari à 662 × 391 pixels CSS et des vues réduites à [667 × 375](previews/hud-667.png), [812 × 375](previews/hud-812.png), [844 × 390](previews/hud-844.png) et [21:9](previews/hud-21-9.png). **L’ergonomie sur téléphone physique reste à confirmer.**
 
 ## Kawaii Cam
@@ -159,7 +162,7 @@ npm run verify
 npm run rebuild-check
 ```
 
-`npm run rebuild-check` redessine les fichiers dans un dossier temporaire vide. Il reprend les 185 fichiers des exports audio et polices et compare les 1 205 autres fichiers ainsi que le manifeste. Les empreintes sont sensibles aux versions des bibliothèques de rendu. Le fichier de verrouillage fixe les dépendances de l’atelier.
+`npm run rebuild-check` redessine les fichiers dans un dossier temporaire vide. Il reprend les 185 fichiers des exports audio et polices et compare les 1 215 autres fichiers ainsi que le manifeste. Les empreintes sont sensibles aux versions des bibliothèques de rendu. Le fichier de verrouillage fixe les dépendances de l’atelier.
 
 - `npm run build` reconstruit les quatre phases. Pour une sélection d’écrans, utiliser par exemple `SCREENS=11,12 node build.mjs makeScreens` sur une livraison existante.
 - `npm run prototype` isole le rendu de la première phase et vérifie l’archive extraite. Conserver cette commande pour obtenir le prototype avec ses propres pages d’atlas.

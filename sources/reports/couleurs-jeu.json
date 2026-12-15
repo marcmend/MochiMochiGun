@@ -1,0 +1,419 @@
+{
+  "manifestSHA256": "926e55ebbffe1564a202dad0e0883ff0de2c78cc4105c1ae81316d34fd92d9b2",
+  "browser": "159.0.8154.59",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "deviceScaleFactor": 2,
+  "physicalDevice": false,
+  "playerColors": {
+    "red": "#E63A2E",
+    "blue": "#2F80ED",
+    "green": "#27AE60",
+    "yellow": "#F2C14E",
+    "purple": "#9B51E0",
+    "pink": "#FF8FB1",
+    "orange": "#FF8A3D",
+    "teal": "#2EC4B6"
+  },
+  "fonts": [
+    {
+      "css": [
+        "Dela Gothic One",
+        400
+      ],
+      "sample": "全画面♥",
+      "familyName": "Dela Gothic One",
+      "postScriptName": "DelaGothicOne-Regular",
+      "isCustomFont": true,
+      "glyphCount": 4
+    },
+    {
+      "css": [
+        "M PLUS Rounded 1c",
+        400
+      ],
+      "sample": "全画面♥",
+      "familyName": "Rounded Mplus 1c",
+      "postScriptName": "RoundedMplus1c-Regular",
+      "isCustomFont": true,
+      "glyphCount": 4
+    },
+    {
+      "css": [
+        "M PLUS Rounded 1c",
+        700
+      ],
+      "sample": "全画面♥",
+      "familyName": "Rounded Mplus 1c",
+      "postScriptName": "RoundedMplus1c-Bold",
+      "isCustomFont": true,
+      "glyphCount": 4
+    },
+    {
+      "css": [
+        "Yuji Syuku",
+        400
+      ],
+      "sample": "全画面♥",
+      "familyName": "Yuji Syuku",
+      "postScriptName": "YujiSyuku-Regular",
+      "isCustomFont": true,
+      "glyphCount": 4
+    }
+  ],
+  "textures": [
+    [
+      "hud-player-card_red",
+      440,
+      144,
+      "IMG"
+    ],
+    [
+      "hud-player-card_red_active",
+      440,
+      144,
+      "IMG"
+    ],
+    [
+      "hud-marker_red",
+      76,
+      52,
+      "IMG"
+    ],
+    [
+      "hud-offscreen_red",
+      144,
+      128,
+      "IMG"
+    ],
+    [
+      "hud-player-card_blue",
+      440,
+      144,
+      "IMG"
+    ],
+    [
+      "hud-player-card_blue_active",
+      440,
+      144,
+      "IMG"
+    ],
+    [
+      "hud-marker_blue",
+      76,
+      52,
+      "IMG"
+    ],
+    [
+      "hud-offscreen_blue",
+      144,
+      128,
+      "IMG"
+    ],
+    [
+      "hud-player-card_green",
+      440,
+      144,
+      "IMG"
+    ],
+    [
+      "hud-player-card_green_active",
+      440,
+      144,
+      "IMG"
+    ],
+    [
+      "hud-marker_green",
+      76,
+      52,
+      "IMG"
+    ],
+    [
+      "hud-offscreen_green",
+      144,
+      128,
+      "IMG"
+    ],
+    [
+      "hud-player-card_yellow",
+      440,
+      144,
+      "IMG"
+    ],
+    [
+      "hud-player-card_yellow_active",
+      440,
+      144,
+      "IMG"
+    ],
+    [
+      "hud-marker_yellow",
+      76,
+      52,
+      "IMG"
+    ],
+    [
+      "hud-offscreen_yellow",
+      144,
+      128,
+      "IMG"
+    ],
+    [
+      "hud-player-card_purple",
+      440,
+      144,
+      "IMG"
+    ],
+    [
+      "hud-player-card_purple_active",
+      440,
+      144,
+      "IMG"
+    ],
+    [
+      "hud-marker_purple",
+      76,
+      52,
+      "IMG"
+    ],
+    [
+      "hud-offscreen_purple",
+      144,
+      128,
+      "IMG"
+    ],
+    [
+      "hud-player-card_pink",
+      440,
+      144,
+      "IMG"
+    ],
+    [
+      "hud-player-card_pink_active",
+      440,
+      144,
+      "IMG"
+    ],
+    [
+      "hud-marker_pink",
+      76,
+      52,
+      "IMG"
+    ],
+    [
+      "hud-offscreen_pink",
+      144,
+      128,
+      "IMG"
+    ],
+    [
+      "hud-player-card_orange",
+      440,
+      144,
+      "IMG"
+    ],
+    [
+      "hud-player-card_orange_active",
+      440,
+      144,
+      "IMG"
+    ],
+    [
+      "hud-marker_orange",
+      76,
+      52,
+      "IMG"
+    ],
+    [
+      "hud-offscreen_orange",
+      144,
+      128,
+      "IMG"
+    ],
+    [
+      "hud-player-card_teal",
+      440,
+      144,
+      "IMG"
+    ],
+    [
+      "hud-player-card_teal_active",
+      440,
+      144,
+      "IMG"
+    ],
+    [
+      "hud-marker_teal",
+      76,
+      52,
+      "IMG"
+    ],
+    [
+      "hud-offscreen_teal",
+      144,
+      128,
+      "IMG"
+    ]
+  ],
+  "screenshots": {
+    "hud-huit-orange-844.png": "a11457d2dceef723536a4641dda4e4702d2518eb9f3bea5430869c757f09bd2c",
+    "hud-huit-teal-844.png": "8e9037178440ddf0a9318cb7fe1646004e54e4a2f5ca83def9182e8c88dd21be"
+  },
+  "tests": [
+    {
+      "arena": "shrine-torii",
+      "players": 8,
+      "verifiedTextures": 32,
+      "rings": 8,
+      "turns": [
+        {
+          "active": 6,
+          "marker": "hud-marker_orange",
+          "cards": [
+            "hud-player-card_red",
+            "hud-player-card_blue",
+            "hud-player-card_green",
+            "hud-player-card_yellow",
+            "hud-player-card_purple",
+            "hud-player-card_pink",
+            "hud-player-card_orange_active",
+            "hud-player-card_teal"
+          ],
+          "fallbacks": []
+        },
+        {
+          "active": 7,
+          "marker": "hud-marker_teal",
+          "cards": [
+            "hud-player-card_red",
+            "hud-player-card_blue",
+            "hud-player-card_green",
+            "hud-player-card_yellow",
+            "hud-player-card_purple",
+            "hud-player-card_pink",
+            "hud-player-card_orange",
+            "hud-player-card_teal_active"
+          ],
+          "fallbacks": []
+        }
+      ]
+    },
+    {
+      "arena": "neo-shibuya",
+      "players": 8,
+      "verifiedTextures": 32,
+      "rings": 8,
+      "turns": [
+        {
+          "active": 6,
+          "marker": "hud-marker_orange",
+          "cards": [
+            "hud-player-card_red",
+            "hud-player-card_blue",
+            "hud-player-card_green",
+            "hud-player-card_yellow",
+            "hud-player-card_purple",
+            "hud-player-card_pink",
+            "hud-player-card_orange_active",
+            "hud-player-card_teal"
+          ],
+          "fallbacks": []
+        },
+        {
+          "active": 7,
+          "marker": "hud-marker_teal",
+          "cards": [
+            "hud-player-card_red",
+            "hud-player-card_blue",
+            "hud-player-card_green",
+            "hud-player-card_yellow",
+            "hud-player-card_purple",
+            "hud-player-card_pink",
+            "hud-player-card_orange",
+            "hud-player-card_teal_active"
+          ],
+          "fallbacks": []
+        }
+      ]
+    },
+    {
+      "arena": "onsen-volcan",
+      "players": 8,
+      "verifiedTextures": 32,
+      "rings": 8,
+      "turns": [
+        {
+          "active": 6,
+          "marker": "hud-marker_orange",
+          "cards": [
+            "hud-player-card_red",
+            "hud-player-card_blue",
+            "hud-player-card_green",
+            "hud-player-card_yellow",
+            "hud-player-card_purple",
+            "hud-player-card_pink",
+            "hud-player-card_orange_active",
+            "hud-player-card_teal"
+          ],
+          "fallbacks": []
+        },
+        {
+          "active": 7,
+          "marker": "hud-marker_teal",
+          "cards": [
+            "hud-player-card_red",
+            "hud-player-card_blue",
+            "hud-player-card_green",
+            "hud-player-card_yellow",
+            "hud-player-card_purple",
+            "hud-player-card_pink",
+            "hud-player-card_orange",
+            "hud-player-card_teal_active"
+          ],
+          "fallbacks": []
+        }
+      ]
+    },
+    {
+      "arena": "moshi-salon",
+      "players": 8,
+      "verifiedTextures": 32,
+      "rings": 8,
+      "turns": [
+        {
+          "active": 6,
+          "marker": "hud-marker_orange",
+          "cards": [
+            "hud-player-card_red",
+            "hud-player-card_blue",
+            "hud-player-card_green",
+            "hud-player-card_yellow",
+            "hud-player-card_purple",
+            "hud-player-card_pink",
+            "hud-player-card_orange_active",
+            "hud-player-card_teal"
+          ],
+          "fallbacks": []
+        },
+        {
+          "active": 7,
+          "marker": "hud-marker_teal",
+          "cards": [
+            "hud-player-card_red",
+            "hud-player-card_blue",
+            "hud-player-card_green",
+            "hud-player-card_yellow",
+            "hud-player-card_purple",
+            "hud-player-card_pink",
+            "hud-player-card_orange",
+            "hud-player-card_teal_active"
+          ],
+          "fallbacks": []
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

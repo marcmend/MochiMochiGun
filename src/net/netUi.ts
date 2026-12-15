@@ -43,13 +43,15 @@ export function netToast(scene: Phaser.Scene, jp: string, fr: string, ms = 2600)
   const o = scene.add.container(W / 2, 128).setDepth(200);
   const bg = scene.add.graphics();
   bg.fillStyle(PALETTE.ink, 0.85);
-  bg.fillRoundedRect(-330, -38, 660, 76, 16);
   const t = scene.add
-    .text(0, -12, jp, { fontFamily: FONT.title, fontSize: '24px', color: CSS.gold })
+    .text(0, -20, jp, { fontFamily: FONT.title, fontSize: '28px', color: CSS.gold })
     .setOrigin(0.5);
   const f = scene.add
-    .text(0, 16, fr, { fontFamily: FONT.ui, fontSize: '18px', color: CSS.washi, fontStyle: 'bold' })
+    .text(0, 20, fr, { fontFamily: FONT.ui, fontSize: '26px', color: CSS.washi, fontStyle: 'bold' })
     .setOrigin(0.5);
+  const bw = Math.max(660, f.width + 60, t.width + 60);
+  bg.fillRoundedRect(-bw / 2, -50, bw, 100, 18);
+  bg.lineStyle(4, PALETTE.gold, 1).strokeRoundedRect(-bw / 2, -50, bw, 100, 18);
   o.add([bg, t, f]);
   scene.time.delayedCall(ms, () => scene.tweens.add({ targets: o, alpha: 0, duration: 300, onComplete: () => o.destroy() }));
   return o;
@@ -63,9 +65,9 @@ export function waitingPanel(scene: Phaser.Scene, jp: string, fr: string) {
   o.add(scene.add.rectangle(W / 2, H / 2, W, H, PALETTE.ink, 0.5).setScrollFactor(0));
   o.add(washiPanel(scene, W / 2, H / 2, 560, 200).setScrollFactor(0));
   const a = scene.add.text(W / 2, H / 2 - 28, jp, { fontFamily: FONT.title, fontSize: '36px', color: CSS.ink }).setOrigin(0.5).setScrollFactor(0);
-  const b = scene.add.text(W / 2, H / 2 + 30, fr, { fontFamily: FONT.ui, fontSize: '20px', color: CSS.ink, fontStyle: 'bold' }).setOrigin(0.5).setScrollFactor(0);
+  const b = scene.add.text(W / 2, H / 2 + 34, fr, { fontFamily: FONT.ui, fontSize: '28px', color: CSS.ink, fontStyle: 'bold' }).setOrigin(0.5).setScrollFactor(0);
   o.add([a, b]);
-  scene.tweens.add({ targets: a, alpha: 0.4, yoyo: true, repeat: -1, duration: 600 });
+  scene.tweens.add({ targets: a, alpha: 0.65, yoyo: true, repeat: -1, duration: 600 });
   return o;
 }
 
@@ -95,19 +97,11 @@ export function domInput(
     el.setAttribute('autocapitalize', 'characters');
     el.style.textTransform = 'uppercase';
   }
+  // Apparence : classe .mmg-input (src/style.css) ; ici seulement la police et la position
   Object.assign(el.style, {
     position: 'fixed',
     zIndex: '20',
-    boxSizing: 'border-box',
-    border: `3px solid ${CSS.ink}`,
-    borderRadius: '10px',
-    background: CSS.washi,
-    color: CSS.ink,
     fontFamily: opts.upper ? FONT.title : FONT.ui,
-    fontWeight: 'bold',
-    textAlign: 'center',
-    outline: 'none',
-    padding: '0 6px',
   } satisfies Partial<CSSStyleDeclaration>);
   const place = () => {
     if (el.classList.contains('mmg-editing')) return; // en cours de saisie : c'est l'éditeur qui place le champ
@@ -158,7 +152,7 @@ function ensureEditor() {
   const label = document.createElement('div');
   Object.assign(label.style, {
     position: 'fixed', zIndex: '21', left: '0', right: '0', textAlign: 'center', display: 'none',
-    color: CSS.washi, fontFamily: FONT.ui, fontWeight: 'bold', fontSize: '18px', textShadow: '0 2px 0 #1B1B2F',
+    color: CSS.washi, fontFamily: FONT.ui, fontWeight: 'bold', fontSize: '20px', textShadow: '0 2px 0 #1B1B2F, 0 -1px 0 #1B1B2F, 2px 0 0 #1B1B2F, -2px 0 0 #1B1B2F',
   } satisfies Partial<CSSStyleDeclaration>);
   const bar = document.createElement('div');
   Object.assign(bar.style, {
@@ -174,7 +168,7 @@ function ensureEditor() {
     Object.assign(b.style, {
       minWidth: wide ? '96px' : '52px', height: '48px', padding: '0 12px', borderRadius: '12px',
       border: `3px solid ${CSS.ink}`, background: wide ? CSS.vermilion : CSS.washi, color: wide ? CSS.washi : CSS.ink,
-      fontFamily: FONT.ui, fontWeight: 'bold', fontSize: wide ? '16px' : '22px', boxShadow: `0 4px 0 ${CSS.ink}`,
+      fontFamily: FONT.ui, fontWeight: 'bold', fontSize: wide ? '18px' : '22px', boxShadow: `0 4px 0 ${CSS.ink}`,
     } satisfies Partial<CSSStyleDeclaration>);
     // pointerdown + preventDefault : le champ garde le focus (sinon le clavier se ferme avant le clic)
     b.addEventListener('pointerdown', (e) => e.preventDefault());

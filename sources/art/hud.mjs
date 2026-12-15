@@ -11,6 +11,7 @@ import {
   H,
   L,
   players,
+  playerColors,
   max,
   tx,
   mix,
@@ -49,7 +50,7 @@ import { roundButton, brush, navy, border, muted } from './common.mjs'
 import { portrait } from './faces.mjs'
 import { cats } from './design.mjs'
 import { makeMovement, hudStrikes } from './melee.mjs'
-const palette = ['red', 'blue', 'green', 'yellow', 'purple', 'pink']
+const palette = Object.keys(playerColors)
 export function digit(d, x, y, sz = 44, kind = 'furie', fill = WHITE) {
   let comic = kind === 'furie',
     font = comic ? TITLE : JP,

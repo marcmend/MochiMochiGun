@@ -32,6 +32,12 @@ const tap = async (x, y) => {
   const s = await page.evaluate(() => window.__mmg.scale.displayScale.x);
   await page.touchscreen.tap(x / s, y / s);
 };
+
+/** Cartes du menu principal (MenuScene : grille 2×2 de 340×224, calée à droite). */
+const menuCard = (W, col, row) => {
+  const gridR = W - Math.max(48, (W - 1280) / 2 - 40);
+  return [gridR - 704 + 170 + col * 364, 302 + row * 248];
+};
 const scene = (key) => page.evaluate((k) => window.__mmg.scene.isActive(k), key);
 
 await page.goto(url);
@@ -43,30 +49,30 @@ console.log('largeur logique', W);
 await tap(W / 2, 400);
 await wait(700);
 await shot('menu');
-await tap(W * 0.64, 230); // Jouer en local
+await tap(...menuCard(W, 0, 0)); // Jouer en local
 await wait(500);
 await shot('setup-count');
-await tap(W / 2 - 250, 375); // 2 joueurs (cartes de SetupScene.stepCount)
+await tap(W / 2 - 3 * (Math.min(170, (1200 - 16 * 6) / 7) + 16), 372); // 2 joueurs (1re des 7 cartes de SetupScene.stepCount)
 await wait(500);
 await shot('pick-p1');
 // joueur 1 choisit l'Oriental (3e portrait ; 8 chats → 2 rangées de 4 : SetupScene.stepPick)
 const ox = (W - 1280) / 2;
-const portrait = (i) => tap(ox + 894.5 + ((i % 4) - 1.5) * 124, 178 + Math.floor(i / 4) * 114);
+const portrait = (i) => tap(ox + 894.5 + ((i % 4) - 1.5) * 124, 192 + Math.floor(i / 4) * 112);
 await portrait(2);
 await wait(300);
 await shot('pick-p1-oriental');
-await tap(ox + 904, 630); // Valider
+await tap(ox + 895, 642); // Valider
 await wait(400);
 await shot('pass-phone');
-await tap(ox + 640, 598); // C'est à moi !
+await tap(ox + 640, 634); // C'est à moi !
 await wait(400);
 await portrait(3); // Bengal
 await wait(200);
-await tap(ox + 904, 630);
+await tap(ox + 895, 642);
 await wait(600);
 if (await scene('Arena')) {
   await shot('arena');
-  await tap(ox + 640, 632); // Valider (arène par défaut)
+  await tap(ox + 640, 642); // Valider (arène par défaut)
 }
 await wait(1500);
 await shot('intro-moshi');

@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { CSS, FONT, PALETTE } from '../config/constants';
-import { fitArt } from './widgets';
+import { playSfx } from '../audio/sfx';
+import { fitArt, UI, uiText } from './widgets';
 
 /**
  * Petits éléments récurrents des maquettes (assets/mockups) : fond de nuit, lanternes,
@@ -63,8 +64,11 @@ export function brushBanner(
   return c;
 }
 
-/** Bouton rond du kit (btn-round + icône), sinon disque washi dessiné. */
-export function roundIconButton(scene: Phaser.Scene, x: number, y: number, icon: string, onClick: () => void, size = 70) {
+/**
+ * Bouton rond du kit (btn-round + icône), sinon disque washi dessiné.
+ * `label` : petite légende sous le bouton (ex. « Retour », « Réglages »).
+ */
+export function roundIconButton(scene: Phaser.Scene, x: number, y: number, icon: string, onClick: () => void, size = 92, label?: string) {
   const c = scene.add.container(x, y);
   const states = ['normal', 'pressed'] as const;
   const skins = states.map((s) => (scene.textures.exists(`ui-btn-round_${s}`) ? scene.add.image(0, 0, `ui-btn-round_${s}`).setDisplaySize(size, size) : null));
@@ -81,9 +85,13 @@ export function roundIconButton(scene: Phaser.Scene, x: number, y: number, icon:
     ? fitArt(scene.add.image(0, -2, `icon-${icon}`), size * 0.5)
     : scene.add.text(0, -2, icon === 'back' ? '←' : icon === 'close' ? '✕' : '?', { fontFamily: FONT.title, fontSize: `${size * 0.45}px`, color: CSS.ink }).setOrigin(0.5);
   c.add(ic);
+  if (label) {
+    // Légende lisible sur fond sombre : washi cerné d'encre
+    c.add(uiText(scene, 0, size / 2 + 18, label, { size: UI.min, color: CSS.washi, stroke: CSS.ink, strokeW: 6 }));
+  }
   // Zone de toucher ≥ 88 px (hud.json « controls.minHitArea », actions des layouts)
-  const hit = Math.max(88, size);
-  c.setSize(hit, hit).setInteractive({ useHandCursor: true });
+  const hit = Math.max(UI.hit, size);
+  c.setSize(hit, hit + (label ? 30 : 0)).setInteractive({ useHandCursor: true });
   const press = (p: boolean) => {
     if (skins[1]) {
       skins[0]?.setVisible(!p);
@@ -95,9 +103,37 @@ export function roundIconButton(scene: Phaser.Scene, x: number, y: number, icon:
   c.on('pointerout', () => press(false));
   c.on('pointerup', () => {
     press(false);
+    playSfx(scene, 'ui-click');
     onClick();
   });
   return c;
+}
+
+/** Bord gauche de la maquette 1280×720 centrée sur un écran plus large (EXPAND). */
+export function frameX(scene: Phaser.Scene) {
+  return (scene.scale.width - 1280) / 2;
+}
+
+/**
+ * En-tête commun des écrans de menu : titre japonais calligraphié (image du kit `jpImage`,
+ * sinon texte pinceau cerné d'encre) au centre, banderole française dessous, et bouton
+ * retour rond en haut à gauche. Renvoie les objets créés (à ranger dans un conteneur).
+ */
+export function screenHeader(
+  scene: Phaser.Scene,
+  o: { jp: string; fr: string; jpImage?: string; color?: number; textColor?: string; back?: () => void; backLabel?: string; x?: number },
+) {
+  const x = o.x ?? scene.scale.width / 2;
+  const out: Phaser.GameObjects.GameObject[] = [];
+  if (o.jpImage && scene.textures.exists(o.jpImage)) out.push(fitRect(scene.add.image(x, UI.titleY, o.jpImage), 400, 88));
+  else {
+    out.push(scene.add.text(x, UI.titleY, o.jp, {
+      fontFamily: FONT.brush, fontSize: `${UI.title}px`, color: CSS.washi, stroke: CSS.ink, strokeThickness: 14,
+    }).setOrigin(0.5));
+  }
+  out.push(brushBanner(scene, x, UI.ribbonY, o.fr, { fontSize: UI.ribbon, color: o.color, textColor: o.textColor, padX: 56, angle: -2 }));
+  if (o.back) out.push(roundIconButton(scene, frameX(scene) + 84, 66, 'back', o.back, 92, o.backLabel ?? 'Retour'));
+  return out;
 }
 
 /** Teinte de joueur par rotation de teinte (pour recolorer un visuel livré en rouge). */

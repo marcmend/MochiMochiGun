@@ -34,3 +34,5 @@ sources/livraisons/atelier-moshi.html
 scripts/.sfx-dbg.mjs
 sources/livraisons/moshi-moshi-gun-complet.zip
 sources/livraisons/moshi-moshi-gun-deplacement-melee.zip
+sources/livraisons/*.zip
+!sources/livraisons/moshi-moshi-gun-prototype.zip

@@ -11,7 +11,7 @@
   },
   "scenarios": {
     "desktop": {
-      "bytes": 430137,
+      "bytes": 312393,
       "rgbaBytes": 67759520,
       "groups": [
         "desktop",
@@ -20,14 +20,14 @@
       ]
     },
     "title": {
-      "bytes": 317156,
+      "bytes": 244661,
       "rgbaBytes": 40072384,
       "groups": [
         "title"
       ]
     },
     "portrait": {
-      "bytes": 463947,
+      "bytes": 341814,
       "rgbaBytes": 54635904,
       "groups": [
         "portrait",
@@ -35,7 +35,7 @@
       ]
     },
     "menu": {
-      "bytes": 900806,
+      "bytes": 702060,
       "rgbaBytes": 76487648,
       "groups": [
         "title",
@@ -44,7 +44,7 @@
       ]
     },
     "selection": {
-      "bytes": 1364972,
+      "bytes": 994374,
       "rgbaBytes": 132006752,
       "groups": [
         "title",
@@ -57,8 +57,8 @@
       ]
     },
     "duel2d": {
-      "bytes": 4081299,
-      "rgbaBytes": 428658784,
+      "bytes": 2856319,
+      "rgbaBytes": 429851616,
       "groups": [
         "title",
         "shared-backdrop",
@@ -76,8 +76,8 @@
       ]
     },
     "duel3d": {
-      "bytes": 4600178,
-      "rgbaBytes": 409305184,
+      "bytes": 3425433,
+      "rgbaBytes": 410498016,
       "groups": [
         "title",
         "shared-backdrop",
@@ -95,14 +95,14 @@
       ]
     },
     "slowmo": {
-      "bytes": 85155,
+      "bytes": 52458,
       "rgbaBytes": 19507456,
       "groups": [
         "slow-motion"
       ]
     },
     "special": {
-      "bytes": 246151,
+      "bytes": 158482,
       "rgbaBytes": 56451408,
       "groups": [
         "special-maine-coon",
@@ -207,7 +207,7 @@
           "flat",
           "mascot"
         ],
-        "rgbaBytes": 187637248
+        "rgbaBytes": 188830080
       },
       "duel3d": {
         "blocks": [
@@ -217,7 +217,7 @@
           "cards",
           "toy-icons"
         ],
-        "rgbaBytes": 161992192
+        "rgbaBytes": 163185024
       },
       "victory": {
         "blocks": [
@@ -495,7 +495,7 @@
         ]
       },
       "hud": {
-        "rgbaBytes": 73231872,
+        "rgbaBytes": 74424704,
         "files": [
           "fonts/bitmap/furie-digits.png",
           "fonts/bitmap/timer-digits.png",
@@ -564,9 +564,11 @@
           "ui/hud/koinobori_weak.png",
           "ui/hud/marker_blue.png",
           "ui/hud/marker_green.png",
+          "ui/hud/marker_orange.png",
           "ui/hud/marker_pink.png",
           "ui/hud/marker_purple.png",
           "ui/hud/marker_red.png",
+          "ui/hud/marker_teal.png",
           "ui/hud/marker_yellow.png",
           "ui/hud/move-left_disabled.png",
           "ui/hud/move-left_normal.png",
@@ -576,9 +578,11 @@
           "ui/hud/move-right_pressed.png",
           "ui/hud/offscreen_blue.png",
           "ui/hud/offscreen_green.png",
+          "ui/hud/offscreen_orange.png",
           "ui/hud/offscreen_pink.png",
           "ui/hud/offscreen_purple.png",
           "ui/hud/offscreen_red.png",
+          "ui/hud/offscreen_teal.png",
           "ui/hud/offscreen_yellow.png",
           "ui/hud/omamori-broken.png",
           "ui/hud/omamori-full.png",
@@ -586,12 +590,16 @@
           "ui/hud/player-card_blue_active.png",
           "ui/hud/player-card_green.png",
           "ui/hud/player-card_green_active.png",
+          "ui/hud/player-card_orange.png",
+          "ui/hud/player-card_orange_active.png",
           "ui/hud/player-card_pink.png",
           "ui/hud/player-card_pink_active.png",
           "ui/hud/player-card_purple.png",
           "ui/hud/player-card_purple_active.png",
           "ui/hud/player-card_red.png",
           "ui/hud/player-card_red_active.png",
+          "ui/hud/player-card_teal.png",
+          "ui/hud/player-card_teal_active.png",
           "ui/hud/player-card_yellow.png",
           "ui/hud/player-card_yellow_active.png",
           "ui/hud/power-fill.png",
@@ -728,7 +736,7 @@
   },
   "groups": {
     "torii": {
-      "bytes": 225505,
+      "bytes": 132991,
       "rgbaBytes": 63135744,
       "files": [
         "arenas/shrine-torii/bg_far.png",
@@ -750,14 +758,14 @@
       ]
     },
     "torii-2d": {
-      "bytes": 148097,
+      "bytes": 97862,
       "rgbaBytes": 19353600,
       "files": [
         "arenas/shrine-torii/bg_mid.png"
       ]
     },
     "ambient": {
-      "bytes": 45052,
+      "bytes": 34454,
       "rgbaBytes": 4489216,
       "files": [
         "arenas/shrine-torii/props_flag.animations.json",
@@ -782,7 +790,7 @@
       ]
     },
     "local": {
-      "bytes": 361433,
+      "bytes": 220465,
       "rgbaBytes": 44941696,
       "files": [
         "arenas/shrine-torii/thumb.png",
@@ -829,7 +837,7 @@
       ]
     },
     "brand-on-demand": {
-      "bytes": 471307,
+      "bytes": 200828,
       "rgbaBytes": 28532416,
       "files": [
         "branding/apple-touch-icon.png",
@@ -842,7 +850,7 @@
       ]
     },
     "title": {
-      "bytes": 317156,
+      "bytes": 244661,
       "rgbaBytes": 40072384,
       "files": [
         "branding/favicon-32.png",
@@ -914,7 +922,7 @@
       ]
     },
     "presentation-bengal": {
-      "bytes": 26766,
+      "bytes": 18419,
       "rgbaBytes": 4674304,
       "files": [
         "cats/bengal/art_full.png",
@@ -922,14 +930,14 @@
       ]
     },
     "special-bengal": {
-      "bytes": 45240,
+      "bytes": 32093,
       "rgbaBytes": 5760000,
       "files": [
         "cats/bengal/art_hissatsu.png"
       ]
     },
     "cat-bengal": {
-      "bytes": 343165,
+      "bytes": 252007,
       "rgbaBytes": 17514496,
       "files": [
         "cats/bengal/bengal.animations.json",
@@ -944,7 +952,7 @@
       ]
     },
     "presentation-maine-coon": {
-      "bytes": 34545,
+      "bytes": 23665,
       "rgbaBytes": 4674304,
       "files": [
         "cats/maine-coon/art_full.png",
@@ -952,14 +960,14 @@
       ]
     },
     "special-maine-coon": {
-      "bytes": 55249,
+      "bytes": 37936,
       "rgbaBytes": 5760000,
       "files": [
         "cats/maine-coon/art_hissatsu.png"
       ]
     },
     "cat-maine-coon": {
-      "bytes": 357201,
+      "bytes": 263577,
       "rgbaBytes": 17514496,
       "files": [
         "cats/maine-coon/maine-coon.animations.json",
@@ -974,7 +982,7 @@
       ]
     },
     "presentation-oriental": {
-      "bytes": 31257,
+      "bytes": 21598,
       "rgbaBytes": 4674304,
       "files": [
         "cats/oriental/art_full.png",
@@ -982,14 +990,14 @@
       ]
     },
     "special-oriental": {
-      "bytes": 50162,
+      "bytes": 34968,
       "rgbaBytes": 5760000,
       "files": [
         "cats/oriental/art_hissatsu.png"
       ]
     },
     "cat-oriental": {
-      "bytes": 373341,
+      "bytes": 270308,
       "rgbaBytes": 17514496,
       "files": [
         "cats/oriental/oriental.animations.json",
@@ -1004,7 +1012,7 @@
       ]
     },
     "presentation-siamese": {
-      "bytes": 25258,
+      "bytes": 17662,
       "rgbaBytes": 4674304,
       "files": [
         "cats/siamese/art_full.png",
@@ -1012,14 +1020,14 @@
       ]
     },
     "special-siamese": {
-      "bytes": 40521,
+      "bytes": 28756,
       "rgbaBytes": 5760000,
       "files": [
         "cats/siamese/art_hissatsu.png"
       ]
     },
     "cat-siamese": {
-      "bytes": 299668,
+      "bytes": 223558,
       "rgbaBytes": 17514496,
       "files": [
         "cats/siamese/portrait_angry.png",
@@ -1034,8 +1042,8 @@
       ]
     },
     "combat": {
-      "bytes": 1105393,
-      "rgbaBytes": 73231872,
+      "bytes": 773646,
+      "rgbaBytes": 74424704,
       "files": [
         "fonts/bitmap/furie-digits.fnt",
         "fonts/bitmap/furie-digits.png",
@@ -1113,9 +1121,11 @@
         "ui/hud/koinobori_weak.png",
         "ui/hud/marker_blue.png",
         "ui/hud/marker_green.png",
+        "ui/hud/marker_orange.png",
         "ui/hud/marker_pink.png",
         "ui/hud/marker_purple.png",
         "ui/hud/marker_red.png",
+        "ui/hud/marker_teal.png",
         "ui/hud/marker_yellow.png",
         "ui/hud/move-left_disabled.png",
         "ui/hud/move-left_normal.png",
@@ -1125,9 +1135,11 @@
         "ui/hud/move-right_pressed.png",
         "ui/hud/offscreen_blue.png",
         "ui/hud/offscreen_green.png",
+        "ui/hud/offscreen_orange.png",
         "ui/hud/offscreen_pink.png",
         "ui/hud/offscreen_purple.png",
         "ui/hud/offscreen_red.png",
+        "ui/hud/offscreen_teal.png",
         "ui/hud/offscreen_yellow.png",
         "ui/hud/omamori-broken.png",
         "ui/hud/omamori-full.png",
@@ -1135,12 +1147,16 @@
         "ui/hud/player-card_blue_active.png",
         "ui/hud/player-card_green.png",
         "ui/hud/player-card_green_active.png",
+        "ui/hud/player-card_orange.png",
+        "ui/hud/player-card_orange_active.png",
         "ui/hud/player-card_pink.png",
         "ui/hud/player-card_pink_active.png",
         "ui/hud/player-card_purple.png",
         "ui/hud/player-card_purple_active.png",
         "ui/hud/player-card_red.png",
         "ui/hud/player-card_red_active.png",
+        "ui/hud/player-card_teal.png",
+        "ui/hud/player-card_teal_active.png",
         "ui/hud/player-card_yellow.png",
         "ui/hud/player-card_yellow_active.png",
         "ui/hud/power-fill.png",
@@ -1207,7 +1223,7 @@
       ]
     },
     "menu": {
-      "bytes": 528823,
+      "bytes": 429346,
       "rgbaBytes": 17061664,
       "files": [
         "fonts/m-plus-rounded-1c-regular.woff2",
@@ -1318,7 +1334,7 @@
       ]
     },
     "standalone-duplicates": {
-      "bytes": 52850,
+      "bytes": 37341,
       "rgbaBytes": 3842048,
       "files": [
         "guns/basket/canon-tengu.png",
@@ -1348,7 +1364,7 @@
       ]
     },
     "intro": {
-      "bytes": 506790,
+      "bytes": 323561,
       "rgbaBytes": 105901824,
       "files": [
         "moshi/2d/moshi_announce.png",
@@ -1372,7 +1388,7 @@
       ]
     },
     "flat-hajime": {
-      "bytes": 75124,
+      "bytes": 52573,
       "rgbaBytes": 6563520,
       "files": [
         "moshi/2d/moshi_hajime.png",
@@ -1380,7 +1396,7 @@
       ]
     },
     "judgments": {
-      "bytes": 264956,
+      "bytes": 167330,
       "rgbaBytes": 23527216,
       "files": [
         "moshi/2d/moshi_judgment_neko-punch.png",
@@ -1404,7 +1420,7 @@
       ]
     },
     "portrait": {
-      "bytes": 146791,
+      "bytes": 97153,
       "rgbaBytes": 14563520,
       "files": [
         "moshi/2d/moshi_roll.animations.json",
@@ -1417,7 +1433,7 @@
       ]
     },
     "results": {
-      "bytes": 99971,
+      "bytes": 68481,
       "rgbaBytes": 11515056,
       "files": [
         "moshi/2d/moshi_stamp.png",
@@ -1435,7 +1451,7 @@
       ]
     },
     "alternative-backdrops": {
-      "bytes": 117655,
+      "bytes": 64574,
       "rgbaBytes": 38707200,
       "files": [
         "ui/common/bg-dawn.png",
@@ -1443,14 +1459,14 @@
       ]
     },
     "shared-backdrop": {
-      "bytes": 54827,
+      "bytes": 28053,
       "rgbaBytes": 19353600,
       "files": [
         "ui/common/bg-night.png"
       ]
     },
     "toy-icons": {
-      "bytes": 36931,
+      "bytes": 26586,
       "rgbaBytes": 1228800,
       "files": [
         "ui/icons/gun_bazooka-pelote.png",
@@ -1468,7 +1484,7 @@
       ]
     },
     "desktop": {
-      "bytes": 58154,
+      "bytes": 39679,
       "rgbaBytes": 8333536,
       "files": [
         "ui/screens/desktop/arrow.png",
@@ -1479,7 +1495,7 @@
       ]
     },
     "cut-in": {
-      "bytes": 70048,
+      "bytes": 42283,
       "rgbaBytes": 25423952,
       "files": [
         "ui/screens/hissatsu/ink.png",
@@ -1493,7 +1509,7 @@
       ]
     },
     "pause": {
-      "bytes": 5791,
+      "bytes": 4492,
       "rgbaBytes": 461920,
       "files": [
         "ui/screens/pause/layout.json",
@@ -1503,7 +1519,7 @@
       ]
     },
     "settings": {
-      "bytes": 4675,
+      "bytes": 3671,
       "rgbaBytes": 502656,
       "files": [
         "ui/screens/settings/layout.json",
@@ -1512,7 +1528,7 @@
       ]
     },
     "slow-motion": {
-      "bytes": 85155,
+      "bytes": 52458,
       "rgbaBytes": 19507456,
       "files": [
         "vfx/vfx-03.json",
@@ -1522,7 +1538,7 @@
       ]
     },
     "special-flash": {
-      "bytes": 70692,
+      "bytes": 43295,
       "rgbaBytes": 19507456,
       "files": [
         "vfx/vfx-05.json",

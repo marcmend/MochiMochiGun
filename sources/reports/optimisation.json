@@ -1,0 +1,8685 @@
+{
+  "baseManifestSHA256": "3b490edac0d1cf414a378002b90c8aecded33d0a125a97671158501e9103cb9a",
+  "manifestSHA256": "926e55ebbffe1564a202dad0e0883ff0de2c78cc4105c1ae81316d34fd92d9b2",
+  "assets": {
+    "before": {
+      "files": 1391,
+      "bytes": 45156790,
+      "hidden": 6148,
+      "includingHidden": 45162938,
+      "png": 834,
+      "pngBytes": 26799873
+    },
+    "after": {
+      "files": 1401,
+      "bytes": 35877315,
+      "hidden": 6148,
+      "includingHidden": 35883463,
+      "png": 844,
+      "pngBytes": 17513945
+    },
+    "files": {
+      "before": 45156790,
+      "after": 35877315,
+      "saved": 9279475,
+      "percent": 20.55
+    },
+    "png": {
+      "before": 26799873,
+      "after": 17513945,
+      "saved": 9285928,
+      "percent": 34.65
+    }
+  },
+  "colors": {
+    "added": [
+      "kawaii-cam/bg-burst-orange.png",
+      "kawaii-cam/bg-burst-teal.png",
+      "ui/hud/marker_orange.png",
+      "ui/hud/marker_teal.png",
+      "ui/hud/offscreen_orange.png",
+      "ui/hud/offscreen_teal.png",
+      "ui/hud/player-card_orange.png",
+      "ui/hud/player-card_orange_active.png",
+      "ui/hud/player-card_teal.png",
+      "ui/hud/player-card_teal_active.png"
+    ],
+    "bytes": 42735,
+    "descriptors": [
+      "ui/hud/hud.json",
+      "kawaii-cam/frames.json"
+    ]
+  },
+  "pngGroups": {
+    "arenas": {
+      "files": 83,
+      "before": 1632214,
+      "after": 1006866,
+      "saved": 625348,
+      "percent": 38.31
+    },
+    "branding": {
+      "files": 9,
+      "before": 495712,
+      "after": 216995,
+      "saved": 278717,
+      "percent": 56.23
+    },
+    "cats": {
+      "files": 176,
+      "before": 11507336,
+      "after": 7986086,
+      "saved": 3521250,
+      "percent": 30.6
+    },
+    "fonts": {
+      "files": 2,
+      "before": 50343,
+      "after": 27525,
+      "saved": 22818,
+      "percent": 45.33
+    },
+    "guns": {
+      "files": 24,
+      "before": 149638,
+      "after": 101159,
+      "saved": 48479,
+      "percent": 32.4
+    },
+    "kawaii-cam": {
+      "files": 37,
+      "before": 1216074,
+      "after": 567016,
+      "saved": 649058,
+      "percent": 53.37
+    },
+    "mockups": {
+      "files": 53,
+      "before": 7420139,
+      "after": 4830808,
+      "saved": 2589331,
+      "percent": 34.9
+    },
+    "moshi": {
+      "files": 21,
+      "before": 998603,
+      "after": 646862,
+      "saved": 351741,
+      "percent": 35.22
+    },
+    "projectiles": {
+      "files": 24,
+      "before": 77601,
+      "after": 53601,
+      "saved": 24000,
+      "percent": 30.93
+    },
+    "ui": {
+      "files": 381,
+      "before": 2529760,
+      "after": 1544567,
+      "saved": 985193,
+      "percent": 38.94
+    },
+    "vfx": {
+      "files": 24,
+      "before": 722453,
+      "after": 489725,
+      "saved": 232728,
+      "percent": 32.21
+    }
+  },
+  "quality": {
+    "decodedPixels": 724560906,
+    "identicalPixels": 720793816,
+    "identicalPng": 632,
+    "alphaExactPng": 731,
+    "alphaClassChanges": 0,
+    "alphaMaxDelta": 6,
+    "masks": 4,
+    "furLayers": 40,
+    "atlasJson": 129,
+    "unchangedJson": 316,
+    "rmse": 0.1664,
+    "identicalPercent": 99.48009,
+    "worstRmse": 1.1789
+  },
+  "fonts": [
+    {
+      "file": "fonts/dela-gothic-one.woff2",
+      "glyphs": 447,
+      "japaneseVerified": 288,
+      "requested": 298,
+      "gameGlyphs": 273,
+      "gameFallback": [
+        "⎋",
+        "▶",
+        "▸",
+        "◀",
+        "☥",
+        "✓",
+        "✕",
+        "✨",
+        "❤",
+        "⤒",
+        "🌸",
+        "🍱",
+        "🎐",
+        "🎤",
+        "🎯",
+        "🐱",
+        "🐾",
+        "👆",
+        "💢",
+        "📷",
+        "🔊",
+        "😴",
+        "😾",
+        "🧧"
+      ],
+      "selectors": [
+        "U+FE0F"
+      ],
+      "latinFallback": []
+    },
+    {
+      "file": "fonts/m-plus-rounded-1c-bold.woff2",
+      "glyphs": 450,
+      "japaneseVerified": 288,
+      "requested": 298,
+      "gameGlyphs": 277,
+      "gameFallback": [
+        "⎋",
+        "▸",
+        "☥",
+        "✨",
+        "❤",
+        "⤒",
+        "🌸",
+        "🍱",
+        "🎐",
+        "🎤",
+        "🎯",
+        "🐱",
+        "🐾",
+        "👆",
+        "💢",
+        "📷",
+        "🔊",
+        "😴",
+        "😾",
+        "🧧"
+      ],
+      "selectors": [
+        "U+FE0F"
+      ],
+      "latinFallback": [
+        " "
+      ]
+    },
+    {
+      "file": "fonts/m-plus-rounded-1c-regular.woff2",
+      "glyphs": 450,
+      "japaneseVerified": 288,
+      "requested": 298,
+      "gameGlyphs": 277,
+      "gameFallback": [
+        "⎋",
+        "▸",
+        "☥",
+        "✨",
+        "❤",
+        "⤒",
+        "🌸",
+        "🍱",
+        "🎐",
+        "🎤",
+        "🎯",
+        "🐱",
+        "🐾",
+        "👆",
+        "💢",
+        "📷",
+        "🔊",
+        "😴",
+        "😾",
+        "🧧"
+      ],
+      "selectors": [
+        "U+FE0F"
+      ],
+      "latinFallback": [
+        " "
+      ]
+    },
+    {
+      "file": "fonts/yuji-syuku.woff2",
+      "glyphs": 441,
+      "japaneseVerified": 288,
+      "requested": 298,
+      "gameGlyphs": 270,
+      "gameFallback": [
+        "≈",
+        "≤",
+        "≥",
+        "⎋",
+        "▶",
+        "▸",
+        "◀",
+        "☥",
+        "✓",
+        "✕",
+        "✨",
+        "❤",
+        "⤒",
+        "🌸",
+        "🍱",
+        "🎐",
+        "🎤",
+        "🎯",
+        "🐱",
+        "🐾",
+        "👆",
+        "💢",
+        "📷",
+        "🔊",
+        "😴",
+        "😾",
+        "🧧"
+      ],
+      "selectors": [
+        "U+FE0F"
+      ],
+      "latinFallback": [
+        "Ō",
+        "ō",
+        " "
+      ]
+    }
+  ],
+  "images": [
+    {
+      "file": "arenas/moshi-salon/bg_far.png",
+      "before": 53321,
+      "after": 34337,
+      "changed": 0,
+      "pixels": 4838400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/moshi-salon/bg_mid.png",
+      "before": 111322,
+      "after": 67267,
+      "changed": 2089,
+      "pixels": 4838400,
+      "alphaMax": 0,
+      "rmse": 0.0433,
+      "peak": 7
+    },
+    {
+      "file": "arenas/moshi-salon/crater_edge.png",
+      "before": 2061,
+      "after": 1531,
+      "changed": 0,
+      "pixels": 32768,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/moshi-salon/debris_01.png",
+      "before": 1565,
+      "after": 1504,
+      "changed": 120,
+      "pixels": 4096,
+      "alphaMax": 1,
+      "rmse": 0.1567,
+      "peak": 2
+    },
+    {
+      "file": "arenas/moshi-salon/debris_02.png",
+      "before": 1547,
+      "after": 1480,
+      "changed": 94,
+      "pixels": 4096,
+      "alphaMax": 1,
+      "rmse": 0.1584,
+      "peak": 2
+    },
+    {
+      "file": "arenas/moshi-salon/debris_03.png",
+      "before": 1971,
+      "after": 1956,
+      "changed": 106,
+      "pixels": 4096,
+      "alphaMax": 0,
+      "rmse": 0.1256,
+      "peak": 2
+    },
+    {
+      "file": "arenas/moshi-salon/debris_04.png",
+      "before": 1842,
+      "after": 1780,
+      "changed": 100,
+      "pixels": 4096,
+      "alphaMax": 0,
+      "rmse": 0.1152,
+      "peak": 2
+    },
+    {
+      "file": "arenas/moshi-salon/debris_05.png",
+      "before": 3568,
+      "after": 2577,
+      "changed": 540,
+      "pixels": 4096,
+      "alphaMax": 1,
+      "rmse": 0.3991,
+      "peak": 3
+    },
+    {
+      "file": "arenas/moshi-salon/props_carton.png",
+      "before": 10949,
+      "after": 7369,
+      "changed": 0,
+      "pixels": 492800,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/moshi-salon/props_flag.png",
+      "before": 5116,
+      "after": 4103,
+      "changed": 0,
+      "pixels": 221184,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/moshi-salon/props_koinobori.png",
+      "before": 13388,
+      "after": 9427,
+      "changed": 0,
+      "pixels": 262144,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/moshi-salon/props_lantern.png",
+      "before": 8159,
+      "after": 6336,
+      "changed": 0,
+      "pixels": 172032,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/moshi-salon/props_scratch.png",
+      "before": 24141,
+      "after": 13333,
+      "changed": 288,
+      "pixels": 979200,
+      "alphaMax": 0,
+      "rmse": 0.0132,
+      "peak": 2
+    },
+    {
+      "file": "arenas/moshi-salon/props_yarn.png",
+      "before": 16322,
+      "after": 10613,
+      "changed": 639,
+      "pixels": 147456,
+      "alphaMax": 0,
+      "rmse": 0.049,
+      "peak": 2
+    },
+    {
+      "file": "arenas/moshi-salon/sky.png",
+      "before": 71603,
+      "after": 44067,
+      "changed": 790,
+      "pixels": 4838400,
+      "alphaMax": 0,
+      "rmse": 0.0127,
+      "peak": 3
+    },
+    {
+      "file": "arenas/moshi-salon/terrain.png",
+      "before": 29175,
+      "after": 14732,
+      "changed": 0,
+      "pixels": 2764800,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/moshi-salon/terrain_inner.png",
+      "before": 4902,
+      "after": 2303,
+      "changed": 0,
+      "pixels": 262144,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/moshi-salon/terrain_mask.png",
+      "before": 12341,
+      "after": 5961,
+      "changed": 0,
+      "pixels": 2764800,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/moshi-salon/thumb.png",
+      "before": 24348,
+      "after": 15362,
+      "changed": 1290,
+      "pixels": 230400,
+      "alphaMax": 0,
+      "rmse": 0.1783,
+      "peak": 9
+    },
+    {
+      "file": "arenas/moshi-salon/title_jp.png",
+      "before": 8616,
+      "after": 6153,
+      "changed": 0,
+      "pixels": 192000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/moshi-salon/water.png",
+      "before": 8895,
+      "after": 5183,
+      "changed": 0,
+      "pixels": 262144,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/neo-shibuya/bg_far.png",
+      "before": 45716,
+      "after": 27766,
+      "changed": 0,
+      "pixels": 4838400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/neo-shibuya/bg_mid.png",
+      "before": 89734,
+      "after": 58218,
+      "changed": 0,
+      "pixels": 4838400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/neo-shibuya/crater_edge.png",
+      "before": 2125,
+      "after": 1577,
+      "changed": 0,
+      "pixels": 32768,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/neo-shibuya/debris_01.png",
+      "before": 1512,
+      "after": 1478,
+      "changed": 109,
+      "pixels": 4096,
+      "alphaMax": 1,
+      "rmse": 0.1358,
+      "peak": 2
+    },
+    {
+      "file": "arenas/neo-shibuya/debris_02.png",
+      "before": 1544,
+      "after": 1474,
+      "changed": 89,
+      "pixels": 4096,
+      "alphaMax": 1,
+      "rmse": 0.1435,
+      "peak": 2
+    },
+    {
+      "file": "arenas/neo-shibuya/debris_03.png",
+      "before": 1896,
+      "after": 1885,
+      "changed": 103,
+      "pixels": 4096,
+      "alphaMax": 0,
+      "rmse": 0.1173,
+      "peak": 2
+    },
+    {
+      "file": "arenas/neo-shibuya/debris_04.png",
+      "before": 1744,
+      "after": 1715,
+      "changed": 89,
+      "pixels": 4096,
+      "alphaMax": 0,
+      "rmse": 0.1105,
+      "peak": 2
+    },
+    {
+      "file": "arenas/neo-shibuya/debris_05.png",
+      "before": 1637,
+      "after": 1538,
+      "changed": 77,
+      "pixels": 4096,
+      "alphaMax": 1,
+      "rmse": 0.1271,
+      "peak": 2
+    },
+    {
+      "file": "arenas/neo-shibuya/props_flag.png",
+      "before": 5116,
+      "after": 4103,
+      "changed": 0,
+      "pixels": 221184,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/neo-shibuya/props_koinobori.png",
+      "before": 13388,
+      "after": 9427,
+      "changed": 0,
+      "pixels": 262144,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/neo-shibuya/props_lantern.png",
+      "before": 8158,
+      "after": 6336,
+      "changed": 0,
+      "pixels": 172032,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/neo-shibuya/props_neon-cat.png",
+      "before": 8468,
+      "after": 5861,
+      "changed": 0,
+      "pixels": 233472,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/neo-shibuya/props_rain.png",
+      "before": 863,
+      "after": 475,
+      "changed": 0,
+      "pixels": 46080,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/neo-shibuya/props_vending.png",
+      "before": 4303,
+      "after": 2021,
+      "changed": 0,
+      "pixels": 205056,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/neo-shibuya/sky.png",
+      "before": 37642,
+      "after": 18567,
+      "changed": 402,
+      "pixels": 4838400,
+      "alphaMax": 0,
+      "rmse": 0.0064,
+      "peak": 2
+    },
+    {
+      "file": "arenas/neo-shibuya/terrain.png",
+      "before": 30935,
+      "after": 15232,
+      "changed": 462,
+      "pixels": 2764800,
+      "alphaMax": 0,
+      "rmse": 0.0091,
+      "peak": 2
+    },
+    {
+      "file": "arenas/neo-shibuya/terrain_inner.png",
+      "before": 4914,
+      "after": 2303,
+      "changed": 0,
+      "pixels": 262144,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/neo-shibuya/terrain_mask.png",
+      "before": 13225,
+      "after": 7617,
+      "changed": 0,
+      "pixels": 2764800,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/neo-shibuya/thumb.png",
+      "before": 20123,
+      "after": 12787,
+      "changed": 2705,
+      "pixels": 230400,
+      "alphaMax": 0,
+      "rmse": 0.1587,
+      "peak": 8
+    },
+    {
+      "file": "arenas/neo-shibuya/title_jp.png",
+      "before": 5971,
+      "after": 4215,
+      "changed": 0,
+      "pixels": 192000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/neo-shibuya/water.png",
+      "before": 3172,
+      "after": 1882,
+      "changed": 0,
+      "pixels": 262144,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/onsen-volcan/bg_far.png",
+      "before": 115209,
+      "after": 61986,
+      "changed": 5317,
+      "pixels": 4838400,
+      "alphaMax": 4,
+      "rmse": 0.0628,
+      "peak": 9
+    },
+    {
+      "file": "arenas/onsen-volcan/bg_mid.png",
+      "before": 108885,
+      "after": 71162,
+      "changed": 0,
+      "pixels": 4838400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/onsen-volcan/crater_edge.png",
+      "before": 2185,
+      "after": 1635,
+      "changed": 0,
+      "pixels": 32768,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/onsen-volcan/debris_01.png",
+      "before": 1590,
+      "after": 1506,
+      "changed": 111,
+      "pixels": 4096,
+      "alphaMax": 1,
+      "rmse": 0.1512,
+      "peak": 2
+    },
+    {
+      "file": "arenas/onsen-volcan/debris_02.png",
+      "before": 1591,
+      "after": 1491,
+      "changed": 95,
+      "pixels": 4096,
+      "alphaMax": 1,
+      "rmse": 0.1652,
+      "peak": 2
+    },
+    {
+      "file": "arenas/onsen-volcan/debris_03.png",
+      "before": 2013,
+      "after": 1973,
+      "changed": 114,
+      "pixels": 4096,
+      "alphaMax": 0,
+      "rmse": 0.1332,
+      "peak": 2
+    },
+    {
+      "file": "arenas/onsen-volcan/debris_04.png",
+      "before": 1846,
+      "after": 1752,
+      "changed": 102,
+      "pixels": 4096,
+      "alphaMax": 0,
+      "rmse": 0.1217,
+      "peak": 2
+    },
+    {
+      "file": "arenas/onsen-volcan/debris_05.png",
+      "before": 1756,
+      "after": 1656,
+      "changed": 0,
+      "pixels": 4096,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/onsen-volcan/props_flag.png",
+      "before": 5116,
+      "after": 4103,
+      "changed": 0,
+      "pixels": 221184,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/onsen-volcan/props_koinobori.png",
+      "before": 13388,
+      "after": 9427,
+      "changed": 0,
+      "pixels": 262144,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/onsen-volcan/props_lantern.png",
+      "before": 8159,
+      "after": 6336,
+      "changed": 0,
+      "pixels": 172032,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/onsen-volcan/props_monkey.png",
+      "before": 5636,
+      "after": 3915,
+      "changed": 0,
+      "pixels": 156672,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/onsen-volcan/props_snow.png",
+      "before": 1167,
+      "after": 826,
+      "changed": 0,
+      "pixels": 25600,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/onsen-volcan/props_steam.png",
+      "before": 3468,
+      "after": 2001,
+      "changed": 0,
+      "pixels": 195168,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/onsen-volcan/sky.png",
+      "before": 36471,
+      "after": 19059,
+      "changed": 0,
+      "pixels": 4838400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/onsen-volcan/terrain.png",
+      "before": 78810,
+      "after": 48454,
+      "changed": 2285,
+      "pixels": 2764800,
+      "alphaMax": 0,
+      "rmse": 0.0228,
+      "peak": 2
+    },
+    {
+      "file": "arenas/onsen-volcan/terrain_inner.png",
+      "before": 12284,
+      "after": 6092,
+      "changed": 0,
+      "pixels": 262144,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/onsen-volcan/terrain_mask.png",
+      "before": 16299,
+      "after": 7347,
+      "changed": 0,
+      "pixels": 2764800,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/onsen-volcan/thumb.png",
+      "before": 36519,
+      "after": 21924,
+      "changed": 3931,
+      "pixels": 230400,
+      "alphaMax": 0,
+      "rmse": 0.3325,
+      "peak": 11
+    },
+    {
+      "file": "arenas/onsen-volcan/title_jp.png",
+      "before": 5358,
+      "after": 3879,
+      "changed": 0,
+      "pixels": 192000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/onsen-volcan/water.png",
+      "before": 6094,
+      "after": 3462,
+      "changed": 0,
+      "pixels": 262144,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/shrine-torii/bg_far.png",
+      "before": 47445,
+      "after": 23668,
+      "changed": 872,
+      "pixels": 4838400,
+      "alphaMax": 2,
+      "rmse": 0.0202,
+      "peak": 5
+    },
+    {
+      "file": "arenas/shrine-torii/bg_mid.png",
+      "before": 148097,
+      "after": 97862,
+      "changed": 0,
+      "pixels": 4838400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/shrine-torii/crater_edge.png",
+      "before": 2066,
+      "after": 1503,
+      "changed": 0,
+      "pixels": 32768,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/shrine-torii/debris_01.png",
+      "before": 1557,
+      "after": 1503,
+      "changed": 106,
+      "pixels": 4096,
+      "alphaMax": 1,
+      "rmse": 0.1437,
+      "peak": 2
+    },
+    {
+      "file": "arenas/shrine-torii/debris_02.png",
+      "before": 1566,
+      "after": 1482,
+      "changed": 96,
+      "pixels": 4096,
+      "alphaMax": 1,
+      "rmse": 0.1574,
+      "peak": 2
+    },
+    {
+      "file": "arenas/shrine-torii/debris_03.png",
+      "before": 1973,
+      "after": 1953,
+      "changed": 109,
+      "pixels": 4096,
+      "alphaMax": 0,
+      "rmse": 0.123,
+      "peak": 2
+    },
+    {
+      "file": "arenas/shrine-torii/debris_04.png",
+      "before": 1842,
+      "after": 1764,
+      "changed": 102,
+      "pixels": 4096,
+      "alphaMax": 0,
+      "rmse": 0.1162,
+      "peak": 2
+    },
+    {
+      "file": "arenas/shrine-torii/debris_05.png",
+      "before": 1894,
+      "after": 1819,
+      "changed": 83,
+      "pixels": 4096,
+      "alphaMax": 0,
+      "rmse": 0.1094,
+      "peak": 1
+    },
+    {
+      "file": "arenas/shrine-torii/props_flag.png",
+      "before": 5116,
+      "after": 4103,
+      "changed": 0,
+      "pixels": 221184,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/shrine-torii/props_koinobori.png",
+      "before": 13388,
+      "after": 9427,
+      "changed": 0,
+      "pixels": 262144,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/shrine-torii/props_lantern.png",
+      "before": 8143,
+      "after": 6336,
+      "changed": 0,
+      "pixels": 172032,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/shrine-torii/props_stone-lamp.png",
+      "before": 3818,
+      "after": 2975,
+      "changed": 301,
+      "pixels": 24576,
+      "alphaMax": 1,
+      "rmse": 0.1054,
+      "peak": 2
+    },
+    {
+      "file": "arenas/shrine-torii/props_torii.png",
+      "before": 8650,
+      "after": 5676,
+      "changed": 0,
+      "pixels": 442368,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/shrine-torii/sky.png",
+      "before": 48105,
+      "after": 29170,
+      "changed": 555,
+      "pixels": 4838400,
+      "alphaMax": 0,
+      "rmse": 0.0074,
+      "peak": 2
+    },
+    {
+      "file": "arenas/shrine-torii/terrain.png",
+      "before": 82623,
+      "after": 50977,
+      "changed": 2266,
+      "pixels": 2764800,
+      "alphaMax": 0,
+      "rmse": 0.0221,
+      "peak": 2
+    },
+    {
+      "file": "arenas/shrine-torii/terrain_inner.png",
+      "before": 11693,
+      "after": 5742,
+      "changed": 0,
+      "pixels": 262144,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/shrine-torii/terrain_mask.png",
+      "before": 15540,
+      "after": 6841,
+      "changed": 0,
+      "pixels": 2764800,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/shrine-torii/thumb.png",
+      "before": 36545,
+      "after": 23246,
+      "changed": 4448,
+      "pixels": 230400,
+      "alphaMax": 0,
+      "rmse": 0.3134,
+      "peak": 11
+    },
+    {
+      "file": "arenas/shrine-torii/title_jp.png",
+      "before": 4877,
+      "after": 3520,
+      "changed": 0,
+      "pixels": 192000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "arenas/shrine-torii/water.png",
+      "before": 6094,
+      "after": 3462,
+      "changed": 0,
+      "pixels": 262144,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "branding/apple-touch-icon.png",
+      "before": 20177,
+      "after": 8572,
+      "changed": 5112,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0.929,
+      "peak": 11
+    },
+    {
+      "file": "branding/favicon-32.png",
+      "before": 1650,
+      "after": 1392,
+      "changed": 138,
+      "pixels": 1024,
+      "alphaMax": 0,
+      "rmse": 0.5189,
+      "peak": 4
+    },
+    {
+      "file": "branding/icon-192.png",
+      "before": 21665,
+      "after": 9188,
+      "changed": 5595,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0.8907,
+      "peak": 11
+    },
+    {
+      "file": "branding/icon-512.png",
+      "before": 12504,
+      "after": 8683,
+      "changed": 0,
+      "pixels": 262144,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "branding/icon-maskable-512.png",
+      "before": 12314,
+      "after": 8463,
+      "changed": 0,
+      "pixels": 262144,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "branding/logo.png",
+      "before": 62479,
+      "after": 38144,
+      "changed": 802,
+      "pixels": 2097152,
+      "alphaMax": 0,
+      "rmse": 0.0187,
+      "peak": 3
+    },
+    {
+      "file": "branding/logo_small.png",
+      "before": 22755,
+      "after": 14775,
+      "changed": 448,
+      "pixels": 524288,
+      "alphaMax": 0,
+      "rmse": 0.0243,
+      "peak": 2
+    },
+    {
+      "file": "branding/og-image.png",
+      "before": 279259,
+      "after": 90536,
+      "changed": 78237,
+      "pixels": 756000,
+      "alphaMax": 0,
+      "rmse": 1.1172,
+      "peak": 22
+    },
+    {
+      "file": "branding/splash.png",
+      "before": 62909,
+      "after": 37242,
+      "changed": 694,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0.013,
+      "peak": 3
+    },
+    {
+      "file": "cats/accessories/bell.png",
+      "before": 7495,
+      "after": 4522,
+      "changed": 1477,
+      "pixels": 16384,
+      "alphaMax": 2,
+      "rmse": 0.44,
+      "peak": 6
+    },
+    {
+      "file": "cats/accessories/crown.png",
+      "before": 5064,
+      "after": 3289,
+      "changed": 926,
+      "pixels": 16384,
+      "alphaMax": 2,
+      "rmse": 0.3097,
+      "peak": 4
+    },
+    {
+      "file": "cats/accessories/festival-band.png",
+      "before": 5483,
+      "after": 3404,
+      "changed": 1016,
+      "pixels": 16384,
+      "alphaMax": 2,
+      "rmse": 0.4074,
+      "peak": 6
+    },
+    {
+      "file": "cats/accessories/hachimaki.png",
+      "before": 2931,
+      "after": 2349,
+      "changed": 314,
+      "pixels": 16384,
+      "alphaMax": 1,
+      "rmse": 0.1663,
+      "peak": 3
+    },
+    {
+      "file": "cats/accessories/kitsune-mask.png",
+      "before": 7097,
+      "after": 4398,
+      "changed": 1236,
+      "pixels": 16384,
+      "alphaMax": 2,
+      "rmse": 0.4012,
+      "peak": 6
+    },
+    {
+      "file": "cats/accessories/sakura-flower.png",
+      "before": 8021,
+      "after": 4811,
+      "changed": 1403,
+      "pixels": 16384,
+      "alphaMax": 2,
+      "rmse": 0.3688,
+      "peak": 5
+    },
+    {
+      "file": "cats/accessories/straw-hat.png",
+      "before": 5909,
+      "after": 3452,
+      "changed": 1228,
+      "pixels": 16384,
+      "alphaMax": 2,
+      "rmse": 0.4567,
+      "peak": 7
+    },
+    {
+      "file": "cats/accessories/sunglasses.png",
+      "before": 3982,
+      "after": 2979,
+      "changed": 454,
+      "pixels": 16384,
+      "alphaMax": 1,
+      "rmse": 0.1477,
+      "peak": 3
+    },
+    {
+      "file": "cats/bengal/art_full.png",
+      "before": 24262,
+      "after": 16637,
+      "changed": 0,
+      "pixels": 1048576,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/bengal/art_hissatsu.png",
+      "before": 45240,
+      "after": 32093,
+      "changed": 0,
+      "pixels": 1440000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/bengal/bengal.png",
+      "before": 272609,
+      "after": 185419,
+      "changed": 262,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0.006,
+      "peak": 1
+    },
+    {
+      "file": "cats/bengal/details.png",
+      "before": 216371,
+      "after": 150626,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/bengal/fur.png",
+      "before": 131651,
+      "after": 91956,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/bengal/fur_calico.png",
+      "before": 154451,
+      "after": 104437,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/bengal/fur_colorpoint.png",
+      "before": 138750,
+      "after": 96063,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/bengal/fur_tigre.png",
+      "before": 148214,
+      "after": 102047,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/bengal/fur_tuxedo.png",
+      "before": 138029,
+      "after": 94947,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/bengal/icon.png",
+      "before": 10090,
+      "after": 5230,
+      "changed": 2277,
+      "pixels": 16384,
+      "alphaMax": 6,
+      "rmse": 0.9278,
+      "peak": 17
+    },
+    {
+      "file": "cats/bengal/name_jp.png",
+      "before": 2504,
+      "after": 1782,
+      "changed": 0,
+      "pixels": 120000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/bengal/portrait_angry.png",
+      "before": 2871,
+      "after": 2029,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/bengal/portrait_happy.png",
+      "before": 2554,
+      "after": 1784,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/bengal/portrait_hurt.png",
+      "before": 2597,
+      "after": 1817,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/bengal/portrait_ko.png",
+      "before": 2453,
+      "after": 1736,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/bengal/portrait_neutral.png",
+      "before": 2913,
+      "after": 2055,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/bengal/portrait_panic.png",
+      "before": 2861,
+      "after": 2002,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/bengal/reaction_cry.png",
+      "before": 22264,
+      "after": 15605,
+      "changed": 0,
+      "pixels": 589824,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/bengal/reaction_laugh.png",
+      "before": 20843,
+      "after": 14793,
+      "changed": 0,
+      "pixels": 589824,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/bengal/reaction_scream.png",
+      "before": 22814,
+      "after": 16264,
+      "changed": 0,
+      "pixels": 589824,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/bengal/reaction_shock.png",
+      "before": 21543,
+      "after": 15302,
+      "changed": 0,
+      "pixels": 589824,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/british-shorthair/art_full.png",
+      "before": 23827,
+      "after": 16304,
+      "changed": 0,
+      "pixels": 1048576,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/british-shorthair/art_hissatsu.png",
+      "before": 41197,
+      "after": 28693,
+      "changed": 0,
+      "pixels": 1440000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/british-shorthair/british-shorthair.png",
+      "before": 251224,
+      "after": 173357,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/british-shorthair/details.png",
+      "before": 214820,
+      "after": 151386,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/british-shorthair/fur.png",
+      "before": 140772,
+      "after": 99958,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/british-shorthair/fur_calico.png",
+      "before": 163067,
+      "after": 111709,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/british-shorthair/fur_colorpoint.png",
+      "before": 158307,
+      "after": 110107,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/british-shorthair/fur_tigre.png",
+      "before": 164536,
+      "after": 114344,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/british-shorthair/fur_tuxedo.png",
+      "before": 144810,
+      "after": 101762,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/british-shorthair/icon.png",
+      "before": 8533,
+      "after": 4512,
+      "changed": 1792,
+      "pixels": 16384,
+      "alphaMax": 3,
+      "rmse": 0.6712,
+      "peak": 9
+    },
+    {
+      "file": "cats/british-shorthair/name_jp.png",
+      "before": 3015,
+      "after": 2148,
+      "changed": 0,
+      "pixels": 120000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/british-shorthair/portrait_angry.png",
+      "before": 2335,
+      "after": 1629,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/british-shorthair/portrait_happy.png",
+      "before": 1993,
+      "after": 1366,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/british-shorthair/portrait_hurt.png",
+      "before": 2019,
+      "after": 1412,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/british-shorthair/portrait_ko.png",
+      "before": 2000,
+      "after": 1382,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/british-shorthair/portrait_neutral.png",
+      "before": 2315,
+      "after": 1598,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/british-shorthair/portrait_panic.png",
+      "before": 2322,
+      "after": 1617,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/british-shorthair/reaction_cry.png",
+      "before": 17979,
+      "after": 12444,
+      "changed": 0,
+      "pixels": 589824,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/british-shorthair/reaction_laugh.png",
+      "before": 17356,
+      "after": 12205,
+      "changed": 0,
+      "pixels": 589824,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/british-shorthair/reaction_scream.png",
+      "before": 18683,
+      "after": 13264,
+      "changed": 0,
+      "pixels": 589824,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/british-shorthair/reaction_shock.png",
+      "before": 17870,
+      "after": 12901,
+      "changed": 0,
+      "pixels": 589824,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/maine-coon/art_full.png",
+      "before": 30527,
+      "after": 20806,
+      "changed": 280,
+      "pixels": 1048576,
+      "alphaMax": 0,
+      "rmse": 0.0119,
+      "peak": 2
+    },
+    {
+      "file": "cats/maine-coon/art_hissatsu.png",
+      "before": 55249,
+      "after": 37936,
+      "changed": 747,
+      "pixels": 1440000,
+      "alphaMax": 0,
+      "rmse": 0.0254,
+      "peak": 4
+    },
+    {
+      "file": "cats/maine-coon/details.png",
+      "before": 240643,
+      "after": 169744,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/maine-coon/fur.png",
+      "before": 167125,
+      "after": 116925,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/maine-coon/fur_calico.png",
+      "before": 186588,
+      "after": 127559,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/maine-coon/fur_colorpoint.png",
+      "before": 177577,
+      "after": 122553,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/maine-coon/fur_tigre.png",
+      "before": 176672,
+      "after": 122314,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/maine-coon/fur_tuxedo.png",
+      "before": 169310,
+      "after": 117845,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/maine-coon/icon.png",
+      "before": 8466,
+      "after": 4484,
+      "changed": 1826,
+      "pixels": 16384,
+      "alphaMax": 5,
+      "rmse": 0.8147,
+      "peak": 12
+    },
+    {
+      "file": "cats/maine-coon/maine-coon.png",
+      "before": 288996,
+      "after": 198734,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/maine-coon/name_jp.png",
+      "before": 4018,
+      "after": 2859,
+      "changed": 0,
+      "pixels": 120000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/maine-coon/portrait_angry.png",
+      "before": 2306,
+      "after": 1599,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/maine-coon/portrait_happy.png",
+      "before": 2126,
+      "after": 1449,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/maine-coon/portrait_hurt.png",
+      "before": 2150,
+      "after": 1497,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/maine-coon/portrait_ko.png",
+      "before": 2056,
+      "after": 1439,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/maine-coon/portrait_neutral.png",
+      "before": 2307,
+      "after": 1597,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/maine-coon/portrait_panic.png",
+      "before": 2314,
+      "after": 1606,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/maine-coon/reaction_cry.png",
+      "before": 18430,
+      "after": 13003,
+      "changed": 0,
+      "pixels": 589824,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/maine-coon/reaction_laugh.png",
+      "before": 18835,
+      "after": 13574,
+      "changed": 0,
+      "pixels": 589824,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/maine-coon/reaction_scream.png",
+      "before": 19214,
+      "after": 13744,
+      "changed": 0,
+      "pixels": 589824,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/maine-coon/reaction_shock.png",
+      "before": 18172,
+      "after": 13289,
+      "changed": 0,
+      "pixels": 589824,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/oriental/art_full.png",
+      "before": 26809,
+      "after": 18317,
+      "changed": 0,
+      "pixels": 1048576,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/oriental/art_hissatsu.png",
+      "before": 50162,
+      "after": 34968,
+      "changed": 179,
+      "pixels": 1440000,
+      "alphaMax": 0,
+      "rmse": 0.0087,
+      "peak": 1
+    },
+    {
+      "file": "cats/oriental/details.png",
+      "before": 275420,
+      "after": 185910,
+      "changed": 1400,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0.0127,
+      "peak": 2
+    },
+    {
+      "file": "cats/oriental/fur.png",
+      "before": 160066,
+      "after": 116346,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/oriental/fur_calico.png",
+      "before": 179559,
+      "after": 126394,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/oriental/fur_colorpoint.png",
+      "before": 168308,
+      "after": 120464,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/oriental/fur_tigre.png",
+      "before": 178955,
+      "after": 127264,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/oriental/fur_tuxedo.png",
+      "before": 168141,
+      "after": 120815,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/oriental/icon.png",
+      "before": 7538,
+      "after": 4078,
+      "changed": 1601,
+      "pixels": 16384,
+      "alphaMax": 3,
+      "rmse": 0.5458,
+      "peak": 8
+    },
+    {
+      "file": "cats/oriental/name_jp.png",
+      "before": 4448,
+      "after": 3281,
+      "changed": 0,
+      "pixels": 120000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/oriental/oriental.png",
+      "before": 304146,
+      "after": 204356,
+      "changed": 1423,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0.0128,
+      "peak": 2
+    },
+    {
+      "file": "cats/oriental/portrait_angry.png",
+      "before": 2456,
+      "after": 1793,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/oriental/portrait_happy.png",
+      "before": 2306,
+      "after": 1678,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/oriental/portrait_hurt.png",
+      "before": 2414,
+      "after": 1746,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/oriental/portrait_ko.png",
+      "before": 2248,
+      "after": 1633,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/oriental/portrait_neutral.png",
+      "before": 2526,
+      "after": 1844,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/oriental/portrait_panic.png",
+      "before": 2472,
+      "after": 1803,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/oriental/reaction_cry.png",
+      "before": 19571,
+      "after": 13281,
+      "changed": 0,
+      "pixels": 589824,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/oriental/reaction_laugh.png",
+      "before": 20057,
+      "after": 14145,
+      "changed": 0,
+      "pixels": 589824,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/oriental/reaction_scream.png",
+      "before": 19958,
+      "after": 14221,
+      "changed": 0,
+      "pixels": 589824,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/oriental/reaction_shock.png",
+      "before": 18343,
+      "after": 13356,
+      "changed": 0,
+      "pixels": 589824,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/persian/art_full.png",
+      "before": 25440,
+      "after": 17832,
+      "changed": 0,
+      "pixels": 1048576,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/persian/art_hissatsu.png",
+      "before": 45889,
+      "after": 32545,
+      "changed": 0,
+      "pixels": 1440000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/persian/details.png",
+      "before": 233115,
+      "after": 164108,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/persian/fur.png",
+      "before": 129966,
+      "after": 91779,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/persian/fur_calico.png",
+      "before": 148323,
+      "after": 102216,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/persian/fur_colorpoint.png",
+      "before": 142859,
+      "after": 99193,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/persian/fur_tigre.png",
+      "before": 144805,
+      "after": 100394,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/persian/fur_tuxedo.png",
+      "before": 130193,
+      "after": 91216,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/persian/icon.png",
+      "before": 8662,
+      "after": 4627,
+      "changed": 1805,
+      "pixels": 16384,
+      "alphaMax": 3,
+      "rmse": 0.6882,
+      "peak": 9
+    },
+    {
+      "file": "cats/persian/name_jp.png",
+      "before": 2694,
+      "after": 1898,
+      "changed": 0,
+      "pixels": 120000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/persian/persian.png",
+      "before": 260717,
+      "after": 181270,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/persian/portrait_angry.png",
+      "before": 2590,
+      "after": 1816,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/persian/portrait_happy.png",
+      "before": 2212,
+      "after": 1564,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/persian/portrait_hurt.png",
+      "before": 2262,
+      "after": 1629,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/persian/portrait_ko.png",
+      "before": 2136,
+      "after": 1517,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/persian/portrait_neutral.png",
+      "before": 2322,
+      "after": 1649,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/persian/portrait_panic.png",
+      "before": 2584,
+      "after": 1830,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/persian/reaction_cry.png",
+      "before": 19898,
+      "after": 13890,
+      "changed": 0,
+      "pixels": 589824,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/persian/reaction_laugh.png",
+      "before": 19014,
+      "after": 13582,
+      "changed": 0,
+      "pixels": 589824,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/persian/reaction_scream.png",
+      "before": 20277,
+      "after": 14692,
+      "changed": 0,
+      "pixels": 589824,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/persian/reaction_shock.png",
+      "before": 19319,
+      "after": 14314,
+      "changed": 0,
+      "pixels": 589824,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/ragdoll/art_full.png",
+      "before": 22480,
+      "after": 15308,
+      "changed": 0,
+      "pixels": 1048576,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/ragdoll/art_hissatsu.png",
+      "before": 43749,
+      "after": 31086,
+      "changed": 0,
+      "pixels": 1440000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/ragdoll/details.png",
+      "before": 196705,
+      "after": 137635,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/ragdoll/fur.png",
+      "before": 144676,
+      "after": 99500,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/ragdoll/fur_calico.png",
+      "before": 166598,
+      "after": 112199,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/ragdoll/fur_colorpoint.png",
+      "before": 155076,
+      "after": 106031,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/ragdoll/fur_tigre.png",
+      "before": 159055,
+      "after": 108841,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/ragdoll/fur_tuxedo.png",
+      "before": 147621,
+      "after": 100837,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/ragdoll/icon.png",
+      "before": 7967,
+      "after": 4281,
+      "changed": 1603,
+      "pixels": 16384,
+      "alphaMax": 3,
+      "rmse": 0.6555,
+      "peak": 8
+    },
+    {
+      "file": "cats/ragdoll/name_jp.png",
+      "before": 3409,
+      "after": 2513,
+      "changed": 0,
+      "pixels": 120000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/ragdoll/portrait_angry.png",
+      "before": 2550,
+      "after": 1776,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/ragdoll/portrait_happy.png",
+      "before": 2164,
+      "after": 1502,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/ragdoll/portrait_hurt.png",
+      "before": 2266,
+      "after": 1559,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/ragdoll/portrait_ko.png",
+      "before": 2145,
+      "after": 1493,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/ragdoll/portrait_neutral.png",
+      "before": 2232,
+      "after": 1549,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/ragdoll/portrait_panic.png",
+      "before": 2561,
+      "after": 1770,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/ragdoll/ragdoll.png",
+      "before": 246991,
+      "after": 167046,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/ragdoll/reaction_cry.png",
+      "before": 19505,
+      "after": 13694,
+      "changed": 0,
+      "pixels": 589824,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/ragdoll/reaction_laugh.png",
+      "before": 18841,
+      "after": 13460,
+      "changed": 0,
+      "pixels": 589824,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/ragdoll/reaction_scream.png",
+      "before": 19957,
+      "after": 14312,
+      "changed": 0,
+      "pixels": 589824,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/ragdoll/reaction_shock.png",
+      "before": 18840,
+      "after": 13885,
+      "changed": 0,
+      "pixels": 589824,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/siamese/art_full.png",
+      "before": 21443,
+      "after": 14985,
+      "changed": 0,
+      "pixels": 1048576,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/siamese/art_hissatsu.png",
+      "before": 40521,
+      "after": 28756,
+      "changed": 0,
+      "pixels": 1440000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/siamese/details.png",
+      "before": 198895,
+      "after": 139505,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/siamese/fur.png",
+      "before": 122958,
+      "after": 87251,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/siamese/fur_calico.png",
+      "before": 143671,
+      "after": 98618,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/siamese/fur_colorpoint.png",
+      "before": 135365,
+      "after": 94429,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/siamese/fur_tigre.png",
+      "before": 141117,
+      "after": 98023,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/siamese/fur_tuxedo.png",
+      "before": 129257,
+      "after": 90441,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/siamese/icon.png",
+      "before": 8479,
+      "after": 4552,
+      "changed": 1798,
+      "pixels": 16384,
+      "alphaMax": 3,
+      "rmse": 0.6788,
+      "peak": 9
+    },
+    {
+      "file": "cats/siamese/name_jp.png",
+      "before": 3815,
+      "after": 2677,
+      "changed": 0,
+      "pixels": 120000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/siamese/portrait_angry.png",
+      "before": 2403,
+      "after": 1712,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/siamese/portrait_happy.png",
+      "before": 1948,
+      "after": 1390,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/siamese/portrait_hurt.png",
+      "before": 2067,
+      "after": 1456,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/siamese/portrait_ko.png",
+      "before": 2022,
+      "after": 1448,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/siamese/portrait_neutral.png",
+      "before": 2300,
+      "after": 1631,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/siamese/portrait_panic.png",
+      "before": 2362,
+      "after": 1667,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/siamese/reaction_cry.png",
+      "before": 19598,
+      "after": 13405,
+      "changed": 0,
+      "pixels": 589824,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/siamese/reaction_laugh.png",
+      "before": 17649,
+      "after": 12444,
+      "changed": 0,
+      "pixels": 589824,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/siamese/reaction_scream.png",
+      "before": 19771,
+      "after": 14125,
+      "changed": 0,
+      "pixels": 589824,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/siamese/reaction_shock.png",
+      "before": 18828,
+      "after": 13754,
+      "changed": 0,
+      "pixels": 589824,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/siamese/siamese.png",
+      "before": 231651,
+      "after": 158670,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/sphynx/art_full.png",
+      "before": 26858,
+      "after": 18976,
+      "changed": 0,
+      "pixels": 1048576,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/sphynx/art_hissatsu.png",
+      "before": 46614,
+      "after": 33219,
+      "changed": 0,
+      "pixels": 1440000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/sphynx/details.png",
+      "before": 240229,
+      "after": 165034,
+      "changed": 414,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0.0068,
+      "peak": 1
+    },
+    {
+      "file": "cats/sphynx/fur.png",
+      "before": 142106,
+      "after": 101669,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/sphynx/fur_calico.png",
+      "before": 156676,
+      "after": 109285,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/sphynx/fur_colorpoint.png",
+      "before": 146538,
+      "after": 103852,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/sphynx/fur_tigre.png",
+      "before": 159678,
+      "after": 111301,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/sphynx/fur_tuxedo.png",
+      "before": 150478,
+      "after": 105819,
+      "changed": 0,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/sphynx/icon.png",
+      "before": 9482,
+      "after": 4875,
+      "changed": 2038,
+      "pixels": 16384,
+      "alphaMax": 4,
+      "rmse": 0.773,
+      "peak": 11
+    },
+    {
+      "file": "cats/sphynx/name_jp.png",
+      "before": 4154,
+      "after": 3143,
+      "changed": 0,
+      "pixels": 120000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/sphynx/portrait_angry.png",
+      "before": 2850,
+      "after": 2025,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/sphynx/portrait_happy.png",
+      "before": 2527,
+      "after": 1799,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/sphynx/portrait_hurt.png",
+      "before": 2633,
+      "after": 1869,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/sphynx/portrait_ko.png",
+      "before": 2518,
+      "after": 1799,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/sphynx/portrait_neutral.png",
+      "before": 2803,
+      "after": 2001,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/sphynx/portrait_panic.png",
+      "before": 2800,
+      "after": 1981,
+      "changed": 0,
+      "pixels": 36864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/sphynx/reaction_cry.png",
+      "before": 21407,
+      "after": 15047,
+      "changed": 0,
+      "pixels": 589824,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/sphynx/reaction_laugh.png",
+      "before": 21210,
+      "after": 15295,
+      "changed": 0,
+      "pixels": 589824,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/sphynx/reaction_scream.png",
+      "before": 21894,
+      "after": 15678,
+      "changed": 0,
+      "pixels": 589824,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/sphynx/reaction_shock.png",
+      "before": 21009,
+      "after": 15156,
+      "changed": 0,
+      "pixels": 589824,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "cats/sphynx/sphynx.png",
+      "before": 266257,
+      "after": 181311,
+      "changed": 436,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0.0071,
+      "peak": 1
+    },
+    {
+      "file": "fonts/bitmap/furie-digits.png",
+      "before": 27314,
+      "after": 15013,
+      "changed": 3273,
+      "pixels": 150528,
+      "alphaMax": 1,
+      "rmse": 0.1389,
+      "peak": 2.48
+    },
+    {
+      "file": "fonts/bitmap/timer-digits.png",
+      "before": 23029,
+      "after": 12512,
+      "changed": 2667,
+      "pixels": 150528,
+      "alphaMax": 1,
+      "rmse": 0.1255,
+      "peak": 2.13
+    },
+    {
+      "file": "guns/basket/canon-tengu.png",
+      "before": 1654,
+      "after": 1166,
+      "changed": 0,
+      "pixels": 32768,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "guns/basket/grappin-gun.png",
+      "before": 1799,
+      "after": 1269,
+      "changed": 0,
+      "pixels": 32768,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "guns/basket/kunai-gun.png",
+      "before": 1711,
+      "after": 1264,
+      "changed": 0,
+      "pixels": 32768,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "guns/basket/lance-daruma.png",
+      "before": 2900,
+      "after": 2117,
+      "changed": 0,
+      "pixels": 32768,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "guns/basket/mochi-blaster.png",
+      "before": 1512,
+      "after": 1029,
+      "changed": 0,
+      "pixels": 32768,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "guns/basket/shotgun-shuriken.png",
+      "before": 1674,
+      "after": 1173,
+      "changed": 0,
+      "pixels": 32768,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "guns/basket/tanuki-launcher.png",
+      "before": 1628,
+      "after": 1154,
+      "changed": 0,
+      "pixels": 32768,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "guns/guns.png",
+      "before": 75985,
+      "after": 50575,
+      "changed": 394,
+      "pixels": 1634880,
+      "alphaMax": 0,
+      "rmse": 0.0152,
+      "peak": 3
+    },
+    {
+      "file": "guns/signature/bazooka-pelote.png",
+      "before": 2540,
+      "after": 1771,
+      "changed": 0,
+      "pixels": 32768,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "guns/signature/bazooka-pelote_ultimate.png",
+      "before": 7977,
+      "after": 5208,
+      "changed": 156,
+      "pixels": 131072,
+      "alphaMax": 0,
+      "rmse": 0.026,
+      "peak": 2
+    },
+    {
+      "file": "guns/signature/blaster-ankh.png",
+      "before": 1577,
+      "after": 1063,
+      "changed": 0,
+      "pixels": 32768,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "guns/signature/blaster-ankh_ultimate.png",
+      "before": 4981,
+      "after": 3361,
+      "changed": 0,
+      "pixels": 131072,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "guns/signature/canon-sonique.png",
+      "before": 2478,
+      "after": 1801,
+      "changed": 0,
+      "pixels": 32768,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "guns/signature/canon-sonique_ultimate.png",
+      "before": 6023,
+      "after": 3942,
+      "changed": 0,
+      "pixels": 131072,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "guns/signature/fusil-plumeau.png",
+      "before": 1918,
+      "after": 1365,
+      "changed": 0,
+      "pixels": 32768,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "guns/signature/fusil-plumeau_ultimate.png",
+      "before": 5308,
+      "after": 3893,
+      "changed": 0,
+      "pixels": 131072,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "guns/signature/lance-grenades-croquettes.png",
+      "before": 1857,
+      "after": 1186,
+      "changed": 0,
+      "pixels": 32768,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "guns/signature/lance-grenades-croquettes_ultimate.png",
+      "before": 5202,
+      "after": 3401,
+      "changed": 0,
+      "pixels": 131072,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "guns/signature/pistolets-paillettes.png",
+      "before": 1777,
+      "after": 1264,
+      "changed": 0,
+      "pixels": 32768,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "guns/signature/pistolets-paillettes_ultimate.png",
+      "before": 5575,
+      "after": 3803,
+      "changed": 0,
+      "pixels": 131072,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "guns/signature/smg-griffes.png",
+      "before": 1644,
+      "after": 1140,
+      "changed": 0,
+      "pixels": 32768,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "guns/signature/smg-griffes_ultimate.png",
+      "before": 5296,
+      "after": 3566,
+      "changed": 0,
+      "pixels": 131072,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "guns/signature/sniper-laser.png",
+      "before": 1667,
+      "after": 1176,
+      "changed": 0,
+      "pixels": 32768,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "guns/signature/sniper-laser_ultimate.png",
+      "before": 4955,
+      "after": 3472,
+      "changed": 0,
+      "pixels": 131072,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "kawaii-cam/anger-vein.png",
+      "before": 11687,
+      "after": 6790,
+      "changed": 1090,
+      "pixels": 262144,
+      "alphaMax": 1,
+      "rmse": 0.0546,
+      "peak": 3
+    },
+    {
+      "file": "kawaii-cam/bg-burst-bleu.png",
+      "before": 28860,
+      "after": 17464,
+      "changed": 0,
+      "pixels": 1048576,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "kawaii-cam/bg-burst-or.png",
+      "before": 28804,
+      "after": 17464,
+      "changed": 0,
+      "pixels": 1048576,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "kawaii-cam/bg-burst-rose.png",
+      "before": 28800,
+      "after": 17464,
+      "changed": 0,
+      "pixels": 1048576,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "kawaii-cam/bg-burst-rouge.png",
+      "before": 28862,
+      "after": 17464,
+      "changed": 0,
+      "pixels": 1048576,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "kawaii-cam/blush-left_1.png",
+      "before": 7522,
+      "after": 4347,
+      "changed": 582,
+      "pixels": 262144,
+      "alphaMax": 1,
+      "rmse": 0.0395,
+      "peak": 2
+    },
+    {
+      "file": "kawaii-cam/blush-left_2.png",
+      "before": 9103,
+      "after": 5048,
+      "changed": 1034,
+      "pixels": 262144,
+      "alphaMax": 1,
+      "rmse": 0.0587,
+      "peak": 2.72
+    },
+    {
+      "file": "kawaii-cam/blush-left_3.png",
+      "before": 10028,
+      "after": 5329,
+      "changed": 1437,
+      "pixels": 262144,
+      "alphaMax": 1,
+      "rmse": 0.0688,
+      "peak": 4
+    },
+    {
+      "file": "kawaii-cam/blush-right_1.png",
+      "before": 7459,
+      "after": 4375,
+      "changed": 606,
+      "pixels": 262144,
+      "alphaMax": 1,
+      "rmse": 0.0417,
+      "peak": 2.26
+    },
+    {
+      "file": "kawaii-cam/blush-right_2.png",
+      "before": 9068,
+      "after": 4944,
+      "changed": 1039,
+      "pixels": 262144,
+      "alphaMax": 1,
+      "rmse": 0.0614,
+      "peak": 3.09
+    },
+    {
+      "file": "kawaii-cam/blush-right_3.png",
+      "before": 9992,
+      "after": 5379,
+      "changed": 1481,
+      "pixels": 262144,
+      "alphaMax": 1,
+      "rmse": 0.0708,
+      "peak": 3.52
+    },
+    {
+      "file": "kawaii-cam/bubble-burst.png",
+      "before": 64660,
+      "after": 26727,
+      "changed": 9643,
+      "pixels": 589824,
+      "alphaMax": 2,
+      "rmse": 0.1767,
+      "peak": 8
+    },
+    {
+      "file": "kawaii-cam/bubble-jagged.png",
+      "before": 74849,
+      "after": 30448,
+      "changed": 12993,
+      "pixels": 589824,
+      "alphaMax": 2,
+      "rmse": 0.2312,
+      "peak": 10
+    },
+    {
+      "file": "kawaii-cam/bubble-round.png",
+      "before": 98987,
+      "after": 41691,
+      "changed": 17804,
+      "pixels": 589824,
+      "alphaMax": 2,
+      "rmse": 0.2815,
+      "peak": 9
+    },
+    {
+      "file": "kawaii-cam/bunny-ears.png",
+      "before": 32570,
+      "after": 15183,
+      "changed": 4298,
+      "pixels": 262144,
+      "alphaMax": 1,
+      "rmse": 0.1384,
+      "peak": 6
+    },
+    {
+      "file": "kawaii-cam/cat-ears-fold.png",
+      "before": 19594,
+      "after": 9409,
+      "changed": 3057,
+      "pixels": 262144,
+      "alphaMax": 1,
+      "rmse": 0.1167,
+      "peak": 4
+    },
+    {
+      "file": "kawaii-cam/cat-ears.png",
+      "before": 32277,
+      "after": 14622,
+      "changed": 5707,
+      "pixels": 262144,
+      "alphaMax": 2,
+      "rmse": 0.2131,
+      "peak": 7
+    },
+    {
+      "file": "kawaii-cam/cat-nose.png",
+      "before": 13623,
+      "after": 7026,
+      "changed": 1151,
+      "pixels": 262144,
+      "alphaMax": 1,
+      "rmse": 0.0678,
+      "peak": 3
+    },
+    {
+      "file": "kawaii-cam/flower-crown.png",
+      "before": 39564,
+      "after": 17449,
+      "changed": 7885,
+      "pixels": 262144,
+      "alphaMax": 3,
+      "rmse": 0.35,
+      "peak": 11
+    },
+    {
+      "file": "kawaii-cam/frame-tv.png",
+      "before": 42548,
+      "after": 16381,
+      "changed": 7044,
+      "pixels": 589824,
+      "alphaMax": 2,
+      "rmse": 0.1757,
+      "peak": 8
+    },
+    {
+      "file": "kawaii-cam/hearts-float.png",
+      "before": 18229,
+      "after": 9167,
+      "changed": 2173,
+      "pixels": 262144,
+      "alphaMax": 1,
+      "rmse": 0.1033,
+      "peak": 3
+    },
+    {
+      "file": "kawaii-cam/hearts-float_anim.png",
+      "before": 69876,
+      "after": 30821,
+      "changed": 9022,
+      "pixels": 1048576,
+      "alphaMax": 1,
+      "rmse": 0.1052,
+      "peak": 4
+    },
+    {
+      "file": "kawaii-cam/moshi-seal.png",
+      "before": 33482,
+      "after": 13912,
+      "changed": 8302,
+      "pixels": 65536,
+      "alphaMax": 4,
+      "rmse": 0.8662,
+      "peak": 12
+    },
+    {
+      "file": "kawaii-cam/nameplate.png",
+      "before": 995,
+      "after": 704,
+      "changed": 0,
+      "pixels": 64524,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "kawaii-cam/paw-hands.png",
+      "before": 26627,
+      "after": 12822,
+      "changed": 3636,
+      "pixels": 262144,
+      "alphaMax": 1,
+      "rmse": 0.1297,
+      "peak": 4
+    },
+    {
+      "file": "kawaii-cam/permission.png",
+      "before": 54716,
+      "after": 36796,
+      "changed": 0,
+      "pixels": 1179648,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "kawaii-cam/skull-soul.png",
+      "before": 18810,
+      "after": 9177,
+      "changed": 2229,
+      "pixels": 262144,
+      "alphaMax": 2,
+      "rmse": 0.1062,
+      "peak": 4
+    },
+    {
+      "file": "kawaii-cam/skull-soul_anim.png",
+      "before": 76669,
+      "after": 32628,
+      "changed": 10200,
+      "pixels": 1048576,
+      "alphaMax": 1,
+      "rmse": 0.1229,
+      "peak": 5
+    },
+    {
+      "file": "kawaii-cam/sparkle-eyes-left.png",
+      "before": 18167,
+      "after": 9496,
+      "changed": 2878,
+      "pixels": 262144,
+      "alphaMax": 3,
+      "rmse": 0.1511,
+      "peak": 7
+    },
+    {
+      "file": "kawaii-cam/sparkle-eyes-right.png",
+      "before": 18244,
+      "after": 9481,
+      "changed": 2920,
+      "pixels": 262144,
+      "alphaMax": 3,
+      "rmse": 0.1544,
+      "peak": 6.03
+    },
+    {
+      "file": "kawaii-cam/sweat-drop.png",
+      "before": 14417,
+      "after": 7122,
+      "changed": 1366,
+      "pixels": 262144,
+      "alphaMax": 1,
+      "rmse": 0.0827,
+      "peak": 4
+    },
+    {
+      "file": "kawaii-cam/tears-left.png",
+      "before": 25354,
+      "after": 11124,
+      "changed": 3376,
+      "pixels": 262144,
+      "alphaMax": 2,
+      "rmse": 0.155,
+      "peak": 6
+    },
+    {
+      "file": "kawaii-cam/tears-left_anim.png",
+      "before": 99262,
+      "after": 38463,
+      "changed": 14130,
+      "pixels": 1048576,
+      "alphaMax": 2,
+      "rmse": 0.1731,
+      "peak": 9
+    },
+    {
+      "file": "kawaii-cam/tears-right.png",
+      "before": 25200,
+      "after": 11140,
+      "changed": 3359,
+      "pixels": 262144,
+      "alphaMax": 2,
+      "rmse": 0.1503,
+      "peak": 6
+    },
+    {
+      "file": "kawaii-cam/tears-right_anim.png",
+      "before": 98901,
+      "after": 38548,
+      "changed": 14305,
+      "pixels": 1048576,
+      "alphaMax": 2,
+      "rmse": 0.1714,
+      "peak": 8
+    },
+    {
+      "file": "kawaii-cam/whiskers-left.png",
+      "before": 9120,
+      "after": 5299,
+      "changed": 0,
+      "pixels": 262144,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "kawaii-cam/whiskers-right.png",
+      "before": 9148,
+      "after": 5312,
+      "changed": 0,
+      "pixels": 262144,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "mockups/01-desktop.png",
+      "before": 74241,
+      "after": 48360,
+      "changed": 918,
+      "pixels": 2073600,
+      "alphaMax": 0,
+      "rmse": 0.0179,
+      "peak": 3
+    },
+    {
+      "file": "mockups/02-rotate.png",
+      "before": 43107,
+      "after": 29263,
+      "changed": 0,
+      "pixels": 921600,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "mockups/03-title.png",
+      "before": 132538,
+      "after": 89061,
+      "changed": 1207,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0.021,
+      "peak": 4
+    },
+    {
+      "file": "mockups/04-menu-dress.png",
+      "before": 106175,
+      "after": 71268,
+      "changed": 385,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0.008,
+      "peak": 2
+    },
+    {
+      "file": "mockups/04-menu-full.png",
+      "before": 120640,
+      "after": 77341,
+      "changed": 1690,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0.0213,
+      "peak": 4
+    },
+    {
+      "file": "mockups/04-menu.png",
+      "before": 120226,
+      "after": 76879,
+      "changed": 1753,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0.0229,
+      "peak": 4
+    },
+    {
+      "file": "mockups/05-room.png",
+      "before": 66800,
+      "after": 41907,
+      "changed": 0,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "mockups/06-lobby-teams.png",
+      "before": 127208,
+      "after": 76609,
+      "changed": 14913,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0.1431,
+      "peak": 17
+    },
+    {
+      "file": "mockups/06-lobby.png",
+      "before": 135225,
+      "after": 82095,
+      "changed": 19527,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0.1682,
+      "peak": 20
+    },
+    {
+      "file": "mockups/07-selection.png",
+      "before": 125084,
+      "after": 84320,
+      "changed": 1518,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0.0275,
+      "peak": 5
+    },
+    {
+      "file": "mockups/08-pass-play-full.png",
+      "before": 132848,
+      "after": 87982,
+      "changed": 1929,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0.0369,
+      "peak": 6
+    },
+    {
+      "file": "mockups/08-pass-play-next.png",
+      "before": 124725,
+      "after": 82150,
+      "changed": 1822,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0.034,
+      "peak": 6
+    },
+    {
+      "file": "mockups/08-pass-play-pass.png",
+      "before": 70920,
+      "after": 45134,
+      "changed": 0,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "mockups/08-pass-play.png",
+      "before": 125390,
+      "after": 83193,
+      "changed": 2281,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0.047,
+      "peak": 7
+    },
+    {
+      "file": "mockups/09-arena-full.png",
+      "before": 227997,
+      "after": 132461,
+      "changed": 481368,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 1.1789,
+      "peak": 34
+    },
+    {
+      "file": "mockups/09-arena.png",
+      "before": 225620,
+      "after": 131917,
+      "changed": 553535,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0.9246,
+      "peak": 38
+    },
+    {
+      "file": "mockups/10-loading.png",
+      "before": 97063,
+      "after": 63158,
+      "changed": 627,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0.0087,
+      "peak": 2
+    },
+    {
+      "file": "mockups/11a-intro-shoji.png",
+      "before": 96619,
+      "after": 72812,
+      "changed": 0,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "mockups/11b-intro-moshi.png",
+      "before": 120812,
+      "after": 81594,
+      "changed": 661,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0.0087,
+      "peak": 2
+    },
+    {
+      "file": "mockups/11c-intro-fighter.png",
+      "before": 102849,
+      "after": 70498,
+      "changed": 1503,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0.0194,
+      "peak": 3
+    },
+    {
+      "file": "mockups/11d-intro-arena.png",
+      "before": 184412,
+      "after": 121666,
+      "changed": 23461,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0.1471,
+      "peak": 15
+    },
+    {
+      "file": "mockups/11e-intro-hajime.png",
+      "before": 125117,
+      "after": 88540,
+      "changed": 1,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0.0003,
+      "peak": 1
+    },
+    {
+      "file": "mockups/12-hud-four.png",
+      "before": 268330,
+      "after": 170978,
+      "changed": 236641,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0.4677,
+      "peak": 31
+    },
+    {
+      "file": "mockups/12-hud-full.png",
+      "before": 280627,
+      "after": 179526,
+      "changed": 196688,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0.518,
+      "peak": 40
+    },
+    {
+      "file": "mockups/12-hud-impact.png",
+      "before": 237908,
+      "after": 155284,
+      "changed": 109914,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0.2644,
+      "peak": 22
+    },
+    {
+      "file": "mockups/12-hud-melee.png",
+      "before": 280445,
+      "after": 174545,
+      "changed": 317287,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0.8384,
+      "peak": 41
+    },
+    {
+      "file": "mockups/12-hud-move.png",
+      "before": 269698,
+      "after": 170695,
+      "changed": 292824,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0.7014,
+      "peak": 41
+    },
+    {
+      "file": "mockups/12-hud-six.png",
+      "before": 281129,
+      "after": 179582,
+      "changed": 158203,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0.4854,
+      "peak": 32
+    },
+    {
+      "file": "mockups/12-hud.png",
+      "before": 244174,
+      "after": 159322,
+      "changed": 152112,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0.3428,
+      "peak": 25
+    },
+    {
+      "file": "mockups/13-weapons-ready.png",
+      "before": 188785,
+      "after": 122539,
+      "changed": 164917,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0.1607,
+      "peak": 12
+    },
+    {
+      "file": "mockups/13-weapons.png",
+      "before": 188804,
+      "after": 122720,
+      "changed": 95499,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0.1395,
+      "peak": 12
+    },
+    {
+      "file": "mockups/14-judgment.png",
+      "before": 134920,
+      "after": 95647,
+      "changed": 0,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "mockups/15-vote.png",
+      "before": 94339,
+      "after": 60752,
+      "changed": 0,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "mockups/16-hissatsu.png",
+      "before": 96666,
+      "after": 66109,
+      "changed": 784,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0.0189,
+      "peak": 4
+    },
+    {
+      "file": "mockups/17-ring-out.png",
+      "before": 116881,
+      "after": 82335,
+      "changed": 293,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0.0077,
+      "peak": 2
+    },
+    {
+      "file": "mockups/18-kawaii-cam-fallback.png",
+      "before": 246182,
+      "after": 163584,
+      "changed": 213700,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0.338,
+      "peak": 28
+    },
+    {
+      "file": "mockups/18-kawaii-cam.png",
+      "before": 249120,
+      "after": 165465,
+      "changed": 169618,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0.3916,
+      "peak": 26
+    },
+    {
+      "file": "mockups/19-pause-confirm.png",
+      "before": 155582,
+      "after": 105359,
+      "changed": 3095,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0.0297,
+      "peak": 4
+    },
+    {
+      "file": "mockups/19-pause.png",
+      "before": 163267,
+      "after": 109588,
+      "changed": 10284,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0.0534,
+      "peak": 7
+    },
+    {
+      "file": "mockups/20-settings.png",
+      "before": 66888,
+      "after": 44382,
+      "changed": 0,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "mockups/21-permission.png",
+      "before": 111162,
+      "after": 71567,
+      "changed": 478,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0.0085,
+      "peak": 2
+    },
+    {
+      "file": "mockups/22-victory.png",
+      "before": 125208,
+      "after": 85463,
+      "changed": 344,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0.0072,
+      "peak": 2
+    },
+    {
+      "file": "mockups/23-best-of.png",
+      "before": 118653,
+      "after": 76048,
+      "changed": 1207,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0.017,
+      "peak": 3
+    },
+    {
+      "file": "mockups/24-tutorial-01-aim.png",
+      "before": 87747,
+      "after": 57953,
+      "changed": 0,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "mockups/24-tutorial-02-furie.png",
+      "before": 96085,
+      "after": 64071,
+      "changed": 0,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "mockups/24-tutorial-03-omamori.png",
+      "before": 90568,
+      "after": 58877,
+      "changed": 0,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "mockups/24-tutorial-04-wind.png",
+      "before": 78898,
+      "after": 51555,
+      "changed": 220,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0.0054,
+      "peak": 2
+    },
+    {
+      "file": "mockups/24-tutorial-05-judgment.png",
+      "before": 98095,
+      "after": 66591,
+      "changed": 0,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "mockups/25-system-error.png",
+      "before": 75070,
+      "after": 48037,
+      "changed": 0,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "mockups/25-system-full.png",
+      "before": 71746,
+      "after": 45730,
+      "changed": 0,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "mockups/25-system-left.png",
+      "before": 70808,
+      "after": 44851,
+      "changed": 0,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "mockups/25-system-not-found.png",
+      "before": 72187,
+      "after": 45945,
+      "changed": 0,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "mockups/25-system-reconnecting.png",
+      "before": 74551,
+      "after": 47500,
+      "changed": 459,
+      "pixels": 3686400,
+      "alphaMax": 0,
+      "rmse": 0.0072,
+      "peak": 2
+    },
+    {
+      "file": "moshi/2d/moshi_announce.png",
+      "before": 57807,
+      "after": 40467,
+      "changed": 0,
+      "pixels": 1440000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "moshi/2d/moshi_chibi.png",
+      "before": 9181,
+      "after": 6505,
+      "changed": 0,
+      "pixels": 262144,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "moshi/2d/moshi_hajime.png",
+      "before": 69129,
+      "after": 48312,
+      "changed": 0,
+      "pixels": 1440000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "moshi/2d/moshi_hero.png",
+      "before": 109102,
+      "after": 75063,
+      "changed": 319,
+      "pixels": 4194304,
+      "alphaMax": 0,
+      "rmse": 0.0058,
+      "peak": 2
+    },
+    {
+      "file": "moshi/2d/moshi_idle_ui.png",
+      "before": 75573,
+      "after": 48478,
+      "changed": 0,
+      "pixels": 1572864,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "moshi/2d/moshi_judgment_faim.png",
+      "before": 50406,
+      "after": 35167,
+      "changed": 0,
+      "pixels": 1440000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "moshi/2d/moshi_judgment_neko-punch.png",
+      "before": 48270,
+      "after": 33818,
+      "changed": 0,
+      "pixels": 1440000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "moshi/2d/moshi_judgment_oreilles.png",
+      "before": 71764,
+      "after": 45735,
+      "changed": 1646,
+      "pixels": 1440000,
+      "alphaMax": 3,
+      "rmse": 0.0476,
+      "peak": 7
+    },
+    {
+      "file": "moshi/2d/moshi_judgment_patte.png",
+      "before": 47470,
+      "after": 32800,
+      "changed": 0,
+      "pixels": 1440000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "moshi/2d/moshi_judgment_sieste.png",
+      "before": 47913,
+      "after": 33161,
+      "changed": 0,
+      "pixels": 1440000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "moshi/2d/moshi_judgment_vexe.png",
+      "before": 59206,
+      "after": 41440,
+      "changed": 0,
+      "pixels": 1440000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "moshi/2d/moshi_paw.png",
+      "before": 11863,
+      "after": 6895,
+      "changed": 0,
+      "pixels": 1048576,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "moshi/2d/moshi_portraits_angry.png",
+      "before": 24370,
+      "after": 10441,
+      "changed": 6064,
+      "pixels": 65536,
+      "alphaMax": 4,
+      "rmse": 0.741,
+      "peak": 11
+    },
+    {
+      "file": "moshi/2d/moshi_portraits_bored.png",
+      "before": 22393,
+      "after": 9901,
+      "changed": 5454,
+      "pixels": 65536,
+      "alphaMax": 4,
+      "rmse": 0.6531,
+      "peak": 10.82
+    },
+    {
+      "file": "moshi/2d/moshi_portraits_happy.png",
+      "before": 22009,
+      "after": 9483,
+      "changed": 5496,
+      "pixels": 65536,
+      "alphaMax": 4,
+      "rmse": 0.665,
+      "peak": 10.82
+    },
+    {
+      "file": "moshi/2d/moshi_portraits_sleepy.png",
+      "before": 20677,
+      "after": 9068,
+      "changed": 4993,
+      "pixels": 65536,
+      "alphaMax": 4,
+      "rmse": 0.635,
+      "peak": 10
+    },
+    {
+      "file": "moshi/2d/moshi_portraits_smug.png",
+      "before": 22783,
+      "after": 9925,
+      "changed": 5555,
+      "pixels": 65536,
+      "alphaMax": 4,
+      "rmse": 0.6868,
+      "peak": 11
+    },
+    {
+      "file": "moshi/2d/moshi_portraits_surprised.png",
+      "before": 23035,
+      "after": 10058,
+      "changed": 5598,
+      "pixels": 65536,
+      "alphaMax": 4,
+      "rmse": 0.7261,
+      "peak": 11
+    },
+    {
+      "file": "moshi/2d/moshi_roll.png",
+      "before": 107945,
+      "after": 72734,
+      "changed": 445,
+      "pixels": 1572864,
+      "alphaMax": 0,
+      "rmse": 0.0111,
+      "peak": 2
+    },
+    {
+      "file": "moshi/2d/moshi_sleep.png",
+      "before": 46890,
+      "after": 32222,
+      "changed": 0,
+      "pixels": 1440000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "moshi/2d/moshi_stamp.png",
+      "before": 50817,
+      "after": 35189,
+      "changed": 0,
+      "pixels": 1440000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "projectiles/akimbo-sauvage.png",
+      "before": 399,
+      "after": 315,
+      "changed": 0,
+      "pixels": 12544,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "projectiles/bazooka-pelote.png",
+      "before": 2347,
+      "after": 1855,
+      "changed": 0,
+      "pixels": 12544,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "projectiles/blaster-ankh.png",
+      "before": 1253,
+      "after": 874,
+      "changed": 0,
+      "pixels": 16384,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "projectiles/canon-des-momies.png",
+      "before": 1092,
+      "after": 787,
+      "changed": 0,
+      "pixels": 16384,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "projectiles/canon-sonique.png",
+      "before": 1092,
+      "after": 801,
+      "changed": 0,
+      "pixels": 16384,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "projectiles/canon-sumo.png",
+      "before": 1635,
+      "after": 1143,
+      "changed": 0,
+      "pixels": 16384,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "projectiles/canon-tengu.png",
+      "before": 507,
+      "after": 410,
+      "changed": 0,
+      "pixels": 16384,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "projectiles/fusil-plumeau.png",
+      "before": 548,
+      "after": 399,
+      "changed": 0,
+      "pixels": 12544,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "projectiles/gatling-avalanche.png",
+      "before": 2358,
+      "after": 1919,
+      "changed": 0,
+      "pixels": 16384,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "projectiles/grappin-gun.png",
+      "before": 709,
+      "after": 522,
+      "changed": 0,
+      "pixels": 16384,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "projectiles/harpon-calin.png",
+      "before": 805,
+      "after": 557,
+      "changed": 0,
+      "pixels": 12544,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "projectiles/kunai-gun.png",
+      "before": 529,
+      "after": 411,
+      "changed": 0,
+      "pixels": 16384,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "projectiles/lance-daruma.png",
+      "before": 1955,
+      "after": 1506,
+      "changed": 0,
+      "pixels": 12544,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "projectiles/lance-grenades-croquettes.png",
+      "before": 745,
+      "after": 531,
+      "changed": 0,
+      "pixels": 12544,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "projectiles/mega-nyaa-boom.png",
+      "before": 1096,
+      "after": 801,
+      "changed": 0,
+      "pixels": 16384,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "projectiles/mochi-blaster.png",
+      "before": 676,
+      "after": 499,
+      "changed": 0,
+      "pixels": 9216,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "projectiles/pistolets-paillettes.png",
+      "before": 726,
+      "after": 520,
+      "changed": 0,
+      "pixels": 12544,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "projectiles/projectiles.png",
+      "before": 55001,
+      "after": 36743,
+      "changed": 1050,
+      "pixels": 882688,
+      "alphaMax": 0,
+      "rmse": 0.0752,
+      "peak": 7
+    },
+    {
+      "file": "projectiles/railgun-miaou.png",
+      "before": 727,
+      "after": 536,
+      "changed": 0,
+      "pixels": 16384,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "projectiles/revolver-imperial.png",
+      "before": 725,
+      "after": 511,
+      "changed": 0,
+      "pixels": 12544,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "projectiles/shotgun-shuriken.png",
+      "before": 819,
+      "after": 597,
+      "changed": 0,
+      "pixels": 12544,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "projectiles/smg-griffes.png",
+      "before": 399,
+      "after": 315,
+      "changed": 0,
+      "pixels": 12544,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "projectiles/sniper-laser.png",
+      "before": 408,
+      "after": 321,
+      "changed": 0,
+      "pixels": 16384,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "projectiles/tanuki-launcher.png",
+      "before": 1050,
+      "after": 728,
+      "changed": 0,
+      "pixels": 16384,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/common/badge.png",
+      "before": 3392,
+      "after": 2639,
+      "changed": 327,
+      "pixels": 9216,
+      "alphaMax": 0,
+      "rmse": 0.128,
+      "peak": 2
+    },
+    {
+      "file": "ui/common/bg-dawn.png",
+      "before": 58792,
+      "after": 32293,
+      "changed": 0,
+      "pixels": 4838400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/common/bg-night.png",
+      "before": 54827,
+      "after": 28053,
+      "changed": 0,
+      "pixels": 4838400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/common/bg-paper.png",
+      "before": 58863,
+      "after": 32281,
+      "changed": 0,
+      "pixels": 4838400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/common/btn-close_disabled.png",
+      "before": 5687,
+      "after": 3718,
+      "changed": 809,
+      "pixels": 12544,
+      "alphaMax": 1,
+      "rmse": 0.223,
+      "peak": 2
+    },
+    {
+      "file": "ui/common/btn-close_normal.png",
+      "before": 5785,
+      "after": 3747,
+      "changed": 908,
+      "pixels": 12544,
+      "alphaMax": 1,
+      "rmse": 0.2567,
+      "peak": 3
+    },
+    {
+      "file": "ui/common/btn-close_pressed.png",
+      "before": 5448,
+      "after": 3625,
+      "changed": 807,
+      "pixels": 12544,
+      "alphaMax": 1,
+      "rmse": 0.2275,
+      "peak": 3
+    },
+    {
+      "file": "ui/common/btn-primary_disabled.png",
+      "before": 3026,
+      "after": 2500,
+      "changed": 0,
+      "pixels": 43008,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/common/btn-primary_normal.png",
+      "before": 3105,
+      "after": 2204,
+      "changed": 195,
+      "pixels": 43008,
+      "alphaMax": 0,
+      "rmse": 0.0469,
+      "peak": 2
+    },
+    {
+      "file": "ui/common/btn-primary_pressed.png",
+      "before": 3054,
+      "after": 2178,
+      "changed": 179,
+      "pixels": 43008,
+      "alphaMax": 0,
+      "rmse": 0.0454,
+      "peak": 2
+    },
+    {
+      "file": "ui/common/btn-round_disabled.png",
+      "before": 4827,
+      "after": 3317,
+      "changed": 574,
+      "pixels": 12544,
+      "alphaMax": 1,
+      "rmse": 0.1721,
+      "peak": 2
+    },
+    {
+      "file": "ui/common/btn-round_normal.png",
+      "before": 4993,
+      "after": 3390,
+      "changed": 611,
+      "pixels": 12544,
+      "alphaMax": 1,
+      "rmse": 0.2004,
+      "peak": 2
+    },
+    {
+      "file": "ui/common/btn-round_pressed.png",
+      "before": 4619,
+      "after": 3252,
+      "changed": 527,
+      "pixels": 12544,
+      "alphaMax": 1,
+      "rmse": 0.1771,
+      "peak": 2
+    },
+    {
+      "file": "ui/common/btn-secondary_disabled.png",
+      "before": 3672,
+      "after": 2543,
+      "changed": 249,
+      "pixels": 43008,
+      "alphaMax": 0,
+      "rmse": 0.053,
+      "peak": 1.65
+    },
+    {
+      "file": "ui/common/btn-secondary_normal.png",
+      "before": 3851,
+      "after": 2787,
+      "changed": 255,
+      "pixels": 43008,
+      "alphaMax": 0,
+      "rmse": 0.0564,
+      "peak": 1.91
+    },
+    {
+      "file": "ui/common/btn-secondary_pressed.png",
+      "before": 3725,
+      "after": 2573,
+      "changed": 305,
+      "pixels": 43008,
+      "alphaMax": 0,
+      "rmse": 0.0588,
+      "peak": 1.91
+    },
+    {
+      "file": "ui/common/checkbox_off.png",
+      "before": 1184,
+      "after": 1060,
+      "changed": 0,
+      "pixels": 9216,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/common/checkbox_on.png",
+      "before": 2060,
+      "after": 1984,
+      "changed": 0,
+      "pixels": 9216,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/common/dialog-bubble.png",
+      "before": 1192,
+      "after": 850,
+      "changed": 0,
+      "pixels": 95040,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/common/divider.png",
+      "before": 292,
+      "after": 203,
+      "changed": 0,
+      "pixels": 21840,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/common/hanko-stamp_round.png",
+      "before": 4815,
+      "after": 3187,
+      "changed": 0,
+      "pixels": 262144,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/common/hanko-stamp_square.png",
+      "before": 3226,
+      "after": 2000,
+      "changed": 0,
+      "pixels": 262144,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/common/input-field.png",
+      "before": 1577,
+      "after": 1369,
+      "changed": 0,
+      "pixels": 34944,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/common/loading-spinner.png",
+      "before": 58925,
+      "after": 25838,
+      "changed": 15019,
+      "pixels": 131072,
+      "alphaMax": 3,
+      "rmse": 0.5817,
+      "peak": 11
+    },
+    {
+      "file": "ui/common/panel-dark.png",
+      "before": 1522,
+      "after": 991,
+      "changed": 0,
+      "pixels": 95040,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/common/panel-washi.png",
+      "before": 1762,
+      "after": 1218,
+      "changed": 0,
+      "pixels": 95040,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/common/scroll_body.png",
+      "before": 1968,
+      "after": 1038,
+      "changed": 0,
+      "pixels": 175104,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/common/scroll_bottom.png",
+      "before": 745,
+      "after": 481,
+      "changed": 0,
+      "pixels": 46080,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/common/scroll_top.png",
+      "before": 745,
+      "after": 481,
+      "changed": 0,
+      "pixels": 46080,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/common/slider_rail.png",
+      "before": 304,
+      "after": 264,
+      "changed": 0,
+      "pixels": 13824,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/common/slider_thumb.png",
+      "before": 3131,
+      "after": 2572,
+      "changed": 243,
+      "pixels": 9216,
+      "alphaMax": 0,
+      "rmse": 0.1304,
+      "peak": 2
+    },
+    {
+      "file": "ui/common/tab_active.png",
+      "before": 3125,
+      "after": 2368,
+      "changed": 231,
+      "pixels": 28800,
+      "alphaMax": 0,
+      "rmse": 0.0603,
+      "peak": 2
+    },
+    {
+      "file": "ui/common/tab_inactive.png",
+      "before": 3065,
+      "after": 2294,
+      "changed": 268,
+      "pixels": 28800,
+      "alphaMax": 0,
+      "rmse": 0.0701,
+      "peak": 1
+    },
+    {
+      "file": "ui/common/toggle_off.png",
+      "before": 6794,
+      "after": 3680,
+      "changed": 1403,
+      "pixels": 15360,
+      "alphaMax": 2,
+      "rmse": 0.4713,
+      "peak": 5
+    },
+    {
+      "file": "ui/common/toggle_on.png",
+      "before": 6302,
+      "after": 3629,
+      "changed": 1374,
+      "pixels": 15360,
+      "alphaMax": 2,
+      "rmse": 0.4424,
+      "peak": 6
+    },
+    {
+      "file": "ui/common/tooltip.png",
+      "before": 1217,
+      "after": 850,
+      "changed": 0,
+      "pixels": 95040,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/common/washi-fibers.png",
+      "before": 3322,
+      "after": 2166,
+      "changed": 0,
+      "pixels": 262144,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/aim-arrow.png",
+      "before": 302,
+      "after": 259,
+      "changed": 0,
+      "pixels": 6656,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/aim-handle.png",
+      "before": 1143,
+      "after": 786,
+      "changed": 0,
+      "pixels": 16384,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-aim_disabled.png",
+      "before": 3662,
+      "after": 2624,
+      "changed": 0,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-aim_normal.png",
+      "before": 3894,
+      "after": 2856,
+      "changed": 0,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-aim_pressed.png",
+      "before": 3654,
+      "after": 2663,
+      "changed": 0,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-camera-off_disabled.png",
+      "before": 1130,
+      "after": 756,
+      "changed": 0,
+      "pixels": 14400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-camera-off_normal.png",
+      "before": 1131,
+      "after": 763,
+      "changed": 0,
+      "pixels": 14400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-camera-off_pressed.png",
+      "before": 1061,
+      "after": 714,
+      "changed": 0,
+      "pixels": 14400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-camera-on_disabled.png",
+      "before": 1017,
+      "after": 690,
+      "changed": 0,
+      "pixels": 14400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-camera-on_normal.png",
+      "before": 1017,
+      "after": 689,
+      "changed": 0,
+      "pixels": 14400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-camera-on_pressed.png",
+      "before": 918,
+      "after": 633,
+      "changed": 0,
+      "pixels": 14400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-hissatsu_disabled.png",
+      "before": 3148,
+      "after": 2166,
+      "changed": 0,
+      "pixels": 50176,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-hissatsu_normal.png",
+      "before": 3361,
+      "after": 2302,
+      "changed": 0,
+      "pixels": 50176,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-hissatsu_pressed.png",
+      "before": 3127,
+      "after": 2130,
+      "changed": 0,
+      "pixels": 50176,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-melee-bengal_disabled.png",
+      "before": 3540,
+      "after": 2584,
+      "changed": 0,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-melee-bengal_normal.png",
+      "before": 3797,
+      "after": 2917,
+      "changed": 0,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-melee-bengal_pressed.png",
+      "before": 3545,
+      "after": 2719,
+      "changed": 0,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-melee-british-shorthair_disabled.png",
+      "before": 3714,
+      "after": 2721,
+      "changed": 0,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-melee-british-shorthair_normal.png",
+      "before": 3987,
+      "after": 3019,
+      "changed": 0,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-melee-british-shorthair_pressed.png",
+      "before": 3764,
+      "after": 2837,
+      "changed": 0,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-melee-maine-coon_disabled.png",
+      "before": 4847,
+      "after": 2985,
+      "changed": 377,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0.0723,
+      "peak": 2
+    },
+    {
+      "file": "ui/hud/btn-melee-maine-coon_normal.png",
+      "before": 5096,
+      "after": 3496,
+      "changed": 364,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0.0743,
+      "peak": 2
+    },
+    {
+      "file": "ui/hud/btn-melee-maine-coon_pressed.png",
+      "before": 4838,
+      "after": 3248,
+      "changed": 366,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0.0765,
+      "peak": 2
+    },
+    {
+      "file": "ui/hud/btn-melee-oriental_disabled.png",
+      "before": 3739,
+      "after": 2701,
+      "changed": 0,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-melee-oriental_normal.png",
+      "before": 3934,
+      "after": 2942,
+      "changed": 0,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-melee-oriental_pressed.png",
+      "before": 3743,
+      "after": 2740,
+      "changed": 0,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-melee-persian_disabled.png",
+      "before": 3891,
+      "after": 2851,
+      "changed": 0,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-melee-persian_normal.png",
+      "before": 4166,
+      "after": 3124,
+      "changed": 0,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-melee-persian_pressed.png",
+      "before": 3928,
+      "after": 2931,
+      "changed": 0,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-melee-ragdoll_disabled.png",
+      "before": 3473,
+      "after": 2504,
+      "changed": 0,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-melee-ragdoll_normal.png",
+      "before": 3763,
+      "after": 2793,
+      "changed": 0,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-melee-ragdoll_pressed.png",
+      "before": 3538,
+      "after": 2654,
+      "changed": 0,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-melee-siamese_disabled.png",
+      "before": 3602,
+      "after": 2648,
+      "changed": 0,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-melee-siamese_normal.png",
+      "before": 3901,
+      "after": 2966,
+      "changed": 0,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-melee-siamese_pressed.png",
+      "before": 3644,
+      "after": 2807,
+      "changed": 0,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-melee-sphynx_disabled.png",
+      "before": 3573,
+      "after": 2641,
+      "changed": 0,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-melee-sphynx_normal.png",
+      "before": 3920,
+      "after": 2914,
+      "changed": 0,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-melee-sphynx_pressed.png",
+      "before": 3698,
+      "after": 2703,
+      "changed": 0,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-move_disabled.png",
+      "before": 3430,
+      "after": 2465,
+      "changed": 0,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-move_normal.png",
+      "before": 3627,
+      "after": 2791,
+      "changed": 0,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-move_pressed.png",
+      "before": 3429,
+      "after": 2625,
+      "changed": 0,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-pause_disabled.png",
+      "before": 911,
+      "after": 604,
+      "changed": 0,
+      "pixels": 14400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-pause_normal.png",
+      "before": 902,
+      "after": 605,
+      "changed": 0,
+      "pixels": 14400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-pause_pressed.png",
+      "before": 815,
+      "after": 549,
+      "changed": 0,
+      "pixels": 14400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-weapon_disabled.png",
+      "before": 1279,
+      "after": 1010,
+      "changed": 0,
+      "pixels": 33856,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-weapon_normal.png",
+      "before": 1279,
+      "after": 1010,
+      "changed": 0,
+      "pixels": 33856,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/btn-weapon_pressed.png",
+      "before": 1184,
+      "after": 900,
+      "changed": 0,
+      "pixels": 33856,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/elastic.png",
+      "before": 169,
+      "after": 117,
+      "changed": 0,
+      "pixels": 2560,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/furie-popup.png",
+      "before": 1280,
+      "after": 915,
+      "changed": 0,
+      "pixels": 31808,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/hissatsu_0.png",
+      "before": 3176,
+      "after": 2180,
+      "changed": 0,
+      "pixels": 50176,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/hissatsu_1.png",
+      "before": 3194,
+      "after": 2191,
+      "changed": 0,
+      "pixels": 50176,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/hissatsu_2.png",
+      "before": 3211,
+      "after": 2192,
+      "changed": 0,
+      "pixels": 50176,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/hissatsu_3.png",
+      "before": 3223,
+      "after": 2184,
+      "changed": 0,
+      "pixels": 50176,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/hissatsu_4.png",
+      "before": 3211,
+      "after": 2183,
+      "changed": 0,
+      "pixels": 50176,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/hissatsu_5.png",
+      "before": 3361,
+      "after": 2302,
+      "changed": 0,
+      "pixels": 50176,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/joystick-base.png",
+      "before": 9258,
+      "after": 6593,
+      "changed": 0,
+      "pixels": 78400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/joystick-knob_normal.png",
+      "before": 1435,
+      "after": 1012,
+      "changed": 0,
+      "pixels": 16900,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/joystick-knob_pressed.png",
+      "before": 1752,
+      "after": 1241,
+      "changed": 0,
+      "pixels": 16900,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/jump_disabled.png",
+      "before": 1681,
+      "after": 1262,
+      "changed": 0,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/jump_normal.png",
+      "before": 1659,
+      "after": 1253,
+      "changed": 0,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/jump_pressed.png",
+      "before": 1450,
+      "after": 1142,
+      "changed": 0,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/ki-fill.png",
+      "before": 989,
+      "after": 698,
+      "changed": 0,
+      "pixels": 28288,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/ki-track.png",
+      "before": 1444,
+      "after": 988,
+      "changed": 0,
+      "pixels": 71280,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/koinobori_medium.png",
+      "before": 2163,
+      "after": 1523,
+      "changed": 0,
+      "pixels": 34928,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/koinobori_strong.png",
+      "before": 2178,
+      "after": 1527,
+      "changed": 0,
+      "pixels": 34928,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/koinobori_weak.png",
+      "before": 2281,
+      "after": 1640,
+      "changed": 0,
+      "pixels": 34928,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/marker_blue.png",
+      "before": 379,
+      "after": 286,
+      "changed": 0,
+      "pixels": 3952,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/marker_green.png",
+      "before": 381,
+      "after": 286,
+      "changed": 0,
+      "pixels": 3952,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/marker_pink.png",
+      "before": 380,
+      "after": 286,
+      "changed": 0,
+      "pixels": 3952,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/marker_purple.png",
+      "before": 381,
+      "after": 286,
+      "changed": 0,
+      "pixels": 3952,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/marker_red.png",
+      "before": 380,
+      "after": 286,
+      "changed": 0,
+      "pixels": 3952,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/marker_yellow.png",
+      "before": 381,
+      "after": 286,
+      "changed": 0,
+      "pixels": 3952,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/move-left_disabled.png",
+      "before": 1596,
+      "after": 1227,
+      "changed": 0,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/move-left_normal.png",
+      "before": 1562,
+      "after": 1216,
+      "changed": 0,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/move-left_pressed.png",
+      "before": 1358,
+      "after": 1115,
+      "changed": 0,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/move-right_disabled.png",
+      "before": 1602,
+      "after": 1228,
+      "changed": 0,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/move-right_normal.png",
+      "before": 1567,
+      "after": 1216,
+      "changed": 0,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/move-right_pressed.png",
+      "before": 1369,
+      "after": 1113,
+      "changed": 0,
+      "pixels": 32400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/offscreen_blue.png",
+      "before": 887,
+      "after": 593,
+      "changed": 0,
+      "pixels": 18432,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/offscreen_green.png",
+      "before": 889,
+      "after": 593,
+      "changed": 0,
+      "pixels": 18432,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/offscreen_pink.png",
+      "before": 888,
+      "after": 593,
+      "changed": 0,
+      "pixels": 18432,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/offscreen_purple.png",
+      "before": 888,
+      "after": 593,
+      "changed": 0,
+      "pixels": 18432,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/offscreen_red.png",
+      "before": 888,
+      "after": 593,
+      "changed": 0,
+      "pixels": 18432,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/offscreen_yellow.png",
+      "before": 889,
+      "after": 593,
+      "changed": 0,
+      "pixels": 18432,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/omamori-broken.png",
+      "before": 916,
+      "after": 644,
+      "changed": 0,
+      "pixels": 7680,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/omamori-full.png",
+      "before": 738,
+      "after": 512,
+      "changed": 0,
+      "pixels": 7680,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/player-card_blue.png",
+      "before": 1871,
+      "after": 1446,
+      "changed": 0,
+      "pixels": 63360,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/player-card_blue_active.png",
+      "before": 2041,
+      "after": 1563,
+      "changed": 0,
+      "pixels": 63360,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/player-card_green.png",
+      "before": 1836,
+      "after": 1444,
+      "changed": 0,
+      "pixels": 63360,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/player-card_green_active.png",
+      "before": 2013,
+      "after": 1564,
+      "changed": 0,
+      "pixels": 63360,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/player-card_pink.png",
+      "before": 1888,
+      "after": 1453,
+      "changed": 0,
+      "pixels": 63360,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/player-card_pink_active.png",
+      "before": 2057,
+      "after": 1575,
+      "changed": 0,
+      "pixels": 63360,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/player-card_purple.png",
+      "before": 1879,
+      "after": 1453,
+      "changed": 0,
+      "pixels": 63360,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/player-card_purple_active.png",
+      "before": 2049,
+      "after": 1575,
+      "changed": 0,
+      "pixels": 63360,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/player-card_red.png",
+      "before": 1851,
+      "after": 1450,
+      "changed": 0,
+      "pixels": 63360,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/player-card_red_active.png",
+      "before": 2027,
+      "after": 1571,
+      "changed": 0,
+      "pixels": 63360,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/player-card_yellow.png",
+      "before": 1879,
+      "after": 1450,
+      "changed": 0,
+      "pixels": 63360,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/player-card_yellow_active.png",
+      "before": 2047,
+      "after": 1571,
+      "changed": 0,
+      "pixels": 63360,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/power-fill.png",
+      "before": 1093,
+      "after": 623,
+      "changed": 0,
+      "pixels": 82592,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/power-track.png",
+      "before": 1303,
+      "after": 833,
+      "changed": 0,
+      "pixels": 82592,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/sakura-fill.png",
+      "before": 157,
+      "after": 151,
+      "changed": 0,
+      "pixels": 3072,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/sakura-track.png",
+      "before": 191,
+      "after": 172,
+      "changed": 0,
+      "pixels": 3072,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/timer-low.png",
+      "before": 1178,
+      "after": 924,
+      "changed": 0,
+      "pixels": 28224,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/timer.png",
+      "before": 1182,
+      "after": 924,
+      "changed": 0,
+      "pixels": 28224,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/trajectory-dot.png",
+      "before": 191,
+      "after": 174,
+      "changed": 0,
+      "pixels": 784,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/turn-active.png",
+      "before": 921,
+      "after": 667,
+      "changed": 0,
+      "pixels": 20736,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/turn.png",
+      "before": 528,
+      "after": 422,
+      "changed": 0,
+      "pixels": 12544,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/hud/wind-arrow.png",
+      "before": 284,
+      "after": 237,
+      "changed": 0,
+      "pixels": 5120,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/back.png",
+      "before": 809,
+      "after": 713,
+      "changed": 31,
+      "pixels": 9216,
+      "alphaMax": 1,
+      "rmse": 0.0573,
+      "peak": 1.71
+    },
+    {
+      "file": "ui/icons/block.png",
+      "before": 1752,
+      "after": 1581,
+      "changed": 0,
+      "pixels": 9216,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/camera-off.png",
+      "before": 2792,
+      "after": 2378,
+      "changed": 281,
+      "pixels": 9216,
+      "alphaMax": 1,
+      "rmse": 0.1965,
+      "peak": 3
+    },
+    {
+      "file": "ui/icons/camera-on.png",
+      "before": 1415,
+      "after": 1375,
+      "changed": 0,
+      "pixels": 9216,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/check.png",
+      "before": 984,
+      "after": 868,
+      "changed": 30,
+      "pixels": 9216,
+      "alphaMax": 1,
+      "rmse": 0.0547,
+      "peak": 1.54
+    },
+    {
+      "file": "ui/icons/close.png",
+      "before": 1357,
+      "after": 1184,
+      "changed": 41,
+      "pixels": 9216,
+      "alphaMax": 1,
+      "rmse": 0.0634,
+      "peak": 1.71
+    },
+    {
+      "file": "ui/icons/copy.png",
+      "before": 701,
+      "after": 576,
+      "changed": 0,
+      "pixels": 9216,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/crown.png",
+      "before": 1840,
+      "after": 1612,
+      "changed": 85,
+      "pixels": 9216,
+      "alphaMax": 1,
+      "rmse": 0.085,
+      "peak": 2
+    },
+    {
+      "file": "ui/icons/download.png",
+      "before": 746,
+      "after": 653,
+      "changed": 0,
+      "pixels": 9216,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/fire.png",
+      "before": 3050,
+      "after": 2618,
+      "changed": 0,
+      "pixels": 9216,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/furie.png",
+      "before": 2789,
+      "after": 2487,
+      "changed": 187,
+      "pixels": 9216,
+      "alphaMax": 1,
+      "rmse": 0.1246,
+      "peak": 2
+    },
+    {
+      "file": "ui/icons/gun_bazooka-pelote.png",
+      "before": 3270,
+      "after": 2348,
+      "changed": 0,
+      "pixels": 25600,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/gun_bazooka-pelote_ultimate.png",
+      "before": 3789,
+      "after": 2876,
+      "changed": 0,
+      "pixels": 25600,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/gun_blaster-ankh.png",
+      "before": 2794,
+      "after": 1990,
+      "changed": 0,
+      "pixels": 25600,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/gun_blaster-ankh_ultimate.png",
+      "before": 2959,
+      "after": 2090,
+      "changed": 0,
+      "pixels": 25600,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/gun_canon-sonique.png",
+      "before": 3087,
+      "after": 2212,
+      "changed": 0,
+      "pixels": 25600,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/gun_canon-sonique_ultimate.png",
+      "before": 3284,
+      "after": 2344,
+      "changed": 0,
+      "pixels": 25600,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/gun_canon-tengu.png",
+      "before": 2688,
+      "after": 1869,
+      "changed": 0,
+      "pixels": 25600,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/gun_fusil-plumeau.png",
+      "before": 2815,
+      "after": 2009,
+      "changed": 0,
+      "pixels": 25600,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/gun_fusil-plumeau_ultimate.png",
+      "before": 3022,
+      "after": 2139,
+      "changed": 0,
+      "pixels": 25600,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/gun_grappin-gun.png",
+      "before": 2779,
+      "after": 1976,
+      "changed": 0,
+      "pixels": 25600,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/gun_kunai-gun.png",
+      "before": 2740,
+      "after": 1945,
+      "changed": 0,
+      "pixels": 25600,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/gun_lance-daruma.png",
+      "before": 3470,
+      "after": 2575,
+      "changed": 0,
+      "pixels": 25600,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/gun_lance-grenades-croquettes.png",
+      "before": 2896,
+      "after": 2040,
+      "changed": 0,
+      "pixels": 25600,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/gun_lance-grenades-croquettes_ultimate.png",
+      "before": 3065,
+      "after": 2169,
+      "changed": 0,
+      "pixels": 25600,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/gun_mochi-blaster.png",
+      "before": 2705,
+      "after": 1947,
+      "changed": 0,
+      "pixels": 25600,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/gun_pistolets-paillettes.png",
+      "before": 2794,
+      "after": 2026,
+      "changed": 0,
+      "pixels": 25600,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/gun_pistolets-paillettes_ultimate.png",
+      "before": 3033,
+      "after": 2156,
+      "changed": 0,
+      "pixels": 25600,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/gun_shotgun-shuriken.png",
+      "before": 2681,
+      "after": 1897,
+      "changed": 0,
+      "pixels": 25600,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/gun_smg-griffes.png",
+      "before": 2870,
+      "after": 2041,
+      "changed": 0,
+      "pixels": 25600,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/gun_smg-griffes_ultimate.png",
+      "before": 3189,
+      "after": 2305,
+      "changed": 0,
+      "pixels": 25600,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/gun_sniper-laser.png",
+      "before": 2709,
+      "after": 1924,
+      "changed": 0,
+      "pixels": 25600,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/gun_sniper-laser_ultimate.png",
+      "before": 3130,
+      "after": 2200,
+      "changed": 0,
+      "pixels": 25600,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/gun_tanuki-launcher.png",
+      "before": 2737,
+      "after": 1918,
+      "changed": 0,
+      "pixels": 25600,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/help.png",
+      "before": 2315,
+      "after": 2174,
+      "changed": 0,
+      "pixels": 9216,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/home.png",
+      "before": 1104,
+      "after": 1066,
+      "changed": 0,
+      "pixels": 9216,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/info.png",
+      "before": 1926,
+      "after": 1785,
+      "changed": 0,
+      "pixels": 9216,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/jump.png",
+      "before": 901,
+      "after": 843,
+      "changed": 0,
+      "pixels": 9216,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/ki.png",
+      "before": 2287,
+      "after": 2135,
+      "changed": 96,
+      "pixels": 9216,
+      "alphaMax": 0,
+      "rmse": 0.0844,
+      "peak": 2
+    },
+    {
+      "file": "ui/icons/link.png",
+      "before": 1812,
+      "after": 1776,
+      "changed": 0,
+      "pixels": 9216,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/lock.png",
+      "before": 1199,
+      "after": 1124,
+      "changed": 0,
+      "pixels": 9216,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/mic-off.png",
+      "before": 2965,
+      "after": 2445,
+      "changed": 333,
+      "pixels": 9216,
+      "alphaMax": 1,
+      "rmse": 0.2249,
+      "peak": 3
+    },
+    {
+      "file": "ui/icons/mic-on.png",
+      "before": 1576,
+      "after": 1504,
+      "changed": 0,
+      "pixels": 9216,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/move-left.png",
+      "before": 857,
+      "after": 802,
+      "changed": 0,
+      "pixels": 9216,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/move-right.png",
+      "before": 833,
+      "after": 810,
+      "changed": 0,
+      "pixels": 9216,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/music-off.png",
+      "before": 2576,
+      "after": 2269,
+      "changed": 193,
+      "pixels": 9216,
+      "alphaMax": 1,
+      "rmse": 0.1576,
+      "peak": 2
+    },
+    {
+      "file": "ui/icons/music-on.png",
+      "before": 1029,
+      "after": 970,
+      "changed": 0,
+      "pixels": 9216,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/omamori.png",
+      "before": 3061,
+      "after": 2399,
+      "changed": 352,
+      "pixels": 9216,
+      "alphaMax": 1,
+      "rmse": 0.2224,
+      "peak": 3
+    },
+    {
+      "file": "ui/icons/pause.png",
+      "before": 367,
+      "after": 270,
+      "changed": 0,
+      "pixels": 9216,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/play.png",
+      "before": 920,
+      "after": 916,
+      "changed": 0,
+      "pixels": 9216,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/qr.png",
+      "before": 637,
+      "after": 510,
+      "changed": 0,
+      "pixels": 9216,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/refresh.png",
+      "before": 1731,
+      "after": 1705,
+      "changed": 0,
+      "pixels": 9216,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/report.png",
+      "before": 1182,
+      "after": 1032,
+      "changed": 43,
+      "pixels": 9216,
+      "alphaMax": 1,
+      "rmse": 0.0658,
+      "peak": 1.73
+    },
+    {
+      "file": "ui/icons/rotate-phone.png",
+      "before": 2216,
+      "after": 2148,
+      "changed": 0,
+      "pixels": 9216,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/sakura.png",
+      "before": 3799,
+      "after": 2889,
+      "changed": 388,
+      "pixels": 9216,
+      "alphaMax": 1,
+      "rmse": 0.1881,
+      "peak": 2
+    },
+    {
+      "file": "ui/icons/settings.png",
+      "before": 1818,
+      "after": 1704,
+      "changed": 0,
+      "pixels": 9216,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/share.png",
+      "before": 1519,
+      "after": 1488,
+      "changed": 0,
+      "pixels": 9216,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/skip-turn.png",
+      "before": 892,
+      "after": 864,
+      "changed": 0,
+      "pixels": 9216,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/sound-off.png",
+      "before": 2648,
+      "after": 2311,
+      "changed": 218,
+      "pixels": 9216,
+      "alphaMax": 1,
+      "rmse": 0.1661,
+      "peak": 2
+    },
+    {
+      "file": "ui/icons/sound-on.png",
+      "before": 1024,
+      "after": 904,
+      "changed": 46,
+      "pixels": 9216,
+      "alphaMax": 1,
+      "rmse": 0.0668,
+      "peak": 1.56
+    },
+    {
+      "file": "ui/icons/swap-weapon.png",
+      "before": 584,
+      "after": 508,
+      "changed": 0,
+      "pixels": 9216,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/team.png",
+      "before": 1595,
+      "after": 1541,
+      "changed": 0,
+      "pixels": 9216,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/timer.png",
+      "before": 1833,
+      "after": 1728,
+      "changed": 0,
+      "pixels": 9216,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/trophy.png",
+      "before": 1795,
+      "after": 1759,
+      "changed": 0,
+      "pixels": 9216,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/user.png",
+      "before": 1565,
+      "after": 1373,
+      "changed": 56,
+      "pixels": 9216,
+      "alphaMax": 1,
+      "rmse": 0.0736,
+      "peak": 1.65
+    },
+    {
+      "file": "ui/icons/users.png",
+      "before": 2095,
+      "after": 2071,
+      "changed": 0,
+      "pixels": 9216,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/vibration.png",
+      "before": 1095,
+      "after": 989,
+      "changed": 0,
+      "pixels": 9216,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/icons/wifi-off.png",
+      "before": 2823,
+      "after": 2368,
+      "changed": 314,
+      "pixels": 9216,
+      "alphaMax": 1,
+      "rmse": 0.2064,
+      "peak": 3
+    },
+    {
+      "file": "ui/icons/wind.png",
+      "before": 1111,
+      "after": 995,
+      "changed": 38,
+      "pixels": 9216,
+      "alphaMax": 1,
+      "rmse": 0.0611,
+      "peak": 1.58
+    },
+    {
+      "file": "ui/screens/arena/label.png",
+      "before": 1746,
+      "after": 945,
+      "changed": 0,
+      "pixels": 205800,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/arena/preview_moshi-salon.png",
+      "before": 34705,
+      "after": 21087,
+      "changed": 13029,
+      "pixels": 443520,
+      "alphaMax": 4,
+      "rmse": 0.2022,
+      "peak": 10
+    },
+    {
+      "file": "ui/screens/arena/preview_neo-shibuya.png",
+      "before": 27603,
+      "after": 16113,
+      "changed": 14805,
+      "pixels": 443520,
+      "alphaMax": 3,
+      "rmse": 0.1587,
+      "peak": 8
+    },
+    {
+      "file": "ui/screens/arena/preview_onsen-volcan.png",
+      "before": 55141,
+      "after": 33315,
+      "changed": 30172,
+      "pixels": 443520,
+      "alphaMax": 3,
+      "rmse": 0.2574,
+      "peak": 9
+    },
+    {
+      "file": "ui/screens/arena/thumb_active.png",
+      "before": 3289,
+      "after": 1581,
+      "changed": 0,
+      "pixels": 449440,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/arena/thumb_locked.png",
+      "before": 3949,
+      "after": 2125,
+      "changed": 0,
+      "pixels": 449440,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/arena/thumb_normal.png",
+      "before": 3277,
+      "after": 1588,
+      "changed": 0,
+      "pixels": 449440,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/arena/title_jp.png",
+      "before": 5505,
+      "after": 4004,
+      "changed": 0,
+      "pixels": 111384,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/best-of/card_active.png",
+      "before": 1921,
+      "after": 1156,
+      "changed": 0,
+      "pixels": 156140,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/best-of/card_normal.png",
+      "before": 1846,
+      "after": 1094,
+      "changed": 0,
+      "pixels": 156140,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/best-of/title_aim.png",
+      "before": 4390,
+      "after": 3190,
+      "changed": 0,
+      "pixels": 110880,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/best-of/title_gold.png",
+      "before": 5364,
+      "after": 3934,
+      "changed": 0,
+      "pixels": 110880,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/best-of/title_jp.png",
+      "before": 4060,
+      "after": 2879,
+      "changed": 0,
+      "pixels": 111384,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/best-of/title_lost.png",
+      "before": 4701,
+      "after": 3354,
+      "changed": 0,
+      "pixels": 110880,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/desktop/arrow.png",
+      "before": 2950,
+      "after": 1889,
+      "changed": 0,
+      "pixels": 240128,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/desktop/moshi_closed.png",
+      "before": 46384,
+      "after": 32152,
+      "changed": 0,
+      "pixels": 1440000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/desktop/phone.png",
+      "before": 6223,
+      "after": 4028,
+      "changed": 0,
+      "pixels": 181440,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/desktop/qr-frame.png",
+      "before": 2210,
+      "after": 1223,
+      "changed": 0,
+      "pixels": 221816,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/hissatsu/ink.png",
+      "before": 3281,
+      "after": 2382,
+      "changed": 0,
+      "pixels": 438204,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/hissatsu/slashes.png",
+      "before": 24719,
+      "after": 9078,
+      "changed": 0,
+      "pixels": 4838400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/hissatsu/title_akimbo-sauvage.png",
+      "before": 9244,
+      "after": 6895,
+      "changed": 0,
+      "pixels": 242000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/hissatsu/title_canon-des-momies.png",
+      "before": 9032,
+      "after": 6615,
+      "changed": 0,
+      "pixels": 242000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/hissatsu/title_canon-sumo.png",
+      "before": 7461,
+      "after": 5259,
+      "changed": 0,
+      "pixels": 242000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/hissatsu/title_gatling-avalanche.png",
+      "before": 10538,
+      "after": 7596,
+      "changed": 0,
+      "pixels": 242000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/hissatsu/title_harpon-calin.png",
+      "before": 9135,
+      "after": 6662,
+      "changed": 0,
+      "pixels": 242000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/hissatsu/title_jp.png",
+      "before": 4739,
+      "after": 3384,
+      "changed": 0,
+      "pixels": 111384,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/hissatsu/title_mega-nyaa-boom.png",
+      "before": 8238,
+      "after": 6085,
+      "changed": 0,
+      "pixels": 242000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/hissatsu/title_railgun-miaou.png",
+      "before": 9014,
+      "after": 6588,
+      "changed": 0,
+      "pixels": 242000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/hissatsu/title_revolver-imperial.png",
+      "before": 6958,
+      "after": 4980,
+      "changed": 0,
+      "pixels": 242000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/hud/angle.png",
+      "before": 299,
+      "after": 255,
+      "changed": 0,
+      "pixels": 10880,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/hud/turn-banner.png",
+      "before": 943,
+      "after": 857,
+      "changed": 0,
+      "pixels": 78080,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/hud/turn_jp.png",
+      "before": 5771,
+      "after": 4319,
+      "changed": 0,
+      "pixels": 111384,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/intro/battle_jp.png",
+      "before": 8301,
+      "after": 5859,
+      "changed": 0,
+      "pixels": 183040,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/intro/burst.png",
+      "before": 28292,
+      "after": 11063,
+      "changed": 0,
+      "pixels": 4838400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/intro/court.png",
+      "before": 77062,
+      "after": 41950,
+      "changed": 577,
+      "pixels": 4838400,
+      "alphaMax": 0,
+      "rmse": 0.0072,
+      "peak": 2
+    },
+    {
+      "file": "ui/screens/intro/fighter-sash.png",
+      "before": 9010,
+      "after": 3855,
+      "changed": 0,
+      "pixels": 863872,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/intro/hajime-fight.png",
+      "before": 6156,
+      "after": 4815,
+      "changed": 0,
+      "pixels": 358292,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/intro/hajime-lettering.png",
+      "before": 15025,
+      "after": 10448,
+      "changed": 0,
+      "pixels": 563300,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/intro/hajime-moshi.png",
+      "before": 82536,
+      "after": 57997,
+      "changed": 1,
+      "pixels": 2419158,
+      "alphaMax": 0,
+      "rmse": 0.0004,
+      "peak": 1
+    },
+    {
+      "file": "ui/screens/intro/hajime-rays.png",
+      "before": 81774,
+      "after": 45972,
+      "changed": 0,
+      "pixels": 4838400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/intro/hajime-shout.png",
+      "before": 14586,
+      "after": 10147,
+      "changed": 0,
+      "pixels": 1111010,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/intro/hajime_jp.png",
+      "before": 5995,
+      "after": 4261,
+      "changed": 0,
+      "pixels": 200880,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/intro/lock.png",
+      "before": 5171,
+      "after": 4263,
+      "changed": 0,
+      "pixels": 183184,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/intro/shoji-left.png",
+      "before": 58963,
+      "after": 42019,
+      "changed": 0,
+      "pixels": 2419200,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/intro/shoji-right.png",
+      "before": 59510,
+      "after": 42109,
+      "changed": 0,
+      "pixels": 2419200,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/judgment/gong.png",
+      "before": 8169,
+      "after": 5437,
+      "changed": 0,
+      "pixels": 295936,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/judgment/icon_faim.png",
+      "before": 19172,
+      "after": 8984,
+      "changed": 3848,
+      "pixels": 65536,
+      "alphaMax": 3,
+      "rmse": 0.424,
+      "peak": 7
+    },
+    {
+      "file": "ui/screens/judgment/icon_neko-punch.png",
+      "before": 21216,
+      "after": 10046,
+      "changed": 4248,
+      "pixels": 65536,
+      "alphaMax": 3,
+      "rmse": 0.4545,
+      "peak": 7
+    },
+    {
+      "file": "ui/screens/judgment/icon_oreilles.png",
+      "before": 23776,
+      "after": 10556,
+      "changed": 5389,
+      "pixels": 65536,
+      "alphaMax": 3,
+      "rmse": 0.6739,
+      "peak": 10
+    },
+    {
+      "file": "ui/screens/judgment/icon_patte.png",
+      "before": 15640,
+      "after": 7905,
+      "changed": 2873,
+      "pixels": 65536,
+      "alphaMax": 2,
+      "rmse": 0.3406,
+      "peak": 7
+    },
+    {
+      "file": "ui/screens/judgment/icon_sieste.png",
+      "before": 21760,
+      "after": 9267,
+      "changed": 5087,
+      "pixels": 65536,
+      "alphaMax": 4,
+      "rmse": 0.7139,
+      "peak": 11
+    },
+    {
+      "file": "ui/screens/judgment/icon_vexe.png",
+      "before": 25222,
+      "after": 10861,
+      "changed": 6031,
+      "pixels": 65536,
+      "alphaMax": 4,
+      "rmse": 0.7658,
+      "peak": 12
+    },
+    {
+      "file": "ui/screens/judgment/judgment_jp.png",
+      "before": 6619,
+      "after": 4867,
+      "changed": 0,
+      "pixels": 148876,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/judgment/scroll-body.png",
+      "before": 2932,
+      "after": 1575,
+      "changed": 0,
+      "pixels": 274752,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/judgment/scroll-left.png",
+      "before": 930,
+      "after": 434,
+      "changed": 0,
+      "pixels": 34816,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/judgment/scroll-right.png",
+      "before": 930,
+      "after": 434,
+      "changed": 0,
+      "pixels": 34816,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/judgment/sushi-bonus.png",
+      "before": 5489,
+      "after": 3431,
+      "changed": 904,
+      "pixels": 16384,
+      "alphaMax": 2,
+      "rmse": 0.3275,
+      "peak": 5
+    },
+    {
+      "file": "ui/screens/judgment/title_faim.png",
+      "before": 5117,
+      "after": 3717,
+      "changed": 0,
+      "pixels": 192000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/judgment/title_neko-punch.png",
+      "before": 6792,
+      "after": 5064,
+      "changed": 0,
+      "pixels": 192000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/judgment/title_oreilles.png",
+      "before": 8692,
+      "after": 6065,
+      "changed": 0,
+      "pixels": 192000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/judgment/title_patte.png",
+      "before": 5513,
+      "after": 3955,
+      "changed": 0,
+      "pixels": 192000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/judgment/title_sieste.png",
+      "before": 6414,
+      "after": 4609,
+      "changed": 0,
+      "pixels": 192000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/judgment/title_vexe.png",
+      "before": 8074,
+      "after": 5808,
+      "changed": 0,
+      "pixels": 192000,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/kawaii-cam/mask.png",
+      "before": 3097,
+      "after": 2381,
+      "changed": 0,
+      "pixels": 369664,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/kawaii-cam/scribble.png",
+      "before": 3981,
+      "after": 2852,
+      "changed": 0,
+      "pixels": 195312,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/loading/thread.png",
+      "before": 1022,
+      "after": 382,
+      "changed": 0,
+      "pixels": 198016,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/loading/track.png",
+      "before": 1358,
+      "after": 555,
+      "changed": 0,
+      "pixels": 198016,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/loading/yarn.png",
+      "before": 4058,
+      "after": 2863,
+      "changed": 156,
+      "pixels": 43264,
+      "alphaMax": 0,
+      "rmse": 0.0447,
+      "peak": 2
+    },
+    {
+      "file": "ui/screens/lobby/arena-window.png",
+      "before": 2081,
+      "after": 1018,
+      "changed": 0,
+      "pixels": 305040,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/lobby/ready_jp.png",
+      "before": 4576,
+      "after": 3291,
+      "changed": 0,
+      "pixels": 77506,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/lobby/seat_01.png",
+      "before": 2766,
+      "after": 1628,
+      "changed": 0,
+      "pixels": 225888,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/lobby/seat_02.png",
+      "before": 2760,
+      "after": 1629,
+      "changed": 0,
+      "pixels": 225888,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/lobby/seat_03.png",
+      "before": 2762,
+      "after": 1631,
+      "changed": 0,
+      "pixels": 225888,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/lobby/seat_04.png",
+      "before": 2722,
+      "after": 1612,
+      "changed": 0,
+      "pixels": 225888,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/lobby/seat_05.png",
+      "before": 2717,
+      "after": 1630,
+      "changed": 0,
+      "pixels": 225888,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/lobby/seat_06.png",
+      "before": 2718,
+      "after": 1613,
+      "changed": 0,
+      "pixels": 225888,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/lobby/seat_empty.png",
+      "before": 2678,
+      "after": 1595,
+      "changed": 0,
+      "pixels": 225888,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/lobby/stamp-ready.png",
+      "before": 795,
+      "after": 641,
+      "changed": 0,
+      "pixels": 28080,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/lobby/title_jp.png",
+      "before": 3009,
+      "after": 2142,
+      "changed": 0,
+      "pixels": 111384,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/menu/dress-dot-active.png",
+      "before": 960,
+      "after": 693,
+      "changed": 0,
+      "pixels": 16384,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/menu/dress-dot-normal.png",
+      "before": 611,
+      "after": 531,
+      "changed": 0,
+      "pixels": 16384,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/menu/dress-motif-active.png",
+      "before": 783,
+      "after": 533,
+      "changed": 0,
+      "pixels": 33232,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/menu/dress-motif-normal.png",
+      "before": 728,
+      "after": 484,
+      "changed": 0,
+      "pixels": 33232,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/menu/dress-tile-active.png",
+      "before": 744,
+      "after": 479,
+      "changed": 0,
+      "pixels": 22908,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/menu/dress-tile-normal.png",
+      "before": 694,
+      "after": 429,
+      "changed": 0,
+      "pixels": 22908,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/menu/dress-title-jp.png",
+      "before": 4898,
+      "after": 3599,
+      "changed": 0,
+      "pixels": 111384,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/menu/lantern.png",
+      "before": 3302,
+      "after": 2492,
+      "changed": 0,
+      "pixels": 63200,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/menu/title_jp.png",
+      "before": 3497,
+      "after": 2455,
+      "changed": 0,
+      "pixels": 111384,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/pass-play/hand.png",
+      "before": 2302,
+      "after": 1658,
+      "changed": 0,
+      "pixels": 102400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/pass-play/paint.png",
+      "before": 1035,
+      "after": 943,
+      "changed": 0,
+      "pixels": 74592,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/pass-play/pass_jp.png",
+      "before": 3517,
+      "after": 2468,
+      "changed": 0,
+      "pixels": 111384,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/pass-play/phone.png",
+      "before": 3940,
+      "after": 2542,
+      "changed": 0,
+      "pixels": 287648,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/pass-play/player-badge.png",
+      "before": 301,
+      "after": 242,
+      "changed": 0,
+      "pixels": 7632,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/pass-play/portrait-active.png",
+      "before": 1692,
+      "after": 1172,
+      "changed": 0,
+      "pixels": 65536,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/pass-play/portrait-frame.png",
+      "before": 1694,
+      "after": 1174,
+      "changed": 0,
+      "pixels": 65536,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/pass-play/sash.png",
+      "before": 60416,
+      "after": 31691,
+      "changed": 758,
+      "pixels": 4838400,
+      "alphaMax": 0,
+      "rmse": 0.0088,
+      "peak": 2
+    },
+    {
+      "file": "ui/screens/pass-play/selected.png",
+      "before": 486,
+      "after": 366,
+      "changed": 0,
+      "pixels": 6400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/pass-play/title_jp.png",
+      "before": 5566,
+      "after": 4068,
+      "changed": 0,
+      "pixels": 111384,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/pass-play/weight_1.png",
+      "before": 555,
+      "after": 359,
+      "changed": 0,
+      "pixels": 13440,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/pass-play/weight_2.png",
+      "before": 570,
+      "after": 372,
+      "changed": 0,
+      "pixels": 13440,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/pass-play/weight_3.png",
+      "before": 557,
+      "after": 352,
+      "changed": 0,
+      "pixels": 13440,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/pass-play/weight_4.png",
+      "before": 469,
+      "after": 292,
+      "changed": 0,
+      "pixels": 13440,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/pause/scrim.png",
+      "before": 180,
+      "after": 112,
+      "changed": 0,
+      "pixels": 4096,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/pause/title_jp.png",
+      "before": 4435,
+      "after": 3204,
+      "changed": 0,
+      "pixels": 111384,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/permission/after.png",
+      "before": 159948,
+      "after": 56347,
+      "changed": 43343,
+      "pixels": 589824,
+      "alphaMax": 0,
+      "rmse": 0.7607,
+      "peak": 19
+    },
+    {
+      "file": "ui/screens/permission/arrow.png",
+      "before": 849,
+      "after": 656,
+      "changed": 0,
+      "pixels": 21904,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/permission/before.png",
+      "before": 96088,
+      "after": 32773,
+      "changed": 22438,
+      "pixels": 589824,
+      "alphaMax": 0,
+      "rmse": 0.5703,
+      "peak": 17
+    },
+    {
+      "file": "ui/screens/permission/frame_after.png",
+      "before": 3467,
+      "after": 1937,
+      "changed": 0,
+      "pixels": 439600,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/permission/frame_before.png",
+      "before": 3465,
+      "after": 1937,
+      "changed": 0,
+      "pixels": 439600,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/permission/title_jp.png",
+      "before": 3064,
+      "after": 2207,
+      "changed": 0,
+      "pixels": 111384,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/ring-out/banner.png",
+      "before": 2401,
+      "after": 1876,
+      "changed": 0,
+      "pixels": 299008,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/ring-out/burst.png",
+      "before": 15788,
+      "after": 10767,
+      "changed": 0,
+      "pixels": 851880,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/ring-out/omamori_bottom.png",
+      "before": 2023,
+      "after": 1680,
+      "changed": 0,
+      "pixels": 49536,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/ring-out/omamori_top.png",
+      "before": 2665,
+      "after": 2143,
+      "changed": 0,
+      "pixels": 49536,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/ring-out/title_jp.png",
+      "before": 6658,
+      "after": 4756,
+      "changed": 0,
+      "pixels": 205920,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/room/code-seal.png",
+      "before": 2674,
+      "after": 1825,
+      "changed": 0,
+      "pixels": 143840,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/room/title_jp.png",
+      "before": 3363,
+      "after": 2387,
+      "changed": 0,
+      "pixels": 111384,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/rotate/bg-portrait.png",
+      "before": 13314,
+      "after": 6943,
+      "changed": 0,
+      "pixels": 921600,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/rotate/title_jp.png",
+      "before": 6620,
+      "after": 4696,
+      "changed": 0,
+      "pixels": 131376,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/rotate/turn-phone.png",
+      "before": 15975,
+      "after": 9843,
+      "changed": 0,
+      "pixels": 1015040,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/selection/portrait-active.png",
+      "before": 1692,
+      "after": 1172,
+      "changed": 0,
+      "pixels": 65536,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/selection/portrait-frame.png",
+      "before": 1694,
+      "after": 1174,
+      "changed": 0,
+      "pixels": 65536,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/selection/selected.png",
+      "before": 486,
+      "after": 366,
+      "changed": 0,
+      "pixels": 6400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/selection/title_jp.png",
+      "before": 5566,
+      "after": 4068,
+      "changed": 0,
+      "pixels": 111384,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/selection/weight_1.png",
+      "before": 555,
+      "after": 359,
+      "changed": 0,
+      "pixels": 13440,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/selection/weight_2.png",
+      "before": 570,
+      "after": 372,
+      "changed": 0,
+      "pixels": 13440,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/selection/weight_3.png",
+      "before": 557,
+      "after": 352,
+      "changed": 0,
+      "pixels": 13440,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/selection/weight_4.png",
+      "before": 469,
+      "after": 292,
+      "changed": 0,
+      "pixels": 13440,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/settings/row-separator.png",
+      "before": 180,
+      "after": 131,
+      "changed": 0,
+      "pixels": 14280,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/settings/title_jp.png",
+      "before": 3292,
+      "after": 2337,
+      "changed": 0,
+      "pixels": 111384,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/system/moshi_error.png",
+      "before": 10705,
+      "after": 7536,
+      "changed": 0,
+      "pixels": 332840,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/system/moshi_full.png",
+      "before": 9817,
+      "after": 7019,
+      "changed": 0,
+      "pixels": 332840,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/system/moshi_left.png",
+      "before": 9889,
+      "after": 7010,
+      "changed": 0,
+      "pixels": 332840,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/system/moshi_not-found.png",
+      "before": 9111,
+      "after": 6506,
+      "changed": 0,
+      "pixels": 332840,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/system/moshi_reconnecting.png",
+      "before": 10111,
+      "after": 7221,
+      "changed": 0,
+      "pixels": 332840,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/title/bg-sakura.png",
+      "before": 72186,
+      "after": 42927,
+      "changed": 0,
+      "pixels": 4838400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/title/start-ink.png",
+      "before": 2881,
+      "after": 2236,
+      "changed": 0,
+      "pixels": 299088,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/title/start_jp.png",
+      "before": 6630,
+      "after": 4936,
+      "changed": 0,
+      "pixels": 160992,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/tutorial/figure_01.png",
+      "before": 22716,
+      "after": 15721,
+      "changed": 0,
+      "pixels": 662400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/tutorial/figure_02.png",
+      "before": 31109,
+      "after": 21030,
+      "changed": 0,
+      "pixels": 662400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/tutorial/figure_03.png",
+      "before": 24532,
+      "after": 16038,
+      "changed": 0,
+      "pixels": 662400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/tutorial/figure_04.png",
+      "before": 15951,
+      "after": 10802,
+      "changed": 0,
+      "pixels": 662400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/tutorial/figure_05.png",
+      "before": 32446,
+      "after": 22734,
+      "changed": 0,
+      "pixels": 662400,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/tutorial/progress_01.png",
+      "before": 1722,
+      "after": 1092,
+      "changed": 0,
+      "pixels": 55296,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/tutorial/progress_02.png",
+      "before": 1801,
+      "after": 1212,
+      "changed": 0,
+      "pixels": 55296,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/tutorial/progress_03.png",
+      "before": 1801,
+      "after": 1188,
+      "changed": 0,
+      "pixels": 55296,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/tutorial/progress_04.png",
+      "before": 1806,
+      "after": 1187,
+      "changed": 0,
+      "pixels": 55296,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/tutorial/progress_05.png",
+      "before": 1696,
+      "after": 1060,
+      "changed": 0,
+      "pixels": 55296,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/tutorial/title_jp.png",
+      "before": 4498,
+      "after": 3283,
+      "changed": 0,
+      "pixels": 111384,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/victory/lose.png",
+      "before": 5211,
+      "after": 3688,
+      "changed": 0,
+      "pixels": 179872,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/victory/medallion.png",
+      "before": 29600,
+      "after": 19410,
+      "changed": 0,
+      "pixels": 850084,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/victory/rank_01.png",
+      "before": 962,
+      "after": 672,
+      "changed": 0,
+      "pixels": 16120,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/victory/rank_02.png",
+      "before": 987,
+      "after": 690,
+      "changed": 0,
+      "pixels": 16120,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/victory/rank_03.png",
+      "before": 981,
+      "after": 696,
+      "changed": 0,
+      "pixels": 16120,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/victory/rank_04.png",
+      "before": 973,
+      "after": 690,
+      "changed": 0,
+      "pixels": 16120,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/victory/rank_05.png",
+      "before": 988,
+      "after": 690,
+      "changed": 0,
+      "pixels": 16120,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/victory/rank_06.png",
+      "before": 994,
+      "after": 696,
+      "changed": 0,
+      "pixels": 16120,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/victory/title_jp.png",
+      "before": 3419,
+      "after": 2421,
+      "changed": 0,
+      "pixels": 111384,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/victory/win.png",
+      "before": 4524,
+      "after": 3124,
+      "changed": 0,
+      "pixels": 200704,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/vote/card_active.png",
+      "before": 7047,
+      "after": 3794,
+      "changed": 0,
+      "pixels": 605264,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/vote/card_normal.png",
+      "before": 7040,
+      "after": 3794,
+      "changed": 0,
+      "pixels": 605264,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/vote/title_jp.png",
+      "before": 3438,
+      "after": 2419,
+      "changed": 0,
+      "pixels": 111384,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/weapons/title_jp.png",
+      "before": 3603,
+      "after": 2547,
+      "changed": 0,
+      "pixels": 111384,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/weapons/weapon_active.png",
+      "before": 1078,
+      "after": 685,
+      "changed": 0,
+      "pixels": 90624,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/weapons/weapon_disabled.png",
+      "before": 1083,
+      "after": 685,
+      "changed": 0,
+      "pixels": 90624,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/weapons/weapon_normal.png",
+      "before": 1081,
+      "after": 685,
+      "changed": 0,
+      "pixels": 90624,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "ui/screens/weapons/weapon_ultimate.png",
+      "before": 1082,
+      "after": 685,
+      "changed": 0,
+      "pixels": 90624,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "vfx/sfx-text/baan.png",
+      "before": 3337,
+      "after": 2535,
+      "changed": 0,
+      "pixels": 131072,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "vfx/sfx-text/bashi.png",
+      "before": 4442,
+      "after": 3213,
+      "changed": 0,
+      "pixels": 131072,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "vfx/sfx-text/becha.png",
+      "before": 3571,
+      "after": 2653,
+      "changed": 0,
+      "pixels": 131072,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "vfx/sfx-text/byuun.png",
+      "before": 4097,
+      "after": 3038,
+      "changed": 0,
+      "pixels": 131072,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "vfx/sfx-text/doon.png",
+      "before": 3251,
+      "after": 2407,
+      "changed": 0,
+      "pixels": 131072,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "vfx/sfx-text/dosukoi.png",
+      "before": 5098,
+      "after": 3604,
+      "changed": 0,
+      "pixels": 131072,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "vfx/sfx-text/gon.png",
+      "before": 4212,
+      "after": 3081,
+      "changed": 0,
+      "pixels": 131072,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "vfx/sfx-text/gyaa.png",
+      "before": 3367,
+      "after": 2500,
+      "changed": 0,
+      "pixels": 131072,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "vfx/sfx-text/gyu.png",
+      "before": 4274,
+      "after": 3093,
+      "changed": 0,
+      "pixels": 131072,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "vfx/sfx-text/kira.png",
+      "before": 4287,
+      "after": 3149,
+      "changed": 0,
+      "pixels": 131072,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "vfx/sfx-text/kiraan.png",
+      "before": 4289,
+      "after": 3132,
+      "changed": 0,
+      "pixels": 131072,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "vfx/sfx-text/nyaa.png",
+      "before": 2857,
+      "after": 2147,
+      "changed": 0,
+      "pixels": 131072,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "vfx/sfx-text/pechin.png",
+      "before": 4342,
+      "after": 3176,
+      "changed": 0,
+      "pixels": 131072,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "vfx/sfx-text/poi.png",
+      "before": 4393,
+      "after": 3158,
+      "changed": 0,
+      "pixels": 131072,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "vfx/sfx-text/pon.png",
+      "before": 3194,
+      "after": 2201,
+      "changed": 0,
+      "pixels": 131072,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "vfx/sfx-text/shakiin.png",
+      "before": 5565,
+      "after": 3927,
+      "changed": 0,
+      "pixels": 131072,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "vfx/sfx-text/zudon.png",
+      "before": 4081,
+      "after": 2995,
+      "changed": 0,
+      "pixels": 131072,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "vfx/vfx-02.png",
+      "before": 181040,
+      "after": 126851,
+      "changed": 0,
+      "pixels": 3194880,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "vfx/vfx-03.png",
+      "before": 39717,
+      "after": 25811,
+      "changed": 0,
+      "pixels": 2438432,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "vfx/vfx-04.png",
+      "before": 43626,
+      "after": 24835,
+      "changed": 0,
+      "pixels": 2438432,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "vfx/vfx-05.png",
+      "before": 33942,
+      "after": 19744,
+      "changed": 0,
+      "pixels": 2438432,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "vfx/vfx-06.png",
+      "before": 34930,
+      "after": 21731,
+      "changed": 0,
+      "pixels": 2438432,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    },
+    {
+      "file": "vfx/vfx-07.png",
+      "before": 143821,
+      "after": 96481,
+      "changed": 3839,
+      "pixels": 2441216,
+      "alphaMax": 4,
+      "rmse": 0.1326,
+      "peak": 21
+    },
+    {
+      "file": "vfx/vfx.png",
+      "before": 176720,
+      "after": 124263,
+      "changed": 0,
+      "pixels": 4177920,
+      "alphaMax": 0,
+      "rmse": 0,
+      "peak": 0
+    }
+  ],
+  "samePng": {
+    "before": 26799873,
+    "after": 17471210,
+    "saved": 9328663,
+    "percent": 34.81
+  },
+  "woff2": {
+    "before": 300572,
+    "after": 304588,
+    "saved": -4016,
+    "percent": -1.34
+  },
+  "public": {
+    "before": {
+      "files": 1404,
+      "bytes": 46076910,
+      "hidden": 0,
+      "includingHidden": 46076910,
+      "png": 782,
+      "pngBytes": 19422011
+    },
+    "after": {
+      "files": 1414,
+      "bytes": 39385141,
+      "hidden": 0,
+      "includingHidden": 39385141,
+      "png": 792,
+      "pngBytes": 12725414
+    },
+    "files": {
+      "before": 46076910,
+      "after": 39385141,
+      "saved": 6691769,
+      "percent": 14.52
+    },
+    "png": {
+      "before": 19422011,
+      "after": 12725414,
+      "saved": 6696597,
+      "percent": 34.48
+    },
+    "verified": 1347
+  }
+}

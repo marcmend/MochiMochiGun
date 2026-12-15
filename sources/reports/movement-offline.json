@@ -153,7 +153,7 @@
     "slow"
   ],
   "sha256": {
-    "test-hud.html": "ba24651a5cca1e8d03605144a9d1cf59af6d189d5beb0c89a9c10d4b7638f249",
-    "deplacement-melee.html": "3842384e37b6bbbbb78934c571de84924c62237e1c327eb58477e6d80f55326b"
+    "test-hud.html": "17de33844f961595e0deb07628b7eec49d80c05ba3f3a28e602a983f613fef1b",
+    "deplacement-melee.html": "5b516ab854ebb5728126b3a83fb70f129f7d4dc72a7e8ac94d8e9ba2372c2bc1"
   }
 }

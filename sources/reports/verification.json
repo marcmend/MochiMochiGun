@@ -1,46 +1,47 @@
 {
   "version": "1.0",
-  "files": 1390,
+  "files": 1400,
   "phases": {
     "1": {
-      "files": 611,
-      "bytes": 11884813,
-      "pngCount": 457,
-      "pngBytes": 10457485,
-      "runtimePngBytes": 5995161,
-      "referencePngBytes": 4462324,
+      "files": 619,
+      "bytes": 8182631,
+      "pngCount": 465,
+      "pngBytes": 6751257,
+      "runtimePngBytes": 3822484,
+      "referencePngBytes": 2928773,
       "references": 29
     },
     "2": {
-      "files": 121,
-      "bytes": 2603870,
-      "pngCount": 71,
-      "pngBytes": 2553322,
-      "runtimePngBytes": 1828205,
-      "referencePngBytes": 725117,
+      "files": 123,
+      "bytes": 1470228,
+      "pngCount": 73,
+      "pngBytes": 1419610,
+      "runtimePngBytes": 942946,
+      "referencePngBytes": 476664,
       "references": 4
     },
     "3": {
       "files": 50,
-      "bytes": 907405,
+      "bytes": 584460,
       "pngCount": 38,
-      "pngBytes": 900178,
-      "runtimePngBytes": 114368,
-      "referencePngBytes": 785810,
+      "pngBytes": 577233,
+      "runtimePngBytes": 76096,
+      "referencePngBytes": 501137,
       "references": 9
     },
     "4": {
       "files": 608,
-      "bytes": 29422403,
+      "bytes": 25299360,
       "pngCount": 268,
-      "pngBytes": 12888888,
-      "runtimePngBytes": 11442000,
-      "referencePngBytes": 1446888,
+      "pngBytes": 8765845,
+      "runtimePngBytes": 7841611,
+      "referencePngBytes": 924234,
       "references": 11
     }
   },
   "atlases": 129,
   "frames": 5364,
+  "indexedPng": 844,
   "animationClips": 266,
   "actors": [
     {
@@ -229,10 +230,11 @@
     "physicalDeviceTest": false
   },
   "checks": [
+    "Huit couleurs de joueur, 32 gabarits et transparences du HUD vérifiés sur le modèle bleu",
     "Déplacer, joystick, poses et impacts de mêlée, ancres, boutons, légendes japonaises",
     "Catalogue et empreintes des OGG et MP3 rapprochés du rapport de décodage FFmpeg",
     "Moshi, Jugements, onomatopées, habillage, panneaux, états de boutons et glyphes japonais",
-    "Inventaire complet, empreintes SHA-256, décodage intégral des PNG RGBA 8 bits",
+    "Inventaire complet, empreintes SHA-256, PNG indexés 8 bits décodés en RGBA",
     "Atlas JSON Hash, limites 2048 px, rectangles disjoints et frames non vides",
     "GLB importés par Three.js, pistes animées, limites de triangles et MOSHI_SPOT",
     "Ancrages des pattes et des têtes, ligne des pieds y = 224 hors poses aériennes",
@@ -248,30 +250,149 @@
   "fonts": [
     {
       "file": "fonts/dela-gothic-one.woff2",
-      "glyphs": 435,
-      "japaneseVerified": 286,
+      "glyphs": 447,
+      "japaneseVerified": 288,
+      "requested": 298,
+      "gameGlyphs": 273,
+      "gameFallback": [
+        "⎋",
+        "▶",
+        "▸",
+        "◀",
+        "☥",
+        "✓",
+        "✕",
+        "✨",
+        "❤",
+        "⤒",
+        "🌸",
+        "🍱",
+        "🎐",
+        "🎤",
+        "🎯",
+        "🐱",
+        "🐾",
+        "👆",
+        "💢",
+        "📷",
+        "🔊",
+        "😴",
+        "😾",
+        "🧧"
+      ],
+      "selectors": [
+        "U+FE0F"
+      ],
       "latinFallback": []
     },
     {
       "file": "fonts/m-plus-rounded-1c-bold.woff2",
-      "glyphs": 434,
-      "japaneseVerified": 286,
+      "glyphs": 450,
+      "japaneseVerified": 288,
+      "requested": 298,
+      "gameGlyphs": 277,
+      "gameFallback": [
+        "⎋",
+        "▸",
+        "☥",
+        "✨",
+        "❤",
+        "⤒",
+        "🌸",
+        "🍱",
+        "🎐",
+        "🎤",
+        "🎯",
+        "🐱",
+        "🐾",
+        "👆",
+        "💢",
+        "📷",
+        "🔊",
+        "😴",
+        "😾",
+        "🧧"
+      ],
+      "selectors": [
+        "U+FE0F"
+      ],
       "latinFallback": [
         " "
       ]
     },
     {
       "file": "fonts/m-plus-rounded-1c-regular.woff2",
-      "glyphs": 434,
-      "japaneseVerified": 286,
+      "glyphs": 450,
+      "japaneseVerified": 288,
+      "requested": 298,
+      "gameGlyphs": 277,
+      "gameFallback": [
+        "⎋",
+        "▸",
+        "☥",
+        "✨",
+        "❤",
+        "⤒",
+        "🌸",
+        "🍱",
+        "🎐",
+        "🎤",
+        "🎯",
+        "🐱",
+        "🐾",
+        "👆",
+        "💢",
+        "📷",
+        "🔊",
+        "😴",
+        "😾",
+        "🧧"
+      ],
+      "selectors": [
+        "U+FE0F"
+      ],
       "latinFallback": [
         " "
       ]
     },
     {
       "file": "fonts/yuji-syuku.woff2",
-      "glyphs": 432,
-      "japaneseVerified": 286,
+      "glyphs": 441,
+      "japaneseVerified": 288,
+      "requested": 298,
+      "gameGlyphs": 270,
+      "gameFallback": [
+        "≈",
+        "≤",
+        "≥",
+        "⎋",
+        "▶",
+        "▸",
+        "◀",
+        "☥",
+        "✓",
+        "✕",
+        "✨",
+        "❤",
+        "⤒",
+        "🌸",
+        "🍱",
+        "🎐",
+        "🎤",
+        "🎯",
+        "🐱",
+        "🐾",
+        "👆",
+        "💢",
+        "📷",
+        "🔊",
+        "😴",
+        "😾",
+        "🧧"
+      ],
+      "selectors": [
+        "U+FE0F"
+      ],
       "latinFallback": [
         "Ō",
         "ō",
@@ -294,6 +415,56 @@
     "fxFps": 20,
     "onomatopoeia": 8
   },
+  "playerColors": [
+    {
+      "name": "red",
+      "hex": "#E63A2E",
+      "contrastWithInk": 4.03,
+      "files": 4
+    },
+    {
+      "name": "blue",
+      "hex": "#2F80ED",
+      "contrastWithInk": 4.36,
+      "files": 4
+    },
+    {
+      "name": "green",
+      "hex": "#27AE60",
+      "contrastWithInk": 5.87,
+      "files": 4
+    },
+    {
+      "name": "yellow",
+      "hex": "#F2C14E",
+      "contrastWithInk": 10.06,
+      "files": 4
+    },
+    {
+      "name": "purple",
+      "hex": "#9B51E0",
+      "contrastWithInk": 3.73,
+      "files": 4
+    },
+    {
+      "name": "pink",
+      "hex": "#FF8FB1",
+      "contrastWithInk": 7.89,
+      "files": 4
+    },
+    {
+      "name": "orange",
+      "hex": "#FF8A3D",
+      "contrastWithInk": 7.2,
+      "files": 4
+    },
+    {
+      "name": "teal",
+      "hex": "#2EC4B6",
+      "contrastWithInk": 7.78,
+      "files": 4
+    }
+  ],
   "audio": {
     "sampleRate": 48000,
     "groups": {

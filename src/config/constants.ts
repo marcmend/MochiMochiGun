@@ -46,8 +46,19 @@ export const CSS = {
   matcha: '#7FB069',
 } as const;
 
-export const PLAYER_COLORS = [0xe63a2e, 0x2f80ed, 0x27ae60, 0xf2c14e, 0x9b51e0, 0xff8fb1];
-export const PLAYER_CSS = ['#E63A2E', '#2F80ED', '#27AE60', '#F2C14E', '#9B51E0', '#FF8FB1'];
+/** Nombre maximal de joueurs dans une partie (Pass & Play et en ligne). */
+export const MAX_PLAYERS = 8;
+/**
+ * Couleurs des joueurs, dans l'ordre des places (0 = joueur 1 / hôte). 8 couleurs distinctes :
+ * les 6 d'origine puis orange et turquoise (lisibles sur les 4 arènes, cernées d'encre).
+ */
+export const PLAYER_COLORS = [0xe63a2e, 0x2f80ed, 0x27ae60, 0xf2c14e, 0x9b51e0, 0xff8fb1, 0xff8a3d, 0x2ec4b6];
+export const PLAYER_CSS = ['#E63A2E', '#2F80ED', '#27AE60', '#F2C14E', '#9B51E0', '#FF8FB1', '#FF8A3D', '#2EC4B6'];
+/**
+ * Nom de chaque couleur = suffixe des fichiers du kit HUD (ui/hud/player-card_<nom>.png, marker_<nom>.png,
+ * offscreen_<nom>.png). orange et teal ne sont pas encore livrés : repli teinté (cf. hudColorKey).
+ */
+export const PLAYER_COLOR_NAMES = ['red', 'blue', 'green', 'yellow', 'purple', 'pink', 'orange', 'teal'] as const;
 
 export const FONT = {
   title: '"Dela Gothic One", sans-serif',
